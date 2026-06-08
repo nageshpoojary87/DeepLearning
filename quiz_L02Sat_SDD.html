@@ -2,106 +2,153 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DA 225o — Lecture 2 (Sat): SDD & Agentic AI</title>
+<title>DA 225o — Lecture 2 Sat: SDD & Agentic AI (Full Tutorial + Quiz)</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0b12;--bg2:#13131d;--card:#17171f;--border:#26263a;--a1:#f7c948;--a2:#f06b6b;--a3:#4ecdc4;--a4:#7c6af7;--a5:#6bd490;--text:#e6e4f0;--muted:#7a7a90}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.65;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden}
 #pbar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--a1),var(--a3));z-index:300;width:0;transition:width .1s}
-nav{position:sticky;top:0;z-index:200;background:rgba(11,11,18,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:.6rem 1.5rem;display:flex;gap:.2rem;overflow-x:auto;scrollbar-width:none}
+nav{position:sticky;top:0;z-index:200;background:rgba(11,11,18,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:.55rem 1.2rem;display:flex;gap:.15rem;overflow-x:auto;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-.ni{font-family:'Space Mono',monospace;font-size:.62rem;color:var(--muted);padding:.35rem .8rem;white-space:nowrap;cursor:pointer;border-radius:6px;transition:all .2s;text-decoration:none;border:1px solid transparent}
-.ni:hover,.ni.active{color:var(--a1);background:rgba(247,201,72,.1);border-color:rgba(247,201,72,.25)}
-.ni.qlink{color:var(--a4)}.ni.qlink:hover{color:var(--a4);border-color:rgba(124,106,247,.3);background:rgba(124,106,247,.08)}
-#hero{min-height:55vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem;position:relative;overflow:hidden}
-#hero::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(247,201,72,.1) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
-.htag{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);border:1px solid var(--a1);padding:.3rem .9rem;border-radius:100px;margin-bottom:1.5rem;display:inline-block}
-.htitle{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:1rem}
+.ni{font-family:'Space Mono',monospace;font-size:.58rem;color:var(--muted);padding:.3rem .65rem;white-space:nowrap;cursor:pointer;border-radius:6px;transition:all .2s;text-decoration:none;border:1px solid transparent}
+.ni:hover,.ni.active{color:var(--a1);background:rgba(247,201,72,.1);border-color:rgba(247,201,72,.22)}
+.ni.qlink{color:var(--a4)}.ni.qlink:hover{color:var(--a4);border-color:rgba(124,106,247,.28);background:rgba(124,106,247,.07)}
+#hero{min-height:48vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem 2rem;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(247,201,72,.1) 0%,transparent 68%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.htag{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);border:1px solid var(--a1);padding:.28rem .85rem;border-radius:100px;margin-bottom:1.3rem;display:inline-block}
+.htitle{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,5vw,3.8rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:.9rem}
 .htitle span{color:var(--a1)}.htitle em{font-style:normal;color:var(--a3)}
-.hsub{font-size:.95rem;color:var(--muted);max-width:500px;margin:0 auto 2rem}
-.sec{max-width:900px;margin:0 auto;padding:4rem 2rem}
-.slabel{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);margin-bottom:.7rem;display:flex;align-items:center;gap:.6rem}
-.slabel::after{content:'';flex:1;height:1px;background:var(--border);max-width:50px}
-.stitle{font-family:'Syne',sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;line-height:1.1;margin-bottom:.9rem}
-.sdesc{color:var(--muted);max-width:600px;margin-bottom:1.5rem;font-size:.9rem}
+.hsub{font-size:.92rem;color:var(--muted);max-width:520px;margin:0 auto 1.4rem}
+.hpills{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}
+.hpill{font-family:'Space Mono',monospace;font-size:.62rem;padding:.25rem .7rem;border-radius:100px;border:1px solid var(--border);color:var(--muted);text-decoration:none;transition:all .22s}
+.hpill:hover{border-color:var(--a1);color:var(--a1)}
+.sec{max-width:920px;margin:0 auto;padding:3.5rem 2rem}
+.slabel{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);margin-bottom:.6rem;display:flex;align-items:center;gap:.55rem}
+.slabel::after{content:'';flex:1;height:1px;background:var(--border);max-width:45px}
+.stitle{font-family:'Syne',sans-serif;font-size:clamp(1.45rem,3vw,2.1rem);font-weight:700;line-height:1.1;margin-bottom:.75rem}
+.sdesc{color:var(--muted);max-width:640px;margin-bottom:1.3rem;font-size:.9rem;line-height:1.65}
 hr.div{border:none;border-top:1px solid var(--border);margin:0 2rem}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 @media(max-width:680px){.g2,.g3{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;transition:all .3s}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.3rem;transition:all .28s}
 .card:hover{border-color:var(--a1);transform:translateY(-3px)}
-.ct{font-family:'Syne',sans-serif;font-weight:700;font-size:.92rem;margin-bottom:.4rem}.cb{color:var(--muted);font-size:.85rem}
-.ci{font-size:1.5rem;margin-bottom:.6rem;display:block}
-.kfact{background:var(--card);border-left:3px solid var(--a1);border-radius:0 10px 10px 0;padding:1rem 1.2rem;margin-bottom:.7rem;font-size:.88rem}
-.kfact strong{color:var(--a1)}
-.quizsec{background:linear-gradient(135deg,rgba(247,201,72,.05) 0%,rgba(78,205,196,.04) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3.5rem 0}
-.qinner{max-width:760px;margin:0 auto;padding:0 2rem}
-.qheader{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.8rem}
-.qbadge{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;background:linear-gradient(135deg,var(--a1),var(--a3));color:var(--bg);padding:.32rem .85rem;border-radius:100px;font-weight:700;white-space:nowrap;margin-top:.3rem}
-.qtitle{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem}.qsubtitle{font-size:.8rem;color:var(--muted);margin-top:.2rem}
-.scorebar{display:flex;align-items:center;gap:.9rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.7rem 1rem;margin-bottom:1.5rem;font-family:'Space Mono',monospace;font-size:.7rem}
-.sblabel{color:var(--muted)}.sbtrack{flex:1;height:5px;background:var(--border);border-radius:100px;overflow:hidden}
-.sbfill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--a1),var(--a3));transition:width .5s;width:0%}
+.ct{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:.38rem}.cb{color:var(--muted);font-size:.84rem;line-height:1.55}
+.tbox{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.55rem;margin-bottom:1.15rem}
+.tbox-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.97rem;margin-bottom:.65rem}
+.tbox p{color:var(--muted);font-size:.87rem;line-height:1.7;margin-bottom:.75rem}
+.tbox p:last-child{margin-bottom:0}
+.tbox p strong{color:var(--text)}
+.compare-table{width:100%;border-collapse:collapse;font-size:.83rem;margin:.75rem 0}
+.compare-table th{background:rgba(247,201,72,.1);color:var(--a1);font-family:'Syne',sans-serif;padding:.55rem .85rem;text-align:left;border-bottom:1px solid var(--border)}
+.compare-table td{padding:.5rem .85rem;border-bottom:1px solid rgba(38,38,58,.5);color:var(--muted);vertical-align:top}
+.compare-table tr:hover td{background:rgba(247,201,72,.04);color:var(--text)}
+.step-list{counter-reset:step-counter;list-style:none;padding:0}
+.step-list li{counter-increment:step-counter;display:flex;gap:.72rem;align-items:flex-start;margin-bottom:.62rem;font-size:.87rem;color:var(--muted)}
+.step-list li::before{content:counter(step-counter);font-family:'Syne',sans-serif;font-weight:800;font-size:.82rem;color:var(--a1);background:rgba(247,201,72,.12);border:1px solid rgba(247,201,72,.25);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-list li strong{color:var(--text)}
+.code-box{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;font-family:'Space Mono',monospace;font-size:.76rem;color:var(--a3);margin:.75rem 0;overflow-x:auto;line-height:1.65}
+.highlight{background:rgba(247,201,72,.07);border:1px solid rgba(247,201,72,.2);border-radius:10px;padding:.85rem 1.1rem;margin:.72rem 0;font-size:.86rem;color:var(--text)}
+.misconception{background:rgba(240,107,107,.06);border:1px solid rgba(240,107,107,.2);border-radius:10px;padding:.85rem 1.1rem;margin:.72rem 0;font-size:.85rem}
+.misconception strong{color:var(--a2)}
+.correction{background:rgba(107,212,144,.06);border:1px solid rgba(107,212,144,.2);border-radius:10px;padding:.85rem 1.1rem;margin:.5rem 0;font-size:.85rem}
+.correction strong{color:var(--a5)}
+.quizsec{background:linear-gradient(135deg,rgba(247,201,72,.05) 0%,rgba(78,205,196,.04) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3rem 0}
+.qinner{max-width:780px;margin:0 auto;padding:0 2rem}
+.qheader{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.5rem}
+.qbadge{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(135deg,var(--a1),var(--a3));color:var(--bg);padding:.28rem .78rem;border-radius:100px;font-weight:700;white-space:nowrap;margin-top:.22rem}
+.qtitle{font-family:'Syne',sans-serif;font-weight:800;font-size:1.12rem;line-height:1.25}
+.qsubtitle{font-size:.76rem;color:var(--muted);margin-top:.16rem}
+.scorebar{display:flex;align-items:center;gap:.8rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.62rem .95rem;margin-bottom:1.25rem;font-family:'Space Mono',monospace;font-size:.67rem}
+.sblabel{color:var(--muted)}.sbtrack{flex:1;height:4px;background:var(--border);border-radius:100px;overflow:hidden}
+.sbfill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--a1),var(--a3));transition:width .45s;width:0%}
 .sbval{color:var(--a4);font-weight:700;white-space:nowrap}
-.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1rem;transition:border-color .3s}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;margin-bottom:.9rem;transition:border-color .3s}
 .qcard.qcorrect{border-color:var(--a5)}.qcard.qwrong{border-color:var(--a2)}
-.qn{font-family:'Space Mono',monospace;font-size:.6rem;color:var(--muted);margin-bottom:.5rem}
-.qq{font-family:'Syne',sans-serif;font-weight:600;font-size:.94rem;margin-bottom:1rem;line-height:1.4}
-.qopts{display:flex;flex-direction:column;gap:.45rem}
-.qopt{display:flex;align-items:flex-start;gap:.7rem;padding:.65rem .9rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .2s;background:var(--bg2);user-select:none}
-.qopt:hover:not(.qlocked){border-color:var(--a1);background:rgba(247,201,72,.08)}
-.qopt.qok{border-color:var(--a5);background:rgba(107,212,144,.11)}.qopt.qbad{border-color:var(--a2);background:rgba(240,107,107,.09)}
-.qopt.qshow{border-color:var(--a5);background:rgba(107,212,144,.06);opacity:.75}.qopt.qlocked{cursor:default}
-.qkey{font-family:'Space Mono',monospace;font-size:.66rem;width:20px;height:20px;border-radius:5px;background:var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted);margin-top:1px}
+.qn{font-family:'Space Mono',monospace;font-size:.57rem;color:var(--muted);margin-bottom:.42rem}
+.qq{font-family:'Syne',sans-serif;font-weight:600;font-size:.92rem;margin-bottom:.9rem;line-height:1.45}
+.qopts{display:flex;flex-direction:column;gap:.4rem}
+.qopt{display:flex;align-items:flex-start;gap:.62rem;padding:.6rem .85rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .18s;background:var(--bg2);user-select:none}
+.qopt:hover:not(.qlocked){border-color:var(--a1);background:rgba(247,201,72,.07)}
+.qopt.qok{border-color:var(--a5);background:rgba(107,212,144,.1)}.qopt.qbad{border-color:var(--a2);background:rgba(240,107,107,.08)}
+.qopt.qshow{border-color:var(--a5);background:rgba(107,212,144,.05);opacity:.72}.qopt.qlocked{cursor:default}
+.qkey{font-family:'Space Mono',monospace;font-size:.63rem;width:19px;height:19px;border-radius:4px;background:var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted);margin-top:2px}
 .qopt.qok .qkey{background:var(--a5);color:var(--bg)}.qopt.qbad .qkey{background:var(--a2);color:var(--bg)}.qopt.qshow .qkey{background:var(--a5);color:var(--bg)}
-.qopttext{font-size:.86rem;line-height:1.4}
-.qfb{margin-top:.8rem;padding:.7rem .9rem;border-radius:8px;font-size:.82rem;line-height:1.5;display:none}
+.qopttext{font-size:.84rem;line-height:1.42}
+.qfb{margin-top:.72rem;padding:.62rem .85rem;border-radius:8px;font-size:.8rem;line-height:1.55;display:none}
 .qfb.qfbshow{display:block}
-.qfbok{background:rgba(107,212,144,.09);border:1px solid rgba(107,212,144,.28);color:var(--a5)}
-.qfbbad{background:rgba(240,107,107,.07);border:1px solid rgba(240,107,107,.22);color:var(--a2)}
-.qresult{display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.8rem;text-align:center;margin-top:1.2rem}
+.qfbok{background:rgba(107,212,144,.08);border:1px solid rgba(107,212,144,.25);color:var(--a5)}
+.qfbbad{background:rgba(240,107,107,.06);border:1px solid rgba(240,107,107,.2);color:var(--a2)}
+.qresult{display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.65rem;text-align:center;margin-top:1rem}
 .qresult.qrshow{display:block;animation:fadeup .4s ease}
-@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-.remoji{font-size:2.5rem;margin-bottom:.6rem}.rscore{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--a1);margin-bottom:.3rem}
-.rmsg{color:var(--muted);font-size:.86rem;margin-bottom:1rem}
-.rretry{font-family:'Space Mono',monospace;font-size:.68rem;padding:.5rem 1.2rem;background:rgba(247,201,72,.1);border:1px solid var(--a1);color:var(--a1);border-radius:8px;cursor:pointer;transition:all .2s}
+@keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.remoji{font-size:2.3rem;margin-bottom:.5rem}.rscore{font-family:'Syne',sans-serif;font-size:1.85rem;font-weight:800;color:var(--a1);margin-bottom:.25rem}
+.rmsg{color:var(--muted);font-size:.83rem;margin-bottom:.9rem}
+.rretry{font-family:'Space Mono',monospace;font-size:.65rem;padding:.45rem 1.05rem;background:rgba(247,201,72,.09);border:1px solid var(--a1);color:var(--a1);border-radius:8px;cursor:pointer;transition:all .18s}
 .rretry:hover{background:var(--a1);color:var(--bg)}
-footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);font-family:'Space Mono',monospace;font-size:.68rem;color:var(--muted);line-height:2}
+footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);font-family:'Space Mono',monospace;font-size:.66rem;color:var(--muted);line-height:2}
 </style>
 </head>
 <body>
 <div id="pbar"></div>
 <nav>
-  <a class="ni" href="#s1">Vibe vs SDD</a>
-  <a class="ni qlink" href="#quiz1">📝 Quiz 1</a>
-  <a class="ni" href="#s2">SDD Loop</a>
-  <a class="ni qlink" href="#quiz2">📝 Quiz 2</a>
-  <a class="ni" href="#s3">Agentic AI</a>
-  <a class="ni qlink" href="#quiz3">📝 Quiz 3</a>
-  <a class="ni" href="#s4">Claude Code</a>
-  <a class="ni qlink" href="#quiz4">📝 Quiz 4</a>
+  <a class="ni" href="#s1">Vibe vs SDD</a><a class="ni qlink" href="#quiz1">📝 Q1</a>
+  <a class="ni" href="#s2">SDD Workflow</a><a class="ni qlink" href="#quiz2">📝 Q2</a>
+  <a class="ni" href="#s3">Spec Writing</a><a class="ni qlink" href="#quiz3">📝 Q3</a>
+  <a class="ni" href="#s4">Agentic AI</a><a class="ni qlink" href="#quiz4">📝 Q4</a>
+  <a class="ni" href="#s5">Tool Calling</a><a class="ni qlink" href="#quiz5">📝 Q5</a>
+  <a class="ni" href="#s6">Claude Code</a><a class="ni qlink" href="#quiz6">📝 Q6</a>
 </nav>
+
 <section id="hero">
-  <div class="htag">DA 225o · Lecture 2 (Saturday) · Summer 2026</div>
-  <h1 class="htitle"><span>Specification-Driven</span><br><em>Development</em> & Agentic AI</h1>
-  <p class="hsub">20 questions on vibe coding pitfalls, SDD framework, tool calling, CLAUDE.md hierarchy, and the agentic loop.</p>
+  <div class="htag">DA 225o · Lecture 2 (Saturday) · Tutorial + Quiz</div>
+  <h1 class="htitle"><span>Specification-Driven</span><br>Development & <em>Agentic AI</em></h1>
+  <p class="hsub">Comprehensive tutorial + 30 MCQs on vibe coding pitfalls, SDD framework, spec writing, the agentic loop, tool calling, and Claude Code.</p>
+  <div class="hpills">
+    <a class="hpill" href="#s1">Vibe vs SDD</a><a class="hpill" href="#s2">SDD Workflow</a>
+    <a class="hpill" href="#s3">Spec Writing</a><a class="hpill" href="#s4">Agentic AI</a>
+    <a class="hpill" href="#s5">Tool Calling</a><a class="hpill" href="#s6">Claude Code</a>
+  </div>
 </section>
 
 <section class="sec" id="s1">
-  <div class="slabel">01 · Vibe vs SDD</div>
-  <h2 class="stitle">Why <span style="color:var(--a2)">Vibe Coding</span> Fails at Scale</h2>
-  <p class="sdesc">Vibe coding works for scripts under 100 lines. It breaks for anything beyond ~500 lines or team projects.</p>
-  <div class="g2">
-    <div class="card"><div class="ct" style="color:var(--a2)">Vibe Coding</div><div class="cb">Prompt → patch → re-prompt → patch. No source of truth. Context fills up. Patches on patches. No acceptance criteria.</div></div>
-    <div class="card"><div class="ct" style="color:var(--a1)">SDD</div><div class="cb">SPEC.md as single source of truth. Written BEFORE code. Defines acceptance criteria. AI is contractor; you are architect.</div></div>
+  <div class="slabel">01 · The Problem</div>
+  <h2 class="stitle">Vibe Coding — Why It <span style="color:var(--a2)">Fails at Scale</span></h2>
+  <p class="sdesc">Vibe coding was coined by Andrej Karpathy — but his "vibes" are informed by 30 years of software engineering experience. Uninformed vibes produce different results.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">⚠️ The Vibe Coding Cycle</div>
+    <p>The cycle: prompt → get code → run it → get error → paste error back → get patched code → run it → get another error → repeat. This works for scripts under 100 lines. It breaks catastrophically above ~500 lines for four structural reasons:</p>
+    <ol class="step-list">
+      <li><strong>No single source of truth:</strong> The "specification" is scattered across dozens of chat messages. When the context window fills, the AI forgets earlier requirements. Contradictions accumulate silently.</li>
+      <li><strong>Context window exhaustion:</strong> Every new message costs tokens. A long debugging conversation eventually pushes earlier requirements out of context — the AI literally cannot remember what you asked for at the start.</li>
+      <li><strong>Patch accumulation:</strong> Each fix adds a patch on top of previous patches. The code quality degrades with every fix cycle. After 20 patch iterations, the code is unmaintainable and full of compensating workarounds.</li>
+      <li><strong>No acceptance criteria:</strong> Without measurable "done" conditions, there is no way to know when the project is complete. Work continues indefinitely, accumulating scope creep and inconsistencies.</li>
+    </ol>
   </div>
-  <div class="kfact" style="margin-top:1.2rem"><strong>Three commitments for SDD:</strong> (1) Write airtight specs — no ambiguity. (2) Define measurable acceptance criteria — binary pass/fail. (3) Review every diff — never blindly accept AI output.</div>
-  <div class="kfact"><strong>Code is disposable; specs are permanent.</strong> If implementation is wrong, throw it away and regenerate from the spec. No sunk-cost attachment to generated code.</div>
+
+  <div class="tbox">
+    <div class="tbox-title">✅ The SDD Alternative</div>
+    <p><strong>Specification-Driven Development (SDD)</strong> inverts the process. Before any code is written: (1) write a comprehensive SPEC.md defining exactly what to build, with measurable acceptance criteria; (2) have the AI generate a PLAN.md breaking the spec into steps; (3) implement step-by-step; (4) verify against acceptance criteria; (5) if failure → diagnose spec bug vs implementation bug → fix spec and regenerate.</p>
+    <p>The fundamental principle: <strong>the SPEC.md is the single source of truth</strong>. Everything the system does is defined in that document. It is version-controlled. It is reviewed by humans. It is the contract between the engineer and the AI contractor.</p>
+  </div>
+
+  <table class="compare-table">
+    <thead><tr><th>Aspect</th><th>Vibe Coding</th><th>Specification-Driven Development</th></tr></thead>
+    <tbody>
+      <tr><td>Source of truth</td><td>Scattered chat history</td><td>SPEC.md — version-controlled markdown</td></tr>
+      <tr><td>When requirements are defined</td><td>Discovered during coding</td><td>BEFORE any code is written</td></tr>
+      <tr><td>"Done" condition</td><td>Undefined — work continues indefinitely</td><td>Measurable acceptance criteria (binary pass/fail)</td></tr>
+      <tr><td>When code breaks</td><td>Patch and re-prompt in a loop</td><td>Diagnose: spec bug or implementation bug → fix root cause</td></tr>
+      <tr><td>Code as asset</td><td>Yes — developers attach to their code</td><td>No — code is disposable; spec is the asset</td></tr>
+      <tr><td>Works for team projects?</td><td>No — no shared truth, conflicts inevitable</td><td>Yes — team reads SPEC.md, not each other's code</td></tr>
+    </tbody>
+  </table>
 </section>
 
 <div class="quizsec" id="quiz1">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 1</div><div><div class="qtitle">Vibe Coding vs SDD · SPEC.md Philosophy</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 1 of 6</div><div><div class="qtitle">Vibe Coding vs SDD · Core Philosophy</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
     <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q1fill"></div></div><span class="sbval" id="q1score">0 / 5</span></div>
     <div id="q1qs"></div>
     <div class="qresult" id="q1res"><div class="remoji" id="q1emoji"></div><div class="rscore" id="q1rtxt"></div><div class="rmsg" id="q1rmsg"></div><button class="rretry" onclick="retryQuiz(1)">↺ Retry</button></div>
@@ -110,20 +157,36 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 
 <hr class="div">
 <section class="sec" id="s2">
-  <div class="slabel">02 · SDD Loop</div>
-  <h2 class="stitle">Spec → Plan → <span style="color:var(--a3)">Implement</span> → Verify</h2>
-  <p class="sdesc">The SDD workflow is a 5-phase loop. When tests fail, fix the SPEC — not the code.</p>
-  <div class="g3">
-    <div class="card"><span class="ci">📋</span><div class="ct">Phase 1 — Write Spec</div><div class="cb">Define goal, constraints, I/O format, acceptance criteria, and output files. Git-commit the spec.</div></div>
-    <div class="card"><span class="ci">🗺️</span><div class="ct">Phase 2 — PLAN.md</div><div class="cb">Ask AI to read SPEC.md and generate a numbered implementation plan. Review before proceeding.</div></div>
-    <div class="card"><span class="ci">🔨</span><div class="ct">Phase 3–4 — Implement + Verify</div><div class="cb">Implement step by step. Review each diff. Run tests against acceptance criteria.</div></div>
+  <div class="slabel">02 · The Loop</div>
+  <h2 class="stitle">The SDD Workflow Loop — <span style="color:var(--a3)">5 Phases</span></h2>
+  <p class="sdesc">SDD is a disciplined loop that prevents the ad-hoc patching cycle and produces maintainable, testable code.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">🔄 Phase 1: Write SPEC.md</div>
+    <p>The specification must be written entirely <strong>before</strong> any code. It contains five elements:</p>
+    <ol class="step-list">
+      <li><strong>Goal:</strong> One sentence. "Build an MNIST classifier achieving &gt;95% test accuracy."</li>
+      <li><strong>Constraints:</strong> Libraries, languages, performance limits. "PyTorch 2.x only. No GPU required. Train in under 5 minutes on CPU."</li>
+      <li><strong>Input/Output format:</strong> Exact tensor shapes. "Input: [B, 1, 28, 28] uint8 tensor. Output: [B, 10] float32 probability vector."</li>
+      <li><strong>Acceptance criteria:</strong> Measurable, binary. "Test accuracy ≥ 95.0% after 20 epochs. Inference &lt;10ms per image. Training loss &lt;0.10."</li>
+      <li><strong>Output files:</strong> Explicit list. "src/model.py, src/train.py, src/evaluate.py, config.yaml, README.md."</li>
+    </ol>
   </div>
-  <div class="kfact" style="margin-top:1.2rem"><strong>Bug taxonomy in SDD:</strong> Spec Bug (you asked for the wrong thing → fix SPEC.md) | Implementation Bug (AI did wrong thing → rewind, retry) | Upstream Bug (dependency issue → document workaround in spec).</div>
+
+  <div class="tbox">
+    <div class="tbox-title">🔄 Phases 2–5: Plan → Implement → Verify → Iterate</div>
+    <p><strong>Phase 2 (Plan):</strong> Prompt the AI: "Read SPEC.md and create a PLAN.md with numbered sequential implementation steps." The AI generates a step-by-step plan. You review it before any code is written. This is the contractor's project schedule.</p>
+    <p><strong>Phase 3 (Implement):</strong> "Implement step 1 of PLAN.md." Review the diff. Approve or rewind. "Implement step 2." Repeat. Never let the AI implement multiple steps without human review of each.</p>
+    <p><strong>Phase 4 (Verify):</strong> "Run all tests." Check results against acceptance criteria. Each criterion should be binary: PASS or FAIL.</p>
+    <p><strong>Phase 5 (Iterate):</strong> When tests fail, ask: Is this a <strong>spec bug</strong> (I specified the wrong thing) → update SPEC.md → re-implement from scratch. Or an <strong>implementation bug</strong> (AI code doesn't match spec) → rewind → retry. Or an <strong>upstream bug</strong> (external dependency issue) → document workaround in spec.</p>
+  </div>
+
+  <div class="highlight">💡 Key Insight: "Code is disposable, specification is permanent." A good spec can regenerate correct code in minutes. Therefore, the intellectual investment belongs in the spec, not in the generated code. Emotional attachment to generated code is the enemy of SDD.</div>
 </section>
 
 <div class="quizsec" id="quiz2">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 2</div><div><div class="qtitle">SDD Workflow · Bug Taxonomy · Spec Quality</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 2 of 6</div><div><div class="qtitle">SDD Workflow · Bug Taxonomy · PLAN.md</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
     <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q2fill"></div></div><span class="sbval" id="q2score">0 / 5</span></div>
     <div id="q2qs"></div>
     <div class="qresult" id="q2res"><div class="remoji" id="q2emoji"></div><div class="rscore" id="q2rtxt"></div><div class="rmsg" id="q2rmsg"></div><button class="rretry" onclick="retryQuiz(2)">↺ Retry</button></div>
@@ -132,19 +195,43 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 
 <hr class="div">
 <section class="sec" id="s3">
-  <div class="slabel">03 · Agentic AI</div>
-  <h2 class="stitle">The <span style="color:var(--a4)">Agentic Loop</span> & Tool Calling</h2>
-  <p class="sdesc">Agentic AI = autonomous goal pursuit through Gather Context → Take Action → Verify Results → repeat.</p>
-  <div class="g2">
-    <div class="card"><div class="ct" style="color:var(--a4)">Tool Calling Reality</div><div class="cb">Claude can ONLY generate text. It CANNOT read files or run code directly. It generates a structured tool call (JSON). The scaffold/harness executes it and returns results as text.</div></div>
-    <div class="card"><div class="ct" style="color:var(--a3)">Context vs Prompt Engineering</div><div class="cb">Prompt engineering = crafting words for one turn. Context engineering = managing what the agent knows across turns — files read, tools available, history maintained.</div></div>
+  <div class="slabel">03 · Writing Specs</div>
+  <h2 class="stitle">Anatomy of a <span style="color:var(--a4)">Good Specification</span></h2>
+  <p class="sdesc">The quality of the specification determines the quality of the output. Most engineering failures in AI projects trace back to specification defects, not AI failures.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">❌ Anti-Patterns in Specification Writing</div>
+    <p><strong>Anti-pattern 1: Ambiguous goals.</strong> "Create a good website for e-commerce" — what is "good"? What features? What scale? What products? What success metric? The AI will guess, and its guess will be wrong for your specific business context.</p>
+    <p><strong>Anti-pattern 2: Over-specifying implementation details.</strong> "Use a for loop from index 0 to len(data)-1, and inside the loop call data[i].process()" — this specifies HOW at a code level, not WHAT at a requirement level. The spec should say: "Process all items in the dataset." Let the AI decide the loop structure.</p>
+    <p><strong>Anti-pattern 3: Missing measurable criteria.</strong> "The model should be really good." "The code should handle errors gracefully." "The API should be fast." Without numbers, you cannot know when you're done. Every criterion must have a threshold: "Test accuracy ≥ 95%", "All endpoints respond in &lt;100ms", "All HTTP error codes include JSON bodies."</p>
+    <p><strong>Anti-pattern 4: Writing spec AFTER code.</strong> This defeats the entire purpose. The spec must drive the implementation, not document what was already built. A post-hoc spec has no corrective value.</p>
   </div>
-  <div class="kfact" style="margin-top:1.2rem"><strong>VLA models (physical world):</strong> Vision-Language-Action — perceive camera feed, reason via LLM, output physical actions (steering, gripper). Parallel to text agents where tool calls = actions.</div>
+
+  <div class="tbox">
+    <div class="tbox-title">✅ The Architect vs Contractor Mindset</div>
+    <p>Prof. Subramani uses the interior design analogy: "When you renovate your house, you tell the designer: I want a modern kitchen with an island, white marble countertops, and storage for a family of 4. You don't specify which screws to use." The same applies to SDD:</p>
+    <table class="compare-table">
+      <thead><tr><th>Role</th><th>Human (You)</th><th>AI (Claude Code)</th></tr></thead>
+      <tbody>
+        <tr><td>Analogy</td><td>Architect / Interior Designer</td><td>Contractor / Builder</td></tr>
+        <tr><td>Responsibility</td><td>Define WHAT to build and WHY</td><td>Figure out HOW to build it</td></tr>
+        <tr><td>Artifact produced</td><td>SPEC.md + acceptance criteria</td><td>Code + tests</td></tr>
+        <tr><td>Decision authority</td><td>Accept / reject / rewind</td><td>Execute faithfully</td></tr>
+      </tbody>
+    </table>
+    <p>Three commitments for SDD: (1) write airtight specifications, (2) define correct acceptance criteria, (3) review every diff. "If you don't review diffs, you deserve what you get." — Prof. Subramani</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">⚠️ AI Slop — The Silent Danger</div>
+    <p>AI-generated content looks polished and professional even when it is logically wrong. Humans have a cognitive bias: well-formatted content feels more trustworthy. AI slop is code that compiles cleanly, passes shallow tests, and looks correct — but has subtly wrong logic, incorrect edge case handling, or specifications that don't match business intent.</p>
+    <p>Defences: (1) Review every diff with expert eyes, not just aesthetic appreciation. (2) Run ALL tests, don't assume passing tests means correct logic. (3) Test edge cases manually. (4) Question the spec itself — is this actually what I need? Domain expertise is the ultimate defence against AI slop.</p>
+  </div>
 </section>
 
 <div class="quizsec" id="quiz3">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 3</div><div><div class="qtitle">Agentic Loop · Tool Calling · Context Engineering</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 3 of 6</div><div><div class="qtitle">Spec Anti-Patterns · AI Slop · Architect Mindset</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
     <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q3fill"></div></div><span class="sbval" id="q3score">0 / 5</span></div>
     <div id="q3qs"></div>
     <div class="qresult" id="q3res"><div class="remoji" id="q3emoji"></div><div class="rscore" id="q3rtxt"></div><div class="rmsg" id="q3rmsg"></div><button class="rretry" onclick="retryQuiz(3)">↺ Retry</button></div>
@@ -153,107 +240,258 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 
 <hr class="div">
 <section class="sec" id="s4">
-  <div class="slabel">04 · Claude Code</div>
-  <h2 class="stitle">CLAUDE.md · Token Management · <span style="color:var(--a5)">Skills</span></h2>
-  <p class="sdesc">Claude Code is the scaffold. CLAUDE.md is its persistent memory. Skills extend its behavior.</p>
-  <div class="kfact"><strong>CLAUDE.md hierarchy:</strong> Global (~/.claude/CLAUDE.md) → Project (./CLAUDE.md) → Subdirectory (./src/CLAUDE.md). All three are merged at session start. Most specific wins on conflicts.</div>
-  <div class="kfact"><strong>Token management commands:</strong> /usage (see cost), /context (window utilization), /compact (compress history), /clear (nuclear — wipe all context).</div>
-  <div class="kfact"><strong>Skills vs Commands:</strong> Skills = newer, auto-invoked by keywords, stored in .claude/skills/. Commands = legacy, explicitly invoked with /. Skills take precedence. Both are just markdown files in the repo — shareable via git.</div>
-  <div class="kfact"><strong>SDD shines for:</strong> greenfield projects, boilerplate, refactoring, testing, docs. Struggles with: novel algorithms, new architectures, deep mathematics, cutting-edge research.</div>
+  <div class="slabel">04 · Agentic AI</div>
+  <h2 class="stitle">What is Agentic AI? — <span style="color:var(--a2)">Definition & Properties</span></h2>
+  <p class="sdesc">Agentic AI is the frontier of AI application development in 2026. Understanding it precisely prevents both over-engineering and under-designing.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">🤖 Definition (Refined from Student Discussion)</div>
+    <p>Prof. Subramani gathered student definitions in class: "AI that can take actions on its own," "AI that has tools and can use them," "AI with a goal it works toward autonomously," "AI that can reason about what to do next." Synthesising these:</p>
+    <p><strong>Agentic AI = An AI system that autonomously pursues goals by combining reasoning, tool use, and execution in a loop — with the ability to observe results and adjust its approach.</strong></p>
+    <p>Six properties distinguish agentic systems from simple LLM calls:</p>
+    <ol class="step-list">
+      <li><strong>Goal-directed:</strong> Has a clear objective to accomplish (not just answer a question)</li>
+      <li><strong>Autonomous:</strong> Takes actions without human intervention at each step</li>
+      <li><strong>Tool-using:</strong> Invokes external tools (file system, APIs, shell commands, databases)</li>
+      <li><strong>Reasoning:</strong> Plans, breaks down tasks, decides next steps</li>
+      <li><strong>Self-correcting:</strong> Observes results and adjusts approach when things fail</li>
+      <li><strong>Looping:</strong> Operates in a continuous gather→act→verify cycle</li>
+    </ol>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">🔄 The Agentic Loop — Gather → Act → Verify</div>
+    <p>Every agentic system runs this loop, regardless of the framework or application:</p>
+    <p><strong>1. Gather Context:</strong> Read files, search the codebase, check documentation, examine error logs, retrieve relevant information. The agent builds situational awareness before acting.</p>
+    <p><strong>2. Take Action:</strong> Write code, edit files, run commands, call APIs, create or delete resources. Actions have real-world effects — this is where the agent "does" things.</p>
+    <p><strong>3. Verify Results:</strong> Run tests, check command output, validate behaviour against spec, compare results to expected. The agent assesses whether its action achieved the goal.</p>
+    <p>If goal is met: done. If not: loop back to step 1 with updated understanding from what just happened. The number of iterations is not predetermined — the agent continues until the goal is achieved or a stopping condition (max iterations, human interrupt) is triggered.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">🌍 Physical World vs Software World Agents</div>
+    <p>Agentic AI extends beyond software. In the <strong>physical world</strong>: a robot folding laundry (VLA model — Vision-Language-Action), a self-driving car (perception → planning → control pipeline). These agents perceive with cameras/sensors, reason with neural networks, and act through physical actuators.</p>
+    <p>In the <strong>software world</strong>: Claude Code writing a program, an AI scheduling meetings from email, an agent performing research tasks. These agents perceive through file reads and API responses, reason with LLMs, and act through tool calls. The gather→act→verify loop is identical; only the tools differ.</p>
+    <p>Key distinction: modern agentic AI uses the LLM for <strong>dynamic reasoning</strong> — steps are not predetermined. A classical thermostat control loop is also an agent by Norvig's definition, but its reasoning is hard-coded and cannot adapt to novel situations. The LLM brings flexible, learned reasoning to the loop.</p>
+  </div>
 </section>
 
 <div class="quizsec" id="quiz4">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 4</div><div><div class="qtitle">CLAUDE.md · Token Management · Skills</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 4 of 6</div><div><div class="qtitle">Agentic AI Definition · Properties · Agentic Loop</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
     <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q4fill"></div></div><span class="sbval" id="q4score">0 / 5</span></div>
     <div id="q4qs"></div>
     <div class="qresult" id="q4res"><div class="remoji" id="q4emoji"></div><div class="rscore" id="q4rtxt"></div><div class="rmsg" id="q4rmsg"></div><button class="rretry" onclick="retryQuiz(4)">↺ Retry</button></div>
   </div>
 </div>
 
-<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 2 (Saturday)<br>Prof. Deepak Subramani · IISc Bengaluru</footer>
+<hr class="div">
+<section class="sec" id="s5">
+  <div class="slabel">05 · Tool Calling</div>
+  <h2 class="stitle">Tool Calling — How <span style="color:var(--a5)">LLMs Act on the World</span></h2>
+  <p class="sdesc">This is perhaps the most important practical insight about LLM-based agents: the LLM can ONLY generate text. Everything else requires a scaffold.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">💡 The Fundamental Insight</div>
+    <p>"Claude can ONLY generate text. It cannot read files, run code, or browse the internet. Everything it 'does' is through tool calls — structured text that a scaffold program executes." — Prof. Subramani</p>
+    <p>The tool calling flow:</p>
+    <ol class="step-list">
+      <li>Human sends a prompt to Claude</li>
+      <li>Claude generates a response containing a structured tool call: <span style="font-family:'Space Mono',monospace;font-size:.8rem;color:var(--a3)">{"tool": "read_file", "path": "SPEC.md"}</span></li>
+      <li>Generation pauses — Claude is waiting for the tool result</li>
+      <li>The scaffold (Claude Code CLI, Anthropic SDK, LangChain, etc.) intercepts the tool call</li>
+      <li>The scaffold executes the actual file read (or API call, shell command, etc.)</li>
+      <li>The result is injected back into the conversation as a tool result</li>
+      <li>Claude reads the result and continues reasoning — generating the next response or tool call</li>
+    </ol>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">🔧 Context Engineering vs Prompt Engineering</div>
+    <p><strong>Prompt engineering</strong> (now declining in importance): crafting the exact wording of a single-turn prompt to elicit a specific response. "Please answer the following question in a helpful and concise manner..." This worked when models were weak and literal; modern models handle ambiguity well.</p>
+    <p><strong>Context engineering</strong> (now the critical skill): managing what information is available to the agent across multiple turns — what files it has read, what tools it can call, what its history contains, what its CLAUDE.md says. The agent's behaviour is shaped by its context window content, not just the wording of the last message.</p>
+    <p>The shift: from "say the magic words" to "give the agent the right information." Context engineering asks: at each step of the agentic loop, does the agent have exactly the information it needs to take the right action? Not too little (it will hallucinate), not too much (it will get confused).</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">🌐 Vision-Language-Action (VLA) Models</div>
+    <p>VLA models extend the language model + tool call paradigm to the physical world. Architecture: a Vision-Language Model (VLM) receives visual input from cameras + text instructions → generates action commands → physical actuators execute those commands → cameras observe result → loop continues.</p>
+    <p>In coding agents: LLM generates tool calls (file operations, shell commands) → harness executes → agent observes output. In VLA: LLM generates action commands (move left gripper 3cm, apply 40N of torque) → robot hardware executes → cameras observe. The compute architecture is identical; the actuator medium differs.</p>
+  </div>
+</section>
+
+<div class="quizsec" id="quiz5">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">📝 Quiz 5 of 6</div><div><div class="qtitle">Tool Calling · Context Engineering · VLA Models</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q5fill"></div></div><span class="sbval" id="q5score">0 / 5</span></div>
+    <div id="q5qs"></div>
+    <div class="qresult" id="q5res"><div class="remoji" id="q5emoji"></div><div class="rscore" id="q5rtxt"></div><div class="rmsg" id="q5rmsg"></div><button class="rretry" onclick="retryQuiz(5)">↺ Retry</button></div>
+  </div>
+</div>
+
+<hr class="div">
+<section class="sec" id="s6">
+  <div class="slabel">06 · Claude Code</div>
+  <h2 class="stitle">Claude Code — CLAUDE.md, Tokens & <span style="color:var(--a1)">Skills</span></h2>
+  <p class="sdesc">Practical Claude Code usage: understand CLAUDE.md hierarchy, manage token costs, and use skills for repeatable workflows.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">📄 CLAUDE.md — Persistent Memory Hierarchy</div>
+    <p>CLAUDE.md is Claude Code's persistent memory — loaded into context at the start of every session. Three levels:</p>
+    <ol class="step-list">
+      <li><strong>Global (~/.claude/CLAUDE.md):</strong> Applies to ALL projects. Store: always use type hints in Python, prefer pytest, my git email is x@y.com, prefer PowerShell on Windows.</li>
+      <li><strong>Project (./CLAUDE.md at repo root):</strong> Applies to this project. Store: project architecture, framework versions (PyTorch 2.x), build commands (make all), test commands (pytest utests/).</li>
+      <li><strong>Subdirectory (./src/CLAUDE.md):</strong> Applies when working in files under this path. Store: all model classes inherit from BaseModel, use factory pattern for layer creation.</li>
+    </ol>
+    <p>All three levels are merged and loaded at session start. Most specific wins on conflicts. Editing CLAUDE.md manually (in your text editor) costs zero tokens — never ask Claude to edit it for trivial text changes.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">💰 Token Economics & Management</div>
+    <p>Every Claude Code session has a real cost. Key commands: <strong>/usage</strong> (show input/output tokens and dollar cost), <strong>/context</strong> (show context window utilisation), <strong>/compact</strong> (summarise earlier conversation to free space), <strong>/clear</strong> (nuclear — wipe entire context).</p>
+    <p>Cost-saving practices: edit CLAUDE.md manually for trivial changes; use /compact before context overflow; keep specs concise (verbose specs are re-sent every turn); be specific in prompts (vague prompts cause clarification rounds); use /clear when switching tasks entirely. Token efficiency was assessed in homework grading — excessive tokens = vibe coding indicator.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">🔧 Skills vs Commands — Extension System</div>
+    <p><strong>Skills</strong> (newer): stored in .claude/skills/ as markdown files. Auto-invoked when Claude recognises matching trigger keywords in natural language. Example: typing "commit these changes" might trigger a git-commit skill.</p>
+    <p><strong>Commands</strong> (legacy): stored in .claude/commands/ as markdown files. Explicitly invoked with /command-name syntax. Skills take precedence over commands when both match.</p>
+    <p>Both are shareable via git — commit .claude/ to give all team members the same standardised AI-assisted workflows. A git-commit skill that standardises message format, a code-review skill that checks for common bugs, or a deploy skill that runs through deployment steps can all be shared this way.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">🎯 Where SDD Shines and Where It Struggles</div>
+    <p><strong>SDD is effective for:</strong> greenfield projects (AI scaffolds from scratch), boilerplate-heavy work (REST APIs, CRUD, data pipelines, ETL), refactoring (rename, restructure, migrate APIs), unit tests and integration tests, documentation (README, API docs), standard patterns (MVC, factory, observer — patterns the AI has seen millions of times).</p>
+    <p><strong>SDD struggles with:</strong> novel algorithms (if the algorithm doesn't exist in training data, the AI cannot implement it), new neural architectures (designing a genuinely new architecture requires human insight), deep mathematics (complex proofs, novel optimisation methods), numerical instabilities (subtle floating-point issues requiring deep expertise), cutting-edge research (if it's truly novel and unpublished, the AI has no reference).</p>
+    <p>The key distinction: tasks where the community knows the answer → AI can help. Tasks where nobody knows the answer (novel research) → AI cannot help. Use AI for the 80% engineering; invest human intelligence in the 20% that is genuinely novel.</p>
+  </div>
+</section>
+
+<div class="quizsec" id="quiz6">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">📝 Quiz 6 of 6</div><div><div class="qtitle">CLAUDE.md · Token Management · Skills · SDD Scope</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q6fill"></div></div><span class="sbval" id="q6score">0 / 5</span></div>
+    <div id="q6qs"></div>
+    <div class="qresult" id="q6res"><div class="remoji" id="q6emoji"></div><div class="rscore" id="q6rtxt"></div><div class="rmsg" id="q6rmsg"></div><button class="rretry" onclick="retryQuiz(6)">↺ Retry</button></div>
+  </div>
+</div>
+
+<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 2 (Saturday) — SDD &amp; Agentic AI<br>Prof. Deepak Subramani · QUEST Lab · IISc Bengaluru<br><span style="opacity:.45">30 questions across 6 topic areas · Tutorial + Quiz</span></footer>
 
 <script>
-window.addEventListener('scroll',function(){document.getElementById('pbar').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%'});
+window.addEventListener('scroll',function(){document.getElementById('pbar').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%';});
 var QUIZZES=[null,
-{title:'Vibe Coding vs SDD',qs:[
-  {q:'Vibe coding breaks down at scale primarily because:',
-   opts:['LLMs are too slow for large codebases','There is no single source of truth — specs scatter across chat messages, context fills up, and patches degrade quality over time','Vibe coding requires a paid API subscription','Python code generated by LLMs is inherently slower'],
-   ans:1,exp:'✅ Vibe coding\'s fatal flaw: no SPEC.md means the "requirement" lives only in a chat history. As context grows, earlier instructions get lost. Each patch adds technical debt. Without acceptance criteria, "done" is undefined.'},
-  {q:'In SDD, the human engineer plays which role?',
-   opts:['The contractor who writes all implementation code','The tester who only validates outputs','The architect who defines WHAT to build and WHY — the AI contractor figures out HOW','The database administrator who manages schemas'],
-   ans:2,exp:'✅ SDD analogy: human = interior designer/architect (specifies what the space should be). AI = contractor/builder (figures out how to construct it). You define marble countertops and storage capacity; AI chooses which screws to use.'},
-  {q:'Which of the following is a GOOD acceptance criterion in a SPEC.md?',
-   opts:'"The model should be really good"',
-   opts:['The model should be really good','The system should handle errors gracefully','Test accuracy ≥ 95% after 20 epochs; training loss < 0.10; inference latency < 10ms per image','The code should be clean and well-commented'],
-   ans:2,exp:'✅ Acceptance criteria must be: measurable (a number), binary (pass/fail), and testable (can run a script to check). "≥ 95%" is checkable. "Really good" is subjective. "Graceful" is ambiguous. "Clean" is unmeasurable.'},
-  {q:'When the AI coding agent produces broken code in SDD, the FIRST thing you should do is:',
-   opts:['Immediately delete the repository and start over','Ask the AI to keep patching until it works','Determine whether it is a spec bug (you specified wrongly) or an implementation bug (AI implemented wrongly)','Increase the temperature and try again'],
-   ans:2,exp:'✅ Diagnosis first: Spec bug → update SPEC.md, re-implement from scratch. Implementation bug → rewind the agent\'s changes, retry against existing spec. Patching without diagnosis violates SDD principles and creates deeper problems.'},
-  {q:'Why is "code disposable, spec permanent" the key insight of SDD?',
-   opts:['Generated code is always buggy and needs to be discarded','Code is cheap to regenerate from a good spec — the intellectual investment is in the spec, not the code','AI code is not legally owned by the developer','Specs are more readable than code in all programming languages'],
-   ans:1,exp:'✅ Code generation is now instant and cheap. The valuable, irreplaceable asset is the specification — it encodes business understanding, edge cases, and design decisions. A good spec re-generates correct code. A bad spec regenerates the same bugs every time.'}
+{title:'Vibe Coding vs SDD · Core Philosophy',qs:[
+  {q:'Vibe coding fails at projects larger than ~500 lines primarily because of which compounding problem?',
+   opts:['LLMs cannot generate code longer than 500 lines in a single response','The patch-on-patch cycle degrades code quality while the scattered chat history loses earlier requirements and accumulates contradictions — with no shared source of truth or acceptance criteria, there is no way to know when the project is correct or complete','Python\'s interpreter cannot handle files larger than 500 lines without performance degradation','Larger projects require multiple developers and vibe coding is inherently single-user'],
+   ans:1,exp:'✅ Four compounding failures: (1) No source of truth — requirements scatter across chat messages. (2) Context overflow — the AI forgets earlier requirements as the conversation grows. (3) Patch accumulation — each fix layered on previous fixes degrades maintainability. (4) No acceptance criteria — there\'s no definition of "done." These four problems are individually manageable but collectively catastrophic for large projects.'},
+  {q:'When Prof. Subramani says "Andrej Karpathy\'s vibes are informed vibes," he means:',
+   opts:['Karpathy is biased toward AI tools because he works in the industry','Karpathy can successfully vibe code because 30 years of software engineering experience compensates for the lack of formal spec — his intuition is a substitute for explicit requirements. A student without that experience cannot rely on intuition the same way.','Karpathy\'s GitHub followers make his vibe-coded projects popular despite poor quality','Informed vibes means using multiple AI tools simultaneously'],
+   ans:1,exp:'✅ Karpathy\'s implicit experience acts as a mental specification. When he "sees things and says things," his engineering intuition fills in what an inexperienced person would need to write explicitly in a SPEC.md. His "vibes" are backed by deep knowledge of correct software architecture, edge cases, and testing. Without that foundation, vibe coding produces code that looks correct but fails in ways the author doesn\'t know to test for.'},
+  {q:'The SDD principle "SPEC.md is the single source of truth" means that when a team member asks "What should the API endpoint return when the user is not found?", the answer should come from:',
+   opts:['The most recent chat message sent to Claude about the endpoint','Asking Claude what makes sense for that type of API','The SPEC.md file — if it is not specified there, update SPEC.md first, then implement','The team leader\'s verbal instructions at the last standup meeting'],
+   ans:2,exp:'✅ "Single source of truth" is a rigorous principle: there is EXACTLY ONE authoritative document. If the behaviour is not in SPEC.md, it is undefined — and the correct response is to define it there first, then implement. Verbal instructions, chat messages, and intuition don\'t count. This prevents the contradictions and misunderstandings that arise when different team members have different mental models of the requirements.'},
+  {q:'A developer discovers that the AI-generated code correctly implements the spec but the spec contains a logical error — the fee calculation formula is wrong. In SDD, what should happen next?',
+   opts:['Patch the fee calculation code directly — that\'s the fastest fix','Ask Claude to fix "the fee calculation" without updating the spec','Classify this as a SPEC BUG, update the formula in SPEC.md, then regenerate the affected code from the corrected spec — do NOT patch the code, as the spec now contradicts the code','Open a Jira ticket and wait for the next sprint to fix it'],
+   ans:2,exp:'✅ Spec bug protocol: the AI implemented the formula you specified — correctly. But the formula in your spec was wrong. The fix is to correct SPEC.md first, making it the definitive truth, then regenerate the code. If you patch the code instead, you now have a code that doesn\'t match its spec — a more dangerous state because the spec will be used for future regenerations and will re-introduce the bug.'},
+  {q:'A junior engineer argues: "SDD is slower than vibe coding because you have to write the spec before starting." Prof. Subramani\'s counter-argument is:',
+   opts:['SDD is not slower — AI writes specs very fast','The spec-writing time is recovered many times over: no patch-on-patch cycles, no debugging sessions to understand contradictory requirements, no rework when stakeholders say "this isn\'t what I meant," and any implementation failure regenerates in minutes instead of hours of debugging','SDD is indeed slower but produces better quality, so the tradeoff is worth it','Junior engineers don\'t need to write specs because they can use AI instead'],
+   ans:1,exp:'✅ The time investment in spec writing is front-loaded but the total project time is lower. Without a spec: 2 hours writing vague prompts → 8 hours debugging and patching → 3 hours of rework because "this isn\'t what I meant" → ongoing maintenance of patch-stacked code. With a spec: 3 hours writing spec + acceptance criteria → 30 minutes AI implementation → 30 minutes testing → done. The spec writing time pays for itself in the first debugging session it prevents.'}
 ]},
 {title:'SDD Workflow · Bug Taxonomy',qs:[
-  {q:'The PLAN.md file in SDD is generated by:',
-   opts:['The product manager during sprint planning','The AI agent after reading SPEC.md — it breaks the spec into numbered, sequential implementation steps','The QA team during testing','The DevOps team during deployment'],
-   ans:1,exp:'✅ After writing SPEC.md, you prompt the AI: "Read SPEC.md and create a PLAN.md with step-by-step implementation steps." The AI generates a numbered plan; you review and approve before any code is written. It is the contractor\'s project schedule.'},
-  {q:'A library function you are using returns the wrong value regardless of how you call it. In SDD bug taxonomy, this is:',
-   opts:['A spec bug — your specification was wrong','An implementation bug — the AI wrote incorrect code','An upstream bug — an external dependency has a bug','A hyperparameter bug — wrong settings'],
-   ans:2,exp:'✅ Upstream bug = the bug lives in an external dependency you cannot control. In SDD: document a workaround in the spec (e.g., "do not use library X\'s sort function — it has a known bug; implement sort manually"), then re-implement.'},
-  {q:'The 5 key elements of a good SPEC.md are:',
-   opts:['Deadline, budget, team size, risk assessment, success metrics','Goal, constraints, input/output format, acceptance criteria, output files','User stories, epics, tasks, bugs, improvements','Architecture diagram, API docs, test plan, deployment guide, rollback plan'],
-   ans:1,exp:'✅ (1) Goal — one-sentence what we are building. (2) Constraints — libraries, languages, performance limits. (3) Input/Output — exact shapes, formats, APIs. (4) Acceptance Criteria — measurable pass/fail. (5) Output Files — explicit list of files to be created.'},
-  {q:'An anti-pattern in spec writing is: "Make the code faster." Why is this bad?',
-   opts:['It is too technical for a non-engineer to write','It is not measurable — "faster" is undefined. A good spec says: "Reduce inference latency from 50ms to < 10ms per image"','It focuses on implementation details rather than architecture','Specifications should never include performance requirements'],
-   ans:1,exp:'✅ "Faster" is unmeasurable. The AI cannot determine when it has succeeded. Every acceptance criterion must have a number: before-value, target-value, and unit. Without this, the agent will attempt optimizations that may or may not satisfy your actual need.'},
-  {q:'SDD is LEAST effective for which type of task?',
-   opts:['Building a REST API with CRUD endpoints','Generating unit tests for existing functions','Designing a genuinely novel neural architecture that has never been published','Refactoring legacy code to use a new framework'],
-   ans:2,exp:'✅ SDD works on tasks the AI has seen (community knowledge). Novel research — a new architecture, an unpublished algorithm, an original theorem — is outside training data. The AI cannot implement what it has never seen. Use AI for the 80% engineering; invest human intelligence in the 20% that is novel.'}
+  {q:'The PLAN.md in SDD is created by the AI after reading SPEC.md. What is the human\'s responsibility regarding PLAN.md before implementation begins?',
+   opts:['Nothing — if the AI wrote it from the spec, it must be correct','The human must REVIEW the plan and approve it before any code is written — the plan is the contractor\'s project schedule, and approving a flawed plan means implementing the wrong thing efficiently','The human must rewrite the PLAN.md in their own words to verify understanding','The human must convert PLAN.md into Jira tickets for team assignment'],
+   ans:1,exp:'✅ Review before implementation is critical. The AI\'s plan may: (1) miss a step that the human would have included, (2) propose an approach that is technically valid but architecturally wrong for the business context, (3) order steps in a way that creates integration problems. Reviewing the plan is like reviewing a contractor\'s project schedule before signing the contract — you catch misunderstandings before they become expensive code that needs to be thrown away.'},
+  {q:'A unit test that was passing last week now fails. Investigation reveals the test calls an external library function that changed its return type in a recent update. In SDD bug taxonomy, this is:',
+   opts:['Spec bug — the spec didn\'t account for library updates','Implementation bug — the code calls the wrong function','Upstream bug — an external dependency changed behaviour; fix by documenting a workaround in the spec (or pinning the library version in requirements) and re-implementing the affected code','Testing bug — the test was poorly written'],
+   ans:2,exp:'✅ Upstream bugs originate outside your spec or implementation. The external library is not under your control. SDD response: (1) Document the constraint in SPEC.md: "Use library X version 2.1.x — do not upgrade; v2.2+ changes return type of function Y." (2) Pin the version in requirements.txt. (3) If upgrading is necessary, update the spec to describe the new API contract. Then re-implement the affected code against the updated spec.'},
+  {q:'During SDD Phase 3 (Implement), the AI writes code for Step 2, but the diff shows it also modified files from Step 1 without being asked. The correct response is:',
+   opts:['Accept the changes — the AI probably had a good reason','Thank the AI for the extra help and continue to Step 3','REJECT (rewind) the changes to Step 1 files and re-prompt the AI to implement ONLY Step 2 — SDD requires reviewing every diff and each step should be independently verifiable','Document the extra changes in PLAN.md and continue'],
+   ans:2,exp:'✅ Step isolation is a core SDD discipline. When the AI modifies files beyond the current step\'s scope, it creates: (1) unreviewed changes that may break Step 1\'s acceptance criteria, (2) unclear ownership of which step introduced which change, (3) difficulty rolling back if Step 2 itself needs to be rewound. Strict step isolation — review and approve each step before proceeding — is what makes the implementation controllable and reversible.'},
+  {q:'A student submits their SDD project with git history showing: write some code → it works → add SPEC.md file → continue coding. Prof. Subramani\'s assessment would be:',
+   opts:['Excellent — the student demonstrated practical SDD by iterating quickly','Acceptable — the spec can be written at any point in the project lifecycle','This violates SDD fundamentally — the spec was written retroactively to document existing code, not to drive its development. This is documentation, not specification-driven development.','No issue — what matters is that SPEC.md exists, not when it was written'],
+   ans:2,exp:'✅ The SDD principle is that specs drive implementation, not document it. A post-hoc spec has zero corrective value — it cannot catch errors in the code it describes because the code was already written without it. The spec must be written before implementation to fulfil its purpose: forcing clear thinking about requirements before committing to code, and providing a regeneration target when code breaks. Git history reveals the truth about SDD compliance.'},
+  {q:'The acceptance criterion "The model should be really good" is rejected in SDD. Which of the following CORRECTLY replaces it for an MNIST digit classifier?',
+   opts:['"The model should achieve high accuracy on the test set and train quickly"','"Test accuracy ≥ 95.0% on the official MNIST test set (10,000 images) after 20 training epochs; training loss ≤ 0.10 by epoch 20; single-image inference latency ≤ 10ms on CPU"','"The model should be better than a random classifier (>10% accuracy)"','"The model should pass the tests in test_accuracy.py"'],
+   ans:1,exp:'✅ The correct acceptance criterion has: (1) a measurable threshold (≥ 95.0%), (2) a defined evaluation dataset (official MNIST test set, 10K images), (3) a training condition (after 20 epochs), (4) additional measurable criteria (loss ≤ 0.10), (5) a practical constraint (≤ 10ms inference). Each sub-criterion is binary: you either achieve it or you don\'t. "Really good" and "high accuracy" fail because they are subjective; ">10%" is measurable but trivially easy to meet; "pass the tests" defers the specification problem to the test file itself.'}
 ]},
-{title:'Agentic Loop · Tool Calling',qs:[
-  {q:'The THREE phases of the agentic loop are:',
-   opts:['Read → Write → Test','Plan → Execute → Review','Gather Context → Take Action → Verify Results (repeat until goal met)','Prompt → Generate → Deploy'],
-   ans:2,exp:'✅ Every agentic system — Claude Code, AutoGPT, Cursor Agent — runs this loop: (1) Gather Context (read files, search codebase, check docs). (2) Take Action (write code, edit files, run commands). (3) Verify Results (run tests, check output, compare to spec). Repeat until goal met.'},
-  {q:'Claude (the LLM) can DIRECTLY perform which of the following?',
-   opts:['Read files from disk','Run shell commands','Write to a database','Generate text, including structured tool call requests (JSON)'],
-   ans:3,exp:'✅ Claude can ONLY generate text. When it "reads a file," it generates a tool call like read_file("path"). The scaffold/harness (Claude Code) intercepts this, actually reads the file, and returns the content as text to Claude. The LLM never directly touches the filesystem.'},
-  {q:'Context engineering differs from prompt engineering in that:',
-   opts:['Context engineering requires a PhD in linguistics','Prompt engineering is about crafting a single turn; context engineering manages what information the agent has access to across multiple turns — files, memory, tools, history','Context engineering only applies to RAG systems','Prompt engineering is used at inference time; context engineering is used at training time'],
-   ans:1,exp:'✅ Prompt engineering = "say the magic words." Context engineering = "ensure the agent has the right information at the right time." As agents operate over long tasks, what matters most is not how you phrase one prompt but what context the agent carries through its entire execution.'},
-  {q:'In the tool calling flow, who actually EXECUTES the tool?',
-   opts:['The LLM (Claude) — it has direct system access','The user — they must manually run the tool and paste results','The scaffold/harness (e.g., Claude Code CLI) — it intercepts tool call requests, executes them, and returns results to the LLM','The MCP server — it runs all tools automatically'],
-   ans:2,exp:'✅ The LLM generates a structured tool call request. The scaffold (harness) program parses it, executes the real operation (reads file, runs command, calls API), and injects the result back into the conversation as text. The LLM then reads that result and decides next steps.'},
-  {q:'Vision-Language-Action (VLA) models extend the agentic framework to the physical world. In this context, "actions" are analogous to what in software agents?',
-   opts:['System prompts','Model checkpoints','Tool calls — the agent generates physical actions (gripper position, steering angle) instead of API calls','Training data labels'],
-   ans:2,exp:'✅ In software agents: LLM generates tool calls → harness executes → returns result. In VLA: LLM generates action commands (move gripper, press brake) → robot hardware executes → camera observes result → loop continues. The architecture is identical; only the "tools" are physical actuators.'}
+{title:'Spec Anti-Patterns · AI Slop',qs:[
+  {q:'A spec says: "Use a while loop with index i starting at 0, increment i by 1 each iteration, check if data[i] is None before processing, else call data[i].transform()." What anti-pattern does this represent?',
+   opts:['Missing measurable criteria','Ambiguous goal','Over-specifying implementation details — specifying HOW at the code level rather than WHAT at the requirement level. The spec should say "process all non-None items in the dataset" and let the AI choose the loop structure.','Spec written after code'],
+   ans:2,exp:'✅ Anti-pattern: over-specification at the implementation level. A spec is a contract between the architect and contractor — the architect specifies what a shelf must do (hold 50kg, be 2m wide), not how the contractor should cut each board. Specifying loop type, variable names, and index arithmetic is specifying HOW. This wastes spec-writing effort, prevents AI from choosing better implementations, and creates brittleness when edge cases require different loop structures.'},
+  {q:'AI Slop is defined as content that "looks professional and polished to an inexperienced person but is garbage to an expert." Why is this particularly dangerous in SDD?',
+   opts:['AI slop increases token costs significantly','It is only dangerous for junior engineers, not experienced ones','The polished appearance of AI-generated code, tests, and specs creates false confidence. An AI can generate a spec that looks thorough but has subtle logical flaws, tests that pass but don\'t test the right things, and code that compiles cleanly but has incorrect business logic — and an inexperienced reviewer may accept all of it.','AI slop only affects documentation, not actual code or specs'],
+   ans:2,exp:'✅ AI slop exploits human cognitive bias: well-formatted content = trustworthy content. An AI-generated SPEC.md with proper headers, numbered lists, and professional language LOOKS like a well-thought-out spec even if the requirements are logically inconsistent. AI-generated tests with descriptive names LOOK comprehensive even if they test the wrong conditions. Defence: expert domain knowledge, not aesthetic judgement.'},
+  {q:'A developer writes the spec item: "The API should handle errors gracefully." This is rejected as an SDD anti-pattern. What replacement CORRECTLY captures the requirement?',
+   opts:['"The API should return appropriate HTTP status codes"','"All API endpoints must return HTTP 4xx for client errors and 5xx for server errors, with a JSON body containing {error: string, code: string, timestamp: ISO8601}; all endpoints must respond to malformed JSON with HTTP 400 within 50ms"','"Error handling must be implemented according to best practices"','"The API should never crash"'],
+   ans:1,exp:'✅ "Gracefully" is unmeasurable. The correct replacement specifies: (1) what HTTP status codes are returned for which error types, (2) the exact response body structure (JSON schema), (3) a timing requirement (50ms for rejection). Each of these is verifiable with an automated test. An AI given the vague original spec will implement "graceful error handling" that satisfies a Google search for "best practices" — which may not match what your specific API contract requires.'},
+  {q:'Prof. Subramani\'s three commitments for SDD practitioners are: write airtight specs, define correct acceptance criteria, and:',
+   opts:['Use the latest AI model available','Review every diff — never blindly accept what the AI produces','Test only the acceptance criteria, not individual functions','Keep CLAUDE.md updated after every session'],
+   ans:1,exp:'✅ "Review every diff" is non-negotiable. The AI generates code that looks correct; reviewing only the test results ("all green") is insufficient — tests may not cover the right cases. Reviewing the diff means: reading every line of code change, understanding why each change was made, and confirming the logic matches the spec\'s intent. "If you don\'t review diffs, you deserve what you get" — Prof. Subramani. The diff review is where the human\'s domain expertise catches AI slop before it ships.'},
+  {q:'Which SDD activity CANNOT be effectively automated by AI coding agents and remains fundamentally human work?',
+   opts:['Writing boilerplate REST API endpoints','Generating unit test scaffolding','Writing the initial SPEC.md — capturing unique business context: this company\'s specific fraud thresholds, regulatory requirements, competitive differentiation, and success metrics. AI cannot divine these from code alone.','Generating API documentation from code'],
+   ans:2,exp:'✅ Specification writing requires business domain knowledge that the AI does not have. A generic spec produces a generic solution — indistinguishable from a tutorial. The value comes from encoding what is UNIQUE to this business: their specific compliance requirements, their specific edge cases, their specific definition of success. This knowledge comes from stakeholder discovery, domain expertise, and business analysis — all human activities. AI can help format and structure a spec, but the content must come from human understanding of the business context.'}
+]},
+{title:'Agentic AI · Agentic Loop',qs:[
+  {q:'A student proposes: "Agentic AI is AI that takes actions automatically." Prof. Subramani\'s refinement to this definition adds which critical elements?',
+   opts:['Agentic AI must use reinforcement learning','The definition needs: goal-directed (has an objective), autonomous (acts without per-step human approval), tool-using (invokes external systems), reasoning (plans and adapts), self-correcting (adjusts based on results), and looping (gather→act→verify cycle)','Agentic AI must have multiple agents running simultaneously','Agentic AI must use the Claude API specifically'],
+   ans:1,exp:'✅ "Takes actions automatically" is necessary but insufficient. A script that runs automatically takes actions without agency. Agentic AI requires: (1) Goal-directedness — pursuing an objective, not just executing commands. (2) Autonomy — deciding what to do next without human instruction at each step. (3) Tool use — effecting change in external systems. (4) Reasoning — planning, not just scripting. (5) Self-correction — adapting when things fail. (6) Looping — the gather-act-verify cycle. All six together define agentic AI.'},
+  {q:'In the agentic loop\'s "Gather Context" phase, a coding agent reads the SPEC.md, scans the codebase, and checks recent error logs. Why is gathering context the FIRST phase rather than acting immediately?',
+   opts:['Reading is cheaper than writing, so it should always come first','Regulatory requirements mandate context gathering before action','Acting without sufficient context produces incorrect actions that waste subsequent steps (or cause irreversible damage). Gathering context first ensures the action is appropriate to the actual current state of the system — not the agent\'s assumptions about it.','Gathering context allows parallel execution of later steps'],
+   ans:2,exp:'✅ Premature action is a classic agent failure mode. If an agent assumes a file exists and tries to edit it, the edit fails. If it assumes a test was passing and tries to extend it, it may extend a broken test. Gathering context first: verifying the current state of all relevant files, understanding what has already been done, reading error messages that reveal what went wrong — this situational awareness is what makes subsequent actions accurate rather than assumption-based.'},
+  {q:'The agentic loop says "if goal is met: done; if not: loop back to step 1." What determines whether the agent\'s loop terminates?',
+   opts:['A maximum number of turns set by the developer (hard limit) and/or the agent\'s own assessment that the goal has been achieved — both stopping conditions can apply simultaneously','The agent always runs exactly 3 loops then stops','The loop terminates when the AI has generated a certain number of tokens','The loop terminates when the human sends a new message'],
+   ans:0,exp:'✅ Two stopping conditions typically apply: (1) Goal achievement — the agent assesses that the verification phase confirms the goal is met (e.g., all tests pass, the spec acceptance criteria are satisfied). (2) Max iterations — a hard limit set by the developer (e.g., max_turns=20) to prevent infinite loops in case of bugs or impossible goals. Both can be active simultaneously: the agent loops until the goal is met OR the iteration limit is reached, whichever comes first. Human interruption is also always possible.'},
+  {q:'An AI agent is tasked with "fix all failing tests in the repository." In the Verify phase, 3 of 47 tests still fail. The agent\'s correct response is:',
+   opts:['Declare success — 44/47 tests passing is above 90%','Return the result to the user immediately — it is close enough','Return to the Gather Context phase to examine the 3 remaining failures, understand why they fail, and attempt to fix them — the goal "all failing tests" was not met, so the loop should continue','Ask the user if 44/47 is acceptable before proceeding'],
+   ans:2,exp:'✅ The goal was "all failing tests" — binary. 44/47 is not "all." The correct agentic behaviour: loop back to Gather Context, examine the 3 remaining failures (read the test output, understand the error), plan a fix, implement, verify again. The loop continues until the goal is met (47/47) or a hard limit (max iterations) is reached. An agent that declares success at 94% has not met its goal specification — this is the importance of precise, binary acceptance criteria.'},
+  {q:'How does the classical thermostat control loop DIFFER from a modern LLM-based agentic system, even though both involve sensing → deciding → acting loops?',
+   opts:['The thermostat loop is faster in execution speed','The thermostat has more tools available than an LLM agent','The thermostat\'s decision function is hard-coded (if temp > threshold: turn on) and cannot adapt to novel situations. An LLM-based agent uses dynamic, learned reasoning — it can plan, adapt to unexpected situations, decompose novel tasks, and modify its strategy based on intermediate results.','The thermostat requires more compute per loop iteration'],
+   ans:2,exp:'✅ The key distinction is the reasoning capability. Thermostat: fixed decision function, deterministic, incapable of handling anything outside its programmed logic. LLM agent: learned, generalised reasoning that can handle novel situations the developer never anticipated. The thermostat cannot handle "the temperature sensor is malfunctioning — use the humidity sensor as a proxy." An LLM agent can observe the anomaly, reason about alternatives, and adapt. This flexibility is what makes LLM agents genuinely agentic rather than merely automated.'}
+]},
+{title:'Tool Calling · Context Engineering',qs:[
+  {q:'When Claude generates a tool call like {"tool": "write_file", "path": "src/model.py", "content": "..."}, what entity actually writes the file to disk?',
+   opts:['Claude — it has direct filesystem access through its training','The Anthropic API server — it handles all file operations on behalf of Claude','The scaffold/harness program (Claude Code CLI, LangChain, Anthropic SDK) — it intercepts the structured tool call from Claude\'s output, executes the actual file write, and returns the result to Claude as a new message','The operating system interprets Claude\'s JSON output directly'],
+   ans:2,exp:'✅ Claude can ONLY generate text — including structured JSON that describes what action it wants to take. The scaffold is the executor: it parses Claude\'s tool call JSON, calls the actual system function (open(path, \'w\').write(content)), and constructs a tool_result message. That result is then appended to the conversation and Claude\'s next generation incorporates the knowledge that the file was written. Claude never touches the filesystem; the scaffold is the only system with actual I/O access.'},
+  {q:'An agent is tasked with "write a Python function that sorts a list of employee records by salary." Context engineering asks: what information should be in context when the agent starts writing code?',
+   opts:['Only the task description — extra context wastes tokens','The task, the existing codebase structure (so the function fits the existing patterns), the Employee class definition (so the function knows the data model), the coding conventions from CLAUDE.md, and any relevant test infrastructure','The task and the AI\'s full pre-training knowledge — no additional context needed','The task and a sample of similar functions from Stack Overflow'],
+   ans:1,exp:'✅ Context engineering means providing the RIGHT information for the task. For this coding task, the agent needs: (1) The task itself. (2) The Employee class definition — otherwise it writes a generic sort that may not match the actual data structure. (3) Existing codebase patterns — so the function follows team conventions. (4) CLAUDE.md conventions — type hints, docstring format, error handling style. (5) Test file location — so tests can be written. Missing any of these leads to code that is technically correct but incompatible with the actual codebase.'},
+  {q:'A tool description in an LLM\'s system prompt says: "get_inventory(item_name: str) -> Returns the current stock count for the specified item." The LLM generates a call: get_inventory("iced latte"). The actual inventory has "Iced Latte" (capital I, L). What problem does this illustrate?',
+   opts:['The tool description is wrong — it should specify case-sensitivity','The LLM made an implementation error in the tool call','An interface mismatch between the LLM\'s natural language understanding and the tool\'s exact string matching — the LLM expressed intent correctly ("get the iced latte stock") but the tool lacks fuzzy matching. This is a specification gap: the tool spec should have stated "match is case-insensitive" or the system prompt should have instructed "always call get_menu first to find exact item names".','The inventory database should be case-insensitive by default'],
+   ans:2,exp:'✅ Three possible resolutions: (1) Canonical match: implement case-insensitive comparison in the tool. (2) Fuzzy match: use RapidFuzz for approximate matching. (3) Prompt engineering: add to system prompt "always call get_menu first to retrieve exact item names, then use those exact strings for inventory queries." Option 3 is the modern approach — offload the disambiguation to the LLM\'s language understanding rather than adding code complexity. The right solution depends on performance requirements and maintenance constraints.'},
+  {q:'Why has "prompt engineering" declined in importance while "context engineering" has risen?',
+   opts:['Prompt engineering is now automated by AI — it no longer requires human effort','Modern frontier models handle natural language ambiguity well enough that exact wording of prompts matters much less. What matters is whether the model has the RIGHT INFORMATION at the right time — retrieved context, file contents, tool results, memory — not the magic phrasing of a single turn.','Context engineering is just a rebranding of prompt engineering with a new name','Context engineering is relevant only for agentic systems, not for simple chat applications'],
+   ans:1,exp:'✅ Prompt engineering emerged when models were literal and brittle — a specific phrasing reliably produced a specific output. Modern models understand intent rather than exact wording. The key variable is now context: does the model have the information it needs? A perfect prompt with missing context produces hallucinated answers. A mediocre prompt with rich, accurate context produces correct answers. This shift from "what to say" to "what to provide" defines the move from prompt to context engineering.'},
+  {q:'An agentic coding system fails when it tries to fix a bug but keeps creating new bugs. After 3 failed fix attempts, which context engineering intervention would most help?',
+   opts:['Switch to a more powerful LLM model','Add more examples of similar bug fixes to the system prompt','Retrieve and inject into context: the exact error message, the failing test, the function being tested, the test\'s dependencies, and any related functions the test calls — ensuring the agent has complete situational awareness rather than only the failing line of code','Clear the entire context window and restart'],
+   ans:2,exp:'✅ Repeated failures often result from incomplete context — the agent only sees the failing line but not the broader system it interacts with. Adding: the full error stack trace (where exactly did it fail), the full test body (what exactly is being tested), all functions the test imports (what are the actual implementations), and the test setup/teardown (what state is established) — gives the agent the complete picture. With full context, it can identify the real root cause rather than symptom-patching. Switching models or clearing context loses diagnostic information.'}
 ]},
 {title:'CLAUDE.md · Token Management · Skills',qs:[
-  {q:'How many levels does the CLAUDE.md hierarchy have, and what are they?',
-   opts:['One level — a single global file','Two levels — global and project','Three levels — global (~/.claude/), project (./), and subdirectory (./src/)','Four levels — global, org, project, and file'],
-   ans:2,exp:'✅ Three levels: (1) Global: ~/.claude/CLAUDE.md — applies to ALL projects on this machine. (2) Project: ./CLAUDE.md — applies to this project. (3) Subdirectory: ./src/CLAUDE.md — applies when working in files under that path. All three are merged at session start; most specific wins on conflicts.'},
-  {q:'To save tokens when editing CLAUDE.md, Prof. Subramani recommends:',
-   opts:['Using /compact to auto-compress the file','Asking Claude to summarize and rewrite it','Editing CLAUDE.md directly in your text editor — do not waste tokens asking Claude to do trivial text edits','Deleting CLAUDE.md and regenerating it from scratch each session'],
-   ans:2,exp:'✅ CLAUDE.md is just a text file. For simple edits, open it in VS Code and type. Every time you ask Claude to edit CLAUDE.md, you spend input + output tokens on a task any text editor can do in 2 seconds. Save tokens for actual coding tasks.'},
-  {q:'The /compact command in Claude Code:',
-   opts:['Minifies all JavaScript files in the project','Compresses the conversation history — removes older messages and replaces with summaries — to save context window space','Deletes all temporary files from the project','Formats code with a code formatter'],
-   ans:1,exp:'✅ /compact summarizes earlier parts of the conversation to free up context window space. This is different from /clear (which wipes everything). Use /compact regularly during long sessions. Use /clear when switching tasks entirely.'},
-  {q:'What is the difference between Skills and Commands in Claude Code?',
-   opts:['Skills run in the cloud; Commands run locally','Skills are Python scripts; Commands are shell scripts','Skills are newer (auto-invoked by keywords, .claude/skills/); Commands are legacy (explicitly invoked with /, .claude/commands/). Skills take precedence.','Skills require internet access; Commands work offline'],
-   ans:2,exp:'✅ Both are markdown instruction files stored in the .claude/ directory. Skills = modern, triggered automatically when Claude recognises matching keywords. Commands = legacy, must be explicitly called with /command-name. Both are shareable via git — commit .claude/ to share standardised workflows across a team.'},
-  {q:'Which category of tasks is SDD MOST effective for?',
-   opts:['Proving new mathematical theorems','Designing a novel transformer architecture not yet published','Building a REST API, data pipeline, unit tests, refactoring, documentation — standard engineering patterns','Solving open scientific questions at the frontier of research'],
-   ans:2,exp:'✅ SDD excels when the task relies on patterns the AI has seen many times: REST APIs (millions of examples in training data), data pipelines (standard ETL), unit tests, refactoring, documentation. The AI can implement these reliably from a spec. Novel research lies outside training data and cannot be implemented from a spec alone.'}
+  {q:'A Python project has three CLAUDE.md files: ~/.claude/CLAUDE.md says "always add docstrings"; ./CLAUDE.md says "no docstrings needed for private functions"; ./src/models/CLAUDE.md says "add detailed docstrings with Args/Returns sections for all functions." When Claude edits a private function in src/models/, which rule applies?',
+   opts:['The global rule — global always overrides local','The project rule — it overrides both global and subdirectory','The subdirectory rule — "most specific wins" — src/models/CLAUDE.md\'s instruction to add detailed docstrings applies to files under this path, overriding both the global default and the project-level exception','All three rules apply simultaneously, and Claude must synthesise a compromise'],
+   ans:2,exp:'✅ CLAUDE.md hierarchy: most specific wins on conflicts. For files in src/models/: the src/models/CLAUDE.md is the most specific applicable file, so "add detailed docstrings with Args/Returns for ALL functions" applies — including private functions. The project-level "no docstrings for private functions" is overridden for this subdirectory. All three files are MERGED (non-conflicting rules from all levels apply), but when rules conflict, the most specific wins.'},
+  {q:'During a long Claude Code session implementing a complex 9-phase ML project, the /context command shows 85% context window utilisation after Phase 4. The recommended action is:',
+   opts:['Continue — 85% still has 15% remaining, and the model will automatically manage the rest','/clear — wipe the entire context and start a new session','Use /compact to summarise earlier conversation, reducing token usage while preserving important context; git commit the Phase 4 work so it is safely checkpointed before any potential context issues','/clear, then paste only the most recent message back in'],
+   ans:2,exp:'✅ /compact is the appropriate middle ground. At 85%: (1) Git commit Phase 4 immediately (checkpoint before context issues). (2) /compact to summarise and compress earlier conversation — this preserves important context (current state, known issues, design decisions) while freeing space for Phases 5-9. /clear would lose all diagnostic context from Phases 1-4. Continuing without action risks context overflow mid-Phase 5, potentially losing partial work and creating inconsistent code state.'},
+  {q:'Why should CLAUDE.md be edited directly in a text editor rather than asking Claude to update it?',
+   opts:['Claude makes mistakes when editing markdown files','Anthropic\'s terms of service prohibit using Claude to modify CLAUDE.md','Every Claude API call costs tokens. Editing CLAUDE.md directly costs ZERO tokens — it is a local text file. Asking Claude to "add a line to CLAUDE.md saying always use type hints" costs input tokens (the request) + output tokens (the edit) + potential multiple rounds — a trivially simple edit that wastes real money. Save token budgets for actual implementation work.','Claude cannot read CLAUDE.md after modifying it, creating a consistency problem'],
+   ans:2,exp:'✅ Token economics: every token has a cost. CLAUDE.md editing is pure text manipulation that any text editor can do instantly for free. The opportunity cost is significant in long sessions: tokens spent on "update CLAUDE.md" are tokens not spent on "implement the training loop." Rule: use Claude\'s tokens for tasks that require Claude\'s intelligence (reasoning, code generation, debugging); use your text editor for tasks that require only text manipulation.'},
+  {q:'A team wants to standardise their git commit messages across all developers using Claude Code. The most efficient SDD approach is:',
+   opts:['Write the commit message format in the project CLAUDE.md and hope developers follow it','Create a git commit skill in .claude/skills/ that: verifies author identity, stages changes, generates a conventional commit message following the team\'s format, and commits — then commit the .claude/ directory to git so all team members automatically get the skill','Ask each developer to write their own commit message style in their global CLAUDE.md','Use a git hook that calls Claude\'s API to validate commit messages'],
+   ans:1,exp:'✅ Skills shared via git: (1) Create .claude/skills/git-commit.md with instructions for staged commit, message format, and commit command. (2) git commit .claude/ to the repository. (3) All developers who pull the repository immediately have the skill — no setup required. This is the proper SDD approach to workflow standardisation: version-control the AI\'s instructions the same way you version-control code. Everyone on the team gets consistent git commits without any coordination overhead.'},
+  {q:'SDD is described as ineffective for "novel algorithms — if the algorithm doesn\'t exist in training data, the AI cannot implement it." What is the CORRECT use of AI in this scenario?',
+   opts:['Switch to a larger model — bigger models know more novel algorithms','Generate multiple attempts and pick the best one','The AI cannot implement the genuinely novel core — use it for the 80% infrastructure (data pipeline, training loop boilerplate, evaluation framework, logging, testing infrastructure) while the human contributes the 20% that is the novel mathematical/algorithmic insight','Give up and use an existing algorithm instead'],
+   ans:2,exp:'✅ "Use AI for the 80% plumbing, invest human intelligence in the 20% novel contribution" — Prof. Subramani. For a novel optimisation algorithm: the human designs the mathematical formulation and convergence properties (novel). AI implements: the data loading pipeline, the experiment tracking system, the hyperparameter sweep, the results visualisation, the unit tests, the documentation. The human contributes where novelty is required; AI contributes where patterns are repeated. This split maximises both human leverage and AI utility.'}
 ]}
 ];
-var qState={};for(var qi=1;qi<=4;qi++)qState[qi]={answered:0,correct:0,done:[]};
+var qState={};for(var qi=1;qi<=6;qi++)qState[qi]={answered:0,correct:0,done:[]};
 function buildQuiz(n){var quiz=QUIZZES[n];var c=document.getElementById('q'+n+'qs');if(!c)return;c.innerHTML='';qState[n]={answered:0,correct:0,done:[]};updateBar(n);quiz.qs.forEach(function(q,i){var card=document.createElement('div');card.className='qcard';card.id='qcard'+n+'_'+i;var keys=['A','B','C','D'];var opts=q.opts.map(function(o,oi){return '<div class="qopt" onclick="pickOpt('+n+','+i+','+oi+')">'+'<span class="qkey">'+keys[oi]+'</span><span class="qopttext">'+o+'</span></div>';}).join('');card.innerHTML='<div class="qn">Q'+(i+1)+' of '+quiz.qs.length+'</div><div class="qq">'+q.q+'</div><div class="qopts">'+opts+'</div><div class="qfb" id="qfb'+n+'_'+i+'"></div>';c.appendChild(card);});var res=document.getElementById('q'+n+'res');if(res)res.classList.remove('qrshow');}
 function pickOpt(n,qi,oi){var state=qState[n];if(state.done.indexOf(qi)!==-1)return;state.done.push(qi);var q=QUIZZES[n].qs[qi];var isOk=oi===q.ans;var card=document.getElementById('qcard'+n+'_'+qi);var fb=document.getElementById('qfb'+n+'_'+qi);var opts=card.querySelectorAll('.qopt');opts.forEach(function(o){o.classList.add('qlocked');});opts[oi].classList.add(isOk?'qok':'qbad');if(!isOk)opts[q.ans].classList.add('qshow');fb.textContent=q.exp;fb.className='qfb qfbshow '+(isOk?'qfbok':'qfbbad');card.classList.add(isOk?'qcorrect':'qwrong');state.answered++;if(isOk)state.correct++;updateBar(n);if(state.answered===QUIZZES[n].qs.length)setTimeout(function(){showResult(n);},600);}
 function updateBar(n){var s=qState[n];var t=QUIZZES[n].qs.length;var f=document.getElementById('q'+n+'fill');var sc=document.getElementById('q'+n+'score');if(f)f.style.width=(s.answered/t*100)+'%';if(sc)sc.textContent=s.correct+' / '+t;}
-function showResult(n){var s=qState[n];var t=QUIZZES[n].qs.length;var p=Math.round(s.correct/t*100);var panel=document.getElementById('q'+n+'res');if(!panel)return;var em=['😅','😬','🤔','👍','🎯','🏆'];var ms=['Review and try again!','Getting there!','Solid effort!','Good work!','Excellent!','Perfect score!'];var tier=Math.min(Math.floor(s.correct/t*5),5);document.getElementById('q'+n+'emoji').textContent=em[tier];document.getElementById('q'+n+'rtxt').textContent=s.correct+' / '+t+' ('+p+'%)';document.getElementById('q'+n+'rmsg').textContent=ms[tier];panel.classList.add('qrshow');panel.scrollIntoView({behavior:'smooth',block:'center'});}
+function showResult(n){var s=qState[n];var t=QUIZZES[n].qs.length;var p=Math.round(s.correct/t*100);var panel=document.getElementById('q'+n+'res');if(!panel)return;var em=['😅','😬','🤔','👍','🎯','🏆'];var ms=['Re-read the tutorial and try again!','Getting there!','Solid effort!','Good work!','Excellent!','Perfect score!'];var tier=Math.min(Math.floor(s.correct/t*5),5);document.getElementById('q'+n+'emoji').textContent=em[tier];document.getElementById('q'+n+'rtxt').textContent=s.correct+' / '+t+' ('+p+'%)';document.getElementById('q'+n+'rmsg').textContent=ms[tier];panel.classList.add('qrshow');panel.scrollIntoView({behavior:'smooth',block:'center'});}
 function retryQuiz(n){buildQuiz(n);document.getElementById('q'+n+'qs').scrollIntoView({behavior:'smooth',block:'start'});}
-document.addEventListener('DOMContentLoaded',function(){for(var n=1;n<=4;n++)buildQuiz(n);});
-(function(){for(var n=1;n<=4;n++)buildQuiz(n);})();
+document.addEventListener('DOMContentLoaded',function(){for(var n=1;n<=6;n++)buildQuiz(n);});
+(function(){for(var n=1;n<=6;n++)buildQuiz(n);})();
 </script>
 </body>
 </html>
