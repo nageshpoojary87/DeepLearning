@@ -19,12 +19,18 @@ nav::-webkit-scrollbar{display:none}
 .htag{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);border:1px solid var(--a1);padding:.3rem .9rem;border-radius:100px;margin-bottom:1.5rem;display:inline-block}
 .htitle{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:1rem}
 .htitle span{color:var(--a1)}.htitle em{font-style:normal;color:var(--a4)}
-.hsub{font-size:.95rem;color:var(--muted);max-width:500px;margin:0 auto 2rem}
+.hsub{font-size:.95rem;color:var(--muted);max-width:520px;margin:0 auto 1.8rem}
+.hpills{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:1.4rem}
+.hpill{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:.28rem .75rem;border-radius:100px;background:rgba(78,205,196,.08);border:1px solid rgba(78,205,196,.22);color:var(--a1)}
+.hpill.p2{background:rgba(124,106,247,.08);border-color:rgba(124,106,247,.22);color:var(--a3)}
+.hpill.p3{background:rgba(247,201,72,.08);border-color:rgba(247,201,72,.22);color:var(--a4)}
+.hpill.p4{background:rgba(107,212,144,.08);border-color:rgba(107,212,144,.22);color:var(--a5)}
+.hpill.p5{background:rgba(240,107,107,.08);border-color:rgba(240,107,107,.22);color:var(--a2)}
 .sec{max-width:900px;margin:0 auto;padding:4rem 2rem}
 .slabel{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);margin-bottom:.7rem;display:flex;align-items:center;gap:.6rem}
 .slabel::after{content:'';flex:1;height:1px;background:var(--border);max-width:50px}
 .stitle{font-family:'Syne',sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;line-height:1.1;margin-bottom:.9rem}
-.sdesc{color:var(--muted);max-width:600px;margin-bottom:1.5rem;font-size:.9rem}
+.sdesc{color:var(--muted);max-width:620px;margin-bottom:1.5rem;font-size:.9rem}
 hr.div{border:none;border-top:1px solid var(--border);margin:0 2rem}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 @media(max-width:680px){.g2,.g3{grid-template-columns:1fr}}
@@ -35,6 +41,29 @@ hr.div{border:none;border-top:1px solid var(--border);margin:0 2rem}
 .kfact{background:var(--card);border-left:3px solid var(--a1);border-radius:0 10px 10px 0;padding:1rem 1.2rem;margin-bottom:.7rem;font-size:.88rem}
 .kfact strong{color:var(--a1)}
 .formula{background:rgba(78,205,196,.07);border:1px solid rgba(78,205,196,.2);border-radius:10px;padding:.9rem 1.2rem;font-family:'Space Mono',monospace;font-size:.82rem;color:var(--a3);margin:.8rem 0;text-align:center}
+/* Tutorial box */
+.tbox{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.6rem;margin-bottom:1rem}
+.tbox-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:.7rem;color:var(--a1)}
+/* Comparison table */
+.compare-table{width:100%;border-collapse:collapse;font-size:.84rem;margin:.8rem 0}
+.compare-table th{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:.5rem .8rem;border-bottom:1px solid var(--border);text-align:left}
+.compare-table td{padding:.55rem .8rem;border-bottom:1px solid rgba(38,38,58,.6);vertical-align:top}
+.compare-table tr:last-child td{border-bottom:none}
+.compare-table td:first-child{color:var(--a1);font-weight:600;font-size:.82rem;white-space:nowrap}
+/* Step list */
+.step-list{list-style:none;margin:.8rem 0}
+.step-list li{display:flex;gap:.75rem;align-items:flex-start;padding:.5rem 0;border-bottom:1px solid rgba(38,38,58,.5);font-size:.87rem}
+.step-list li:last-child{border-bottom:none}
+.step-num{font-family:'Space Mono',monospace;font-size:.65rem;font-weight:700;background:linear-gradient(135deg,var(--a1),var(--a3));color:var(--bg);width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+/* Code box */
+.code-box{background:rgba(11,11,18,.8);border:1px solid var(--border);border-radius:8px;padding:.8rem 1rem;font-family:'Space Mono',monospace;font-size:.76rem;color:var(--a3);margin:.7rem 0;overflow-x:auto}
+/* Highlight / misconception */
+.highlight{color:var(--a4);font-weight:600}
+.misconception{background:rgba(240,107,107,.07);border:1px solid rgba(240,107,107,.2);border-radius:8px;padding:.7rem 1rem;margin:.6rem 0;font-size:.84rem;color:var(--a2)}
+.misconception::before{content:'Common misconception: ';font-weight:700}
+.correction{background:rgba(107,212,144,.06);border:1px solid rgba(107,212,144,.2);border-radius:8px;padding:.7rem 1rem;margin:.6rem 0;font-size:.84rem;color:var(--a5)}
+.correction::before{content:'Correction: ';font-weight:700}
+/* Quiz */
 .quizsec{background:linear-gradient(135deg,rgba(78,205,196,.06) 0%,rgba(124,106,247,.04) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3.5rem 0}
 .qinner{max-width:760px;margin:0 auto;padding:0 2rem}
 .qheader{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.8rem}
@@ -74,24 +103,38 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 <div id="pbar"></div>
 <nav>
   <a class="ni" href="#s1">Full Pipeline</a>
-  <a class="ni qlink" href="#quiz1">📝 Quiz 1</a>
-  <a class="ni" href="#s2">LayerNorm & Skip</a>
-  <a class="ni qlink" href="#quiz2">📝 Quiz 2</a>
+  <a class="ni qlink" href="#quiz1">Quiz 1</a>
+  <a class="ni" href="#s2">LayerNorm &amp; Skip</a>
+  <a class="ni qlink" href="#quiz2">Quiz 2</a>
   <a class="ni" href="#s3">Decoding</a>
-  <a class="ni qlink" href="#quiz3">📝 Quiz 3</a>
+  <a class="ni qlink" href="#quiz3">Quiz 3</a>
   <a class="ni" href="#s4">Pre/Post Training</a>
-  <a class="ni qlink" href="#quiz4">📝 Quiz 4</a>
+  <a class="ni qlink" href="#quiz4">Quiz 4</a>
+  <a class="ni" href="#s5">Inference Scaling</a>
+  <a class="ni qlink" href="#quiz5">Quiz 5</a>
+  <a class="ni" href="#s6">RLHF &amp; Context</a>
+  <a class="ni qlink" href="#quiz6">Quiz 6</a>
 </nav>
 <section id="hero">
   <div class="htag">DA 225o · Lecture 7 (Saturday) · Summer 2026</div>
-  <h1 class="htitle"><span>Full Transformer</span><br>Training & <em>Inference</em></h1>
-  <p class="hsub">20 questions on the complete pipeline, LayerNorm, skip connections, sampling strategies, pre-training, RLHF, and inference-time scaling.</p>
+  <h1 class="htitle"><span>Full Transformer</span><br>Training &amp; <em>Inference</em></h1>
+  <p class="hsub">30 questions across 6 quizzes — the complete pipeline, normalization, sampling, pre-training, inference-time scaling, RLHF, and context engineering.</p>
+  <div class="hpills">
+    <span class="hpill">Full Pipeline</span>
+    <span class="hpill p2">LayerNorm &amp; Skip</span>
+    <span class="hpill p3">Top-K / Top-P</span>
+    <span class="hpill p4">Pre-Training</span>
+    <span class="hpill p5">Inference Scaling</span>
+    <span class="hpill p2">RLHF / RLVR</span>
+    <span class="hpill p3">Context Engineering</span>
+  </div>
 </section>
 
+<!-- ── SECTION 1: Full Pipeline ── -->
 <section class="sec" id="s1">
   <div class="slabel">01 · Full Pipeline</div>
   <h2 class="stitle">End-to-End <span style="color:var(--a3)">Transformer</span> Architecture</h2>
-  <p class="sdesc">The full pipeline: Tokens → Embed + PosEnc → N×(MMHA + Skip + LN + FFN + Skip) → LM Head → Softmax → Sample.</p>
+  <p class="sdesc">The full pipeline: Tokens → Embed + PosEnc → N×(MMHA + Skip + LN + FFN + Skip + LN) → LM Head → Softmax → Sample.</p>
   <div class="kfact"><strong>GPT-2 dimensions:</strong> Vocab=50,257 | D_model=768 | Heads=12 | Head dim=64 | FFN hidden=3,072 (4×D) | Blocks=12 | Max seq len=512 | Params≈117M.</div>
   <div class="kfact"><strong>FFN hidden dimension:</strong> The feed-forward network inside each transformer block has a hidden dimension of 4×D_model. For GPT-2: 4×768 = 3,072.</div>
   <div class="kfact"><strong>Modern vs original positional encoding:</strong> Original (Vaswani 2017) = fixed sinusoidal. Modern practice = learned embedding layer of shape (MaxSeqLen × D_model) — trained end-to-end like any other embedding.</div>
@@ -99,59 +142,62 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 
 <div class="quizsec" id="quiz1">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 1</div><div><div class="qtitle">Full Pipeline · GPT-2 Architecture Details</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="qheader"><div class="qbadge">Quiz 1</div><div><div class="qtitle">Full Pipeline · GPT-2 Architecture Details</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
     <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q1fill"></div></div><span class="sbval" id="q1score">0 / 5</span></div>
     <div id="q1qs"></div>
-    <div class="qresult" id="q1res"><div class="remoji" id="q1emoji"></div><div class="rscore" id="q1rtxt"></div><div class="rmsg" id="q1rmsg"></div><button class="rretry" onclick="retryQuiz(1)">↺ Retry</button></div>
+    <div class="qresult" id="q1res"><div class="remoji" id="q1emoji"></div><div class="rscore" id="q1rtxt"></div><div class="rmsg" id="q1rmsg"></div><button class="rretry" onclick="retryQuiz(1)">Retry</button></div>
   </div>
 </div>
 
 <hr class="div">
+<!-- ── SECTION 2: LayerNorm & Skip ── -->
 <section class="sec" id="s2">
-  <div class="slabel">02 · Normalization & Skip</div>
-  <h2 class="stitle">Layer Norm & <span style="color:var(--a4)">Skip Connections</span></h2>
+  <div class="slabel">02 · Normalization &amp; Skip</div>
+  <h2 class="stitle">Layer Norm &amp; <span style="color:var(--a4)">Skip Connections</span></h2>
   <p class="sdesc">Skip connections solve vanishing gradients. LayerNorm stabilizes activations per token across the embedding dimension.</p>
   <div class="g2">
-    <div class="card"><div class="ct" style="color:var(--a5)">Skip Connection</div><div class="cb">out = in + f(in). The layer learns the residual difference from identity, not the full mapping. Gradient flows uninterrupted through the skip path → enables training 96+ layer networks.</div></div>
+    <div class="card"><div class="ct" style="color:var(--a5)">Skip Connection</div><div class="cb">out = in + f(in). The layer learns the residual difference from identity, not the full mapping. Gradient flows uninterrupted through the skip path — enables training 96+ layer networks.</div></div>
     <div class="card"><div class="ct" style="color:var(--a1)">Layer Norm vs Batch Norm</div><div class="cb">LayerNorm: normalize across embedding dim per token (axis=-1). BatchNorm: normalize across batch dim (axis=0). LayerNorm does NOT depend on batch size — critical for variable-length sequences.</div></div>
   </div>
-  <div class="formula">LayerNorm: x̂ᵢ = (xᵢ − μ) / √(σ² + ε) · γ + β &nbsp;&nbsp; (γ, β learned)</div>
-  <div class="kfact"><strong>Activation evolution in FFN blocks:</strong> ReLU (early transformers) → GELU (GPT-2, GPT-3) → SwiGLU (LLaMA, Mistral, Gemma) — current state of the art for open-weight models.</div>
+  <div class="formula">LayerNorm: x&#x0302;&#x1D62; = (x&#x1D62; &minus; &mu;) / &radic;(&sigma;&sup2; + &epsilon;) &middot; &gamma; + &beta; &nbsp;&nbsp; (&gamma;, &beta; learned)</div>
+  <div class="kfact"><strong>Activation evolution in FFN blocks:</strong> ReLU (early transformers) &rarr; GELU (GPT-2, GPT-3) &rarr; SwiGLU (LLaMA, Mistral, Gemma) &mdash; current state of the art for open-weight models.</div>
 </section>
 
 <div class="quizsec" id="quiz2">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 2</div><div><div class="qtitle">Skip Connections · LayerNorm · Activations</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="qheader"><div class="qbadge">Quiz 2</div><div><div class="qtitle">Skip Connections · LayerNorm · Activations</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
     <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q2fill"></div></div><span class="sbval" id="q2score">0 / 5</span></div>
     <div id="q2qs"></div>
-    <div class="qresult" id="q2res"><div class="remoji" id="q2emoji"></div><div class="rscore" id="q2rtxt"></div><div class="rmsg" id="q2rmsg"></div><button class="rretry" onclick="retryQuiz(2)">↺ Retry</button></div>
+    <div class="qresult" id="q2res"><div class="remoji" id="q2emoji"></div><div class="rscore" id="q2rtxt"></div><div class="rmsg" id="q2rmsg"></div><button class="rretry" onclick="retryQuiz(2)">Retry</button></div>
   </div>
 </div>
 
 <hr class="div">
+<!-- ── SECTION 3: Decoding ── -->
 <section class="sec" id="s3">
   <div class="slabel">03 · Decoding</div>
   <h2 class="stitle">LM Head · Temperature · <span style="color:var(--a2)">Top-K / Top-P</span></h2>
-  <p class="sdesc">The decoding pipeline: hidden state → logits → temperature scaling → Top-K/P filtering → softmax → sample.</p>
-  <div class="kfact"><strong>Temperature T:</strong> T&lt;1 → sharper (more deterministic). T&gt;1 → flatter (more random). T→0 → greedy argmax. T→∞ → uniform distribution. Applied BEFORE softmax by dividing logits by T.</div>
-  <div class="kfact"><strong>Top-K:</strong> Keep only the K highest-probability tokens. Set all others to -∞. Re-apply softmax on K remaining. Fast — just find top K.</div>
-  <div class="kfact"><strong>Top-P (Nucleus):</strong> Include tokens until cumulative probability reaches P (e.g., 0.85). Dynamic K — smaller when model is confident, larger when uncertain. More adaptive than Top-K.</div>
+  <p class="sdesc">The decoding pipeline: hidden state &rarr; logits &rarr; temperature scaling &rarr; Top-K/P filtering &rarr; softmax &rarr; sample.</p>
+  <div class="kfact"><strong>Temperature T:</strong> T&lt;1 &rarr; sharper (more deterministic). T&gt;1 &rarr; flatter (more random). T&rarr;0 &rarr; greedy argmax. T&rarr;&infin; &rarr; uniform distribution. Applied BEFORE softmax by dividing logits by T.</div>
+  <div class="kfact"><strong>Top-K:</strong> Keep only the K highest-probability tokens. Set all others to &minus;&infin;. Re-apply softmax on K remaining. Fast &mdash; just find top K.</div>
+  <div class="kfact"><strong>Top-P (Nucleus):</strong> Include tokens until cumulative probability reaches P (e.g., 0.85). Dynamic K &mdash; smaller when model is confident, larger when uncertain. More adaptive than Top-K.</div>
   <div class="kfact"><strong>Why not always greedy (Top-K=1)?</strong> Deterministic output = no diversity. Diversity is required for Best-of-N sampling (generate N responses, pick best) and other inference-time scaling techniques.</div>
 </section>
 
 <div class="quizsec" id="quiz3">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 3</div><div><div class="qtitle">LM Head · Temperature · Top-K / Top-P Sampling</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="qheader"><div class="qbadge">Quiz 3</div><div><div class="qtitle">LM Head · Temperature · Top-K / Top-P Sampling</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
     <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q3fill"></div></div><span class="sbval" id="q3score">0 / 5</span></div>
     <div id="q3qs"></div>
-    <div class="qresult" id="q3res"><div class="remoji" id="q3emoji"></div><div class="rscore" id="q3rtxt"></div><div class="rmsg" id="q3rmsg"></div><button class="rretry" onclick="retryQuiz(3)">↺ Retry</button></div>
+    <div class="qresult" id="q3res"><div class="remoji" id="q3emoji"></div><div class="rscore" id="q3rtxt"></div><div class="rmsg" id="q3rmsg"></div><button class="rretry" onclick="retryQuiz(3)">Retry</button></div>
   </div>
 </div>
 
 <hr class="div">
+<!-- ── SECTION 4: Pre/Post Training ── -->
 <section class="sec" id="s4">
   <div class="slabel">04 · Training</div>
-  <h2 class="stitle">Pre-Training, RLHF & <span style="color:var(--a5)">Inference Scaling</span></h2>
+  <h2 class="stitle">Pre-Training, RLHF &amp; <span style="color:var(--a5)">Inference Scaling</span></h2>
   <p class="sdesc">Pre-training = self-supervised. Post-training = SFT (expensive) or RLHF (cheaper). Inference-time scaling = think harder per query.</p>
   <div class="g2">
     <div class="card"><div class="ct" style="color:var(--a1)">SFT</div><div class="cb">Supervised Fine-Tuning. Requires human-written (instruction, response) pairs. Expensive. Teaches specific tasks and behaviors.</div></div>
@@ -162,18 +208,153 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 
 <div class="quizsec" id="quiz4">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 4</div><div><div class="qtitle">Pre-Training · RLHF · Inference-Time Scaling</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="qheader"><div class="qbadge">Quiz 4</div><div><div class="qtitle">Pre-Training · RLHF · Inference-Time Scaling</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
     <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q4fill"></div></div><span class="sbval" id="q4score">0 / 5</span></div>
     <div id="q4qs"></div>
-    <div class="qresult" id="q4res"><div class="remoji" id="q4emoji"></div><div class="rscore" id="q4rtxt"></div><div class="rmsg" id="q4rmsg"></div><button class="rretry" onclick="retryQuiz(4)">↺ Retry</button></div>
+    <div class="qresult" id="q4res"><div class="remoji" id="q4emoji"></div><div class="rscore" id="q4rtxt"></div><div class="rmsg" id="q4rmsg"></div><button class="rretry" onclick="retryQuiz(4)">Retry</button></div>
   </div>
 </div>
 
-<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 7 (Saturday)<br>Prof. Deepak Subramani · IISc Bengaluru</footer>
+<hr class="div">
+<!-- ── SECTION 5: Inference-Time Compute Scaling ── -->
+<section class="sec" id="s5">
+  <div class="slabel">05 · Inference-Time Compute</div>
+  <h2 class="stitle">4 Methods of <span style="color:var(--a2)">Inference-Time Scaling</span></h2>
+  <p class="sdesc">Instead of baking intelligence entirely into weights at training time, spend more compute per query at inference time. Four distinct strategies.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">The Central Question: Train-Time vs Inference-Time Compute</div>
+    <p style="font-size:.87rem;color:var(--muted);margin-bottom:.8rem">Chinchilla scaling law: performance scales roughly n<sup>0.4</sup>&ndash;n<sup>0.5</sup> with parameters and data &mdash; but inference cost is <span class="highlight">fixed</span> once the model is trained. Inference-time scaling spends compute <em>per query</em> rather than baking it into weights.</p>
+    <div class="misconception">Bigger model = always better. More training compute = always the right lever.</div>
+    <div class="correction">For hard queries, spending inference compute (CoT, Best-of-N, Tree Search) can outperform a model 10&times; larger running greedily.</div>
+  </div>
+
+  <div class="g2" style="margin-top:1rem">
+    <div class="card">
+      <div class="ct" style="color:var(--a1)">Method 1 — Chain-of-Thought (CoT)</div>
+      <div class="cb">Model generates hidden "thinking tokens" (scratchpad) before the final answer. Dramatic gains on math, coding, multi-step reasoning. <span class="highlight">Wasteful</span> for simple factual queries &mdash; companies charge per token.</div>
+    </div>
+    <div class="card">
+      <div class="ct" style="color:var(--a3)">Method 2 — Best-of-N</div>
+      <div class="cb">Generate N diverse responses (requires temperature &gt; 0 or Top-K &gt; 1). Score each with a reward model or deterministic verifier (e.g., run code). Return the best. Quality &asymp; <span class="highlight">log N</span>; cost &asymp; linear N.</div>
+    </div>
+    <div class="card">
+      <div class="ct" style="color:var(--a4)">Method 3 — Tree Search / Beam Search</div>
+      <div class="cb">Keep top-K partial solutions at each step; prune low-scoring branches. MCTS used in AlphaCode. Rumored in frontier labs. Guided by a PRM for step-level scoring.</div>
+    </div>
+    <div class="card">
+      <div class="ct" style="color:var(--a5)">Method 4 — Process Reward Model (PRM)</div>
+      <div class="cb">Score <em>each reasoning step</em>, not just the final answer. Dense signal. Expensive to train (domain-specific, step-labeled data). Enables early error detection in tree search.</div>
+    </div>
+  </div>
+
+  <div class="tbox" style="margin-top:1.2rem">
+    <div class="tbox-title">ORM vs PRM Comparison</div>
+    <table class="compare-table">
+      <thead><tr><th>Property</th><th>ORM (Outcome Reward Model)</th><th>PRM (Process Reward Model)</th></tr></thead>
+      <tbody>
+        <tr><td>What is scored</td><td>Final answer only (binary correct/incorrect)</td><td>Each reasoning step along the chain</td></tr>
+        <tr><td>Signal density</td><td>Sparse &mdash; one reward at the end</td><td>Dense &mdash; reward at every step</td></tr>
+        <tr><td>Training cost</td><td>Cheaper &mdash; only need final answer labels</td><td>Expensive &mdash; need step-level human annotations</td></tr>
+        <tr><td>Primary use</td><td>Best-of-N scoring</td><td>Tree search guidance; catching early errors</td></tr>
+        <tr><td>Domain specificity</td><td>General purpose</td><td>Highly domain-specific</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="kfact" style="margin-top:.8rem"><strong>Diversity is mandatory for Best-of-N:</strong> Top-K=1 (greedy) gives zero diversity &mdash; all N responses are identical. You must use temperature &gt; 0 AND Top-K &gt; 1 or Top-P &lt; 1 to generate meaningfully different responses.</div>
+</section>
+
+<div class="quizsec" id="quiz5">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">Quiz 5</div><div><div class="qtitle">Inference-Time Compute Scaling &mdash; 4 Methods</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q5fill"></div></div><span class="sbval" id="q5score">0 / 5</span></div>
+    <div id="q5qs"></div>
+    <div class="qresult" id="q5res"><div class="remoji" id="q5emoji"></div><div class="rscore" id="q5rtxt"></div><div class="rmsg" id="q5rmsg"></div><button class="rretry" onclick="retryQuiz(5)">Retry</button></div>
+  </div>
+</div>
+
+<hr class="div">
+<!-- ── SECTION 6: RLHF, RLVR, RLAIF & Context Engineering ── -->
+<section class="sec" id="s6">
+  <div class="slabel">06 · RL &amp; Context Engineering</div>
+  <h2 class="stitle">RLHF, RLVR, RLAIF &amp; <span style="color:var(--a3)">Context Engineering</span></h2>
+  <p class="sdesc">How reinforcement learning aligns LLMs with human preferences &mdash; and why context engineering is the modern deployment standard.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">The RLHF Pipeline &mdash; 6 Steps</div>
+    <ul class="step-list">
+      <li><span class="step-num">1</span>Collect a small Supervised Fine-Tuning (SFT) dataset of high-quality (prompt, response) pairs. Fine-tune the base LLM on it.</li>
+      <li><span class="step-num">2</span>Use the SFT model to generate multiple candidate outputs for each prompt.</li>
+      <li><span class="step-num">3</span>Human annotators rank or compare the outputs &mdash; binary "good / not good" is sufficient. No full response writing needed.</li>
+      <li><span class="step-num">4</span>Train a <strong>Reward Model</strong> on these human preference pairs. The reward model learns to predict which output a human prefers.</li>
+      <li><span class="step-num">5</span>The reward model replaces the human &mdash; it can score millions of outputs per second.</li>
+      <li><span class="step-num">6</span>Use PPO or GRPO to update the LLM so it generates outputs that score higher on the reward model.</li>
+    </ul>
+  </div>
+
+  <div class="tbox" style="margin-top:1rem">
+    <div class="tbox-title">SFT vs RLHF Cost Tradeoff</div>
+    <table class="compare-table">
+      <thead><tr><th>Dimension</th><th>SFT</th><th>RLHF</th></tr></thead>
+      <tbody>
+        <tr><td>Human input required</td><td>Write full high-quality responses</td><td>Just compare / rate two outputs</td></tr>
+        <tr><td>Relative cost</td><td>Expensive (expert writing time)</td><td>Cheaper at scale (binary judgment)</td></tr>
+        <tr><td>Data volume</td><td>Thousands of (prompt, response) pairs</td><td>Millions of preference comparisons</td></tr>
+        <tr><td>Quality ceiling</td><td>Bounded by human writer quality</td><td>Can exceed human writer via optimization</td></tr>
+        <tr><td>Used for</td><td>Initial instruction-following capability</td><td>Alignment, helpfulness, safety tuning</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="g2" style="margin-top:1rem">
+    <div class="card">
+      <div class="ct" style="color:var(--a1)">RLHF vs RLVR vs RLAIF</div>
+      <div class="cb">
+        <strong style="color:var(--a1)">RLHF</strong> &mdash; human rates outputs.<br>
+        <strong style="color:var(--a3)">RLVR</strong> &mdash; deterministic verifier (run code, check math). Cheapest &amp; most reliable when ground truth is knowable. Used by DeepSeek R1.<br>
+        <strong style="color:var(--a4)">RLAIF</strong> &mdash; another AI model provides feedback. Scales without human annotation.
+      </div>
+    </div>
+    <div class="card">
+      <div class="ct" style="color:var(--a3)">RL Concepts Mapped to LLMs</div>
+      <div class="cb">
+        Agent = LLM<br>
+        Environment = prompt + context<br>
+        State = current token sequence<br>
+        Action = next generated token / text<br>
+        Reward = reward model score<br>
+        PPO = Proximal Policy Optimization (OpenAI)<br>
+        GRPO = Grouped Reward Policy Optimization (DeepSeek)
+      </div>
+    </div>
+  </div>
+
+  <div class="tbox" style="margin-top:1.2rem">
+    <div class="tbox-title">Context Engineering &mdash; The Modern Standard</div>
+    <p style="font-size:.87rem;color:var(--muted);margin-bottom:.8rem">The model checkpoint is <span class="highlight">fixed</span>. The only variable you control is what goes into the input context. This is sufficient for 99.99% of production tasks.</p>
+    <div class="kfact" style="margin-bottom:.6rem"><strong>When to fine-tune:</strong> Niche domains with no public data | Defense / sovereign AI | Specialized robotics (VLA models) | Tasks where context length alone cannot fit all necessary knowledge.</div>
+    <div class="misconception">Prompt engineering is sufficient for complex reasoning tasks.</div>
+    <div class="correction">For reasoning models, context engineering (structured context, tool outputs, retrieved documents, agent memory) is the modern standard. Prompt engineering as a discipline is being superseded.</div>
+    <p style="font-size:.83rem;color:var(--muted);margin-top:.8rem"><strong style="color:var(--a4)">VLA models</strong> (Vision-Language-Action) extend LLMs to robotics and self-driving: the action layer = tool calling for the physical world.</p>
+  </div>
+</section>
+
+<div class="quizsec" id="quiz6">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">Quiz 6</div><div><div class="qtitle">RLHF · RLVR · RLAIF · Context Engineering</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q6fill"></div></div><span class="sbval" id="q6score">0 / 5</span></div>
+    <div id="q6qs"></div>
+    <div class="qresult" id="q6res"><div class="remoji" id="q6emoji"></div><div class="rscore" id="q6rtxt"></div><div class="rmsg" id="q6rmsg"></div><button class="rretry" onclick="retryQuiz(6)">Retry</button></div>
+  </div>
+</div>
+
+<footer>DA 225o &middot; Deep Learning &middot; Summer 2026 &middot; Lecture 7 (Saturday)<br>Prof. Deepak Subramani &middot; IISc Bengaluru</footer>
 
 <script>
 window.addEventListener('scroll',function(){document.getElementById('pbar').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%'});
 var QUIZZES=[null,
+/* ── Quiz 1: Full Pipeline ── */
 {title:'Full Pipeline · Architecture',qs:[
   {q:'In the full GPT-2 pipeline, what is the CORRECT sequence of operations after obtaining token embeddings?',
    opts:['Token embed → LM Head → Softmax → Attention','Token embed + Positional encoding → N transformer blocks → Final LayerNorm → LM Head → Temperature/Top-K/P → Softmax → Sample','Token embed → Softmax → N transformer blocks → Sample','Token embed → Top-K filtering → Transformer blocks → LM Head'],
@@ -191,6 +372,7 @@ var QUIZZES=[null,
    opts:['Token embedding lookup','Temperature scaling','Skip connection + Layer Normalization (each as a paired sub-block)','Top-P nucleus sampling'],
    ans:2,exp:'✅ Each transformer block has TWO sub-blocks: (A) Masked Multi-Head Attention + Skip Connection + LayerNorm. (B) Feed-Forward Network + Skip Connection + LayerNorm. Both skip connections prevent vanishing gradients. Both LayerNorms stabilize activations. This pattern repeats N times (N=12 for GPT-2).'}
 ]},
+/* ── Quiz 2: Skip Connections & LayerNorm ── */
 {title:'Skip Connections · LayerNorm · Activations',qs:[
   {q:'A skip connection (residual connection) is implemented as:',
    opts:['out = f(in) × in (element-wise multiplication)','out = in + f(in) — the layer output is added to the original input','out = max(in, f(in)) — the maximum of original and transformed','out = f(in) / ‖in‖ — normalized by input magnitude'],
@@ -208,6 +390,7 @@ var QUIZZES=[null,
    opts:['They reduce the number of parameters','Gradients can flow directly through the skip path without being diminished by activation functions in f — solving the vanishing gradient problem for deep networks','They double the learning rate automatically','They reduce memory usage during backpropagation'],
    ans:1,exp:'✅ In deep networks without skip connections: gradients multiply through many activation function derivatives (each ≤ 1), shrinking exponentially with depth → vanishing gradient → early layers barely update → training fails. With skip connections: gradient path = 1 (skip, no multiplication) + gradient through f. The skip guarantees gradient ≥ 1 path.'}
 ]},
+/* ── Quiz 3: Decoding & Sampling ── */
 {title:'LM Head · Temperature · Sampling',qs:[
   {q:'Temperature is applied at which step of the decoding pipeline?',
    opts:['Before the LM Head linear layer','After softmax — to redistribute probabilities','To the RAW LOGITS (before softmax) by dividing them by T','Only during training; it has no effect at inference'],
@@ -225,6 +408,7 @@ var QUIZZES=[null,
    opts:['PRMs are faster to train than ORMs','PRMs score each REASONING STEP along the chain of thought; ORMs only score the final answer','PRMs are used during training; ORMs are used at inference','PRMs require the final answer to be verifiable; ORMs do not'],
    ans:1,exp:'✅ ORM: binary reward on final answer (correct/incorrect). Dense signal only at the end. PRM: reward at each step of the chain of thought. Dense feedback throughout reasoning. PRMs catch errors early and guide search better. However: PRMs are expensive to train (domain-specific, human-annotated step-by-step), while ORMs are cheaper.'}
 ]},
+/* ── Quiz 4: Pre-Training & RLHF ── */
 {title:'Pre-Training · RLHF · Inference Scaling',qs:[
   {q:'The pre-training loss function for LLMs is:',
    opts:['Mean Squared Error between predicted embedding and target embedding','Cross-entropy between the predicted probability distribution over vocabulary and the actual next token','Contrastive loss between positive and negative token pairs','RLHF reward signal applied directly to the loss'],
@@ -241,16 +425,123 @@ var QUIZZES=[null,
   {q:'Chain-of-Thought (CoT) inference-time scaling works by:',
    opts:['Training the model on more data at test time','Having the model generate internal "thinking tokens" (scratchpad) that are hidden from the user but allow multi-step reasoning before producing the final answer','Running the same query through multiple models and averaging their outputs','Increasing the learning rate during inference'],
    ans:1,exp:'✅ CoT: model generates reasoning tokens (hidden from user: "Let me think step by step... Roger has 5 balls... 2 cans × 3 = 6... total = 11...") before the final answer. These scratchpad tokens allow decomposing hard problems into smaller steps — dramatically improving performance on math, logic, coding. The "thinking" is internal; user sees only the final answer.'}
+]},
+/* ── Quiz 5: Inference-Time Compute Scaling ── */
+{title:'Inference-Time Compute Scaling',qs:[
+  {q:'Why does Chain-of-Thought (CoT) inference become WASTEFUL for simple factual queries like "What is the capital of France?"?',
+   opts:['CoT cannot be used for factual questions because it was only designed for math problems','CoT generates extra hidden reasoning tokens before the answer — on simple queries, these tokens add latency and cost (charged per token) with no accuracy benefit','CoT requires a separate reward model that is unavailable for factual questions','CoT decreases accuracy for factual questions by introducing hallucinations in the reasoning steps'],
+   ans:1,exp:'✅ CoT adds scratchpad thinking tokens BEFORE the final answer. For hard multi-step problems (math, coding, logic) these tokens are valuable. For simple factual lookups ("capital of France = Paris"), the model already knows the answer in one step — generating thinking tokens is pure overhead. Commercial APIs charge per token, so lazy users who leave thinking ON for simple queries pay more with no gain.'},
+  {q:'In Best-of-N sampling, quality improvement scales approximately as:',
+   opts:['Linearly with N — doubling N doubles quality','Quadratically with N — 4× N gives 16× quality','Logarithmically with N — each quality increment requires exponentially more samples','Exponentially with N — quality saturates only when N approaches vocabulary size'],
+   ans:2,exp:'✅ Best-of-N quality gain is roughly proportional to log(N). The first few candidates provide large gains (finding one good answer from {bad, bad, good} is cheap). Subsequent gains require exponentially more samples — going from 90% to 95% quality might require 100× more samples than going from 50% to 80%. Compute cost scales linearly; quality gain scales logarithmically.'},
+  {q:'Tree Search (including MCTS) applied to LLM inference-time scaling uses a Process Reward Model (PRM) to:',
+   opts:['Replace the LLM entirely — the PRM generates tokens on its own','Score the FINAL answer of each tree path, equivalent to Best-of-N over tree paths','Score each INTERMEDIATE reasoning step, allowing the search to prune bad branches early before reaching a dead end','Speed up tokenization by reducing the vocabulary at each tree node'],
+   ans:2,exp:'✅ Tree Search expands multiple partial solutions at each step, keeping the top-K. A PRM scores each step — if a branch gets a low score at step 3 of 10, it is pruned, saving compute on the remaining 7 steps. Without step-level scoring (i.e., using an ORM), you would have to complete every path to the end before evaluating — defeating the purpose of tree search. MCTS (used in AlphaCode) is a specific tree search algorithm.'},
+  {q:'A developer wants to implement Best-of-N sampling for a code generation task. They set temperature=0 (greedy). What happens?',
+   opts:['Best-of-N works perfectly with temperature=0 — the model deterministically generates the single best answer','All N generated responses will be IDENTICAL — greedy decoding has no randomness, so diversity is zero and Best-of-N degenerates to Best-of-1','Temperature=0 increases diversity by always picking the least likely token','The reward model cannot score deterministic outputs, causing the system to crash'],
+   ans:1,exp:'✅ Greedy decoding (temperature=0 or Top-K=1) is deterministic — the model always picks the highest-probability token at each step. Given the same prompt, every run produces the exact same sequence. For Best-of-N, you need N DIFFERENT responses to have a chance of finding a better answer. Diversity requires temperature > 0 AND Top-K > 1 (or Top-P < 1).'},
+  {q:'Which of the following is the CHEAPEST and MOST RELIABLE form of reward signal in reinforcement learning for LLMs, when available?',
+   opts:['RLHF with expert human raters reviewing every output','RLAIF using a large frontier model (like GPT-4) to score all responses','RLVR using a deterministic verifier — run code against test cases, check math answer against known solution','Training a separate neural reward model on 1 million human preference comparisons'],
+   ans:2,exp:'✅ RLVR (Reinforcement Learning with Verifiable Rewards) uses ground truth that is knowable with certainty: does the code pass the test suite? Is the math answer numerically correct? This deterministic verifier is: (1) Cheapest — no humans, no learned model needed. (2) Most reliable — no false positives/negatives from a fallible model. (3) Infinitely scalable — can score billions of outputs. DeepSeek R1 achieved frontier performance using primarily RLVR.'}
+]},
+/* ── Quiz 6: RLHF, RLVR, RLAIF & Context Engineering ── */
+{title:'RLHF · RLVR · Context Engineering',qs:[
+  {q:'In the RLHF pipeline, which role does the REWARD MODEL specifically serve after training?',
+   opts:['It directly generates better responses, replacing the original LLM','It acts as a fast, cheap proxy for human judgment — scoring LLM outputs at RL training speed without requiring a human for each output','It serves as a second LLM that fact-checks the first LLM\'s outputs','It is used only during inference, not during the RL training loop'],
+   ans:1,exp:'✅ The reward model\'s purpose is to REPLACE the human annotator at RL training speed. Step 1-3: collect human preferences on a smaller dataset. Step 4: train a reward model to predict these preferences. Step 5+: during RL, the LLM generates outputs, the reward model scores them instantly (milliseconds vs. minutes for human), and PPO/GRPO updates the LLM weights. The reward model is a learned surrogate for human judgment.'},
+  {q:'PPO (Proximal Policy Optimization) and GRPO (Grouped Reward Policy Optimization) are both RL algorithms for LLM fine-tuning. GRPO was introduced by:',
+   opts:['OpenAI for GPT-4 training','DeepSeek — used in DeepSeek R1 training with pure RL and no SFT warmup','Anthropic for Claude training','Google DeepMind for Gemini training'],
+   ans:1,exp:'✅ PPO was developed by OpenAI and is used broadly (including for ChatGPT/InstructGPT). GRPO (Grouped Reward Policy Optimization) was introduced by DeepSeek and used in DeepSeek R1. GRPO generates a group of responses for each prompt and uses the group\'s average reward as a baseline, reducing variance without needing a separate value model. DeepSeek R1 demonstrated that pure RL with GRPO (minimal SFT) can produce frontier-level reasoning.'},
+  {q:'Why is "context engineering" considered more important than "prompt engineering" for modern reasoning models?',
+   opts:['Context engineering is just a rebrand of prompt engineering — there is no meaningful difference','Prompt engineering involves carefully crafting natural language instructions; context engineering involves structuring the entire input context (system prompts, retrieved documents, tool outputs, agent memory, structured data) — essential because reasoning models process all context holistically','Context engineering only applies to RAG pipelines, not to standard chat models','Prompt engineering was deprecated by OpenAI in 2024 and no longer works'],
+   ans:1,exp:'✅ For early LLMs, careful wording of the prompt was critical. Modern reasoning models are robust to prompt phrasing but highly sensitive to what INFORMATION is in the context. Context engineering = designing the full input: system prompt, conversation history, retrieved documents, tool call results, structured schemas, agent scratchpad. The model checkpoint is fixed; the only lever is the context. This is sufficient for 99.99% of production tasks.'},
+  {q:'RLAIF (Reinforcement Learning from AI Feedback) addresses which limitation of RLHF?',
+   opts:['RLHF requires GPU clusters; RLAIF runs on CPUs only','RLHF is limited by the SCALE of human annotation — humans are slow and expensive; RLAIF uses a powerful AI model (e.g., Claude, GPT-4) to provide feedback at massive scale without human bottlenecks','RLHF produces models that are too helpful; RLAIF adds refusal training','RLHF only works for English; RLAIF extends to multilingual feedback'],
+   ans:1,exp:'✅ RLHF bottleneck: human annotators are expensive, slow (~minutes per comparison), and cannot scale to billions of comparisons. RLAIF solution: use a frontier AI model as the annotator. The AI model can score millions of outputs per day at near-zero marginal cost. Limitation: RLAIF can inherit the judging model\'s biases and blind spots. Constitutional AI (Anthropic) is a prominent RLAIF approach where Claude critiques and revises its own outputs.'},
+  {q:'For which of the following use cases should you FINE-TUNE a model rather than rely on context engineering?',
+   opts:['Building a customer support chatbot for an e-commerce company using a large general-purpose LLM','Creating a coding assistant that uses retrieved documentation as context','Training an action policy for a specialized surgical robot (VLA model) that must predict precise motor actions from visual observations in a niche medical domain with no public training data','Summarizing internal company documents by placing them in the context window'],
+   ans:2,exp:'✅ The rule: fine-tune ONLY when context engineering cannot solve the problem. The surgical robot case requires: (1) A Vision-Language-Action (VLA) architecture that maps visual observations → motor actions — this cannot be done via context alone. (2) Niche domain with no public data — a general model has no priors for this. (3) Real-time physical world interaction. All other options (customer support, coding, summarization) are solved by injecting relevant information into context of a general-purpose model.'}
 ]}
 ];
-var qState={};for(var qi=1;qi<=4;qi++)qState[qi]={answered:0,correct:0,done:[]};
-function buildQuiz(n){var quiz=QUIZZES[n];var c=document.getElementById('q'+n+'qs');if(!c)return;c.innerHTML='';qState[n]={answered:0,correct:0,done:[]};updateBar(n);quiz.qs.forEach(function(q,i){var card=document.createElement('div');card.className='qcard';card.id='qcard'+n+'_'+i;var keys=['A','B','C','D'];var opts=q.opts.map(function(o,oi){return '<div class="qopt" onclick="pickOpt('+n+','+i+','+oi+')">'+'<span class="qkey">'+keys[oi]+'</span><span class="qopttext">'+o+'</span></div>';}).join('');card.innerHTML='<div class="qn">Q'+(i+1)+' of '+quiz.qs.length+'</div><div class="qq">'+q.q+'</div><div class="qopts">'+opts+'</div><div class="qfb" id="qfb'+n+'_'+i+'"></div>';c.appendChild(card);});var res=document.getElementById('q'+n+'res');if(res)res.classList.remove('qrshow');}
-function pickOpt(n,qi,oi){var state=qState[n];if(state.done.indexOf(qi)!==-1)return;state.done.push(qi);var q=QUIZZES[n].qs[qi];var isOk=oi===q.ans;var card=document.getElementById('qcard'+n+'_'+qi);var fb=document.getElementById('qfb'+n+'_'+qi);var opts=card.querySelectorAll('.qopt');opts.forEach(function(o){o.classList.add('qlocked');});opts[oi].classList.add(isOk?'qok':'qbad');if(!isOk)opts[q.ans].classList.add('qshow');fb.textContent=q.exp;fb.className='qfb qfbshow '+(isOk?'qfbok':'qfbbad');card.classList.add(isOk?'qcorrect':'qwrong');state.answered++;if(isOk)state.correct++;updateBar(n);if(state.answered===QUIZZES[n].qs.length)setTimeout(function(){showResult(n);},600);}
-function updateBar(n){var s=qState[n];var t=QUIZZES[n].qs.length;var f=document.getElementById('q'+n+'fill');var sc=document.getElementById('q'+n+'score');if(f)f.style.width=(s.answered/t*100)+'%';if(sc)sc.textContent=s.correct+' / '+t;}
-function showResult(n){var s=qState[n];var t=QUIZZES[n].qs.length;var p=Math.round(s.correct/t*100);var panel=document.getElementById('q'+n+'res');if(!panel)return;var em=['😅','😬','🤔','👍','🎯','🏆'];var ms=['Review and try again!','Getting there!','Solid effort!','Good work!','Excellent!','Perfect score!'];var tier=Math.min(Math.floor(s.correct/t*5),5);document.getElementById('q'+n+'emoji').textContent=em[tier];document.getElementById('q'+n+'rtxt').textContent=s.correct+' / '+t+' ('+p+'%)';document.getElementById('q'+n+'rmsg').textContent=ms[tier];panel.classList.add('qrshow');panel.scrollIntoView({behavior:'smooth',block:'center'});}
-function retryQuiz(n){buildQuiz(n);document.getElementById('q'+n+'qs').scrollIntoView({behavior:'smooth',block:'start'});}
-document.addEventListener('DOMContentLoaded',function(){for(var n=1;n<=4;n++)buildQuiz(n);});
-(function(){for(var n=1;n<=4;n++)buildQuiz(n);})();
+var qState={};
+for(var qi=1;qi<=6;qi++)qState[qi]={answered:0,correct:0,done:[]};
+function buildQuiz(n){
+  var quiz=QUIZZES[n];
+  var c=document.getElementById('q'+n+'qs');
+  if(!c)return;
+  c.innerHTML='';
+  qState[n]={answered:0,correct:0,done:[]};
+  updateBar(n);
+  quiz.qs.forEach(function(q,i){
+    var card=document.createElement('div');
+    card.className='qcard';
+    card.id='qcard'+n+'_'+i;
+    var keys=['A','B','C','D'];
+    var opts=q.opts.map(function(o,oi){
+      return '<div class="qopt" onclick="pickOpt('+n+','+i+','+oi+')">'+
+             '<span class="qkey">'+keys[oi]+'</span>'+
+             '<span class="qopttext">'+o+'</span></div>';
+    }).join('');
+    card.innerHTML='<div class="qn">Q'+(i+1)+' of '+quiz.qs.length+'</div>'+
+                   '<div class="qq">'+q.q+'</div>'+
+                   '<div class="qopts">'+opts+'</div>'+
+                   '<div class="qfb" id="qfb'+n+'_'+i+'"></div>';
+    c.appendChild(card);
+  });
+  var res=document.getElementById('q'+n+'res');
+  if(res)res.classList.remove('qrshow');
+}
+function pickOpt(n,qi,oi){
+  var state=qState[n];
+  if(state.done.indexOf(qi)!==-1)return;
+  state.done.push(qi);
+  var q=QUIZZES[n].qs[qi];
+  var isOk=oi===q.ans;
+  var card=document.getElementById('qcard'+n+'_'+qi);
+  var fb=document.getElementById('qfb'+n+'_'+qi);
+  var opts=card.querySelectorAll('.qopt');
+  opts.forEach(function(o){o.classList.add('qlocked');});
+  opts[oi].classList.add(isOk?'qok':'qbad');
+  if(!isOk)opts[q.ans].classList.add('qshow');
+  fb.textContent=q.exp;
+  fb.className='qfb qfbshow '+(isOk?'qfbok':'qfbbad');
+  card.classList.add(isOk?'qcorrect':'qwrong');
+  state.answered++;
+  if(isOk)state.correct++;
+  updateBar(n);
+  if(state.answered===QUIZZES[n].qs.length)setTimeout(function(){showResult(n);},600);
+}
+function updateBar(n){
+  var s=qState[n];
+  var t=QUIZZES[n].qs.length;
+  var f=document.getElementById('q'+n+'fill');
+  var sc=document.getElementById('q'+n+'score');
+  if(f)f.style.width=(s.answered/t*100)+'%';
+  if(sc)sc.textContent=s.correct+' / '+t;
+}
+function showResult(n){
+  var s=qState[n];
+  var t=QUIZZES[n].qs.length;
+  var p=Math.round(s.correct/t*100);
+  var panel=document.getElementById('q'+n+'res');
+  if(!panel)return;
+  var em=['😅','😬','🤔','👍','🎯','🏆'];
+  var ms=['Review and try again!','Getting there!','Solid effort!','Good work!','Excellent!','Perfect score!'];
+  var tier=Math.min(Math.floor(s.correct/t*5),5);
+  document.getElementById('q'+n+'emoji').textContent=em[tier];
+  document.getElementById('q'+n+'rtxt').textContent=s.correct+' / '+t+' ('+p+'%)';
+  document.getElementById('q'+n+'rmsg').textContent=ms[tier];
+  panel.classList.add('qrshow');
+  panel.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function retryQuiz(n){
+  buildQuiz(n);
+  document.getElementById('q'+n+'qs').scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.addEventListener('DOMContentLoaded',function(){
+  for(var n=1;n<=6;n++)buildQuiz(n);
+});
+(function(){for(var n=1;n<=6;n++)buildQuiz(n);})();
 </script>
 </body>
 </html>

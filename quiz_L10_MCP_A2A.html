@@ -19,7 +19,14 @@ nav::-webkit-scrollbar{display:none}
 .htag{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);border:1px solid var(--a1);padding:.3rem .9rem;border-radius:100px;margin-bottom:1.5rem;display:inline-block}
 .htitle{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:1rem}
 .htitle span{color:var(--a1)}.htitle em{font-style:normal;color:var(--a5)}
-.hsub{font-size:.95rem;color:var(--muted);max-width:500px;margin:0 auto 2rem}
+.hsub{font-size:.95rem;color:var(--muted);max-width:520px;margin:0 auto 2rem}
+.hpills{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:2rem}
+.hpill{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.1em;padding:.28rem .8rem;border-radius:100px;border:1px solid;white-space:nowrap}
+.hpill-green{color:var(--a1);border-color:rgba(107,212,144,.35);background:rgba(107,212,144,.07)}
+.hpill-purple{color:var(--a3);border-color:rgba(124,106,247,.35);background:rgba(124,106,247,.07)}
+.hpill-cyan{color:var(--a5);border-color:rgba(78,205,196,.35);background:rgba(78,205,196,.07)}
+.hpill-yellow{color:var(--a4);border-color:rgba(247,201,72,.35);background:rgba(247,201,72,.07)}
+.hpill-red{color:var(--a2);border-color:rgba(240,107,107,.35);background:rgba(240,107,107,.07)}
 .sec{max-width:900px;margin:0 auto;padding:4rem 2rem}
 .slabel{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);margin-bottom:.7rem;display:flex;align-items:center;gap:.6rem}
 .slabel::after{content:'';flex:1;height:1px;background:var(--border);max-width:50px}
@@ -34,6 +41,34 @@ hr.div{border:none;border-top:1px solid var(--border);margin:0 2rem}
 .ci{font-size:1.5rem;margin-bottom:.6rem;display:block}
 .kfact{background:var(--card);border-left:3px solid var(--a1);border-radius:0 10px 10px 0;padding:1rem 1.2rem;margin-bottom:.7rem;font-size:.88rem}
 .kfact strong{color:var(--a1)}
+/* Tutorial box */
+.tbox{background:rgba(107,212,144,.04);border:1px solid rgba(107,212,144,.2);border-radius:12px;padding:1.4rem 1.6rem;margin-bottom:1rem}
+.tbox-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;color:var(--a1);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem}
+.tbox-title::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--a1)}
+/* Compare table */
+.compare-table{width:100%;border-collapse:collapse;margin-bottom:1rem;font-size:.84rem}
+.compare-table th{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:.6rem .9rem;text-align:left;border-bottom:1px solid var(--border);background:var(--bg2)}
+.compare-table td{padding:.65rem .9rem;border-bottom:1px solid rgba(38,38,58,.6);vertical-align:top}
+.compare-table tr:last-child td{border-bottom:none}
+.compare-table tr:hover td{background:rgba(107,212,144,.03)}
+/* Step list */
+.step-list{list-style:none;margin:.5rem 0 .75rem;padding:0}
+.step-list li{display:flex;gap:.8rem;align-items:flex-start;padding:.45rem 0;font-size:.87rem}
+.step-list li::before{content:attr(data-n);font-family:'Space Mono',monospace;font-size:.65rem;font-weight:700;color:var(--bg);background:var(--a1);border-radius:50%;width:20px;height:20px;flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:1px}
+/* Code box */
+.code-box{background:#0d0d16;border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;margin:.6rem 0 1rem;font-family:'Space Mono',monospace;font-size:.75rem;line-height:1.7;overflow-x:auto;color:#c9c7e0}
+.code-box .cm{color:var(--muted);font-style:italic}
+.code-box .kw{color:var(--a3)}
+.code-box .fn{color:var(--a1)}
+.code-box .st{color:var(--a4)}
+.code-box .co{color:var(--a2)}
+/* Highlight / misconception-correction */
+.highlight{color:var(--a4);font-weight:600}
+.misconception{background:rgba(240,107,107,.07);border:1px solid rgba(240,107,107,.25);border-radius:8px;padding:.7rem 1rem;margin-bottom:.4rem;font-size:.84rem}
+.misconception::before{content:'✗ Misconception  ';font-family:'Space Mono',monospace;font-size:.62rem;color:var(--a2);font-weight:700}
+.correction{background:rgba(107,212,144,.07);border:1px solid rgba(107,212,144,.25);border-radius:8px;padding:.7rem 1rem;margin-bottom:.8rem;font-size:.84rem}
+.correction::before{content:'✓ Correction  ';font-family:'Space Mono',monospace;font-size:.62rem;color:var(--a1);font-weight:700}
+/* Quiz */
 .quizsec{background:linear-gradient(135deg,rgba(107,212,144,.05) 0%,rgba(124,106,247,.04) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3.5rem 0}
 .qinner{max-width:760px;margin:0 auto;padding:0 2rem}
 .qheader{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.8rem}
@@ -72,21 +107,37 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 <body>
 <div id="pbar"></div>
 <nav>
-  <a class="ni" href="#s1">MCP Architecture</a>
-  <a class="ni qlink" href="#quiz1">📝 Quiz 1</a>
-  <a class="ni" href="#s2">MCP vs A2A</a>
-  <a class="ni qlink" href="#quiz2">📝 Quiz 2</a>
-  <a class="ni" href="#s3">Agent Loop</a>
-  <a class="ni qlink" href="#quiz3">📝 Quiz 3</a>
-  <a class="ni" href="#s4">LangGraph & SDD</a>
-  <a class="ni qlink" href="#quiz4">📝 Quiz 4</a>
+  <a class="ni" href="#s1">01 · MCP Architecture</a>
+  <a class="ni qlink" href="#quiz1">Quiz 1</a>
+  <a class="ni" href="#s2">02 · MCP vs A2A</a>
+  <a class="ni qlink" href="#quiz2">Quiz 2</a>
+  <a class="ni" href="#s3">03 · Agent Loop</a>
+  <a class="ni qlink" href="#quiz3">Quiz 3</a>
+  <a class="ni" href="#s4">04 · LangGraph & SDD</a>
+  <a class="ni qlink" href="#quiz4">Quiz 4</a>
+  <a class="ni" href="#s5">05 · MCP Implementation</a>
+  <a class="ni qlink" href="#quiz5">Quiz 5</a>
+  <a class="ni" href="#s6">06 · Production & PE Evolution</a>
+  <a class="ni qlink" href="#quiz6">Quiz 6</a>
 </nav>
+
 <section id="hero">
   <div class="htag">DA 225o · Lecture 10 (Thursday) · Summer 2026</div>
   <h1 class="htitle"><span>MCP</span>, A2A &<br><em>Agentic Implementation</em></h1>
-  <p class="hsub">20 questions on MCP architecture, A2A protocol, the agent loop, LangGraph, production patterns, and SDD anti-patterns.</p>
+  <p class="hsub">30 questions across 6 quizzes — MCP architecture, A2A protocol, the agent loop, MCP implementation, LangGraph, production patterns, and SDD anti-patterns.</p>
+  <div class="hpills">
+    <span class="hpill hpill-green">MCP Protocol</span>
+    <span class="hpill hpill-purple">A2A Standard</span>
+    <span class="hpill hpill-cyan">Agent Loop</span>
+    <span class="hpill hpill-yellow">FastMCP / @mcp.tool</span>
+    <span class="hpill hpill-green">LangGraph</span>
+    <span class="hpill hpill-red">SDD Anti-Patterns</span>
+    <span class="hpill hpill-purple">Harness Engineering</span>
+    <span class="hpill hpill-cyan">Fan-Out Pattern</span>
+  </div>
 </section>
 
+<!-- ═══════════════════ SECTION 1 ═══════════════════ -->
 <section class="sec" id="s1">
   <div class="slabel">01 · MCP</div>
   <h2 class="stitle">Model Context Protocol — <span style="color:var(--a3)">USB-C for AI</span></h2>
@@ -102,7 +153,7 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 
 <div class="quizsec" id="quiz1">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 1</div><div><div class="qtitle">MCP Architecture · 3 Primitives · Transport</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="qheader"><div class="qbadge">Quiz 1</div><div><div class="qtitle">MCP Architecture · 3 Primitives · Transport</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
     <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q1fill"></div></div><span class="sbval" id="q1score">0 / 5</span></div>
     <div id="q1qs"></div>
     <div class="qresult" id="q1res"><div class="remoji" id="q1emoji"></div><div class="rscore" id="q1rtxt"></div><div class="rmsg" id="q1rmsg"></div><button class="rretry" onclick="retryQuiz(1)">↺ Retry</button></div>
@@ -110,10 +161,27 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 </div>
 
 <hr class="div">
+<!-- ═══════════════════ SECTION 2 ═══════════════════ -->
 <section class="sec" id="s2">
   <div class="slabel">02 · A2A Protocol</div>
   <h2 class="stitle">MCP vs <span style="color:var(--a2)">A2A</span> Protocol</h2>
   <p class="sdesc">MCP = agent ↔ tool. A2A = agent ↔ agent. A2A allows agents from different frameworks (Vertex AI, Claude) to communicate.</p>
+
+  <div class="tbox" style="margin-bottom:1.2rem">
+    <div class="tbox-title">MCP vs A2A — Side-by-Side Comparison</div>
+    <table class="compare-table">
+      <thead><tr><th>Dimension</th><th>MCP</th><th>A2A</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Scope</strong></td><td>Agent ↔ Tool</td><td>Agent ↔ Agent</td></tr>
+        <tr><td><strong>Origin</strong></td><td>Anthropic → Open</td><td>Google → Linux Foundation</td></tr>
+        <tr><td><strong>Adoption</strong></td><td>Widely adopted, production-ready</td><td>Still developing, limited adoption</td></tr>
+        <tr><td><strong>Wire format</strong></td><td>JSON-RPC 2.0</td><td>JSON-RPC / gRPC / HTTP REST</td></tr>
+        <tr><td><strong>Discovery</strong></td><td>list_tools() at runtime</td><td>Agent Card</td></tr>
+        <tr><td><strong>Output</strong></td><td>Tool result (JSON/text)</td><td>Task Artifact</td></tr>
+      </tbody>
+    </table>
+  </div>
+
   <div class="g2">
     <div class="card"><div class="ct" style="color:var(--a1)">MCP (Anthropic → Open)</div><div class="cb">Agent ↔ Tool. Widely adopted. Production-ready. Uses JSON-RPC 2.0. Client discovers tools at runtime via list_tools(). Tool result is the output.</div></div>
     <div class="card"><div class="ct" style="color:var(--a2)">A2A (Google → Linux Foundation)</div><div class="cb">Agent ↔ Agent. Still developing. Limited adoption. Uses Agent Card for discovery. Task Artifact as output. May become unnecessary if agents can be exposed as MCP tools.</div></div>
@@ -124,7 +192,7 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 
 <div class="quizsec" id="quiz2">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 2</div><div><div class="qtitle">MCP vs A2A · Interoperability · Runtime Discovery</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="qheader"><div class="qbadge">Quiz 2</div><div><div class="qtitle">MCP vs A2A · Interoperability · Runtime Discovery</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
     <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q2fill"></div></div><span class="sbval" id="q2score">0 / 5</span></div>
     <div id="q2qs"></div>
     <div class="qresult" id="q2res"><div class="remoji" id="q2emoji"></div><div class="rscore" id="q2rtxt"></div><div class="rmsg" id="q2rmsg"></div><button class="rretry" onclick="retryQuiz(2)">↺ Retry</button></div>
@@ -132,6 +200,7 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 </div>
 
 <hr class="div">
+<!-- ═══════════════════ SECTION 3 ═══════════════════ -->
 <section class="sec" id="s3">
   <div class="slabel">03 · Agent Loop</div>
   <h2 class="stitle">The <span style="color:var(--a5)">Core Agent Loop</span></h2>
@@ -144,7 +213,7 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 
 <div class="quizsec" id="quiz3">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 3</div><div><div class="qtitle">Agent Loop · Stop Reasons · MCP Implementation</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="qheader"><div class="qbadge">Quiz 3</div><div><div class="qtitle">Agent Loop · Stop Reasons · MCP Implementation</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
     <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q3fill"></div></div><span class="sbval" id="q3score">0 / 5</span></div>
     <div id="q3qs"></div>
     <div class="qresult" id="q3res"><div class="remoji" id="q3emoji"></div><div class="rscore" id="q3rtxt"></div><div class="rmsg" id="q3rmsg"></div><button class="rretry" onclick="retryQuiz(3)">↺ Retry</button></div>
@@ -152,6 +221,7 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 </div>
 
 <hr class="div">
+<!-- ═══════════════════ SECTION 4 ═══════════════════ -->
 <section class="sec" id="s4">
   <div class="slabel">04 · LangGraph & SDD</div>
   <h2 class="stitle">LangGraph, Production Patterns & <span style="color:var(--a4)">SDD Anti-Patterns</span></h2>
@@ -167,18 +237,176 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 
 <div class="quizsec" id="quiz4">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 4</div><div><div class="qtitle">LangGraph · Production Patterns · SDD Anti-Patterns</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="qheader"><div class="qbadge">Quiz 4</div><div><div class="qtitle">LangGraph · Production Patterns · SDD Anti-Patterns</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
     <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q4fill"></div></div><span class="sbval" id="q4score">0 / 5</span></div>
     <div id="q4qs"></div>
     <div class="qresult" id="q4res"><div class="remoji" id="q4emoji"></div><div class="rscore" id="q4rtxt"></div><div class="rmsg" id="q4rmsg"></div><button class="rretry" onclick="retryQuiz(4)">↺ Retry</button></div>
   </div>
 </div>
 
-<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 10 (Thursday)<br>Prof. Deepak Subramani · IISc Bengaluru</footer>
+<hr class="div">
+<!-- ═══════════════════ SECTION 5 ═══════════════════ -->
+<section class="sec" id="s5">
+  <div class="slabel">05 · MCP Implementation</div>
+  <h2 class="stitle">MCP Implementation & <span style="color:var(--a1)">Agent Loop in Detail</span></h2>
+  <p class="sdesc">How @mcp.tool works under the hood, the MCP Inspector, and the mechanics of parallel tool calls.</p>
+
+  <div class="tbox" style="margin-bottom:1.2rem">
+    <div class="tbox-title">Without MCP vs With FastMCP — What changes?</div>
+    <table class="compare-table">
+      <thead><tr><th>Task</th><th>Without MCP (manual)</th><th>With FastMCP (@mcp.tool)</th></tr></thead>
+      <tbody>
+        <tr><td>Tool schema</td><td>Hand-write JSON schema dict</td><td>Auto-generated from type hints</td></tr>
+        <tr><td>Description</td><td>Write manually in schema</td><td>Auto-generated from docstring</td></tr>
+        <tr><td>Routing</td><td>if/elif dispatch_tool() chain</td><td>Automatic by framework</td></tr>
+        <tr><td>Serialization</td><td>json.dumps() the result</td><td>Automatic</td></tr>
+        <tr><td>Business logic</td><td>Your Python functions</td><td>Same Python functions — UNCHANGED</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">What @mcp.tool does — 3 things</div>
+    <ul class="step-list">
+      <li data-n="1">Registers the function as a <span class="highlight">discoverable tool</span> — it appears in list_tools() responses so any MCP client can find it at runtime.</li>
+      <li data-n="2">Auto-generates the <span class="highlight">input schema</span> from Python type hints (str, int, float, Optional[str], etc.) — no hand-writing JSON Schema.</li>
+      <li data-n="3">Auto-generates the <span class="highlight">tool description</span> from the function's docstring — this is what the LLM reads to decide when to call the tool.</li>
+    </ul>
+  </div>
+
+  <div class="tbox" style="margin-top:1rem">
+    <div class="tbox-title">FastMCP example vs manual approach</div>
+    <div class="code-box">
+<span class="cm"># --- Without MCP: write everything by hand ---</span>
+<span class="kw">def</span> <span class="fn">get_tools_schema</span>():
+    <span class="kw">return</span> [{<span class="st">"name"</span>: <span class="st">"check_inventory"</span>, <span class="st">"description"</span>: <span class="st">"Check stock"</span>,
+              <span class="st">"input_schema"</span>: {<span class="st">"type"</span>: <span class="st">"object"</span>, <span class="st">"properties"</span>: {<span class="st">"drink"</span>: {<span class="st">"type"</span>: <span class="st">"string"</span>}}}}]
+
+<span class="kw">def</span> <span class="fn">dispatch_tool</span>(name, args):
+    <span class="kw">if</span> name == <span class="st">"check_inventory"</span>:
+        result = check_inventory(args[<span class="st">"drink"</span>])
+        <span class="kw">return</span> json.dumps(result)          <span class="cm"># manual serialization</span>
+    <span class="kw">elif</span> name == <span class="st">"place_order"</span>:
+        ...                                    <span class="cm"># endless if-else chain</span>
+
+<span class="cm"># --- With FastMCP: decorator handles everything ---</span>
+<span class="kw">from</span> mcp <span class="kw">import</span> FastMCP
+mcp = FastMCP(<span class="st">"barista-server"</span>)
+
+<span class="co">@mcp.tool</span>
+<span class="kw">def</span> <span class="fn">check_inventory</span>(drink: <span class="kw">str</span>) -> <span class="kw">dict</span>:
+    <span class="st">"""Check whether a drink is available in inventory."""</span>
+    <span class="kw">return</span> {<span class="st">"available"</span>: drink <span class="kw">in</span> INVENTORY}
+    <span class="cm"># schema auto-generated, routing auto-handled, result auto-serialized</span></div>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">Agent Loop — Pseudocode</div>
+    <div class="code-box">
+<span class="kw">def</span> <span class="fn">run_agent</span>(user_message):
+    messages = [{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: user_message}]
+    <span class="kw">while True</span>:
+        response = llm.call(messages=messages, tools=tools)  <span class="cm"># FULL history every time</span>
+
+        <span class="kw">if</span> response.stop_reason == <span class="st">"end_turn"</span>:
+            <span class="kw">return</span> response.content          <span class="cm"># LLM has final answer</span>
+
+        <span class="kw">elif</span> response.stop_reason == <span class="st">"tool_use"</span>:
+            <span class="kw">for</span> tool_call <span class="kw">in</span> response.tool_calls:   <span class="cm"># may be MULTIPLE tools</span>
+                result = execute_tool(tool_call)
+                messages.append({<span class="st">"role"</span>: <span class="st">"tool"</span>, <span class="st">"content"</span>: result})
+            <span class="kw">continue</span>                           <span class="cm"># loop back to LLM</span>
+
+        <span class="kw">elif</span> response.stop_reason == <span class="st">"max_tokens"</span>:
+            handle_truncation()                  <span class="cm"># summarize, return partial, etc.</span></div>
+  </div>
+
+  <div class="kfact" style="margin-top:1rem"><strong>MCP Inspector:</strong> Run <code style="color:var(--a4);font-size:.82rem">npx @modelcontextprotocol/inspector</code> to launch a visual UI that shows exactly what your MCP server exposes — tools, schemas, descriptions. Essential for debugging server configuration without writing client code.</div>
+  <div class="kfact"><strong>Key insight:</strong> "MCP only changes the transport and schema generation layer, not what tools you actually call — <span class="highlight">business logic stays identical</span>." The same Python function runs whether called via manual dispatch or via MCP.</div>
+
+  <div class="misconception" style="margin-top:1rem">The LLM executes tool code directly when it returns stop_reason = "tool_use".</div>
+  <div class="correction">The LLM only <em>describes</em> what it wants ("call check_inventory with drink='Iced Latte'"). The <strong>harness</strong> reads that description and actually executes the function. The LLM never runs code.</div>
+</section>
+
+<div class="quizsec" id="quiz5">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">Quiz 5</div><div><div class="qtitle">MCP Implementation · @mcp.tool · Parallel Tools</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q5fill"></div></div><span class="sbval" id="q5score">0 / 5</span></div>
+    <div id="q5qs"></div>
+    <div class="qresult" id="q5res"><div class="remoji" id="q5emoji"></div><div class="rscore" id="q5rtxt"></div><div class="rmsg" id="q5rmsg"></div><button class="rretry" onclick="retryQuiz(5)">↺ Retry</button></div>
+  </div>
+</div>
+
+<hr class="div">
+<!-- ═══════════════════ SECTION 6 ═══════════════════ -->
+<section class="sec" id="s6">
+  <div class="slabel">06 · Production & PE Evolution</div>
+  <h2 class="stitle">LangGraph Deep Dive, Production Patterns & <span style="color:var(--a3)">Prompt Engineering Evolution</span></h2>
+  <p class="sdesc">From prompt engineering to context engineering to harness engineering. RAG vs Agents. The real SDD workflow.</p>
+
+  <div class="tbox" style="margin-bottom:1.2rem">
+    <div class="tbox-title">The Engineering Evolution — 2022 to 2026</div>
+    <table class="compare-table">
+      <thead><tr><th>Era</th><th>Name</th><th>Focus</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>2022–23</td><td>Prompt Engineering</td><td>Craft magic word sequences for weak models</td><td style="color:var(--a2)">Dead (models handle ambiguity)</td></tr>
+        <tr><td>2024</td><td>Context Engineering</td><td>Manage what information the LLM has access to</td><td style="color:var(--a4)">Active standard</td></tr>
+        <tr><td>2025+</td><td>Harness Engineering</td><td>Design the scaffold around the LLM — routing, state, errors, observations</td><td style="color:var(--a1)">Current frontier</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tbox" style="margin-bottom:1.2rem">
+    <div class="tbox-title">LangGraph Core Concepts</div>
+    <ul class="step-list">
+      <li data-n="1"><span class="highlight">Shared State</span> — every node receives the full state object, returns a partial update; LangGraph merges. Agents communicate via state, not direct calls.</li>
+      <li data-n="2"><span class="highlight">Nodes</span> — plain Python functions (can be LLM calls, tool calls, or pure logic).</li>
+      <li data-n="3"><span class="highlight">Edges</span> — linear (A→B always) or conditional (if state["x"] → go to C, else → End).</li>
+      <li data-n="4"><span class="highlight">Graph</span> — the assembled workflow. Visualizable as a directed graph; makes orchestration explicit.</li>
+    </ul>
+  </div>
+
+  <div class="g3" style="margin-bottom:1.2rem">
+    <div class="card"><span class="ci">🧠</span><div class="ct" style="color:var(--a3)">Memory / Preferences</div><div class="cb">Maintain user history across sessions. Personalised greetings, remembered orders, behaviour adapts to past interactions.</div></div>
+    <div class="card"><span class="ci">⚡</span><div class="ct" style="color:var(--a4)">Dynamic Tools</div><div class="cb">Pricing, availability, or recommendations change based on real-time context: queue length, demand surge, customer tier.</div></div>
+    <div class="card"><span class="ci">🔀</span><div class="ct" style="color:var(--a5)">Fan-Out</div><div class="cb">Inventory agent + Nutrition agent run simultaneously for the same order → results merged → billing agent. Parallelism at agent level.</div></div>
+  </div>
+
+  <div class="tbox" style="margin-bottom:1.2rem">
+    <div class="tbox-title">RAG vs Agents — Both Are Context Engineering</div>
+    <table class="compare-table">
+      <thead><tr><th>Pattern</th><th>Control flow</th><th>Context strategy</th><th>State of the art</th></tr></thead>
+      <tbody>
+        <tr><td><strong>RAG</strong></td><td>Fixed: retrieve → generate</td><td>Passive: inject retrieved chunks</td><td>Standard production RAG</td></tr>
+        <tr><td><strong>Agents</strong></td><td>Dynamic: perceive → plan → act → verify</td><td>Active: gather via tool calls</td><td>Agentic systems</td></tr>
+        <tr><td><strong>Agentic RAG</strong></td><td>Agent decides what/when to retrieve</td><td>Multi-hop, adaptive</td><td style="color:var(--a1)">Current state-of-the-art</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="kfact"><strong>Professor's opinion on LangGraph:</strong> "Many developers don't like LangGraph — they believe the SDK alone gives more control. I also believe that. But LangGraph makes orchestration explicit and visual — useful for teams." LangGraph is a trade-off between explicitness and flexibility.</div>
+  <div class="kfact"><strong>The unified vision:</strong> "Build with any ADK, equip with MCP, talk to each other using A2A." Each layer has a distinct job — building, tool integration, inter-agent communication.</div>
+
+  <div class="misconception" style="margin-top:1rem">The correct SDD workflow is: implement first, then write the spec to document what you built.</div>
+  <div class="correction">True SDD: <strong>Spec first → implement → verify</strong>. Writing spec AFTER code is retroactive documentation, not specification-driven development. The spec's value is forcing structured thinking BEFORE building.</div>
+</section>
+
+<div class="quizsec" id="quiz6">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">Quiz 6</div><div><div class="qtitle">LangGraph · Production Patterns · PE Evolution</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q6fill"></div></div><span class="sbval" id="q6score">0 / 5</span></div>
+    <div id="q6qs"></div>
+    <div class="qresult" id="q6res"><div class="remoji" id="q6emoji"></div><div class="rscore" id="q6rtxt"></div><div class="rmsg" id="q6rmsg"></div><button class="rretry" onclick="retryQuiz(6)">↺ Retry</button></div>
+  </div>
+</div>
+
+<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 10 (Thursday)<br>Prof. Deepak Subramani · IISc Bengaluru · 6 Quizzes · 30 Questions</footer>
 
 <script>
 window.addEventListener('scroll',function(){document.getElementById('pbar').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%'});
+
 var QUIZZES=[null,
+/* ─── QUIZ 1 ─── */
 {title:'MCP Architecture · 3 Primitives',qs:[
   {q:'The "USB-C analogy" for MCP means that:',
    opts:['MCP only works with USB-C-powered hardware','MCP is a hardware protocol for connecting AI accelerators','MCP is a universal standard interface — any agent that supports MCP can connect to any MCP-compliant tool, just as USB-C provides a universal hardware connection regardless of device brand','MCP transfers data at USB-C speeds'],
@@ -196,6 +424,7 @@ var QUIZZES=[null,
    opts:['It reduces the LLM\'s context window usage','It makes the system faster by caching tool schemas','When an MCP server adds a new tool, the client discovers it AUTOMATICALLY on the next call — no client code change required','It allows tools to be called without LLM authorization'],
    ans:2,exp:'✅ Without MCP: tool list hard-coded at build time. To add a new tool → redeploy client. With MCP: client calls list_tools() at runtime → gets current tool list from server → LLM sees new tools immediately. When the server adds "send_email" as a new tool, every connected client can use it instantly without any code change on the client side.'}
 ]},
+/* ─── QUIZ 2 ─── */
 {title:'MCP vs A2A · Interoperability',qs:[
   {q:'MCP solves which specific integration problem?',
    opts:['Agent-to-Agent communication across frameworks','Agent-to-Tool communication — standardizing how AI agents call external tools and data sources','Training data management for LLMs','Human-to-AI interface design'],
@@ -213,6 +442,7 @@ var QUIZZES=[null,
    opts:['Authenticates the function, rate-limits calls, and logs usage','Registers the function as a discoverable tool, generates input schema from type hints, and generates description from docstring','Encrypts tool parameters, caches responses, and monitors performance','Validates return types, handles exceptions, and retries on failure'],
    ans:1,exp:'✅ The @mcp.tool decorator: (1) REGISTERS the function — it appears in list_tools() responses so clients can discover it. (2) AUTO-GENERATES INPUT SCHEMA from Python type hints (str, int, Optional[str], etc.) — no manual JSON schema writing. (3) AUTO-GENERATES DESCRIPTION from the function\'s docstring — what the LLM reads to understand when to call this tool.'}
 ]},
+/* ─── QUIZ 3 ─── */
 {title:'Agent Loop · Stop Reasons',qs:[
   {q:'Every AI agent, regardless of framework complexity, fundamentally runs:',
    opts:['A recursive function that calls itself until memory is exhausted','A single LLM call with a very long prompt','A WHILE LOOP: call LLM → check stop reason → if tool_use: run tool and loop; if end_turn: exit','A batch processing pipeline that runs once per user session'],
@@ -230,6 +460,7 @@ var QUIZZES=[null,
    opts:['Restart the agent loop from the beginning with a fresh context','Silently ignore the response and wait for the next user message','Handle it gracefully — options include: summarize context and continue, return a partial response, or report the limitation to the user','Increase the max_tokens parameter and immediately retry the exact same call'],
    ans:2,exp:'✅ max_tokens means the LLM hit the token limit mid-generation. Options for graceful handling: (1) Use /compact equivalent to summarize earlier context, then continue. (2) Return what was generated so far with a note that it was truncated. (3) Raise an application-level error with a user-friendly message. Never silently drop the response or enter an infinite retry loop without context management.'}
 ]},
+/* ─── QUIZ 4 ─── */
 {title:'LangGraph · Production Patterns · SDD',qs:[
   {q:'In LangGraph, how do agents communicate with each other?',
    opts:['Direct function calls between agent objects','REST API calls between containerized agents','Via a SHARED STATE object — each node reads from state, performs work, and returns a partial state update; LangGraph merges updates and routes to the next node based on conditional edges','Through a central message broker (Kafka/RabbitMQ)'],
@@ -246,16 +477,130 @@ var QUIZZES=[null,
   {q:'Which statement best summarizes the relationship between RAG and Agents as context engineering patterns?',
    opts:['RAG and Agents are competing approaches — use one or the other','RAG is for documents; Agents are for code','Both RAG and Agents are context engineering patterns — RAG retrieves context from external memory (passive), Agents gather context by interacting with the environment (active). They are complementary and often combined (Agentic RAG)','RAG is a subset of Agents — all RAG systems are also agents'],
    ans:2,exp:'✅ Both solve the same problem: "give the LLM the right context to answer correctly." RAG: query → retrieve → inject context → generate. Passive retrieval. Agents: perceive → plan → act → observe → replan. Active context gathering through tool calls. Agentic RAG combines both: the agent DECIDES what to retrieve, can do multi-hop retrieval, and synthesizes across multiple retrievals.'}
+]},
+/* ─── QUIZ 5 ─── */
+{title:'MCP Implementation · Agent Loop in Detail',qs:[
+  {q:'When migrating from manual tool dispatch to FastMCP, which part of the code DOES NOT change?',
+   opts:['The tool description strings — these must still be written manually','The input schema definitions — FastMCP uses a fixed schema format','The business logic inside the tool functions — only the transport and schema layers change','The serialization code — json.dumps() is still required'],
+   ans:2,exp:'✅ "MCP only changes the transport and schema generation layer, not what tools you actually call — business logic stays identical." The Python function that checks inventory, queries a database, or places an order stays exactly the same. The @mcp.tool decorator wraps it without touching its internals. This is a key adoption advantage: no refactoring of logic required.'},
+  {q:'The MCP Inspector tool (npx @modelcontextprotocol/inspector) is used for:',
+   opts:['Monitoring LLM token usage across all connected clients','Profiling the latency of tool calls in production','Visually inspecting what an MCP server exposes — tools, their schemas, and descriptions — without writing client code','Auditing security permissions for MCP server access'],
+   ans:2,exp:'✅ MCP Inspector launches a visual UI that connects to your MCP server and shows exactly what it exposes: the list of tools, their input schemas, their descriptions, and lets you call them manually. Extremely useful for debugging "why isn\'t the LLM calling my tool?" — you can verify the schema looks correct and the description is clear without writing any client code.'},
+  {q:'In the agent loop, when the LLM returns a "tool_use" response with THREE tool calls in a single response, the harness should:',
+   opts:['Process only the first tool call and discard the rest to avoid complexity','Call the LLM again immediately before running any tools','Execute all three tools (possibly in parallel), collect all results, append all tool call + result pairs to messages, then call the LLM once with all results','Run the tools sequentially and call the LLM after EACH one'],
+   ans:2,exp:'✅ A single LLM turn can request MULTIPLE tools (parallel tool calls). The harness collects all requested tool calls, executes them (ideally in parallel for independent tools), appends each tool_call + tool_result pair to the messages, then makes ONE follow-up LLM call with all results available. This is more efficient than sequential round-trips and is the standard pattern for modern agent frameworks.'},
+  {q:'What is the fundamental difference between "without MCP" dispatch_tool() and "with FastMCP" in terms of routing?',
+   opts:['Without MCP, routing is done by the LLM; with FastMCP, routing is done by the harness','Without MCP, the developer writes if/elif chains to route tool names to functions; with FastMCP, routing is automatic — the decorator registers each function and the framework dispatches based on tool name','Without MCP, tools are called synchronously; with FastMCP, all tools are async','Without MCP, tool results are typed objects; with FastMCP, results are always strings'],
+   ans:1,exp:'✅ Manual pattern: dispatch_tool(name, args) → if name == "check_inventory": ... elif name == "place_order": ... elif name == "get_menu": ... This chain grows linearly with every new tool. FastMCP: @mcp.tool on each function registers it in a lookup table. Framework dispatches automatically by name. Adding a new tool requires zero changes to routing code — just add the decorator to the new function.'},
+  {q:'The "drink name resolution" problem (user says "ice latte", inventory has "Iced Latte") has three solutions. Which solution "offloads the ambiguity to the LLM itself" and represents the modern approach?',
+   opts:['Use RapidFuzz library for approximate string matching with a similarity threshold','Normalize all strings to lowercase with .lower() before comparison','Add to the system prompt: \'Always call get_menu first and use the exact drink name from the menu\' — the LLM sees the canonical name and uses it','Build a synonym dictionary mapping user variants to canonical names'],
+   ans:2,exp:'✅ The three solutions are: (1) canonical match lower() — simple but misses other variants. (2) fuzzy match RapidFuzz — handles more cases but adds code complexity. (3) Prompt engineering: instruct the LLM to fetch the menu first and use exact names. Approach 3 offloads ambiguity to the LLM itself — a modern approach where the capable model resolves the mismatch rather than adding code. No deployment changes needed when new drinks are added.'}
+]},
+/* ─── QUIZ 6 ─── */
+{title:'LangGraph · Production Patterns · PE Evolution',qs:[
+  {q:'In LangGraph, a node function returns {\"status\": \"ready\"} after processing. What happens to this return value?',
+   opts:['It replaces the entire shared state with the new value','It is returned to the caller agent as a function result','LangGraph MERGES it into the shared state — only the "status" key is updated, all other state keys are preserved','It is discarded unless explicitly stored by the calling code'],
+   ans:2,exp:'✅ LangGraph nodes return PARTIAL state updates, not complete replacements. If shared state is {order: "latte", status: "pending", inventory: {...}} and a node returns {status: "ready"}, LangGraph merges to produce {order: "latte", status: "ready", inventory: {...}}. Only the returned keys change. This allows nodes to be composed without knowing all keys in state.'},
+  {q:'Why does Prof. Subramani say "many developers don\'t like LangGraph" while also acknowledging its value?',
+   opts:['LangGraph is too slow for production workloads','LangGraph only works with OpenAI models','Using the SDK directly gives developers more fine-grained control over agent behaviour; LangGraph\'s graph abstraction adds rigidity — but it makes orchestration explicit and visualizable for teams','LangGraph does not support streaming responses'],
+   ans:2,exp:'✅ The trade-off: LangGraph imposes a graph structure (nodes + edges + shared state) which makes orchestration explicit and easy to visualize/debug. But this structure also constrains flexibility — some complex agent logic is awkward to express as a graph. Using the raw SDK gives full Python flexibility. Prof. says: "I also believe [SDK gives more control]. But LangGraph makes orchestration explicit and visual." It\'s a valid engineering trade-off, not a clear winner.'},
+  {q:'Agentic RAG is described as "state of the art" because it combines which two capabilities?',
+   opts:['It combines fine-tuning with retrieval for permanent knowledge injection','It combines vector search with relational database queries','It combines the passive context injection of RAG with the dynamic decision-making of agents — the agent decides WHAT to retrieve, WHEN to retrieve it, and can perform multi-hop retrieval across multiple sources','It combines prompt caching with retrieval for faster responses'],
+   ans:2,exp:'✅ Standard RAG: query → retrieve top-K chunks → inject → generate. Fixed, passive. The agent has no control over what gets retrieved. Agentic RAG: the agent uses retrieval as a TOOL it can call strategically. It can: (1) retrieve initial context, (2) analyse gaps, (3) retrieve more targeted information, (4) cross-reference multiple sources. Multi-hop reasoning becomes possible. The agent is active, not passive.'},
+  {q:'The "Dynamic Tools" production pattern means:',
+   opts:['Tools that are rewritten automatically by the LLM during runtime','The tool list exposed to the LLM changes based on real-time context — different tools or different tool parameters become available based on queue length, demand, or user profile','Tools that dynamically scale to handle more concurrent requests','Tools that update their own documentation automatically'],
+   ans:1,exp:'✅ Example: a barista agent uses Dynamic Tools for pricing. At 8am (low queue), the pricing tool returns standard prices. At 8:45am (peak demand, 15-person queue), the same pricing tool returns surge prices. The agent\'s tool call (check_price) is identical — but the tool\'s behaviour changed dynamically based on real-time context. Also applies to: showing premium recommendations only to Gold-tier customers, or limiting order size when inventory is low.'},
+  {q:'According to the lecture, what is the CORRECT sequence for Specification-Driven Development?',
+   opts:['Implement → Test → Write Spec → Deploy','Design UI → Write Spec → Implement → Test','Spec → Plan → Implement → Verify (spec drives all subsequent steps; never update spec retroactively to match already-written code)','Explore → Prototype → Spec → Refactor'],
+   ans:2,exp:'✅ SDD sequence: (1) SPEC — write detailed functional and non-functional requirements before any code. (2) PLAN — design the architecture driven by spec. (3) IMPLEMENT — build to satisfy the spec. (4) VERIFY — confirm implementation matches spec. The anti-pattern is implementing first and then writing "spec" to describe what was built. Prof. noted students added spec entries retroactively ("Add it to spec" after code was written) — this defeats SDD entirely.'}
 ]}
 ];
-var qState={};for(var qi=1;qi<=4;qi++)qState[qi]={answered:0,correct:0,done:[]};
-function buildQuiz(n){var quiz=QUIZZES[n];var c=document.getElementById('q'+n+'qs');if(!c)return;c.innerHTML='';qState[n]={answered:0,correct:0,done:[]};updateBar(n);quiz.qs.forEach(function(q,i){var card=document.createElement('div');card.className='qcard';card.id='qcard'+n+'_'+i;var keys=['A','B','C','D'];var opts=q.opts.map(function(o,oi){return '<div class="qopt" onclick="pickOpt('+n+','+i+','+oi+')">'+'<span class="qkey">'+keys[oi]+'</span><span class="qopttext">'+o+'</span></div>';}).join('');card.innerHTML='<div class="qn">Q'+(i+1)+' of '+quiz.qs.length+'</div><div class="qq">'+q.q+'</div><div class="qopts">'+opts+'</div><div class="qfb" id="qfb'+n+'_'+i+'"></div>';c.appendChild(card);});var res=document.getElementById('q'+n+'res');if(res)res.classList.remove('qrshow');}
-function pickOpt(n,qi,oi){var state=qState[n];if(state.done.indexOf(qi)!==-1)return;state.done.push(qi);var q=QUIZZES[n].qs[qi];var isOk=oi===q.ans;var card=document.getElementById('qcard'+n+'_'+qi);var fb=document.getElementById('qfb'+n+'_'+qi);var opts=card.querySelectorAll('.qopt');opts.forEach(function(o){o.classList.add('qlocked');});opts[oi].classList.add(isOk?'qok':'qbad');if(!isOk)opts[q.ans].classList.add('qshow');fb.textContent=q.exp;fb.className='qfb qfbshow '+(isOk?'qfbok':'qfbbad');card.classList.add(isOk?'qcorrect':'qwrong');state.answered++;if(isOk)state.correct++;updateBar(n);if(state.answered===QUIZZES[n].qs.length)setTimeout(function(){showResult(n);},600);}
-function updateBar(n){var s=qState[n];var t=QUIZZES[n].qs.length;var f=document.getElementById('q'+n+'fill');var sc=document.getElementById('q'+n+'score');if(f)f.style.width=(s.answered/t*100)+'%';if(sc)sc.textContent=s.correct+' / '+t;}
-function showResult(n){var s=qState[n];var t=QUIZZES[n].qs.length;var p=Math.round(s.correct/t*100);var panel=document.getElementById('q'+n+'res');if(!panel)return;var em=['😅','😬','🤔','👍','🎯','🏆'];var ms=['Review and try again!','Getting there!','Solid effort!','Good work!','Excellent!','Perfect score!'];var tier=Math.min(Math.floor(s.correct/t*5),5);document.getElementById('q'+n+'emoji').textContent=em[tier];document.getElementById('q'+n+'rtxt').textContent=s.correct+' / '+t+' ('+p+'%)';document.getElementById('q'+n+'rmsg').textContent=ms[tier];panel.classList.add('qrshow');panel.scrollIntoView({behavior:'smooth',block:'center'});}
-function retryQuiz(n){buildQuiz(n);document.getElementById('q'+n+'qs').scrollIntoView({behavior:'smooth',block:'start'});}
-document.addEventListener('DOMContentLoaded',function(){for(var n=1;n<=4;n++)buildQuiz(n);});
-(function(){for(var n=1;n<=4;n++)buildQuiz(n);})();
+
+var qState={};
+for(var qi=1;qi<=6;qi++) qState[qi]={answered:0,correct:0,done:[]};
+
+function buildQuiz(n){
+  var quiz=QUIZZES[n];
+  var c=document.getElementById('q'+n+'qs');
+  if(!c)return;
+  c.innerHTML='';
+  qState[n]={answered:0,correct:0,done:[]};
+  updateBar(n);
+  quiz.qs.forEach(function(q,i){
+    var card=document.createElement('div');
+    card.className='qcard';
+    card.id='qcard'+n+'_'+i;
+    var keys=['A','B','C','D'];
+    var opts=q.opts.map(function(o,oi){
+      return '<div class="qopt" onclick="pickOpt('+n+','+i+','+oi+')">'
+        +'<span class="qkey">'+keys[oi]+'</span>'
+        +'<span class="qopttext">'+o+'</span></div>';
+    }).join('');
+    card.innerHTML='<div class="qn">Q'+(i+1)+' of '+quiz.qs.length+'</div>'
+      +'<div class="qq">'+q.q+'</div>'
+      +'<div class="qopts">'+opts+'</div>'
+      +'<div class="qfb" id="qfb'+n+'_'+i+'"></div>';
+    c.appendChild(card);
+  });
+  var res=document.getElementById('q'+n+'res');
+  if(res) res.classList.remove('qrshow');
+}
+
+function pickOpt(n,qi,oi){
+  var state=qState[n];
+  if(state.done.indexOf(qi)!==-1) return;
+  state.done.push(qi);
+  var q=QUIZZES[n].qs[qi];
+  var isOk=oi===q.ans;
+  var card=document.getElementById('qcard'+n+'_'+qi);
+  var fb=document.getElementById('qfb'+n+'_'+qi);
+  var opts=card.querySelectorAll('.qopt');
+  opts.forEach(function(o){o.classList.add('qlocked');});
+  opts[oi].classList.add(isOk?'qok':'qbad');
+  if(!isOk) opts[q.ans].classList.add('qshow');
+  fb.textContent=q.exp;
+  fb.className='qfb qfbshow '+(isOk?'qfbok':'qfbbad');
+  card.classList.add(isOk?'qcorrect':'qwrong');
+  state.answered++;
+  if(isOk) state.correct++;
+  updateBar(n);
+  if(state.answered===QUIZZES[n].qs.length) setTimeout(function(){showResult(n);},600);
+}
+
+function updateBar(n){
+  var s=qState[n];
+  var t=QUIZZES[n].qs.length;
+  var f=document.getElementById('q'+n+'fill');
+  var sc=document.getElementById('q'+n+'score');
+  if(f) f.style.width=(s.answered/t*100)+'%';
+  if(sc) sc.textContent=s.correct+' / '+t;
+}
+
+function showResult(n){
+  var s=qState[n];
+  var t=QUIZZES[n].qs.length;
+  var p=Math.round(s.correct/t*100);
+  var panel=document.getElementById('q'+n+'res');
+  if(!panel) return;
+  var em=['😅','😬','🤔','👍','🎯','🏆'];
+  var ms=['Review and try again!','Getting there!','Solid effort!','Good work!','Excellent!','Perfect score!'];
+  var tier=Math.min(Math.floor(s.correct/t*5),5);
+  document.getElementById('q'+n+'emoji').textContent=em[tier];
+  document.getElementById('q'+n+'rtxt').textContent=s.correct+' / '+t+' ('+p+'%)';
+  document.getElementById('q'+n+'rmsg').textContent=ms[tier];
+  panel.classList.add('qrshow');
+  panel.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function retryQuiz(n){
+  buildQuiz(n);
+  document.getElementById('q'+n+'qs').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  for(var n=1;n<=6;n++) buildQuiz(n);
+});
+(function(){for(var n=1;n<=6;n++) buildQuiz(n);})();
 </script>
 </body>
 </html>

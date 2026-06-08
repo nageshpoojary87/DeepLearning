@@ -7,101 +7,146 @@
 <style>
 :root{--bg:#0b0b12;--bg2:#13131d;--card:#17171f;--border:#26263a;--a1:#f06b6b;--a2:#f7c948;--a3:#4ecdc4;--a4:#7c6af7;--a5:#6bd490;--text:#e6e4f0;--muted:#7a7a90}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.65;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden}
 #pbar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--a1),var(--a3));z-index:300;width:0;transition:width .1s}
-nav{position:sticky;top:0;z-index:200;background:rgba(11,11,18,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:.6rem 1.5rem;display:flex;gap:.2rem;overflow-x:auto;scrollbar-width:none}
+nav{position:sticky;top:0;z-index:200;background:rgba(11,11,18,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:.55rem 1.2rem;display:flex;gap:.15rem;overflow-x:auto;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-.ni{font-family:'Space Mono',monospace;font-size:.62rem;color:var(--muted);padding:.35rem .8rem;white-space:nowrap;cursor:pointer;border-radius:6px;transition:all .2s;text-decoration:none;border:1px solid transparent}
-.ni:hover,.ni.active{color:var(--a1);background:rgba(240,107,107,.1);border-color:rgba(240,107,107,.25)}
-.ni.qlink{color:var(--a2)}.ni.qlink:hover{color:var(--a2);border-color:rgba(247,201,72,.3);background:rgba(247,201,72,.08)}
-#hero{min-height:55vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem;position:relative;overflow:hidden}
-#hero::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(240,107,107,.1) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
-.htag{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);border:1px solid var(--a1);padding:.3rem .9rem;border-radius:100px;margin-bottom:1.5rem;display:inline-block}
-.htitle{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:1rem}
+.ni{font-family:'Space Mono',monospace;font-size:.58rem;color:var(--muted);padding:.3rem .65rem;white-space:nowrap;cursor:pointer;border-radius:6px;transition:all .2s;text-decoration:none;border:1px solid transparent}
+.ni:hover,.ni.active{color:var(--a1);background:rgba(240,107,107,.1);border-color:rgba(240,107,107,.22)}
+.ni.qlink{color:var(--a4)}.ni.qlink:hover{color:var(--a4);border-color:rgba(124,106,247,.28);background:rgba(124,106,247,.07)}
+#hero{min-height:48vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem 2rem;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(240,107,107,.1) 0%,transparent 68%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.htag{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);border:1px solid var(--a1);padding:.28rem .85rem;border-radius:100px;margin-bottom:1.3rem;display:inline-block}
+.htitle{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,5vw,3.8rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:.9rem}
 .htitle span{color:var(--a1)}.htitle em{font-style:normal;color:var(--a3)}
-.hsub{font-size:.95rem;color:var(--muted);max-width:500px;margin:0 auto 2rem}
-.sec{max-width:900px;margin:0 auto;padding:4rem 2rem}
-.slabel{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);margin-bottom:.7rem;display:flex;align-items:center;gap:.6rem}
-.slabel::after{content:'';flex:1;height:1px;background:var(--border);max-width:50px}
-.stitle{font-family:'Syne',sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;line-height:1.1;margin-bottom:.9rem}
-.sdesc{color:var(--muted);max-width:600px;margin-bottom:1.5rem;font-size:.9rem}
+.hsub{font-size:.92rem;color:var(--muted);max-width:520px;margin:0 auto 1.4rem}
+.hpills{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}
+.hpill{font-family:'Space Mono',monospace;font-size:.62rem;padding:.25rem .7rem;border-radius:100px;border:1px solid var(--border);color:var(--muted);text-decoration:none;transition:all .22s}
+.hpill:hover{border-color:var(--a1);color:var(--a1)}
+.sec{max-width:920px;margin:0 auto;padding:3.5rem 2rem}
+.slabel{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);margin-bottom:.6rem;display:flex;align-items:center;gap:.55rem}
+.slabel::after{content:'';flex:1;height:1px;background:var(--border);max-width:45px}
+.stitle{font-family:'Syne',sans-serif;font-size:clamp(1.45rem,3vw,2.1rem);font-weight:700;line-height:1.1;margin-bottom:.75rem}
+.sdesc{color:var(--muted);max-width:640px;margin-bottom:1.3rem;font-size:.9rem;line-height:1.65}
 hr.div{border:none;border-top:1px solid var(--border);margin:0 2rem}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 @media(max-width:680px){.g2,.g3{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;transition:all .3s}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.3rem;transition:all .28s}
 .card:hover{border-color:var(--a1);transform:translateY(-3px)}
-.ct{font-family:'Syne',sans-serif;font-weight:700;font-size:.92rem;margin-bottom:.4rem}.cb{color:var(--muted);font-size:.85rem}
+.ct{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:.38rem}.cb{color:var(--muted);font-size:.84rem;line-height:1.55}
 .ci{font-size:1.5rem;margin-bottom:.6rem;display:block}
 .kfact{background:var(--card);border-left:3px solid var(--a1);border-radius:0 10px 10px 0;padding:1rem 1.2rem;margin-bottom:.7rem;font-size:.88rem}
 .kfact strong{color:var(--a1)}
-.quizsec{background:linear-gradient(135deg,rgba(240,107,107,.05) 0%,rgba(78,205,196,.04) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3.5rem 0}
-.qinner{max-width:760px;margin:0 auto;padding:0 2rem}
-.qheader{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.8rem}
-.qbadge{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;background:linear-gradient(135deg,var(--a1),var(--a3));color:var(--bg);padding:.32rem .85rem;border-radius:100px;font-weight:700;white-space:nowrap;margin-top:.3rem}
-.qtitle{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem}.qsubtitle{font-size:.8rem;color:var(--muted);margin-top:.2rem}
-.scorebar{display:flex;align-items:center;gap:.9rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.7rem 1rem;margin-bottom:1.5rem;font-family:'Space Mono',monospace;font-size:.7rem}
-.sblabel{color:var(--muted)}.sbtrack{flex:1;height:5px;background:var(--border);border-radius:100px;overflow:hidden}
-.sbfill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--a1),var(--a3));transition:width .5s;width:0%}
-.sbval{color:var(--a2);font-weight:700;white-space:nowrap}
-.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1rem;transition:border-color .3s}
+.tbox{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.55rem;margin-bottom:1.15rem}
+.tbox-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.97rem;margin-bottom:.65rem}
+.tbox p{color:var(--muted);font-size:.87rem;line-height:1.7;margin-bottom:.75rem}
+.tbox p:last-child{margin-bottom:0}
+.tbox p strong{color:var(--text)}
+.compare-table{width:100%;border-collapse:collapse;font-size:.83rem;margin:.75rem 0}
+.compare-table th{background:rgba(240,107,107,.1);color:var(--a1);font-family:'Syne',sans-serif;padding:.55rem .85rem;text-align:left;border-bottom:1px solid var(--border)}
+.compare-table td{padding:.5rem .85rem;border-bottom:1px solid rgba(38,38,58,.5);color:var(--muted);vertical-align:top}
+.compare-table tr:hover td{background:rgba(240,107,107,.04);color:var(--text)}
+.step-list{counter-reset:step-counter;list-style:none;padding:0}
+.step-list li{counter-increment:step-counter;display:flex;gap:.72rem;align-items:flex-start;margin-bottom:.62rem;font-size:.87rem;color:var(--muted)}
+.step-list li::before{content:counter(step-counter);font-family:'Syne',sans-serif;font-weight:800;font-size:.82rem;color:var(--a1);background:rgba(240,107,107,.12);border:1px solid rgba(240,107,107,.25);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-list li strong{color:var(--text)}
+.code-box{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;font-family:'Space Mono',monospace;font-size:.76rem;color:var(--a3);margin:.75rem 0;overflow-x:auto;line-height:1.65}
+.highlight{background:rgba(240,107,107,.07);border:1px solid rgba(240,107,107,.2);border-radius:10px;padding:.85rem 1.1rem;margin:.72rem 0;font-size:.86rem;color:var(--text)}
+.misconception{background:rgba(247,201,72,.06);border:1px solid rgba(247,201,72,.2);border-radius:10px;padding:.85rem 1.1rem;margin:.72rem 0;font-size:.85rem}
+.misconception strong{color:var(--a2)}
+.correction{background:rgba(107,212,144,.06);border:1px solid rgba(107,212,144,.2);border-radius:10px;padding:.85rem 1.1rem;margin:.5rem 0;font-size:.85rem}
+.correction strong{color:var(--a5)}
+.quizsec{background:linear-gradient(135deg,rgba(240,107,107,.05) 0%,rgba(78,205,196,.04) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3rem 0}
+.qinner{max-width:780px;margin:0 auto;padding:0 2rem}
+.qheader{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.5rem}
+.qbadge{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(135deg,var(--a1),var(--a3));color:var(--bg);padding:.28rem .78rem;border-radius:100px;font-weight:700;white-space:nowrap;margin-top:.22rem}
+.qtitle{font-family:'Syne',sans-serif;font-weight:800;font-size:1.12rem;line-height:1.25}
+.qsubtitle{font-size:.76rem;color:var(--muted);margin-top:.16rem}
+.scorebar{display:flex;align-items:center;gap:.8rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.62rem .95rem;margin-bottom:1.25rem;font-family:'Space Mono',monospace;font-size:.67rem}
+.sblabel{color:var(--muted)}.sbtrack{flex:1;height:4px;background:var(--border);border-radius:100px;overflow:hidden}
+.sbfill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--a1),var(--a3));transition:width .45s;width:0%}
+.sbval{color:var(--a4);font-weight:700;white-space:nowrap}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;margin-bottom:.9rem;transition:border-color .3s}
 .qcard.qcorrect{border-color:var(--a5)}.qcard.qwrong{border-color:var(--a2)}
-.qn{font-family:'Space Mono',monospace;font-size:.6rem;color:var(--muted);margin-bottom:.5rem}
-.qq{font-family:'Syne',sans-serif;font-weight:600;font-size:.94rem;margin-bottom:1rem;line-height:1.4}
-.qopts{display:flex;flex-direction:column;gap:.45rem}
-.qopt{display:flex;align-items:flex-start;gap:.7rem;padding:.65rem .9rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .2s;background:var(--bg2);user-select:none}
-.qopt:hover:not(.qlocked){border-color:var(--a1);background:rgba(240,107,107,.08)}
-.qopt.qok{border-color:var(--a5);background:rgba(107,212,144,.11)}.qopt.qbad{border-color:var(--a1);background:rgba(240,107,107,.09)}
-.qopt.qshow{border-color:var(--a5);background:rgba(107,212,144,.06);opacity:.75}.qopt.qlocked{cursor:default}
-.qkey{font-family:'Space Mono',monospace;font-size:.66rem;width:20px;height:20px;border-radius:5px;background:var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted);margin-top:1px}
+.qn{font-family:'Space Mono',monospace;font-size:.57rem;color:var(--muted);margin-bottom:.42rem}
+.qq{font-family:'Syne',sans-serif;font-weight:600;font-size:.92rem;margin-bottom:.9rem;line-height:1.45}
+.qopts{display:flex;flex-direction:column;gap:.4rem}
+.qopt{display:flex;align-items:flex-start;gap:.62rem;padding:.6rem .85rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .18s;background:var(--bg2);user-select:none}
+.qopt:hover:not(.qlocked){border-color:var(--a1);background:rgba(240,107,107,.07)}
+.qopt.qok{border-color:var(--a5);background:rgba(107,212,144,.1)}.qopt.qbad{border-color:var(--a1);background:rgba(240,107,107,.08)}
+.qopt.qshow{border-color:var(--a5);background:rgba(107,212,144,.05);opacity:.72}.qopt.qlocked{cursor:default}
+.qkey{font-family:'Space Mono',monospace;font-size:.63rem;width:19px;height:19px;border-radius:4px;background:var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted);margin-top:2px}
 .qopt.qok .qkey{background:var(--a5);color:var(--bg)}.qopt.qbad .qkey{background:var(--a1);color:var(--bg)}.qopt.qshow .qkey{background:var(--a5);color:var(--bg)}
-.qopttext{font-size:.86rem;line-height:1.4}
-.qfb{margin-top:.8rem;padding:.7rem .9rem;border-radius:8px;font-size:.82rem;line-height:1.5;display:none}
+.qopttext{font-size:.84rem;line-height:1.42}
+.qfb{margin-top:.72rem;padding:.62rem .85rem;border-radius:8px;font-size:.8rem;line-height:1.55;display:none}
 .qfb.qfbshow{display:block}
-.qfbok{background:rgba(107,212,144,.09);border:1px solid rgba(107,212,144,.28);color:var(--a5)}
-.qfbbad{background:rgba(240,107,107,.07);border:1px solid rgba(240,107,107,.22);color:var(--a1)}
-.qresult{display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.8rem;text-align:center;margin-top:1.2rem}
+.qfbok{background:rgba(107,212,144,.08);border:1px solid rgba(107,212,144,.25);color:var(--a5)}
+.qfbbad{background:rgba(240,107,107,.06);border:1px solid rgba(240,107,107,.2);color:var(--a1)}
+.qresult{display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.65rem;text-align:center;margin-top:1rem}
 .qresult.qrshow{display:block;animation:fadeup .4s ease}
-@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-.remoji{font-size:2.5rem;margin-bottom:.6rem}.rscore{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--a2);margin-bottom:.3rem}
-.rmsg{color:var(--muted);font-size:.86rem;margin-bottom:1rem}
-.rretry{font-family:'Space Mono',monospace;font-size:.68rem;padding:.5rem 1.2rem;background:rgba(240,107,107,.1);border:1px solid var(--a1);color:var(--a1);border-radius:8px;cursor:pointer;transition:all .2s}
+@keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.remoji{font-size:2.3rem;margin-bottom:.5rem}.rscore{font-family:'Syne',sans-serif;font-size:1.85rem;font-weight:800;color:var(--a2);margin-bottom:.25rem}
+.rmsg{color:var(--muted);font-size:.83rem;margin-bottom:.9rem}
+.rretry{font-family:'Space Mono',monospace;font-size:.65rem;padding:.45rem 1.05rem;background:rgba(240,107,107,.09);border:1px solid var(--a1);color:var(--a1);border-radius:8px;cursor:pointer;transition:all .18s}
 .rretry:hover{background:var(--a1);color:var(--bg)}
-footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);font-family:'Space Mono',monospace;font-size:.68rem;color:var(--muted);line-height:2}
+footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);font-family:'Space Mono',monospace;font-size:.66rem;color:var(--muted);line-height:2}
 </style>
 </head>
 <body>
 <div id="pbar"></div>
 <nav>
-  <a class="ni" href="#s1">CV Tasks & VLMs</a>
-  <a class="ni qlink" href="#quiz1">📝 Quiz 1</a>
-  <a class="ni" href="#s2">NLP Spectrum</a>
-  <a class="ni qlink" href="#quiz2">📝 Quiz 2</a>
-  <a class="ni" href="#s3">BPE & Embeddings</a>
-  <a class="ni qlink" href="#quiz3">📝 Quiz 3</a>
-  <a class="ni" href="#s4">Multimodal Tokens</a>
-  <a class="ni qlink" href="#quiz4">📝 Quiz 4</a>
+  <a class="ni" href="#s1">CV Tasks &amp; VLMs</a><a class="ni qlink" href="#quiz1">📝 Q1</a>
+  <a class="ni" href="#s2">NLP Spectrum</a><a class="ni qlink" href="#quiz2">📝 Q2</a>
+  <a class="ni" href="#s3">BPE &amp; Embeddings</a><a class="ni qlink" href="#quiz3">📝 Q3</a>
+  <a class="ni" href="#s4">Image &amp; Audio Tokens</a><a class="ni qlink" href="#quiz4">📝 Q4</a>
+  <a class="ni" href="#s5">Audio &amp; Multimodal</a><a class="ni qlink" href="#quiz5">📝 Q5</a>
+  <a class="ni" href="#s6">Neurons &amp; Networks</a><a class="ni qlink" href="#quiz6">📝 Q6</a>
 </nav>
+
 <section id="hero">
   <div class="htag">DA 225o · Lecture 3 (Sunday) · Summer 2026</div>
-  <h1 class="htitle"><span>Tokenization</span>,<br>Embeddings & <em>Neural Networks</em></h1>
-  <p class="hsub">20 questions on CV tasks, VLMs, the NLP spectrum, BPE tokenization, embeddings, image/audio tokens, and neurons.</p>
+  <h1 class="htitle"><span>Tokenization</span>,<br>Embeddings &amp; <em>Neural Networks</em></h1>
+  <p class="hsub">Comprehensive tutorial + 30 MCQs on CV tasks, VLMs, the NLP spectrum, BPE tokenization, embeddings, image/audio tokens, multimodal embedding, and neuron mechanics.</p>
+  <div class="hpills">
+    <a class="hpill" href="#s1">CV Tasks &amp; VLMs</a>
+    <a class="hpill" href="#s2">NLP Spectrum</a>
+    <a class="hpill" href="#s3">BPE &amp; Embeddings</a>
+    <a class="hpill" href="#s4">Image &amp; Audio Tokens</a>
+    <a class="hpill" href="#s5">Audio &amp; Multimodal</a>
+    <a class="hpill" href="#s6">Neurons &amp; Networks</a>
+  </div>
 </section>
 
 <section class="sec" id="s1">
   <div class="slabel">01 · Vision</div>
-  <h2 class="stitle">CV Tasks & <span style="color:var(--a3)">VLMs</span></h2>
+  <h2 class="stitle">CV Tasks &amp; <span style="color:var(--a3)">VLMs</span></h2>
   <p class="sdesc">VLMs collapse all CV tasks into Visual Question Answering (VQA). One model replaces a zoo of specialized models.</p>
+
   <div class="g3">
     <div class="card"><span class="ci">🖼️</span><div class="ct">Classification</div><div class="cb">Single label from N classes (multi-class) or binary per class (multi-label). Simplest CV task.</div></div>
     <div class="card"><span class="ci">📦</span><div class="ct">Object Detection</div><div class="cb">Outputs bounding boxes: (center_x, center_y, width, height) per object. Max N × 4 numbers.</div></div>
     <div class="card"><span class="ci">🎨</span><div class="ct">Segmentation</div><div class="cb">Pixel-level classification. Semantic = same label for all instances. Instance = unique label per instance. Panoptic = both.</div></div>
   </div>
-  <div class="kfact" style="margin-top:1.2rem"><strong>VLM collapses all CV tasks to VQA:</strong> Classification → "What is in this image?" | Detection → "Where are the objects?" | Segmentation → "Which pixels belong to the person?" | Captioning → "Describe this image."</div>
+
+  <div class="tbox" style="margin-top:1.2rem">
+    <div class="tbox-title">🔭 VLM: One Model to Rule All CV Tasks</div>
+    <p>Vision-Language Models (VLMs) unify all CV tasks as Visual Question Answering — the input is always <strong>image + text question</strong> and the output is always <strong>natural language answer</strong>.</p>
+    <table class="compare-table">
+      <thead><tr><th>CV Task</th><th>VQA Framing</th><th>Output Format</th></tr></thead>
+      <tbody>
+        <tr><td>Classification</td><td>"What is the main object in this image?"</td><td>Label string</td></tr>
+        <tr><td>Object Detection</td><td>"List all objects and their locations."</td><td>JSON with bounding boxes</td></tr>
+        <tr><td>Segmentation</td><td>"Which pixels belong to the person?"</td><td>Mask or coordinate list</td></tr>
+        <tr><td>Captioning</td><td>"Describe this image in detail."</td><td>Free-form text</td></tr>
+      </tbody>
+    </table>
+    <p>Claude is a VLM — image in, text out. Gemini is truly multimodal — any modality in and out. Pre-2022: XGBoost for tabular, CNN for images, BERT for text. 2026: one Transformer foundation model handles all.</p>
+  </div>
 </section>
 
 <div class="quizsec" id="quiz1">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 1</div><div><div class="qtitle">CV Tasks · VLMs · Foundation Models</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 1 of 6</div><div><div class="qtitle">CV Tasks · VLMs · Foundation Models</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
     <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q1fill"></div></div><span class="sbval" id="q1score">0 / 5</span></div>
     <div id="q1qs"></div>
     <div class="qresult" id="q1res"><div class="remoji" id="q1emoji"></div><div class="rscore" id="q1rtxt"></div><div class="rmsg" id="q1rmsg"></div><button class="rretry" onclick="retryQuiz(1)">↺ Retry</button></div>
@@ -113,16 +158,31 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
   <div class="slabel">02 · NLP</div>
   <h2 class="stitle">NLP Task <span style="color:var(--a2)">Difficulty Spectrum</span></h2>
   <p class="sdesc">NLP tasks range from easy (spell checking) to very hard (open-domain conversation). All reduce to Question Answering.</p>
-  <div class="kfact"><strong>Easy (rule-based):</strong> Spell checking, keyword-based information retrieval (Google Search / PageRank).</div>
-  <div class="kfact"><strong>Easy-Medium (classical ML):</strong> Topic modeling, text classification / sentiment / intent detection.</div>
-  <div class="kfact"><strong>Medium:</strong> Information extraction / NER, closed-domain conversational agents, text summarisation.</div>
-  <div class="kfact"><strong>Hard:</strong> Question answering, machine translation, open-domain conversational agents (ChatGPT, Claude).</div>
-  <div class="kfact"><strong>Key insight:</strong> "Solve QA correctly and you have solved all NLP tasks" — every NLP problem can be framed as a question-answer pair.</div>
+
+  <div class="tbox">
+    <div class="tbox-title">📊 The Difficulty Spectrum</div>
+    <table class="compare-table">
+      <thead><tr><th>Difficulty</th><th>Approach</th><th>Example Tasks</th></tr></thead>
+      <tbody>
+        <tr><td>Easy</td><td>Rule-based</td><td>Spell checking, keyword search / PageRank</td></tr>
+        <tr><td>Easy–Medium</td><td>Classical ML</td><td>Topic modeling, text classification, sentiment, intent detection</td></tr>
+        <tr><td>Medium</td><td>Supervised learning</td><td>NER / information extraction, closed-domain chatbots, summarisation</td></tr>
+        <tr><td>Hard</td><td>LLMs</td><td>QA, machine translation, open-domain conversation (ChatGPT, Claude)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">💡 NLU vs NLG — and Why QA Solves Everything</div>
+    <p><strong>NLU (Understanding):</strong> Interpreting and categorising existing text — sentiment analysis, intent detection, NER, content filtering. The model reads and classifies.</p>
+    <p><strong>NLG (Generation):</strong> Producing new text — translation, summarisation, question answering, language modeling. The model writes.</p>
+    <p>Key insight: every NLP task can be framed as a question-answer pair. Sentiment → "Is this positive or negative?" Translation → "What does this say in French?" Summarisation → "What is the core message in ≤ 50 words?" Therefore: <strong>solve QA correctly and you have solved all NLP tasks.</strong></p>
+  </div>
 </section>
 
 <div class="quizsec" id="quiz2">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 2</div><div><div class="qtitle">NLP Spectrum · NLU vs NLG · Task Difficulty</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 2 of 6</div><div><div class="qtitle">NLP Spectrum · NLU vs NLG · Task Difficulty</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
     <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q2fill"></div></div><span class="sbval" id="q2score">0 / 5</span></div>
     <div id="q2qs"></div>
     <div class="qresult" id="q2res"><div class="remoji" id="q2emoji"></div><div class="rscore" id="q2rtxt"></div><div class="rmsg" id="q2rmsg"></div><button class="rretry" onclick="retryQuiz(2)">↺ Retry</button></div>
@@ -131,18 +191,34 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 
 <hr class="div">
 <section class="sec" id="s3">
-  <div class="slabel">03 · BPE & Embeddings</div>
-  <h2 class="stitle">Byte Pair Encoding & <span style="color:var(--a4)">Word Vectors</span></h2>
+  <div class="slabel">03 · BPE &amp; Embeddings</div>
+  <h2 class="stitle">Byte Pair Encoding &amp; <span style="color:var(--a4)">Word Vectors</span></h2>
   <p class="sdesc">BPE builds vocabulary by iteratively merging the most frequent character pair. Embeddings convert discrete tokens into dense semantic vectors.</p>
-  <div class="kfact"><strong>BPE algorithm:</strong> Start with 256 UTF-8 characters → count all adjacent pairs → merge most frequent → add merged token to vocabulary → repeat until target vocab size.</div>
-  <div class="kfact"><strong>BPE always merges PAIRS (bigrams) — never trigrams.</strong> That is why it is called Byte PAIR Encoding.</div>
-  <div class="kfact"><strong>One-hot problem:</strong> All words are orthogonal — dot product between any two = 0. "closet" and "cupboard" appear equally unrelated as "closet" and "aeroplane." Word embeddings fix this by learning dense vectors where distance reflects meaning.</div>
-  <div class="kfact"><strong>Token fertility:</strong> Hindi text requires MORE tokens than equivalent English text for the same semantic content — Hindi is underrepresented in GPT vocabulary → more expensive to process.</div>
+
+  <div class="tbox">
+    <div class="tbox-title">🔡 BPE Algorithm — Step by Step</div>
+    <ol class="step-list">
+      <li><strong>Start with 256 UTF-8 byte tokens:</strong> Every possible byte character is already a token. No word is ever out-of-vocabulary.</li>
+      <li><strong>Count all adjacent pairs:</strong> Scan the entire training corpus and count every consecutive token pair (bigram).</li>
+      <li><strong>Merge the most frequent pair:</strong> Create a new merged token and add it to the vocabulary.</li>
+      <li><strong>Replace all occurrences:</strong> Update the corpus — every instance of the pair becomes the new token.</li>
+      <li><strong>Repeat until target vocabulary size:</strong> GPT-4 stops at ~200K tokens (256 base + ~200K merges).</li>
+    </ol>
+    <div class="highlight">BPE always merges PAIRS (bigrams) — never trigrams. That is why it is called Byte <em>Pair</em> Encoding.</div>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">📐 One-Hot Problem → Word Embeddings</div>
+    <p><strong>One-hot problem:</strong> All words are orthogonal — dot product between any two = 0. "closet" and "cupboard" appear equally unrelated as "closet" and "aeroplane." Word embeddings fix this.</p>
+    <p><strong>Token fertility:</strong> Hindi text requires MORE tokens than equivalent English text — Hindi is underrepresented in GPT vocabulary → more tokens per meaning unit → more expensive to process.</p>
+    <div class="misconception"><strong>Misconception:</strong> "Embeddings are designed — engineers specify that 'closet' and 'cupboard' should be close."</div>
+    <div class="correction"><strong>Reality:</strong> Embedding properties are LEARNED end-to-end during training. Similar words appear in similar contexts → similar vectors emerge naturally. This is not engineered — it is an emergent property.</div>
+  </div>
 </section>
 
 <div class="quizsec" id="quiz3">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 3</div><div><div class="qtitle">BPE Tokenization · One-Hot → Embeddings</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 3 of 6</div><div><div class="qtitle">BPE Tokenization · One-Hot → Embeddings</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
     <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q3fill"></div></div><span class="sbval" id="q3score">0 / 5</span></div>
     <div id="q3qs"></div>
     <div class="qresult" id="q3res"><div class="remoji" id="q3emoji"></div><div class="rscore" id="q3rtxt"></div><div class="rmsg" id="q3rmsg"></div><button class="rretry" onclick="retryQuiz(3)">↺ Retry</button></div>
@@ -151,30 +227,146 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 
 <hr class="div">
 <section class="sec" id="s4">
-  <div class="slabel">04 · Multimodal & Neurons</div>
-  <h2 class="stitle">Image, Audio Tokens & <span style="color:var(--a5)">Neural Networks</span></h2>
-  <p class="sdesc">All modalities map to a common embedding space. Neurons combine inputs linearly, then apply nonlinearity.</p>
+  <div class="slabel">04 · Multimodal Tokens</div>
+  <h2 class="stitle">Image &amp; Audio Tokens &amp; <span style="color:var(--a5)">Common Embedding Space</span></h2>
+  <p class="sdesc">All modalities map to a common embedding space via different tokenization strategies — learned for images, physics-based for audio.</p>
+
   <div class="g3">
     <div class="card"><span class="ci">🖼️</span><div class="ct">Image Tokens</div><div class="cb">Split into 16×16 patches. Flatten + linear projection → embedding vector. No vocabulary needed — RGB is already numerical.</div></div>
-    <div class="card"><span class="ci">🎵</span><div class="ct">Audio Tokens</div><div class="cb">Raw waveform → Fourier transform per time window → Mel scale (log frequency) → 80-dim vector per window. Physics-based.</div></div>
-    <div class="card"><span class="ci">🧠</span><div class="ct">Neuron</div><div class="cb">z = Σ wᵢxᵢ + b (rotation + translation). a = σ(z) (nonlinear activation). Two jobs per neuron.</div></div>
+    <div class="card"><span class="ci">🎵</span><div class="ct">Audio Tokens</div><div class="cb">Raw waveform → Fourier transform per time window → Mel scale (log frequency) → 80-dim vector per window. Physics-based, not learned.</div></div>
+    <div class="card"><span class="ci">🧠</span><div class="ct">Common Space</div><div class="cb">Text, image, and audio embeddings all project to the same dimensional space (e.g., 256-dim). Proof is empirical — the model works, so the hypothesis holds.</div></div>
   </div>
-  <div class="kfact" style="margin-top:1.2rem"><strong>Deep learning hypothesis:</strong> A common embedding space exists for text, image, and audio. Proof is empirical — the model works well, so the hypothesis holds. Embedding properties (similar words = close vectors) are LEARNED, not designed.</div>
+
+  <div class="tbox" style="margin-top:1.2rem">
+    <div class="tbox-title">🧩 Two Neuron Jobs</div>
+    <p>Every neuron in a neural network performs exactly two operations:</p>
+    <div class="code-box">z = w₁x₁ + w₂x₂ + ... + wₙxₙ + b   ← linear combination (job 1)
+a = σ(z)                               ← activation function (job 2)</div>
+    <p><strong>Weights perform rotation</strong> in the input space. <strong>Bias performs translation.</strong> Without the activation function, stacking layers is equivalent to a single linear transformation — depth provides no benefit unless nonlinearity is added.</p>
+  </div>
+
+  <div class="kfact"><strong>Deep learning hypothesis:</strong> A common embedding space exists for text, image, and audio. Proof is empirical — the model works well, so the hypothesis holds. Embedding properties (similar words = close vectors) are LEARNED, not designed.</div>
 </section>
 
 <div class="quizsec" id="quiz4">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 4</div><div><div class="qtitle">Image & Audio Tokens · Neurons · Embeddings</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 4 of 6</div><div><div class="qtitle">Image &amp; Audio Tokens · Neurons · Embeddings</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
     <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q4fill"></div></div><span class="sbval" id="q4score">0 / 5</span></div>
     <div id="q4qs"></div>
     <div class="qresult" id="q4res"><div class="remoji" id="q4emoji"></div><div class="rscore" id="q4rtxt"></div><div class="rmsg" id="q4rmsg"></div><button class="rretry" onclick="retryQuiz(4)">↺ Retry</button></div>
   </div>
 </div>
 
-<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 3 (Sunday)<br>Prof. Deepak Subramani · IISc Bengaluru</footer>
+<hr class="div">
+<section class="sec" id="s5">
+  <div class="slabel">05 · Audio &amp; Multimodal</div>
+  <h2 class="stitle">Audio Tokenization &amp; <span style="color:var(--a3)">Multimodal Embedding</span></h2>
+  <p class="sdesc">Audio tokenization uses physics (Fourier + Mel scale) rather than learned merges. A common embedding space unites all modalities.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">🎵 Audio as a Smoothie — The Fourier Analogy</div>
+    <p>The professor uses a vivid analogy: <strong>audio is like a smoothie.</strong> A smoothie blends fruits together into one undifferentiated liquid. Knowing it tastes fruity doesn't tell you how much mango vs banana went in. The <strong>Fourier transform is the machine that reverse-engineers the smoothie</strong> — given the raw audio waveform (the blended drink), it decomposes it back into the individual frequencies (the fruits) that were mixed together.</p>
+    <p>Technically: a raw audio recording at 16 kHz is just a stream of amplitude samples — 16,000 numbers per second. Applied per short time window, the Fourier transform outputs <strong>how much energy is present at each frequency</strong> in that window.</p>
+    <div class="code-box">Raw waveform (16 kHz) → [Fourier per time window] → frequency energy spectrum
+→ [Mel filterbank, 80 bins] → 80-dim log Mel spectrogram vector per window</div>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">🔊 The Mel Scale — Why Logarithmic?</div>
+    <p>Human hearing is not linear. We can clearly distinguish <strong>10 Hz vs 20 Hz</strong> — those sound very different. But we <strong>cannot distinguish 7,000 Hz from 8,000 Hz</strong> — they sound almost identical despite a 1,000 Hz difference.</p>
+    <p>The Mel scale is a <strong>logarithmic frequency mapping that matches human auditory perception</strong>: many frequency bins at low frequencies (where we are sensitive) and fewer at high frequencies (where we are not). Using 80 Mel bins captures the perceptually relevant information efficiently.</p>
+    <table class="compare-table">
+      <thead><tr><th>Property</th><th>Linear Scale</th><th>Mel Scale (Log)</th></tr></thead>
+      <tbody>
+        <tr><td>Frequency resolution at low Hz</td><td>Same as at high Hz</td><td>Many bins — high resolution</td></tr>
+        <tr><td>Frequency resolution at high Hz</td><td>Same as at low Hz</td><td>Fewer bins — low resolution</td></tr>
+        <tr><td>Matches human hearing?</td><td>No</td><td>Yes — designed for perception</td></tr>
+        <tr><td>Standard dimensionality</td><td>Variable</td><td>80 bins per time window</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">🌐 Common Embedding Space — "Proof is in the Pudding"</div>
+    <p>The <strong>common embedding space hypothesis</strong> states that text, images, and audio can all be projected into the same high-dimensional vector space, where semantically related content from different modalities ends up close together. A photo of a cat and the word "cat" should have nearby embeddings.</p>
+    <p>This is <strong>not derived from first principles</strong> — it is an empirical finding. "The proof is in the pudding": multimodal models trained this way achieve excellent performance, which validates the hypothesis post-hoc. The embedding dimension (e.g., 256) is a design choice; the meaningful structure is learned.</p>
+    <div class="misconception"><strong>Misconception:</strong> "Static word embeddings solve the polysemy problem — 'bank' always gets the same representation."</div>
+    <div class="correction"><strong>Reality:</strong> Static embeddings give 'bank' one fixed vector regardless of context — river bank vs financial bank are identical. Dynamic embeddings (via the attention mechanism, covered next lecture) compute context-dependent representations. This is the key motivation for Transformers over older word2vec-style embeddings.</div>
+  </div>
+</section>
+
+<div class="quizsec" id="quiz5">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">📝 Quiz 5 of 6</div><div><div class="qtitle">Audio Tokenization · Mel Scale · Multimodal Embedding</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q5fill"></div></div><span class="sbval" id="q5score">0 / 5</span></div>
+    <div id="q5qs"></div>
+    <div class="qresult" id="q5res"><div class="remoji" id="q5emoji"></div><div class="rscore" id="q5rtxt"></div><div class="rmsg" id="q5rmsg"></div><button class="rretry" onclick="retryQuiz(5)">↺ Retry</button></div>
+  </div>
+</div>
+
+<hr class="div">
+<section class="sec" id="s6">
+  <div class="slabel">06 · Neurons &amp; Networks</div>
+  <h2 class="stitle">Neurons, Layers &amp; <span style="color:var(--a2)">Decision Boundaries</span></h2>
+  <p class="sdesc">A neuron does two jobs. A layer stacks neurons. A network stacks layers. Together they learn to carve any decision boundary — even circular ones.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">🧠 The Neuron — Two Jobs</div>
+    <p>Every neuron in every architecture performs exactly two operations in sequence:</p>
+    <div class="code-box">Job 1 — Linear Combination:  z = Σ(wᵢ · xᵢ) + b
+Job 2 — Activation:          a = σ(z)</div>
+    <p><strong>Weights (w) perform rotation</strong> — they scale and mix the input dimensions. <strong>Bias (b) performs translation</strong> — it shifts the decision boundary away from the origin. Without bias, every decision boundary is forced to pass through the origin, severely limiting expressiveness.</p>
+    <p>Without the activation function σ, any stack of linear layers collapses to a single linear transformation: W₂(W₁x + b₁) + b₂ = (W₂W₁)x + (W₂b₁ + b₂). Nonlinearity is what makes depth meaningful.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">📐 Dense Layer Parameter Count</div>
+    <p>A <strong>Dense (fully connected) layer</strong> with <strong>n neurons</strong> connected to <strong>m upstream inputs</strong> has:</p>
+    <div class="code-box">Weights: n × m
+Biases:  n × 1
+Total:   n × (m + 1)</div>
+    <p>Example: a Dense layer with 128 neurons connected to 512 upstream inputs has 128 × 512 = 65,536 weights + 128 biases = <strong>65,664 total parameters</strong>.</p>
+    <table class="compare-table">
+      <thead><tr><th>Layer Type</th><th>Status</th><th>Key Use</th></tr></thead>
+      <tbody>
+        <tr><td>Dense (Fully Connected)</td><td>Core, always used</td><td>Final classification head, MLP blocks</td></tr>
+        <tr><td>Convolutional</td><td>Skipped post-2020 in this course</td><td>Image feature extraction (pre-ViT era)</td></tr>
+        <tr><td>Masked Multi-Head Attention</td><td>Core, the heart of Transformers</td><td>Context-aware dynamic representations</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">⚡ Activation Functions</div>
+    <ol class="step-list">
+      <li><strong>Linear — a = z:</strong> No nonlinearity. Used for regression outputs where any real value is valid. Cannot learn complex patterns on its own.</li>
+      <li><strong>Sigmoid — a = 1/(1+e⁻ᶻ):</strong> Squashes output to (0, 1). Used for binary classification output. Historically common; now mostly replaced by ReLU in hidden layers.</li>
+      <li><strong>ReLU — a = max(0, z):</strong> Most common activation in hidden layers. Simple, fast, avoids vanishing gradients. Used in GPT's MLP blocks.</li>
+      <li><strong>Softmax — a = eᶻⁱ / Σeᶻʲ:</strong> Converts a vector of logits into a probability distribution summing to 1. Used for multi-class classification outputs and attention weight computation.</li>
+    </ol>
+    <div class="highlight">💡 TensorFlow Playground insight: to learn a <strong>circular decision boundary</strong>, you need at least <strong>3 neurons in one hidden layer</strong>. With only 2 neurons, the network cannot carve the circular shape regardless of training duration. This demonstrates that network capacity (not just depth) determines what patterns are learnable.</div>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">🥔 The Deep Learning Philosophy</div>
+    <p>Deep learning's core philosophy can be summarised as <strong>"potato in, gold out."</strong> You feed raw, messy, unprocessed data (the potato) into a deep network and — through end-to-end training — the network learns to extract structured, meaningful representations (the gold) without requiring hand-crafted feature engineering.</p>
+    <p>This contrasts sharply with classical ML: in 2015, you would carefully engineer features (edge detectors, frequency histograms, hand-crafted kernels) and feed those to a classifier. In 2026: feed raw pixels/waveforms/tokens directly. The network learns what features to extract. The embedding structure (similar inputs close together) is an emergent property of this training process — not designed.</p>
+  </div>
+</section>
+
+<div class="quizsec" id="quiz6">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">📝 Quiz 6 of 6</div><div><div class="qtitle">Neurons · Layer Types · Activation Functions · Decision Boundaries</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q6fill"></div></div><span class="sbval" id="q6score">0 / 5</span></div>
+    <div id="q6qs"></div>
+    <div class="qresult" id="q6res"><div class="remoji" id="q6emoji"></div><div class="rscore" id="q6rtxt"></div><div class="rmsg" id="q6rmsg"></div><button class="rretry" onclick="retryQuiz(6)">↺ Retry</button></div>
+  </div>
+</div>
+
+<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 3 (Sunday) — Tokenization &amp; Neural Networks<br>Prof. Deepak Subramani · QUEST Lab · IISc Bengaluru<br><span style="opacity:.45">30 questions across 6 topic areas · Tutorial + Quiz</span></footer>
 
 <script>
-window.addEventListener('scroll',function(){document.getElementById('pbar').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%'});
+window.addEventListener('scroll',function(){document.getElementById('pbar').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%';});
 var QUIZZES=[null,
 {title:'CV Tasks · VLMs',qs:[
   {q:'Image segmentation at the pixel level for a 1-megapixel image involves:',
@@ -243,16 +435,50 @@ var QUIZZES=[null,
   {q:'The embedding properties (similar words having close vectors) in a trained model are:',
    opts:['Explicitly designed — engineers manually set which words should be similar','A post-facto emergent property — learned end-to-end during training; similarity is not a design constraint but arises naturally','Randomly assigned — similarity in embedding space is coincidental','Copied from pre-built linguistic knowledge bases like WordNet'],
    ans:1,exp:'✅ Deep learning philosophy: we do NOT design the architecture to force similar words together. We train end-to-end (predict next token) and — it so happens — similar words land close in embedding space because similar words appear in similar contexts. The structure is real but emerges from training, not from engineering intent.'}
+]},
+{title:'Audio Tokenization · Mel Scale · Multimodal Embedding',qs:[
+  {q:'The professor uses the "smoothie" analogy for audio. In this analogy, what does the Fourier transform represent?',
+   opts:['The blender that mixes individual frequency components into a raw waveform','The machine that reverse-engineers the smoothie — decomposing the raw mixed waveform back into its constituent frequencies, just as you might figure out which fruits were blended','A filter that removes high-frequency noise from the audio signal','The process of converting audio to MIDI notation'],
+   ans:1,exp:'✅ The analogy: raw audio = a smoothie (all frequencies blended together into one waveform). The Fourier transform = the reverse-engineering machine that asks "what individual frequency components (fruits) produced this mixed signal (smoothie)?" Given a time window of audio, it outputs the energy at each frequency — undoing the blending.'},
+  {q:'Why does the Mel scale use logarithmic frequency spacing rather than linear spacing?',
+   opts:['Logarithmic spacing is computationally cheaper to compute','Human hearing is logarithmic — we can distinguish 10 Hz from 20 Hz (a 10 Hz difference) far more easily than 7,000 Hz from 8,000 Hz (also 10 Hz difference). Log spacing puts more bins where we are sensitive and fewer where we are not.','Logarithmic spacing reduces the number of Mel bins needed from 800 to 80','Linear spacing would cause aliasing artifacts in the spectrogram'],
+   ans:1,exp:'✅ Perceptual matching: the Mel scale mirrors human auditory discrimination. Low frequencies — very sensitive (10 Hz vs 20 Hz sounds very different). High frequencies — insensitive (7000 Hz vs 8000 Hz sounds almost identical). Logarithmic spacing allocates more Mel bins at low frequencies (high resolution where it matters) and fewer at high frequencies (low resolution where it does not matter). The standard is 80 Mel bins.'},
+  {q:'Standard audio tokenization records at 16 kHz and produces 80-dimensional log Mel spectrogram vectors. The 80 comes from:',
+   opts:['The 80 most common phonemes in English speech','80 Mel filterbank bins — a fixed number of logarithmically spaced frequency bands that capture the perceptually relevant frequency range','80 ms time windows used during the Fourier transform','The 80 most frequent frequency values in typical human speech'],
+   ans:1,exp:'✅ The 80-dimensional vector per time window represents 80 Mel filterbank bins. Each bin captures the total energy in a logarithmically-spaced frequency band. The 80 bins span the perceptually important frequency range (roughly 0–8,000 Hz for speech) with higher density at low frequencies. This 80-dim vector is the audio "token" — the fixed-size representation passed to the neural network.'},
+  {q:'What is the key limitation of STATIC word embeddings (e.g., word2vec) that makes them unsuitable for words with multiple meanings?',
+   opts:['Static embeddings cannot represent words longer than 12 characters','Static embeddings assign ONE fixed vector to each word regardless of context — "bank" in "river bank" and "bank" in "central bank" get the same embedding, making it impossible to distinguish meanings','Static embeddings require a vocabulary of at least 100,000 words to work properly','Static embeddings can only represent nouns and verbs, not adjectives or prepositions'],
+   ans:1,exp:'✅ Polysemy (multiple meanings) is the core problem. In word2vec: "station" always produces the same 256-dim vector regardless of whether it means a train station, a TV station, or a police station. These are very different concepts but share one representation. Dynamic embeddings — computed by the Transformer\'s attention mechanism — produce different vectors for the same word in different contexts. This is the key advantage of Transformers over static embeddings.'},
+  {q:'The common embedding space hypothesis claims text, image, and audio all project to the same vector space. What constitutes "proof" of this hypothesis according to the lecture?',
+   opts:['A mathematical theorem proving that modalities must share a common representation','Pre-registered experiments with Bayesian hypothesis testing showing p < 0.001','Empirical evidence — multimodal models trained with this assumption achieve strong performance across tasks, validating the hypothesis post-hoc. "The proof is in the pudding."','The fact that all modalities are ultimately digital data stored as binary numbers'],
+   ans:2,exp:'✅ This is a key epistemological point: in deep learning, many architectural choices lack formal proofs. The common embedding space is a hypothesis that cannot be mathematically proven from first principles — it is validated empirically. If training a model under this assumption produces excellent results (strong cross-modal retrieval, accurate visual question answering, etc.), the hypothesis is considered confirmed. "The proof is in the pudding" = performance is the evidence.'}
+]},
+{title:'Neurons · Layer Types · Activation Functions',qs:[
+  {q:'A Dense layer has 64 neurons, each connected to 128 upstream inputs. How many total trainable parameters does this layer have?',
+   opts:['64 × 128 = 8,192 (weights only)','64 × 128 + 128 = 8,320 (weights + upstream biases)','64 × 128 + 64 = 8,256 (weights + biases for this layer)','64 + 128 = 192 (one parameter per neuron plus one per input)'],
+   ans:2,exp:'✅ Parameter count formula for a Dense layer with n neurons and m upstream inputs: n × m weights + n biases = n(m+1) total. Here: 64 × 128 + 64 = 8,192 + 64 = 8,256. Each of the 64 neurons has 128 weights (one per upstream input) plus 1 bias. Biases belong to THIS layer\'s neurons, not to the upstream layer.'},
+  {q:'Why is bias geometrically described as "translation" while weights are described as "rotation"?',
+   opts:['Bias is a matrix operation; weights are a scalar operation','Weights scale and mix the input dimensions — rotating the representation in feature space. Bias shifts the entire activation threshold away from the origin — translating the decision boundary. Without bias, every decision hyperplane must pass through the origin.','Bias is applied after the activation function; weights are applied before','Rotation and translation are just metaphors with no mathematical meaning in this context'],
+   ans:1,exp:'✅ Geometric interpretation: the weight matrix W acts like a rotation (and scaling) in the input feature space — it changes the orientation of the separating hyperplane. The bias b acts like a translation — it shifts the origin of the decision boundary so that it does not have to pass through the coordinate origin. Without bias, the model cannot represent decision boundaries that don\'t cross the origin, severely limiting what patterns are learnable.'},
+  {q:'In TensorFlow Playground, you are trying to classify points that form two concentric circles (inner circle = class A, outer ring = class B). What is the MINIMUM network configuration that can learn this circular decision boundary?',
+   opts:['1 neuron in 1 hidden layer','2 neurons in 1 hidden layer','3 neurons in 1 hidden layer — 2 neurons cannot carve the circular boundary but 3 can','You need at least 2 hidden layers regardless of neuron count'],
+   ans:2,exp:'✅ A circular decision boundary requires at least 3 neurons in one hidden layer. With 2 neurons, the network\'s expressiveness is insufficient to carve the necessary nonlinear boundary — it converges to a straight line or simple curve that cannot separate concentric circles. With 3 neurons + ReLU activations, the network can combine the three activated regions to approximate a circular boundary. This demonstrates that neuron count (capacity) matters, not just depth.'},
+  {q:'Which activation function should be used in the OUTPUT layer of a neural network that classifies images into 10 mutually exclusive categories?',
+   opts:['ReLU — because it is the most common activation function','Sigmoid — it outputs values between 0 and 1 for each class','Softmax — it converts a vector of 10 logits into a probability distribution summing to 1, so each output is the probability of that class','Linear — it preserves the raw logit values needed for classification'],
+   ans:2,exp:'✅ Multi-class classification output: Softmax. It takes the 10 raw output scores (logits), exponentiates each, and normalises so they sum to 1. This gives a valid probability distribution: P(class_0) + P(class_1) + ... + P(class_9) = 1.0. ReLU is used in hidden layers but produces non-normalised values unsuitable as class probabilities. Sigmoid would be used for BINARY classification (one output neuron) or multi-LABEL classification (multiple independent binary outputs).'},
+  {q:'The "potato in, gold out" philosophy of deep learning contrasts most directly with which previous AI approach?',
+   opts:['Reinforcement learning — because RL uses rewards instead of labels','Hand-crafted feature engineering — where experts spent months designing domain-specific features (edge detectors, frequency histograms, SIFT keypoints) before training. Deep learning replaces this with end-to-end training on raw data, letting the network learn which features to extract.','Ensemble methods — because ensembles combine multiple models','Transfer learning — because pre-trained models already have the "gold"'],
+   ans:1,exp:'✅ Pre-deep-learning paradigm: raw data → [human expert designs features: Canny edges, HOG descriptors, SIFT keypoints, MFCC for audio] → [classical classifier: SVM, logistic regression]. This took months and required deep domain expertise per modality. Deep learning: raw pixels/waveforms/tokens → [end-to-end training] → useful representations emerge automatically. "Potato in, gold out" = raw, unprocessed input in; structured, meaningful embedding out. The feature extraction is learned, not engineered.'}
 ]}
 ];
-var qState={};for(var qi=1;qi<=4;qi++)qState[qi]={answered:0,correct:0,done:[]};
+var qState={};for(var qi=1;qi<=6;qi++)qState[qi]={answered:0,correct:0,done:[]};
 function buildQuiz(n){var quiz=QUIZZES[n];var c=document.getElementById('q'+n+'qs');if(!c)return;c.innerHTML='';qState[n]={answered:0,correct:0,done:[]};updateBar(n);quiz.qs.forEach(function(q,i){var card=document.createElement('div');card.className='qcard';card.id='qcard'+n+'_'+i;var keys=['A','B','C','D'];var opts=q.opts.map(function(o,oi){return '<div class="qopt" onclick="pickOpt('+n+','+i+','+oi+')">'+'<span class="qkey">'+keys[oi]+'</span><span class="qopttext">'+o+'</span></div>';}).join('');card.innerHTML='<div class="qn">Q'+(i+1)+' of '+quiz.qs.length+'</div><div class="qq">'+q.q+'</div><div class="qopts">'+opts+'</div><div class="qfb" id="qfb'+n+'_'+i+'"></div>';c.appendChild(card);});var res=document.getElementById('q'+n+'res');if(res)res.classList.remove('qrshow');}
 function pickOpt(n,qi,oi){var state=qState[n];if(state.done.indexOf(qi)!==-1)return;state.done.push(qi);var q=QUIZZES[n].qs[qi];var isOk=oi===q.ans;var card=document.getElementById('qcard'+n+'_'+qi);var fb=document.getElementById('qfb'+n+'_'+qi);var opts=card.querySelectorAll('.qopt');opts.forEach(function(o){o.classList.add('qlocked');});opts[oi].classList.add(isOk?'qok':'qbad');if(!isOk)opts[q.ans].classList.add('qshow');fb.textContent=q.exp;fb.className='qfb qfbshow '+(isOk?'qfbok':'qfbbad');card.classList.add(isOk?'qcorrect':'qwrong');state.answered++;if(isOk)state.correct++;updateBar(n);if(state.answered===QUIZZES[n].qs.length)setTimeout(function(){showResult(n);},600);}
 function updateBar(n){var s=qState[n];var t=QUIZZES[n].qs.length;var f=document.getElementById('q'+n+'fill');var sc=document.getElementById('q'+n+'score');if(f)f.style.width=(s.answered/t*100)+'%';if(sc)sc.textContent=s.correct+' / '+t;}
-function showResult(n){var s=qState[n];var t=QUIZZES[n].qs.length;var p=Math.round(s.correct/t*100);var panel=document.getElementById('q'+n+'res');if(!panel)return;var em=['😅','😬','🤔','👍','🎯','🏆'];var ms=['Review and try again!','Getting there!','Solid effort!','Good work!','Excellent!','Perfect score!'];var tier=Math.min(Math.floor(s.correct/t*5),5);document.getElementById('q'+n+'emoji').textContent=em[tier];document.getElementById('q'+n+'rtxt').textContent=s.correct+' / '+t+' ('+p+'%)';document.getElementById('q'+n+'rmsg').textContent=ms[tier];panel.classList.add('qrshow');panel.scrollIntoView({behavior:'smooth',block:'center'});}
+function showResult(n){var s=qState[n];var t=QUIZZES[n].qs.length;var p=Math.round(s.correct/t*100);var panel=document.getElementById('q'+n+'res');if(!panel)return;var em=['😅','😬','🤔','👍','🎯','🏆'];var ms=['Re-read the tutorial and try again!','Getting there!','Solid effort!','Good work!','Excellent!','Perfect score!'];var tier=Math.min(Math.floor(s.correct/t*5),5);document.getElementById('q'+n+'emoji').textContent=em[tier];document.getElementById('q'+n+'rtxt').textContent=s.correct+' / '+t+' ('+p+'%)';document.getElementById('q'+n+'rmsg').textContent=ms[tier];panel.classList.add('qrshow');panel.scrollIntoView({behavior:'smooth',block:'center'});}
 function retryQuiz(n){buildQuiz(n);document.getElementById('q'+n+'qs').scrollIntoView({behavior:'smooth',block:'start'});}
-document.addEventListener('DOMContentLoaded',function(){for(var n=1;n<=4;n++)buildQuiz(n);});
-(function(){for(var n=1;n<=4;n++)buildQuiz(n);})();
+document.addEventListener('DOMContentLoaded',function(){for(var n=1;n<=6;n++)buildQuiz(n);});
+(function(){for(var n=1;n<=6;n++)buildQuiz(n);})();
 </script>
 </body>
 </html>

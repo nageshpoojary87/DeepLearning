@@ -19,12 +19,19 @@ nav::-webkit-scrollbar{display:none}
 .htag{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);border:1px solid var(--a1);padding:.3rem .9rem;border-radius:100px;margin-bottom:1.5rem;display:inline-block}
 .htitle{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:1rem}
 .htitle span{color:var(--a1)}.htitle em{font-style:normal;color:var(--a3)}
-.hsub{font-size:.95rem;color:var(--muted);max-width:500px;margin:0 auto 2rem}
+.hsub{font-size:.95rem;color:var(--muted);max-width:560px;margin:0 auto 2rem}
+.hpills{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:2rem}
+.hpill{font-family:'Space Mono',monospace;font-size:.62rem;padding:.28rem .75rem;border-radius:100px;border:1px solid var(--border);color:var(--muted)}
+.hpill.p1{border-color:rgba(247,201,72,.4);color:var(--a1);background:rgba(247,201,72,.07)}
+.hpill.p2{border-color:rgba(78,205,196,.4);color:var(--a3);background:rgba(78,205,196,.07)}
+.hpill.p3{border-color:rgba(124,106,247,.4);color:var(--a4);background:rgba(124,106,247,.07)}
+.hpill.p4{border-color:rgba(107,212,144,.4);color:var(--a5);background:rgba(107,212,144,.07)}
+.hpill.p5{border-color:rgba(240,107,107,.4);color:var(--a2);background:rgba(240,107,107,.07)}
 .sec{max-width:900px;margin:0 auto;padding:4rem 2rem}
 .slabel{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);margin-bottom:.7rem;display:flex;align-items:center;gap:.6rem}
 .slabel::after{content:'';flex:1;height:1px;background:var(--border);max-width:50px}
 .stitle{font-family:'Syne',sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;line-height:1.1;margin-bottom:.9rem}
-.sdesc{color:var(--muted);max-width:600px;margin-bottom:1.5rem;font-size:.9rem}
+.sdesc{color:var(--muted);max-width:620px;margin-bottom:1.5rem;font-size:.9rem}
 hr.div{border:none;border-top:1px solid var(--border);margin:0 2rem}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 @media(max-width:680px){.g2,.g3{grid-template-columns:1fr}}
@@ -34,6 +41,31 @@ hr.div{border:none;border-top:1px solid var(--border);margin:0 2rem}
 .ci{font-size:1.5rem;margin-bottom:.6rem;display:block}
 .kfact{background:var(--card);border-left:3px solid var(--a1);border-radius:0 10px 10px 0;padding:1rem 1.2rem;margin-bottom:.7rem;font-size:.88rem}
 .kfact strong{color:var(--a1)}
+/* tbox */
+.tbox{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.4rem;margin-bottom:1rem}
+.tbox-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;color:var(--a1);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem}
+.tbox-title::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--a1);flex-shrink:0}
+/* compare-table */
+.compare-table{width:100%;border-collapse:collapse;font-size:.82rem;margin-bottom:1rem}
+.compare-table th{background:rgba(247,201,72,.1);color:var(--a1);font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:.55rem .75rem;border:1px solid var(--border);text-align:left}
+.compare-table td{padding:.5rem .75rem;border:1px solid var(--border);color:var(--text);vertical-align:top}
+.compare-table tr:hover td{background:rgba(255,255,255,.02)}
+.compare-table .best{color:var(--a5);font-weight:700}
+.compare-table .mid{color:var(--a1)}
+.compare-table .weak{color:var(--a2)}
+/* step-list */
+.step-list{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin-bottom:1rem}
+.step-list li{display:flex;align-items:flex-start;gap:.8rem;font-size:.88rem}
+.step-list li .sn{font-family:'Space Mono',monospace;font-size:.7rem;font-weight:700;color:var(--bg);background:var(--a1);border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+/* code-box */
+.code-box{font-family:'Space Mono',monospace;font-size:.75rem;background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:8px;padding:.85rem 1rem;margin-bottom:.8rem;color:var(--a3);line-height:1.8;overflow-x:auto}
+/* highlight */
+.highlight{color:var(--a1);font-weight:700}
+/* misconception / correction */
+.misconception{background:rgba(240,107,107,.07);border:1px solid rgba(240,107,107,.22);border-radius:8px;padding:.75rem 1rem;margin-bottom:.5rem;font-size:.85rem}
+.misconception::before{content:'Common Misconception — ';color:var(--a2);font-weight:700}
+.correction{background:rgba(107,212,144,.07);border:1px solid rgba(107,212,144,.22);border-radius:8px;padding:.75rem 1rem;margin-bottom:.8rem;font-size:.85rem}
+.correction::before{content:'Correction — ';color:var(--a5);font-weight:700}
 .quizsec{background:linear-gradient(135deg,rgba(247,201,72,.05) 0%,rgba(78,205,196,.04) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3.5rem 0}
 .qinner{max-width:760px;margin:0 auto;padding:0 2rem}
 .qheader{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.8rem}
@@ -72,19 +104,33 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 <body>
 <div id="pbar"></div>
 <nav>
-  <a class="ni" href="#s1">SFT & RLHF</a>
-  <a class="ni qlink" href="#quiz1">📝 Quiz 1</a>
+  <a class="ni" href="#s1">SFT &amp; RLHF</a>
+  <a class="ni qlink" href="#quiz1">Quiz 1</a>
   <a class="ni" href="#s2">Reward Models</a>
-  <a class="ni qlink" href="#quiz2">📝 Quiz 2</a>
+  <a class="ni qlink" href="#quiz2">Quiz 2</a>
   <a class="ni" href="#s3">RAG Architecture</a>
-  <a class="ni qlink" href="#quiz3">📝 Quiz 3</a>
+  <a class="ni qlink" href="#quiz3">Quiz 3</a>
   <a class="ni" href="#s4">Hybrid RAG</a>
-  <a class="ni qlink" href="#quiz4">📝 Quiz 4</a>
+  <a class="ni qlink" href="#quiz4">Quiz 4</a>
+  <a class="ni" href="#s5">Vector DBs &amp; ANN</a>
+  <a class="ni qlink" href="#quiz5">Quiz 5</a>
+  <a class="ni" href="#s6">IR History &amp; Production</a>
+  <a class="ni qlink" href="#quiz6">Quiz 6</a>
 </nav>
+
 <section id="hero">
   <div class="htag">DA 225o · Lecture 8 (Thursday) · Summer 2026</div>
-  <h1 class="htitle"><span>RLHF</span> & <em>RAG</em><br>Post-Training & Retrieval</h1>
-  <p class="hsub">20 questions on SFT costs, preference data, reward models, RL for LLMs, RAG architecture, retrieval methods, and HyDE.</p>
+  <h1 class="htitle"><span>RLHF</span> &amp; <em>RAG</em><br>Post-Training &amp; Retrieval</h1>
+  <p class="hsub">30 questions across 6 quizzes covering SFT costs, preference data, reward models, RL for LLMs, RAG architecture, vector databases, ANN algorithms, IR history, and production RAG stacks.</p>
+  <div class="hpills">
+    <span class="hpill p1">SFT vs RLHF</span>
+    <span class="hpill p2">Reward Models</span>
+    <span class="hpill p3">RAG Architecture</span>
+    <span class="hpill p4">Hybrid RAG</span>
+    <span class="hpill p5">Vector DBs &amp; ANN</span>
+    <span class="hpill p1">IR History</span>
+    <span class="hpill p2">Production RAG</span>
+  </div>
 </section>
 
 <section class="sec" id="s1">
@@ -100,19 +146,19 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 
 <div class="quizsec" id="quiz1">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 1</div><div><div class="qtitle">SFT vs RLHF · Preference Data Collection</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="qheader"><div class="qbadge">Quiz 1</div><div><div class="qtitle">SFT vs RLHF · Preference Data Collection</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
     <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q1fill"></div></div><span class="sbval" id="q1score">0 / 5</span></div>
     <div id="q1qs"></div>
-    <div class="qresult" id="q1res"><div class="remoji" id="q1emoji"></div><div class="rscore" id="q1rtxt"></div><div class="rmsg" id="q1rmsg"></div><button class="rretry" onclick="retryQuiz(1)">↺ Retry</button></div>
+    <div class="qresult" id="q1res"><div class="remoji" id="q1emoji"></div><div class="rscore" id="q1rtxt"></div><div class="rmsg" id="q1rmsg"></div><button class="rretry" onclick="retryQuiz(1)">Retry</button></div>
   </div>
 </div>
 
 <hr class="div">
 <section class="sec" id="s2">
   <div class="slabel">02 · Reward Models</div>
-  <h2 class="stitle">Reward Models & <span style="color:var(--a4)">RL for LLMs</span></h2>
+  <h2 class="stitle">Reward Models &amp; <span style="color:var(--a4)">RL for LLMs</span></h2>
   <p class="sdesc">A reward model replaces the human judge. RL algorithms update model weights even with noisy rewards.</p>
-  <div class="kfact"><strong>RL concepts mapped to LLMs:</strong> Agent=LLM | Policy=weights & biases | State=prompt/context | Action=generated text | Reward=reward model score.</div>
+  <div class="kfact"><strong>RL concepts mapped to LLMs:</strong> Agent=LLM | Policy=weights &amp; biases | State=prompt/context | Action=generated text | Reward=reward model score.</div>
   <div class="kfact"><strong>RL algorithms:</strong> PPO (Proximal Policy Optimization) — used by OpenAI. GRPO (Group Relative Policy Optimization) — used by DeepSeek. DPO (Direct Preference Optimization) — no explicit reward model.</div>
   <div class="kfact"><strong>Why RL (not SFT) for preference data?</strong> Preference data gives ONE reward for an ENTIRE generated sequence — not token-level cross-entropy. RL is designed for exactly this: sparse, late, noisy rewards.</div>
   <div class="kfact"><strong>RLHF vs RLVR vs RLAIF:</strong> RLHF = human feedback → reward model. RLVR = deterministic verification (code execution, math). RLAIF = another AI model as judge.</div>
@@ -120,10 +166,10 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 
 <div class="quizsec" id="quiz2">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 2</div><div><div class="qtitle">Reward Models · RL Concepts · RLHF Variants</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="qheader"><div class="qbadge">Quiz 2</div><div><div class="qtitle">Reward Models · RL Concepts · RLHF Variants</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
     <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q2fill"></div></div><span class="sbval" id="q2score">0 / 5</span></div>
     <div id="q2qs"></div>
-    <div class="qresult" id="q2res"><div class="remoji" id="q2emoji"></div><div class="rscore" id="q2rtxt"></div><div class="rmsg" id="q2rmsg"></div><button class="rretry" onclick="retryQuiz(2)">↺ Retry</button></div>
+    <div class="qresult" id="q2res"><div class="remoji" id="q2emoji"></div><div class="rscore" id="q2rtxt"></div><div class="rmsg" id="q2rmsg"></div><button class="rretry" onclick="retryQuiz(2)">Retry</button></div>
   </div>
 </div>
 
@@ -141,19 +187,19 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 
 <div class="quizsec" id="quiz3">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 3</div><div><div class="qtitle">RAG Architecture · Sparse vs Dense Retrieval</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="qheader"><div class="qbadge">Quiz 3</div><div><div class="qtitle">RAG Architecture · Sparse vs Dense Retrieval</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
     <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q3fill"></div></div><span class="sbval" id="q3score">0 / 5</span></div>
     <div id="q3qs"></div>
-    <div class="qresult" id="q3res"><div class="remoji" id="q3emoji"></div><div class="rscore" id="q3rtxt"></div><div class="rmsg" id="q3rmsg"></div><button class="rretry" onclick="retryQuiz(3)">↺ Retry</button></div>
+    <div class="qresult" id="q3res"><div class="remoji" id="q3emoji"></div><div class="rscore" id="q3rtxt"></div><div class="rmsg" id="q3rmsg"></div><button class="rretry" onclick="retryQuiz(3)">Retry</button></div>
   </div>
 </div>
 
 <hr class="div">
 <section class="sec" id="s4">
   <div class="slabel">04 · Hybrid RAG</div>
-  <h2 class="stitle">Hybrid RAG, Re-ranking & <span style="color:var(--a5)">HyDE</span></h2>
+  <h2 class="stitle">Hybrid RAG, Re-ranking &amp; <span style="color:var(--a5)">HyDE</span></h2>
   <p class="sdesc">Naive RAG fails in production. Hybrid RAG = BM25 + dense + Reciprocal Rank Fusion + cross-encoder reranking.</p>
-  <div class="kfact"><strong>4 failure modes of naive RAG:</strong> (1) Single-hop only — no multi-step reasoning across chunks. (2) Lexical gaps — query words not in documents. (3) No reranking — top-K by similarity ≠ top-K by relevance. (4) No evaluation of context quality.</div>
+  <div class="kfact"><strong>4 failure modes of naive RAG:</strong> (1) Single-hop only — no multi-step reasoning across chunks. (2) Lexical gaps — query words not in documents. (3) No reranking — top-K by similarity is not top-K by relevance. (4) No evaluation of context quality.</div>
   <div class="kfact"><strong>Hybrid search pipeline:</strong> User query → BM25 (sparse) + Vector DB (dense) → Reciprocal Rank Fusion (RRF) → merged ranked list → Cross-encoder re-ranking → Top-K context → LLM.</div>
   <div class="kfact"><strong>HyDE (Hypothetical Document Embedding):</strong> (1) LLM generates a hypothetical answer to the query. (2) Embed the hypothetical answer (not the original question). (3) Search vector DB with the hypothetical embedding. (4) Retrieve REAL documents. (5) Use real documents for generation.</div>
   <div class="kfact"><strong>Production stack:</strong> Weaviate + Cohere Rerank = current standard. Pinecone + Cohere also works. Avoid naive RAG in production.</div>
@@ -161,10 +207,114 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 
 <div class="quizsec" id="quiz4">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 4</div><div><div class="qtitle">Hybrid RAG · Reranking · HyDE · Query Rewriting</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="qheader"><div class="qbadge">Quiz 4</div><div><div class="qtitle">Hybrid RAG · Reranking · HyDE · Query Rewriting</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
     <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q4fill"></div></div><span class="sbval" id="q4score">0 / 5</span></div>
     <div id="q4qs"></div>
-    <div class="qresult" id="q4res"><div class="remoji" id="q4emoji"></div><div class="rscore" id="q4rtxt"></div><div class="rmsg" id="q4rmsg"></div><button class="rretry" onclick="retryQuiz(4)">↺ Retry</button></div>
+    <div class="qresult" id="q4res"><div class="remoji" id="q4emoji"></div><div class="rscore" id="q4rtxt"></div><div class="rmsg" id="q4rmsg"></div><button class="rretry" onclick="retryQuiz(4)">Retry</button></div>
+  </div>
+</div>
+
+<hr class="div">
+<section class="sec" id="s5">
+  <div class="slabel">05 · Vector Databases &amp; ANN</div>
+  <h2 class="stitle">Vector Databases &amp; <span style="color:var(--a4)">ANN Algorithms</span></h2>
+  <p class="sdesc">Semantic search at scale requires storing dense embedding vectors and finding approximate nearest neighbors faster than exact search allows.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">Why Vector Databases?</div>
+    <p style="font-size:.88rem;color:var(--muted)">A query embedding has 768–4096 dimensions. Comparing it against millions of document embeddings via exact cosine similarity is O(N·D) — too slow. Vector DBs use <span class="highlight">ANN (Approximate Nearest Neighbor)</span> algorithms that trade a small amount of accuracy for orders-of-magnitude speed.</p>
+  </div>
+
+  <div class="tbox" style="margin-top:.8rem">
+    <div class="tbox-title">ANN Algorithm Comparison</div>
+    <table class="compare-table">
+      <tr><th>Algorithm</th><th>Mechanism</th><th>Speed</th><th>Recall</th><th>Memory</th><th>Notes</th></tr>
+      <tr><td><strong>HNSW</strong></td><td>Multi-layer proximity graph; coarse → fine navigation</td><td class="best">Excellent</td><td class="best">Excellent</td><td class="weak">High</td><td class="best">State-of-the-art; used by Milvus, Weaviate, Qdrant</td></tr>
+      <tr><td><strong>IVF</strong></td><td>K-means clusters; query scans nearest centroids</td><td class="mid">Good</td><td class="mid">Good</td><td class="mid">Medium</td><td>Backbone of FAISS; tunable nprobe</td></tr>
+      <tr><td><strong>LSH</strong></td><td>Hash similar vectors to same buckets</td><td class="best">Fast</td><td class="weak">Lower</td><td class="best">Low</td><td>Simple; loses recall at high dims</td></tr>
+      <tr><td><strong>PQ</strong></td><td>Split vector into sub-vectors, quantize independently</td><td class="mid">Good</td><td class="mid">Good</td><td class="best">Very low</td><td>Used for compression; often combined with IVF</td></tr>
+      <tr><td><strong>Annoy</strong></td><td>Forest of random split binary trees</td><td class="best">Fast reads</td><td class="mid">Moderate</td><td class="mid">Medium</td><td>Spotify-built; read-only after index build</td></tr>
+    </table>
+  </div>
+
+  <div class="g2" style="margin-bottom:1rem">
+    <div class="card"><div class="ct" style="color:var(--a4)">Two-Stage Reranking</div>
+      <ul class="step-list" style="margin-top:.6rem">
+        <li><span class="sn">1</span>Bi-encoder: embed query + each doc independently → cosine similarity → fast → retrieve top ~100</li>
+        <li><span class="sn">2</span>Cross-encoder: pass (query, doc) pair TOGETHER → full interaction → much more precise → top 5</li>
+      </ul>
+      <div style="font-size:.8rem;color:var(--muted)">Stage 2 is ~100x slower but far more accurate. Bi-encoder for recall; cross-encoder for precision.</div>
+    </div>
+    <div class="card"><div class="ct" style="color:var(--a3)">Popular Vector Databases</div>
+      <div class="code-box">Chroma    — tutorials / learning
+FAISS     — billion-scale (Meta)
+Milvus    — HNSW, production
+Qdrant    — open-source, fast
+Pinecone  — proprietary, risk-averse
+Weaviate  — prod standard + Cohere
+Redis     — existing infra reuse</div>
+    </div>
+  </div>
+
+  <div class="kfact"><strong>MMR (Maximum Marginal Relevance):</strong> Select K chunks from N that are both similar to the query AND diverse from each other. Prevents returning 5 near-identical chunks from the same paragraph.</div>
+  <div class="kfact"><strong>RRF (Reciprocal Rank Fusion):</strong> RRF score = &sum; 1/(rank_in_list + k). Merges lexical + semantic ranked lists; improves context recall by 10-30%.</div>
+  <div class="misconception">HNSW is exact nearest-neighbor search.</div>
+  <div class="correction">HNSW is an <em>Approximate</em> Nearest Neighbor algorithm. It trades a small fraction of recall for massive speed gains via hierarchical graph navigation.</div>
+</section>
+
+<div class="quizsec" id="quiz5">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">Quiz 5</div><div><div class="qtitle">Vector Databases · ANN Algorithms · Reranking</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q5fill"></div></div><span class="sbval" id="q5score">0 / 5</span></div>
+    <div id="q5qs"></div>
+    <div class="qresult" id="q5res"><div class="remoji" id="q5emoji"></div><div class="rscore" id="q5rtxt"></div><div class="rmsg" id="q5rmsg"></div><button class="rretry" onclick="retryQuiz(5)">Retry</button></div>
+  </div>
+</div>
+
+<hr class="div">
+<section class="sec" id="s6">
+  <div class="slabel">06 · IR History &amp; Production RAG</div>
+  <h2 class="stitle">Information Retrieval History &amp; <span style="color:var(--a2)">Production RAG</span></h2>
+  <p class="sdesc">Information retrieval is over 100 years old. The core idea — rank documents by relevance to query — has not changed. Modern RAG inherits this lineage.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">IR Timeline</div>
+    <div class="code-box">1920   — First retrieval system described
+1970s  — TF-IDF formalized (term freq × inverse doc freq)
+1980–97— BM25 developed iteratively (Best Matching 25)
+2000s  — Elasticsearch / Lucene productionizes BM25
+2017   — Transformers → dense embeddings → semantic search
+2020   — RAG paper (Lewis et al.) formalizes retrieval + LLM
+2023+  — Agentic RAG: agent decides what/when to retrieve</div>
+  </div>
+
+  <div class="g2" style="margin-top:.8rem;margin-bottom:1rem">
+    <div class="card"><div class="ct" style="color:var(--a1)">BM25 vs TF-IDF</div><div class="cb">TF-IDF = term frequency × inverse document frequency. BM25 adds document-length normalization — longer docs shouldn't score higher just for having more term occurrences. Powers Elasticsearch. Iterating since 1980-1997.</div></div>
+    <div class="card"><div class="ct" style="color:var(--a3)">Context Engineering</div><div class="cb">Providing the RIGHT information + the right instructions to the LLM. RAG (retrieval) and Agents (tool use) are the two primary patterns. Frontier models are enough for 99.99% of use cases through context engineering alone.</div></div>
+  </div>
+
+  <div class="tbox" style="margin-bottom:1rem">
+    <div class="tbox-title">RAG Progression: Naive → Hybrid → Agentic</div>
+    <ul class="step-list">
+      <li><span class="sn">1</span><strong style="color:var(--a2)">Naive RAG</strong> — query → single vector search → top-K chunks → LLM. Fails on multi-hop, lexical gaps, no reranking.</li>
+      <li><span class="sn">2</span><strong style="color:var(--a1)">Hybrid RAG</strong> — BM25 + vector search → RRF merger → cross-encoder reranking → LLM. Gold standard.</li>
+      <li><span class="sn">3</span><strong style="color:var(--a5)">Agentic RAG</strong> — agent decides what to retrieve, can multi-hop, queries multiple sources, synthesizes. State-of-the-art.</li>
+    </ul>
+  </div>
+
+  <div class="kfact"><strong>Multi-hop RAG (government office analogy):</strong> First officer directs you to second officer → second to third → final answer. Naive RAG stops at the first officer. Agentic RAG follows the chain.</div>
+  <div class="kfact"><strong>Why early RAG was sometimes overkill:</strong> Some early RAG applications could have been replaced by simple Elasticsearch — semantic search was unnecessary when queries and documents shared vocabulary.</div>
+  <div class="kfact"><strong>Why you cannot fine-tune on the full database:</strong> $500M cost and 3 weeks training per update. RAG answers queries over live, changing data that cannot be baked into weights.</div>
+  <div class="misconception">Semantic vector search is always better than BM25.</div>
+  <div class="correction">When query and document vocabulary overlap well (exact product names, codes, IDs), BM25 can outperform dense retrieval. Hybrid search captures the best of both.</div>
+</section>
+
+<div class="quizsec" id="quiz6">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">Quiz 6</div><div><div class="qtitle">IR History · BM25 · Production RAG Stacks</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q6fill"></div></div><span class="sbval" id="q6score">0 / 5</span></div>
+    <div id="q6qs"></div>
+    <div class="qresult" id="q6res"><div class="remoji" id="q6emoji"></div><div class="rscore" id="q6rtxt"></div><div class="rmsg" id="q6rmsg"></div><button class="rretry" onclick="retryQuiz(6)">Retry</button></div>
   </div>
 </div>
 
@@ -240,16 +390,50 @@ var QUIZZES=[null,
   {q:'Maximum Marginal Relevance (MMR) in chunk selection ensures:',
    opts:['Only the most recent documents are selected','Retrieved chunks are both relevant to the query AND diverse from each other — preventing redundant chunks from the same section','All chunks score above a minimum similarity threshold','The total token count of selected chunks stays under the context limit'],
    ans:1,exp:'✅ MMR selects K chunks from N candidates that maximize: relevance to query AND diversity from already-selected chunks. Without MMR, you might return 5 near-identical chunks from the same paragraph. MMR picks chunks spread across different parts of the relevant content, giving the LLM a more complete, non-redundant picture of the information.'}
+]},
+{title:'Vector Databases · ANN Algorithms',qs:[
+  {q:'Why are approximate nearest neighbor (ANN) algorithms used in vector databases instead of exact nearest neighbor search?',
+   opts:['ANN algorithms always return the wrong answer, which adds creative noise to search results','Exact nearest neighbor search is mathematically unsolvable in high dimensions','Exact search over millions of high-dimensional vectors is too slow for real-time queries; ANN trades a small amount of recall accuracy for orders-of-magnitude speed improvement','ANN uses less electricity, which reduces cloud costs'],
+   ans:2,exp:'✅ Exact cosine similarity across N documents of dimension D costs O(N·D) per query. With 10M documents at 1536 dimensions, this is billions of floating-point ops per query — infeasible in real-time. ANN algorithms (HNSW, IVF, LSH) use data structures that narrow the search space, sacrificing only a few percent recall for 100-1000× speed improvement.'},
+  {q:'HNSW achieves its state-of-the-art speed/recall tradeoff through:',
+   opts:['Storing all vectors in RAM to avoid disk reads','Randomly sampling 1% of documents to search','A hierarchical multi-layer graph where the top layer captures coarse structure and bottom layers capture fine-grained proximity — navigation starts coarse and narrows down','Splitting the vector space into axis-aligned grid cells'],
+   ans:2,exp:'✅ HNSW = Hierarchical Navigable Small World. Top layer: sparse long-range links for fast traversal. Bottom layer: dense short-range links for precise local search. Query navigation: enter at top → greedily follow links toward query vector → descend to finer layers → locate approximate nearest neighbors. This "zooming in" strategy gives excellent recall while visiting only a small fraction of all nodes.'},
+  {q:'Product Quantization (PQ) in vector databases is primarily used for:',
+   opts:['Improving recall by searching more candidates','Reducing vector storage footprint by compressing vectors into compact codes — enabling billion-scale indices to fit in RAM','Generating better embedding vectors from raw text','Reranking retrieved results using a cross-encoder'],
+   ans:1,exp:'✅ PQ splits each vector into M sub-vectors, then independently quantizes each sub-vector to one of K centroids. The result: a full 4096-dim float32 vector (16KB) is compressed to M bytes. This drastic compression enables billion-vector indices (that would need TBs of RAM) to fit in 10-100GB. PQ is often combined with IVF (IVF-PQ) in FAISS.'},
+  {q:'Locality-Sensitive Hashing (LSH) works by:',
+   opts:['Learning a neural hash function that maps semantically similar text to identical strings','Randomly projecting vectors and hashing them so similar vectors tend to land in the same hash bucket — enabling fast candidate retrieval','Sorting all vectors lexicographically to enable binary search','Clustering vectors by their L2 norm before search'],
+   ans:1,exp:'✅ LSH: choose random hyperplanes → project each vector → assign a binary hash bit per hyperplane → similar vectors have similar projections → collide in the same bucket. At query time: hash the query → look up only vectors in matching buckets. Speed increases as accuracy decreases — a coarser hash means fewer exact matches but faster lookup. LSH is simple and parallelizable but has weaker recall than HNSW at high dimensions.'},
+  {q:'The recommended production-standard vector database + reranker combination discussed in the lecture is:',
+   opts:['FAISS + BM25','Chroma + OpenAI embeddings','Weaviate + Cohere Rerank','Annoy + TF-IDF'],
+   ans:2,exp:'✅ Weaviate + Cohere Rerank is described as the current production standard for hybrid RAG. Weaviate supports both dense (HNSW) and sparse (BM25) search natively with RRF fusion built-in. Cohere Rerank provides a cross-encoder reranking step that significantly boosts precision. Pinecone + Cohere is also mentioned as a valid choice. Chroma is for learning/tutorials, not production. FAISS is for billion-scale offline indices.'}
+]},
+{title:'IR History · BM25 · Production RAG',qs:[
+  {q:'BM25 improves on basic TF-IDF scoring by:',
+   opts:['Using neural networks to estimate relevance','Adding a document-length normalization term so that longer documents do not unfairly accumulate high term-frequency scores','Replacing sparse term matching with dense vector similarity','Removing stop words before indexing'],
+   ans:1,exp:'✅ TF-IDF scores a document by term frequency × inverse document frequency. Problem: a 10,000-word document that mentions "attention" 50 times scores higher than a 200-word abstract mentioning it 10 times, even if the abstract is more relevant. BM25 normalizes by document length (and applies a saturation function to TF), correcting this bias. BM25 has been iteratively refined from 1980 to 1997 and still powers Elasticsearch today.'},
+  {q:'The "government office analogy" for multi-hop RAG illustrates that:',
+   opts:['Government bureaucracy slows down all AI systems','Naive RAG can only answer questions about government documents','Answering complex questions sometimes requires chaining multiple retrieval steps — where one retrieved document points to another source, and so on — which naive RAG cannot do','Multi-hop RAG requires internet access to government databases'],
+   ans:2,exp:'✅ The analogy: you ask Officer A about a permit; Officer A says "go to Officer B in room 3"; Officer B says "you need document X from Officer C." A naive RAG system would stop at Officer A\'s desk and generate an incomplete answer. Agentic RAG follows the chain: retrieve → read → decide to retrieve again → follow the reference → retrieve again → synthesize final answer.'},
+  {q:'Why is fine-tuning the LLM on the full enterprise knowledge base NOT a viable alternative to RAG?',
+   opts:['Fine-tuning does not update the model\'s knowledge','LLMs cannot be fine-tuned on factual documents','Fine-tuning costs hundreds of millions of dollars and takes weeks — making it impractical for knowledge that changes over time; RAG retrieves from live data in milliseconds at negligible cost','Fine-tuning requires labeled question-answer pairs, not raw documents'],
+   ans:2,exp:'✅ The lecture states: $500M and 3 weeks per query if you fine-tuned on the full database for every update. Enterprise knowledge changes daily (new reports, new products, new policies). Fine-tuning bakes knowledge into weights — it cannot be selectively updated or retracted. RAG keeps knowledge external and queryable; updates to the database are instantly reflected in responses with zero retraining.'},
+  {q:'The statement "some early RAG applications could have been replaced by simple Elasticsearch" implies that:',
+   opts:['Elasticsearch is always better than vector search','RAG is unnecessary for all applications','When query and document vocabulary overlap well, BM25 sparse retrieval achieves the same result as semantic vector search — dense embeddings add complexity without benefit in those cases','Elasticsearch is a vector database'],
+   ans:2,exp:'✅ Semantic (dense) retrieval shines when queries and documents use different words for the same concept (synonymy, paraphrase, cross-lingual). But if users search for "invoice number 12345" or "Python ImportError," exact term matching via BM25/Elasticsearch finds the right document instantly — no embeddings needed. Engineers should choose the right tool: BM25 for lexical precision, dense search for semantic flexibility, hybrid for both.'},
+  {q:'Context engineering is best described as:',
+   opts:['Writing better system prompts by using more adjectives','A technique to compress the context window to save tokens','The practice of providing the RIGHT information and the RIGHT instructions to the LLM at inference time — with RAG and Agents as the two main patterns for sourcing that context','A method to cache previous LLM responses to reduce API costs'],
+   ans:2,exp:'✅ Context engineering is the discipline of constructing the ideal context window for each query. Two patterns: (1) RAG — retrieve relevant external knowledge and inject it. (2) Agents — use tools to gather information dynamically. The lecture emphasizes: "Frontier models are enough for 99.99% of use cases through context engineering." Fine-tuning is for changing model behavior, not for injecting knowledge — that is context engineering\'s job.'}
 ]}
 ];
-var qState={};for(var qi=1;qi<=4;qi++)qState[qi]={answered:0,correct:0,done:[]};
+var qState={};for(var qi=1;qi<=6;qi++)qState[qi]={answered:0,correct:0,done:[]};
 function buildQuiz(n){var quiz=QUIZZES[n];var c=document.getElementById('q'+n+'qs');if(!c)return;c.innerHTML='';qState[n]={answered:0,correct:0,done:[]};updateBar(n);quiz.qs.forEach(function(q,i){var card=document.createElement('div');card.className='qcard';card.id='qcard'+n+'_'+i;var keys=['A','B','C','D'];var opts=q.opts.map(function(o,oi){return '<div class="qopt" onclick="pickOpt('+n+','+i+','+oi+')">'+'<span class="qkey">'+keys[oi]+'</span><span class="qopttext">'+o+'</span></div>';}).join('');card.innerHTML='<div class="qn">Q'+(i+1)+' of '+quiz.qs.length+'</div><div class="qq">'+q.q+'</div><div class="qopts">'+opts+'</div><div class="qfb" id="qfb'+n+'_'+i+'"></div>';c.appendChild(card);});var res=document.getElementById('q'+n+'res');if(res)res.classList.remove('qrshow');}
 function pickOpt(n,qi,oi){var state=qState[n];if(state.done.indexOf(qi)!==-1)return;state.done.push(qi);var q=QUIZZES[n].qs[qi];var isOk=oi===q.ans;var card=document.getElementById('qcard'+n+'_'+qi);var fb=document.getElementById('qfb'+n+'_'+qi);var opts=card.querySelectorAll('.qopt');opts.forEach(function(o){o.classList.add('qlocked');});opts[oi].classList.add(isOk?'qok':'qbad');if(!isOk)opts[q.ans].classList.add('qshow');fb.textContent=q.exp;fb.className='qfb qfbshow '+(isOk?'qfbok':'qfbbad');card.classList.add(isOk?'qcorrect':'qwrong');state.answered++;if(isOk)state.correct++;updateBar(n);if(state.answered===QUIZZES[n].qs.length)setTimeout(function(){showResult(n);},600);}
 function updateBar(n){var s=qState[n];var t=QUIZZES[n].qs.length;var f=document.getElementById('q'+n+'fill');var sc=document.getElementById('q'+n+'score');if(f)f.style.width=(s.answered/t*100)+'%';if(sc)sc.textContent=s.correct+' / '+t;}
 function showResult(n){var s=qState[n];var t=QUIZZES[n].qs.length;var p=Math.round(s.correct/t*100);var panel=document.getElementById('q'+n+'res');if(!panel)return;var em=['😅','😬','🤔','👍','🎯','🏆'];var ms=['Review and try again!','Getting there!','Solid effort!','Good work!','Excellent!','Perfect score!'];var tier=Math.min(Math.floor(s.correct/t*5),5);document.getElementById('q'+n+'emoji').textContent=em[tier];document.getElementById('q'+n+'rtxt').textContent=s.correct+' / '+t+' ('+p+'%)';document.getElementById('q'+n+'rmsg').textContent=ms[tier];panel.classList.add('qrshow');panel.scrollIntoView({behavior:'smooth',block:'center'});}
 function retryQuiz(n){buildQuiz(n);document.getElementById('q'+n+'qs').scrollIntoView({behavior:'smooth',block:'start'});}
-document.addEventListener('DOMContentLoaded',function(){for(var n=1;n<=4;n++)buildQuiz(n);});
-(function(){for(var n=1;n<=4;n++)buildQuiz(n);})();
+document.addEventListener('DOMContentLoaded',function(){for(var n=1;n<=6;n++)buildQuiz(n);});
+(function(){for(var n=1;n<=6;n++)buildQuiz(n);})();
 </script>
 </body>
 </html>

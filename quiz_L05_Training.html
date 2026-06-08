@@ -19,7 +19,9 @@ nav::-webkit-scrollbar{display:none}
 .htag{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);border:1px solid var(--a1);padding:.3rem .9rem;border-radius:100px;margin-bottom:1.5rem;display:inline-block}
 .htitle{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:1rem}
 .htitle span{color:var(--a1)}.htitle em{font-style:normal;color:var(--a4)}
-.hsub{font-size:.95rem;color:var(--muted);max-width:500px;margin:0 auto 2rem}
+.hsub{font-size:.95rem;color:var(--muted);max-width:540px;margin:0 auto 2rem}
+.hpills{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:.5rem}
+.hpill{font-family:'Space Mono',monospace;font-size:.6rem;padding:.28rem .75rem;border-radius:100px;border:1px solid var(--border);color:var(--muted);background:rgba(255,255,255,.03)}
 .sec{max-width:900px;margin:0 auto;padding:4rem 2rem}
 .slabel{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);margin-bottom:.7rem;display:flex;align-items:center;gap:.6rem}
 .slabel::after{content:'';flex:1;height:1px;background:var(--border);max-width:50px}
@@ -34,6 +36,27 @@ hr.div{border:none;border-top:1px solid var(--border);margin:0 2rem}
 .ci{font-size:1.5rem;margin-bottom:.6rem;display:block}
 .kfact{background:var(--card);border-left:3px solid var(--a1);border-radius:0 10px 10px 0;padding:1rem 1.2rem;margin-bottom:.7rem;font-size:.88rem}
 .kfact strong{color:var(--a1)}
+/* tbox */
+.tbox{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.6rem;margin-bottom:1rem}
+.tbox-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;color:var(--a1);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem}
+/* compare-table */
+.compare-table{width:100%;border-collapse:collapse;font-size:.83rem;margin:.8rem 0}
+.compare-table th{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:.55rem .8rem;border-bottom:1px solid var(--border);text-align:left}
+.compare-table td{padding:.55rem .8rem;border-bottom:1px solid rgba(38,38,58,.6);vertical-align:top}
+.compare-table tr:last-child td{border-bottom:none}
+.compare-table td:first-child{color:var(--a3);font-weight:600;white-space:nowrap}
+/* step-list */
+.step-list{list-style:none;counter-reset:steps;margin:.6rem 0}
+.step-list li{counter-increment:steps;display:flex;gap:.85rem;align-items:flex-start;padding:.5rem 0;border-bottom:1px solid rgba(38,38,58,.5);font-size:.87rem}
+.step-list li:last-child{border-bottom:none}
+.step-list li::before{content:counter(steps);font-family:'Space Mono',monospace;font-size:.65rem;background:var(--a1);color:var(--bg);min-width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;font-weight:700}
+/* code-box */
+.code-box{background:#0d0d16;border:1px solid var(--border);border-radius:8px;padding:.9rem 1.1rem;font-family:'Space Mono',monospace;font-size:.75rem;line-height:1.7;color:var(--a3);margin:.7rem 0;overflow-x:auto}
+/* highlight & misconception/correction */
+.highlight{color:var(--a4);font-weight:600}
+.misconception{background:rgba(240,107,107,.07);border:1px solid rgba(240,107,107,.22);border-radius:8px;padding:.7rem 1rem;margin-bottom:.5rem;font-size:.85rem;color:var(--a2)}
+.correction{background:rgba(107,212,144,.07);border:1px solid rgba(107,212,144,.22);border-radius:8px;padding:.7rem 1rem;margin-bottom:.7rem;font-size:.85rem;color:var(--a1)}
+/* quiz */
 .quizsec{background:linear-gradient(135deg,rgba(107,212,144,.05) 0%,rgba(78,205,196,.04) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3.5rem 0}
 .qinner{max-width:760px;margin:0 auto;padding:0 2rem}
 .qheader{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.8rem}
@@ -74,22 +97,36 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 <nav>
   <a class="ni" href="#s1">Parameters</a>
   <a class="ni qlink" href="#quiz1">📝 Quiz 1</a>
-  <a class="ni" href="#s2">Loss & Training</a>
+  <a class="ni" href="#s2">Loss &amp; Training</a>
   <a class="ni qlink" href="#quiz2">📝 Quiz 2</a>
   <a class="ni" href="#s3">Gradient Descent</a>
   <a class="ni qlink" href="#quiz3">📝 Quiz 3</a>
   <a class="ni" href="#s4">Learning ≠ Optim.</a>
   <a class="ni qlink" href="#quiz4">📝 Quiz 4</a>
+  <a class="ni" href="#s5">Dev-Test Paradigm</a>
+  <a class="ni qlink" href="#quiz5">📝 Quiz 5</a>
+  <a class="ni" href="#s6">Frontier &amp; Transfer</a>
+  <a class="ni qlink" href="#quiz6">📝 Quiz 6</a>
 </nav>
 <section id="hero">
   <div class="htag">DA 225o · Lecture 5 · Summer 2026</div>
-  <h1 class="htitle"><span>Training</span> Neural Networks<br>& <em>Gradient Descent</em></h1>
-  <p class="hsub">20 questions on parameters, loss functions, the training loop, SGD, and the critical distinction between learning and optimization.</p>
+  <h1 class="htitle"><span>Training</span> Neural Networks<br>&amp; <em>Gradient Descent</em></h1>
+  <p class="hsub">30 questions across 6 quizzes — parameters, loss functions, SGD, development-testing paradigm, hyperparameter tuning, frontier models, and transfer learning.</p>
+  <div class="hpills">
+    <span class="hpill">Parameters &amp; Neurons</span>
+    <span class="hpill">Loss Functions</span>
+    <span class="hpill">Gradient Descent</span>
+    <span class="hpill">Overfitting &amp; Validation</span>
+    <span class="hpill">Dev-Test Split</span>
+    <span class="hpill">Hyperparameter Tuning</span>
+    <span class="hpill">Frontier Models</span>
+    <span class="hpill">Transfer Learning</span>
+  </div>
 </section>
 
 <section class="sec" id="s1">
   <div class="slabel">01 · Parameters</div>
-  <h2 class="stitle">Neurons, Layers & <span style="color:var(--a3)">Parameter Counting</span></h2>
+  <h2 class="stitle">Neurons, Layers &amp; <span style="color:var(--a3)">Parameter Counting</span></h2>
   <p class="sdesc">Parameters are weights and biases — learned from data. Hyperparameters are set before training.</p>
   <div class="g3">
     <div class="card"><span class="ci">⚡</span><div class="ct">The Neuron</div><div class="cb">Job 1: linear combination z = Σwᵢxᵢ + b (rotation + translation). Job 2: nonlinear activation a = σ(z).</div></div>
@@ -110,8 +147,8 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 
 <hr class="div">
 <section class="sec" id="s2">
-  <div class="slabel">02 · Loss & Training</div>
-  <h2 class="stitle">Loss Functions & <span style="color:var(--a4)">The Training Loop</span></h2>
+  <div class="slabel">02 · Loss &amp; Training</div>
+  <h2 class="stitle">Loss Functions &amp; <span style="color:var(--a4)">The Training Loop</span></h2>
   <p class="sdesc">Cross-entropy for classification. MSE for regression. Training updates ALL parameters every iteration.</p>
   <div class="g2">
     <div class="card"><div class="ct" style="color:var(--a3)">Cross-Entropy Loss</div><div class="cb">L = −(1/N) Σ Σ yᵢₖ log(p̂ᵢₖ). For classification. Used with Softmax output. Measures divergence between predicted distribution and true one-hot label.</div></div>
@@ -133,7 +170,7 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 <hr class="div">
 <section class="sec" id="s3">
   <div class="slabel">03 · Gradient Descent</div>
-  <h2 class="stitle">SGD & <span style="color:var(--a5)">Non-Convex Landscapes</span></h2>
+  <h2 class="stitle">SGD &amp; <span style="color:var(--a5)">Non-Convex Landscapes</span></h2>
   <p class="sdesc">Gradient descent navigates parameter space, not physical space. SGD escapes local minima through noise.</p>
   <div class="kfact"><strong>Gradient descent formula:</strong> w⁽ᵗ⁺¹⁾ = w⁽ᵗ⁾ − η · ∂L/∂w. We move in PARAMETER space (w₁, w₂, ...) using the loss value as elevation signal. The learning rate η is the step size.</div>
   <div class="kfact"><strong>SGD's key insight (the "changing mountain"):</strong> Each mini-batch produces a different loss surface. A local minimum on batch 1's surface may not be a minimum on batch 2's surface → the gradient is almost never exactly zero → SGD escapes local minima naturally.</div>
@@ -152,7 +189,7 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 <hr class="div">
 <section class="sec" id="s4">
   <div class="slabel">04 · Learning ≠ Optimization</div>
-  <h2 class="stitle">The <span style="color:var(--a2)">Critical Distinction</span> & Test Set Sanctity</h2>
+  <h2 class="stitle">The <span style="color:var(--a2)">Critical Distinction</span> &amp; Test Set Sanctity</h2>
   <p class="sdesc">The goal of training is generalization — NOT finding the global minimum. The test set is sacred.</p>
   <div class="g2">
     <div class="card"><div class="ct" style="color:var(--a2)">Global Minimum = Overfitting</div><div class="cb">A model with more parameters than data CAN memorize every training sample → training loss = 0 → global minimum reached → complete generalization failure.</div></div>
@@ -168,6 +205,125 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
     <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q4fill"></div></div><span class="sbval" id="q4score">0 / 5</span></div>
     <div id="q4qs"></div>
     <div class="qresult" id="q4res"><div class="remoji" id="q4emoji"></div><div class="rscore" id="q4rtxt"></div><div class="rmsg" id="q4rmsg"></div><button class="rretry" onclick="retryQuiz(4)">↺ Retry</button></div>
+  </div>
+</div>
+
+<hr class="div">
+<section class="sec" id="s5">
+  <div class="slabel">05 · Development-Testing Paradigm</div>
+  <h2 class="stitle">Data Splits, <span style="color:var(--a3)">Hyperparameter Tuning</span> &amp; Test Sanctity</h2>
+  <p class="sdesc">A principled split strategy prevents test leakage and enables reproducible model selection.</p>
+
+  <div class="tbox" style="margin-bottom:1.2rem">
+    <div class="tbox-title">🗂 The Standard Data Split</div>
+    <table class="compare-table">
+      <tr><th>Split</th><th>Size</th><th>Purpose</th><th>Gradients Computed?</th></tr>
+      <tr><td>Training</td><td>~64% of total</td><td>Learn parameters via SGD</td><td>Yes</td></tr>
+      <tr><td>Validation</td><td>~16% of total</td><td>Tune hyperparameters, early stopping</td><td>No</td></tr>
+      <tr><td>Test</td><td>20% of total</td><td>Final unbiased evaluation only</td><td>No</td></tr>
+    </table>
+    <div style="font-size:.8rem;color:var(--muted);margin-top:.5rem">Development set = Train + Validation (80% total). Within development: 80/20 split → 64%/16% of total data.</div>
+  </div>
+
+  <div class="g2" style="margin-bottom:1.2rem">
+    <div class="tbox">
+      <div class="tbox-title">🎛 Model Hyperparameters</div>
+      <ul class="step-list">
+        <li>Number of layers (depth)</li>
+        <li>Neurons per layer (width)</li>
+        <li>Layer type (Dense, Conv, RNN...)</li>
+        <li>Activation function (ReLU, GELU, Tanh)</li>
+      </ul>
+    </div>
+    <div class="tbox">
+      <div class="tbox-title">⚙ Algorithmic Hyperparameters</div>
+      <ul class="step-list">
+        <li>Learning rate η</li>
+        <li>Batch size</li>
+        <li>Optimizer (SGD, Adam, AdamW)</li>
+        <li>Regularization coefficient (λ)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="misconception">❌ MISCONCEPTION: "My model did poorly on the test set — let me try a higher learning rate and test again."</div>
+  <div class="correction">✅ CORRECTION: The test set is used exactly ONCE for final evaluation. Poor test performance means: collect more diverse data or redesign the model. Never loop back from test results to hyperparameter choices — that is leakage.</div>
+
+  <div class="kfact"><strong>Why test leakage is catastrophic:</strong> If you tune on the test set, the resulting metric is no longer an honest estimate of real-world performance. POC failures happen, AI divisions shut down, people lose jobs. The sanctity of the test set is paramount.</div>
+  <div class="kfact"><strong>K-fold cross-validation:</strong> Split training+validation into K equal folds. Train on K-1 folds, validate on 1, rotate K times, average the validation scores. Gives a robust, low-variance estimate for hyperparameter comparison when data is limited.</div>
+  <div class="kfact"><strong>Hyperparameter tuning is art, not science:</strong> Gut feeling, domain knowledge, and experience guide the search. There is no closed-form gradient for hyperparameters — each configuration requires a full training run to evaluate.</div>
+</section>
+
+<div class="quizsec" id="quiz5">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">📝 Quiz 5</div><div><div class="qtitle">Dev-Test Paradigm · Hyperparameter Tuning</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q5fill"></div></div><span class="sbval" id="q5score">0 / 5</span></div>
+    <div id="q5qs"></div>
+    <div class="qresult" id="q5res"><div class="remoji" id="q5emoji"></div><div class="rscore" id="q5rtxt"></div><div class="rmsg" id="q5rmsg"></div><button class="rretry" onclick="retryQuiz(5)">↺ Retry</button></div>
+  </div>
+</div>
+
+<hr class="div">
+<section class="sec" id="s6">
+  <div class="slabel">06 · Frontier Models &amp; Transfer Learning</div>
+  <h2 class="stitle">What Differentiates <span style="color:var(--a5)">GPT / Claude / Gemini</span> &amp; Modern Transfer</h2>
+  <p class="sdesc">All frontier models share the same Transformer architecture. The moat is in data curation, not architecture secrets.</p>
+
+  <div class="tbox" style="margin-bottom:1.2rem">
+    <div class="tbox-title">🏆 What Actually Differentiates Frontier Models</div>
+    <table class="compare-table">
+      <tr><th>Factor</th><th>Details</th></tr>
+      <tr><td>Architecture</td><td>Identical — all use Transformer. Not a differentiator.</td></tr>
+      <tr><td>Embedding dims</td><td>Hyperparameter choice — affects capacity and compute cost</td></tr>
+      <tr><td>Data mixing</td><td>Order and proportions of data sources — key secret</td></tr>
+      <tr><td>Vocabulary treatment</td><td>Tokenizer design, byte-fallback, special tokens</td></tr>
+      <tr><td>Alignment (RLHF)</td><td>Preference data, reward model design, PPO recipe</td></tr>
+    </table>
+  </div>
+
+  <div class="kfact"><strong>Evidence of shared data:</strong> Ask GPT-4 and Claude the same obscure, esoteric question — they often produce word-for-word identical answers. This is strong evidence they were trained on data from the same third-party providers. The moat is HOW data is used (filtering, weighting, ordering), not WHAT data exists.</div>
+
+  <div class="g2" style="margin:1.2rem 0">
+    <div class="tbox">
+      <div class="tbox-title">📦 Transfer Learning: Pre-2020</div>
+      <ul class="step-list">
+        <li>Take a pre-trained CNN (e.g., ResNet on ImageNet)</li>
+        <li>Freeze convolutional layers — do not update these weights</li>
+        <li>Add a new task-specific head (dense layers)</li>
+        <li>Train ONLY the new head on your small dataset</li>
+      </ul>
+    </div>
+    <div class="tbox">
+      <div class="tbox-title">🚀 Transfer Learning: 2026</div>
+      <ul class="step-list">
+        <li>Start from a pre-trained checkpoint (GPT, BERT, etc.)</li>
+        <li>Update ALL weights — no freezing needed</li>
+        <li>Already in a good region of parameter space</li>
+        <li>Fine-tune on your task with a small dataset quickly</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="misconception">❌ MYTH: "We should train our frontier model from scratch for full control."</div>
+  <div class="correction">✅ REALITY: No serious lab trains from scratch anymore. Ola Krutrim attempted this and burned millions of dollars — the 5-year head start accumulated by OpenAI/Google/Anthropic is effectively impossible to close by re-running pre-training. Everyone fine-tunes from existing checkpoints.</div>
+
+  <div class="tbox" style="margin-top:1rem">
+    <div class="tbox-title">🤖 Agentic AI: The Perceive → Plan → Execute Loop</div>
+    <div class="code-box">Goal: defined in SPEC.md / system prompt
+Perceive: grep files, run bash, read tool outputs
+Plan:   LLM reasons over current state vs goal
+Execute: write/edit files, call APIs, run code
+Evaluate: compare output to spec → loop or stop</div>
+    <div style="font-size:.85rem;color:var(--muted);margin-top:.6rem">Claude Code is a live example: goal in SPEC.md, perceive via grep/bash tools, plan with the language model, execute with write/edit tools, evaluate against specs. This is agentic AI in production.</div>
+  </div>
+</section>
+
+<div class="quizsec" id="quiz6">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">📝 Quiz 6</div><div><div class="qtitle">Frontier Models · Transfer Learning · Agentic AI</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q6fill"></div></div><span class="sbval" id="q6score">0 / 5</span></div>
+    <div id="q6qs"></div>
+    <div class="qresult" id="q6res"><div class="remoji" id="q6emoji"></div><div class="rscore" id="q6rtxt"></div><div class="rmsg" id="q6rmsg"></div><button class="rretry" onclick="retryQuiz(6)">↺ Retry</button></div>
   </div>
 </div>
 
@@ -243,16 +399,50 @@ var QUIZZES=[null,
   {q:'Why can parameters and hyperparameters NOT be optimized simultaneously?',
    opts:['Modern computers lack sufficient RAM','It is mathematically ill-posed — each hyperparameter setting defines a different optimization problem; you cannot optimize across configurations while simultaneously solving one of them','Regulatory requirements mandate they be trained separately','Gradient descent cannot compute derivatives of hyperparameters'],
    ans:1,exp:'✅ Parameters (weights) are optimized within a fixed model configuration via gradient descent. Hyperparameters (layer count, learning rate) define the model configuration itself. Changing hyperparameters creates a fundamentally different optimization problem. The correct approach: fix hyperparameters → run optimization → evaluate → choose different hyperparameters → repeat. Two nested loops, not one joint optimization.'}
+]},
+{title:'Dev-Test Paradigm · Hyperparameter Tuning',qs:[
+  {q:'You have a dataset of 10,000 samples. Following the standard development-testing split, how many samples are in the TRAINING set?',
+   opts:['8,000 (80% of total)','2,000 (20% of total)','6,400 (80% of the 80% development set)','5,000 (50% of total)'],
+   ans:2,exp:'✅ The standard split: 80% Development + 20% Test. Within Development: 80% Train + 20% Validation. So Training = 80% × 80% = 64% of total = 6,400 samples. Validation = 80% × 20% = 16% = 1,600 samples. Test = 20% = 2,000 samples. Total: 6,400 + 1,600 + 2,000 = 10,000. ✓'},
+  {q:'Which of the following is a MODEL hyperparameter (not an algorithmic hyperparameter)?',
+   opts:['Learning rate η','Batch size','Number of hidden layers (depth)','Optimizer choice (SGD vs Adam)'],
+   ans:2,exp:'✅ Model hyperparameters define the architecture: depth (number of layers), width (neurons per layer), layer type, and activation function. Algorithmic hyperparameters govern training: learning rate, batch size, optimizer, regularization coefficients. Depth is a model hyperparameter — it is set before training and determines the model\'s capacity.'},
+  {q:'K-fold cross-validation is used for hyperparameter selection primarily because:',
+   opts:['It trains K models and picks the one with the lowest training loss','It allows gradient descent to run K times with different random seeds','It partitions the development data into K folds, rotating the validation set, to get a more robust and lower-variance estimate of each hyperparameter configuration\'s true performance','It automatically finds the optimal learning rate without manual search'],
+   ans:2,exp:'✅ K-fold cross-validation trains K models (each with a different fold held out as validation), then averages the K validation scores. This gives a much more stable estimate of model quality than a single train/val split, especially when data is limited. It is used for comparing hyperparameter configurations, not for computing gradients.'},
+  {q:'After evaluating your model on the test set, you find accuracy is only 62%. The CORRECT next step is:',
+   opts:['Try 5 different learning rates on the same test set to find one that gives >80% accuracy','Add more layers and re-evaluate on the test set immediately','Return to the development phase: diagnose the failure (data quality, model capacity, distribution mismatch), collect more diverse data, retrain, and only evaluate on a NEW held-out test set when ready','Lower the classification threshold to improve reported accuracy'],
+   ans:2,exp:'✅ The test set is used exactly ONCE per model release cycle. After seeing test results, you CANNOT tune and re-test — that would be test set leakage, making the metric meaningless. The correct response: go back to development, fix the root cause, and evaluate on a completely fresh test set. "POC failures happen, AI divisions shut down, people lose jobs" from test leakage.'},
+  {q:'Hyperparameter tuning is described as "art, not science" because:',
+   opts:['There are no mathematical tools available to assist with hyperparameter search','Hyperparameters are not defined in mathematical terms','There is no closed-form gradient for hyperparameters — each configuration requires a full training run to evaluate, so search relies on gut feeling, experience, and domain knowledge rather than a systematic formula','Government regulations prohibit automated hyperparameter optimization'],
+   ans:2,exp:'✅ Unlike parameters (which have analytic gradients from backpropagation), hyperparameters have no differentiable loss signal. Each hyperparameter configuration requires running a complete training loop to evaluate. With potentially hundreds of combinations and costly training runs, practitioners rely on experience, intuition, and heuristics — making it an art. Tools like grid search and Bayesian optimization help but do not eliminate the craft.'}
+]},
+{title:'Frontier Models · Transfer Learning · Agentic AI',qs:[
+  {q:'What is the PRIMARY architectural difference between GPT-5, Claude, Gemini, and Llama?',
+   opts:['GPT uses encoders; Claude uses decoders; Gemini uses a hybrid','GPT uses attention; others use convolutions','There is NO architectural difference — all frontier models use the Transformer architecture; differences lie in hyperparameters and data','Claude uses a unique constitutional layer absent in other models'],
+   ans:2,exp:'✅ All frontier models (GPT, Claude, Gemini, Llama, Mistral, etc.) are Transformer-based auto-regressive language models. The architecture is not a trade secret or differentiator — it is published in the 2017 "Attention Is All You Need" paper. What differentiates them is HOW they are trained: data mixing proportions, tokenizer design, embedding dimensions, alignment procedures, and fine-tuning recipes.'},
+  {q:'Strong evidence that frontier models were trained on data from the same third-party providers is:',
+   opts:['They all achieve similar benchmark scores on MMLU','They all charge similar API pricing per token','When asked the same obscure, esoteric question, they often produce word-for-word identical answers — betraying a shared training data source','They all launched within the same 12-month window'],
+   ans:2,exp:'✅ If two models independently trained on different data were asked the same rare question, the chance of identical word-for-word answers would be astronomically small. Identical responses to obscure queries (e.g., a very specific historical fact or niche code snippet) is strong circumstantial evidence of a shared data source. The real moat is not WHAT data — everyone can buy it — but HOW it is curated, weighted, filtered, and mixed.'},
+  {q:'In the modern transfer learning paradigm (2026), how are pre-trained model weights treated during fine-tuning?',
+   opts:['They are frozen entirely — only the task-specific head is trained','They are discarded and the model is re-initialized randomly','ALL weights are updated during fine-tuning — the pre-trained checkpoint provides a good starting point in parameter space, not a fixed feature extractor','Only the first half of the layers are updated; the rest are frozen'],
+   ans:2,exp:'✅ Pre-2020 transfer learning: freeze the backbone, train only the new head. Modern transfer learning (2024+): fine-tune ALL weights. The pre-trained model is already in a favorable region of the loss landscape (having seen trillions of tokens). Starting from there and updating all weights converges faster and achieves better performance than freezing layers or training from scratch.'},
+  {q:'"No one trains from scratch anymore" — which real-world example is cited as evidence of how costly it is?',
+   opts:['OpenAI tried to re-train GPT-3 and abandoned the project after 3 months','Meta\'s Llama team paused training twice due to hardware failures','Ola Krutrim attempted to train a frontier model from scratch, burned millions of dollars, and found it impossible to close the 5-year head start already accumulated by OpenAI, Google, and Anthropic','Google DeepMind cancelled Gemini Ultra v2 after discovering training instability'],
+   ans:2,exp:'✅ Ola Krutrim is the cited example of a company attempting from-scratch pre-training in 2024-25 and finding it economically catastrophic. The compute costs, data curation costs, and the compounding advantage of accumulated training runs make catching up from scratch effectively impossible. The rational strategy is always: fine-tune from an existing frontier checkpoint.'},
+  {q:'In an agentic AI system like Claude Code, which component corresponds to the "Plan" step of the perceive-plan-execute-evaluate loop?',
+   opts:['The grep/bash tools that read files and run commands','The write/edit tools that modify files on disk','The language model reasoning over the current observed state versus the goal described in SPEC.md','The evaluation step that compares output against specifications'],
+   ans:2,exp:'✅ The agentic loop: Perceive (grep/bash/read tools observe current state) → Plan (the LLM reasons: "given what I see and the goal in SPEC.md, what should I do next?") → Execute (write/edit/bash tools carry out the plan) → Evaluate (check if the output matches the spec; if not, loop again). The language model itself is the planning engine — it translates observations into action decisions.'}
 ]}
 ];
-var qState={};for(var qi=1;qi<=4;qi++)qState[qi]={answered:0,correct:0,done:[]};
+var qState={};for(var qi=1;qi<=6;qi++)qState[qi]={answered:0,correct:0,done:[]};
 function buildQuiz(n){var quiz=QUIZZES[n];var c=document.getElementById('q'+n+'qs');if(!c)return;c.innerHTML='';qState[n]={answered:0,correct:0,done:[]};updateBar(n);quiz.qs.forEach(function(q,i){var card=document.createElement('div');card.className='qcard';card.id='qcard'+n+'_'+i;var keys=['A','B','C','D'];var opts=q.opts.map(function(o,oi){return '<div class="qopt" onclick="pickOpt('+n+','+i+','+oi+')">'+'<span class="qkey">'+keys[oi]+'</span><span class="qopttext">'+o+'</span></div>';}).join('');card.innerHTML='<div class="qn">Q'+(i+1)+' of '+quiz.qs.length+'</div><div class="qq">'+q.q+'</div><div class="qopts">'+opts+'</div><div class="qfb" id="qfb'+n+'_'+i+'"></div>';c.appendChild(card);});var res=document.getElementById('q'+n+'res');if(res)res.classList.remove('qrshow');}
 function pickOpt(n,qi,oi){var state=qState[n];if(state.done.indexOf(qi)!==-1)return;state.done.push(qi);var q=QUIZZES[n].qs[qi];var isOk=oi===q.ans;var card=document.getElementById('qcard'+n+'_'+qi);var fb=document.getElementById('qfb'+n+'_'+qi);var opts=card.querySelectorAll('.qopt');opts.forEach(function(o){o.classList.add('qlocked');});opts[oi].classList.add(isOk?'qok':'qbad');if(!isOk)opts[q.ans].classList.add('qshow');fb.textContent=q.exp;fb.className='qfb qfbshow '+(isOk?'qfbok':'qfbbad');card.classList.add(isOk?'qcorrect':'qwrong');state.answered++;if(isOk)state.correct++;updateBar(n);if(state.answered===QUIZZES[n].qs.length)setTimeout(function(){showResult(n);},600);}
 function updateBar(n){var s=qState[n];var t=QUIZZES[n].qs.length;var f=document.getElementById('q'+n+'fill');var sc=document.getElementById('q'+n+'score');if(f)f.style.width=(s.answered/t*100)+'%';if(sc)sc.textContent=s.correct+' / '+t;}
 function showResult(n){var s=qState[n];var t=QUIZZES[n].qs.length;var p=Math.round(s.correct/t*100);var panel=document.getElementById('q'+n+'res');if(!panel)return;var em=['😅','😬','🤔','👍','🎯','🏆'];var ms=['Review and try again!','Getting there!','Solid effort!','Good work!','Excellent!','Perfect score!'];var tier=Math.min(Math.floor(s.correct/t*5),5);document.getElementById('q'+n+'emoji').textContent=em[tier];document.getElementById('q'+n+'rtxt').textContent=s.correct+' / '+t+' ('+p+'%)';document.getElementById('q'+n+'rmsg').textContent=ms[tier];panel.classList.add('qrshow');panel.scrollIntoView({behavior:'smooth',block:'center'});}
 function retryQuiz(n){buildQuiz(n);document.getElementById('q'+n+'qs').scrollIntoView({behavior:'smooth',block:'start'});}
-document.addEventListener('DOMContentLoaded',function(){for(var n=1;n<=4;n++)buildQuiz(n);});
-(function(){for(var n=1;n<=4;n++)buildQuiz(n);})();
+document.addEventListener('DOMContentLoaded',function(){for(var n=1;n<=6;n++)buildQuiz(n);});
+(function(){for(var n=1;n<=6;n++)buildQuiz(n);})();
 </script>
 </body>
 </html>
