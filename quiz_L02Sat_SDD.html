@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DA 225o — Lecture 2 (Sat): SDD & Agentic AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b12;--bg2:#13131d;--card:#17171f;--border:#26263a;--a1:#f7c948;--a2:#f06b6b;--a3:#4ecdc4;--a4:#7c6af7;--a5:#6bd490;--text:#e6e4f0;--muted:#7a7a90}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.65;overflow-x:hidden}
+#pbar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--a1),var(--a3));z-index:300;width:0;transition:width .1s}
+nav{position:sticky;top:0;z-index:200;background:rgba(11,11,18,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:.6rem 1.5rem;display:flex;gap:.2rem;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.ni{font-family:'Space Mono',monospace;font-size:.62rem;color:var(--muted);padding:.35rem .8rem;white-space:nowrap;cursor:pointer;border-radius:6px;transition:all .2s;text-decoration:none;border:1px solid transparent}
+.ni:hover,.ni.active{color:var(--a1);background:rgba(247,201,72,.1);border-color:rgba(247,201,72,.25)}
+.ni.qlink{color:var(--a4)}.ni.qlink:hover{color:var(--a4);border-color:rgba(124,106,247,.3);background:rgba(124,106,247,.08)}
+#hero{min-height:55vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(247,201,72,.1) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.htag{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);border:1px solid var(--a1);padding:.3rem .9rem;border-radius:100px;margin-bottom:1.5rem;display:inline-block}
+.htitle{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:1rem}
+.htitle span{color:var(--a1)}.htitle em{font-style:normal;color:var(--a3)}
+.hsub{font-size:.95rem;color:var(--muted);max-width:500px;margin:0 auto 2rem}
+.sec{max-width:900px;margin:0 auto;padding:4rem 2rem}
+.slabel{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);margin-bottom:.7rem;display:flex;align-items:center;gap:.6rem}
+.slabel::after{content:'';flex:1;height:1px;background:var(--border);max-width:50px}
+.stitle{font-family:'Syne',sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;line-height:1.1;margin-bottom:.9rem}
+.sdesc{color:var(--muted);max-width:600px;margin-bottom:1.5rem;font-size:.9rem}
+hr.div{border:none;border-top:1px solid var(--border);margin:0 2rem}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+@media(max-width:680px){.g2,.g3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;transition:all .3s}
+.card:hover{border-color:var(--a1);transform:translateY(-3px)}
+.ct{font-family:'Syne',sans-serif;font-weight:700;font-size:.92rem;margin-bottom:.4rem}.cb{color:var(--muted);font-size:.85rem}
+.ci{font-size:1.5rem;margin-bottom:.6rem;display:block}
+.kfact{background:var(--card);border-left:3px solid var(--a1);border-radius:0 10px 10px 0;padding:1rem 1.2rem;margin-bottom:.7rem;font-size:.88rem}
+.kfact strong{color:var(--a1)}
+.quizsec{background:linear-gradient(135deg,rgba(247,201,72,.05) 0%,rgba(78,205,196,.04) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3.5rem 0}
+.qinner{max-width:760px;margin:0 auto;padding:0 2rem}
+.qheader{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.8rem}
+.qbadge{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;background:linear-gradient(135deg,var(--a1),var(--a3));color:var(--bg);padding:.32rem .85rem;border-radius:100px;font-weight:700;white-space:nowrap;margin-top:.3rem}
+.qtitle{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem}.qsubtitle{font-size:.8rem;color:var(--muted);margin-top:.2rem}
+.scorebar{display:flex;align-items:center;gap:.9rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.7rem 1rem;margin-bottom:1.5rem;font-family:'Space Mono',monospace;font-size:.7rem}
+.sblabel{color:var(--muted)}.sbtrack{flex:1;height:5px;background:var(--border);border-radius:100px;overflow:hidden}
+.sbfill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--a1),var(--a3));transition:width .5s;width:0%}
+.sbval{color:var(--a4);font-weight:700;white-space:nowrap}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1rem;transition:border-color .3s}
+.qcard.qcorrect{border-color:var(--a5)}.qcard.qwrong{border-color:var(--a2)}
+.qn{font-family:'Space Mono',monospace;font-size:.6rem;color:var(--muted);margin-bottom:.5rem}
+.qq{font-family:'Syne',sans-serif;font-weight:600;font-size:.94rem;margin-bottom:1rem;line-height:1.4}
+.qopts{display:flex;flex-direction:column;gap:.45rem}
+.qopt{display:flex;align-items:flex-start;gap:.7rem;padding:.65rem .9rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .2s;background:var(--bg2);user-select:none}
+.qopt:hover:not(.qlocked){border-color:var(--a1);background:rgba(247,201,72,.08)}
+.qopt.qok{border-color:var(--a5);background:rgba(107,212,144,.11)}.qopt.qbad{border-color:var(--a2);background:rgba(240,107,107,.09)}
+.qopt.qshow{border-color:var(--a5);background:rgba(107,212,144,.06);opacity:.75}.qopt.qlocked{cursor:default}
+.qkey{font-family:'Space Mono',monospace;font-size:.66rem;width:20px;height:20px;border-radius:5px;background:var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted);margin-top:1px}
+.qopt.qok .qkey{background:var(--a5);color:var(--bg)}.qopt.qbad .qkey{background:var(--a2);color:var(--bg)}.qopt.qshow .qkey{background:var(--a5);color:var(--bg)}
+.qopttext{font-size:.86rem;line-height:1.4}
+.qfb{margin-top:.8rem;padding:.7rem .9rem;border-radius:8px;font-size:.82rem;line-height:1.5;display:none}
+.qfb.qfbshow{display:block}
+.qfbok{background:rgba(107,212,144,.09);border:1px solid rgba(107,212,144,.28);color:var(--a5)}
+.qfbbad{background:rgba(240,107,107,.07);border:1px solid rgba(240,107,107,.22);color:var(--a2)}
+.qresult{display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.8rem;text-align:center;margin-top:1.2rem}
+.qresult.qrshow{display:block;animation:fadeup .4s ease}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.remoji{font-size:2.5rem;margin-bottom:.6rem}.rscore{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--a1);margin-bottom:.3rem}
+.rmsg{color:var(--muted);font-size:.86rem;margin-bottom:1rem}
+.rretry{font-family:'Space Mono',monospace;font-size:.68rem;padding:.5rem 1.2rem;background:rgba(247,201,72,.1);border:1px solid var(--a1);color:var(--a1);border-radius:8px;cursor:pointer;transition:all .2s}
+.rretry:hover{background:var(--a1);color:var(--bg)}
+footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);font-family:'Space Mono',monospace;font-size:.68rem;color:var(--muted);line-height:2}
+</style>
+</head>
+<body>
+<div id="pbar"></div>
+<nav>
+  <a class="ni" href="#s1">Vibe vs SDD</a>
+  <a class="ni qlink" href="#quiz1">📝 Quiz 1</a>
+  <a class="ni" href="#s2">SDD Loop</a>
+  <a class="ni qlink" href="#quiz2">📝 Quiz 2</a>
+  <a class="ni" href="#s3">Agentic AI</a>
+  <a class="ni qlink" href="#quiz3">📝 Quiz 3</a>
+  <a class="ni" href="#s4">Claude Code</a>
+  <a class="ni qlink" href="#quiz4">📝 Quiz 4</a>
+</nav>
+<section id="hero">
+  <div class="htag">DA 225o · Lecture 2 (Saturday) · Summer 2026</div>
+  <h1 class="htitle"><span>Specification-Driven</span><br><em>Development</em> & Agentic AI</h1>
+  <p class="hsub">20 questions on vibe coding pitfalls, SDD framework, tool calling, CLAUDE.md hierarchy, and the agentic loop.</p>
+</section>
+
+<section class="sec" id="s1">
+  <div class="slabel">01 · Vibe vs SDD</div>
+  <h2 class="stitle">Why <span style="color:var(--a2)">Vibe Coding</span> Fails at Scale</h2>
+  <p class="sdesc">Vibe coding works for scripts under 100 lines. It breaks for anything beyond ~500 lines or team projects.</p>
+  <div class="g2">
+    <div class="card"><div class="ct" style="color:var(--a2)">Vibe Coding</div><div class="cb">Prompt → patch → re-prompt → patch. No source of truth. Context fills up. Patches on patches. No acceptance criteria.</div></div>
+    <div class="card"><div class="ct" style="color:var(--a1)">SDD</div><div class="cb">SPEC.md as single source of truth. Written BEFORE code. Defines acceptance criteria. AI is contractor; you are architect.</div></div>
+  </div>
+  <div class="kfact" style="margin-top:1.2rem"><strong>Three commitments for SDD:</strong> (1) Write airtight specs — no ambiguity. (2) Define measurable acceptance criteria — binary pass/fail. (3) Review every diff — never blindly accept AI output.</div>
+  <div class="kfact"><strong>Code is disposable; specs are permanent.</strong> If implementation is wrong, throw it away and regenerate from the spec. No sunk-cost attachment to generated code.</div>
+</section>
+
+<div class="quizsec" id="quiz1">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">📝 Quiz 1</div><div><div class="qtitle">Vibe Coding vs SDD · SPEC.md Philosophy</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q1fill"></div></div><span class="sbval" id="q1score">0 / 5</span></div>
+    <div id="q1qs"></div>
+    <div class="qresult" id="q1res"><div class="remoji" id="q1emoji"></div><div class="rscore" id="q1rtxt"></div><div class="rmsg" id="q1rmsg"></div><button class="rretry" onclick="retryQuiz(1)">↺ Retry</button></div>
+  </div>
+</div>
+
+<hr class="div">
+<section class="sec" id="s2">
+  <div class="slabel">02 · SDD Loop</div>
+  <h2 class="stitle">Spec → Plan → <span style="color:var(--a3)">Implement</span> → Verify</h2>
+  <p class="sdesc">The SDD workflow is a 5-phase loop. When tests fail, fix the SPEC — not the code.</p>
+  <div class="g3">
+    <div class="card"><span class="ci">📋</span><div class="ct">Phase 1 — Write Spec</div><div class="cb">Define goal, constraints, I/O format, acceptance criteria, and output files. Git-commit the spec.</div></div>
+    <div class="card"><span class="ci">🗺️</span><div class="ct">Phase 2 — PLAN.md</div><div class="cb">Ask AI to read SPEC.md and generate a numbered implementation plan. Review before proceeding.</div></div>
+    <div class="card"><span class="ci">🔨</span><div class="ct">Phase 3–4 — Implement + Verify</div><div class="cb">Implement step by step. Review each diff. Run tests against acceptance criteria.</div></div>
+  </div>
+  <div class="kfact" style="margin-top:1.2rem"><strong>Bug taxonomy in SDD:</strong> Spec Bug (you asked for the wrong thing → fix SPEC.md) | Implementation Bug (AI did wrong thing → rewind, retry) | Upstream Bug (dependency issue → document workaround in spec).</div>
+</section>
+
+<div class="quizsec" id="quiz2">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">📝 Quiz 2</div><div><div class="qtitle">SDD Workflow · Bug Taxonomy · Spec Quality</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q2fill"></div></div><span class="sbval" id="q2score">0 / 5</span></div>
+    <div id="q2qs"></div>
+    <div class="qresult" id="q2res"><div class="remoji" id="q2emoji"></div><div class="rscore" id="q2rtxt"></div><div class="rmsg" id="q2rmsg"></div><button class="rretry" onclick="retryQuiz(2)">↺ Retry</button></div>
+  </div>
+</div>
+
+<hr class="div">
+<section class="sec" id="s3">
+  <div class="slabel">03 · Agentic AI</div>
+  <h2 class="stitle">The <span style="color:var(--a4)">Agentic Loop</span> & Tool Calling</h2>
+  <p class="sdesc">Agentic AI = autonomous goal pursuit through Gather Context → Take Action → Verify Results → repeat.</p>
+  <div class="g2">
+    <div class="card"><div class="ct" style="color:var(--a4)">Tool Calling Reality</div><div class="cb">Claude can ONLY generate text. It CANNOT read files or run code directly. It generates a structured tool call (JSON). The scaffold/harness executes it and returns results as text.</div></div>
+    <div class="card"><div class="ct" style="color:var(--a3)">Context vs Prompt Engineering</div><div class="cb">Prompt engineering = crafting words for one turn. Context engineering = managing what the agent knows across turns — files read, tools available, history maintained.</div></div>
+  </div>
+  <div class="kfact" style="margin-top:1.2rem"><strong>VLA models (physical world):</strong> Vision-Language-Action — perceive camera feed, reason via LLM, output physical actions (steering, gripper). Parallel to text agents where tool calls = actions.</div>
+</section>
+
+<div class="quizsec" id="quiz3">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">📝 Quiz 3</div><div><div class="qtitle">Agentic Loop · Tool Calling · Context Engineering</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q3fill"></div></div><span class="sbval" id="q3score">0 / 5</span></div>
+    <div id="q3qs"></div>
+    <div class="qresult" id="q3res"><div class="remoji" id="q3emoji"></div><div class="rscore" id="q3rtxt"></div><div class="rmsg" id="q3rmsg"></div><button class="rretry" onclick="retryQuiz(3)">↺ Retry</button></div>
+  </div>
+</div>
+
+<hr class="div">
+<section class="sec" id="s4">
+  <div class="slabel">04 · Claude Code</div>
+  <h2 class="stitle">CLAUDE.md · Token Management · <span style="color:var(--a5)">Skills</span></h2>
+  <p class="sdesc">Claude Code is the scaffold. CLAUDE.md is its persistent memory. Skills extend its behavior.</p>
+  <div class="kfact"><strong>CLAUDE.md hierarchy:</strong> Global (~/.claude/CLAUDE.md) → Project (./CLAUDE.md) → Subdirectory (./src/CLAUDE.md). All three are merged at session start. Most specific wins on conflicts.</div>
+  <div class="kfact"><strong>Token management commands:</strong> /usage (see cost), /context (window utilization), /compact (compress history), /clear (nuclear — wipe all context).</div>
+  <div class="kfact"><strong>Skills vs Commands:</strong> Skills = newer, auto-invoked by keywords, stored in .claude/skills/. Commands = legacy, explicitly invoked with /. Skills take precedence. Both are just markdown files in the repo — shareable via git.</div>
+  <div class="kfact"><strong>SDD shines for:</strong> greenfield projects, boilerplate, refactoring, testing, docs. Struggles with: novel algorithms, new architectures, deep mathematics, cutting-edge research.</div>
+</section>
+
+<div class="quizsec" id="quiz4">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">📝 Quiz 4</div><div><div class="qtitle">CLAUDE.md · Token Management · Skills</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q4fill"></div></div><span class="sbval" id="q4score">0 / 5</span></div>
+    <div id="q4qs"></div>
+    <div class="qresult" id="q4res"><div class="remoji" id="q4emoji"></div><div class="rscore" id="q4rtxt"></div><div class="rmsg" id="q4rmsg"></div><button class="rretry" onclick="retryQuiz(4)">↺ Retry</button></div>
+  </div>
+</div>
+
+<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 2 (Saturday)<br>Prof. Deepak Subramani · IISc Bengaluru</footer>
+
+<script>
+window.addEventListener('scroll',function(){document.getElementById('pbar').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%'});
+var QUIZZES=[null,
+{title:'Vibe Coding vs SDD',qs:[
+  {q:'Vibe coding breaks down at scale primarily because:',
+   opts:['LLMs are too slow for large codebases','There is no single source of truth — specs scatter across chat messages, context fills up, and patches degrade quality over time','Vibe coding requires a paid API subscription','Python code generated by LLMs is inherently slower'],
+   ans:1,exp:'✅ Vibe coding\'s fatal flaw: no SPEC.md means the "requirement" lives only in a chat history. As context grows, earlier instructions get lost. Each patch adds technical debt. Without acceptance criteria, "done" is undefined.'},
+  {q:'In SDD, the human engineer plays which role?',
+   opts:['The contractor who writes all implementation code','The tester who only validates outputs','The architect who defines WHAT to build and WHY — the AI contractor figures out HOW','The database administrator who manages schemas'],
+   ans:2,exp:'✅ SDD analogy: human = interior designer/architect (specifies what the space should be). AI = contractor/builder (figures out how to construct it). You define marble countertops and storage capacity; AI chooses which screws to use.'},
+  {q:'Which of the following is a GOOD acceptance criterion in a SPEC.md?',
+   opts:'"The model should be really good"',
+   opts:['The model should be really good','The system should handle errors gracefully','Test accuracy ≥ 95% after 20 epochs; training loss < 0.10; inference latency < 10ms per image','The code should be clean and well-commented'],
+   ans:2,exp:'✅ Acceptance criteria must be: measurable (a number), binary (pass/fail), and testable (can run a script to check). "≥ 95%" is checkable. "Really good" is subjective. "Graceful" is ambiguous. "Clean" is unmeasurable.'},
+  {q:'When the AI coding agent produces broken code in SDD, the FIRST thing you should do is:',
+   opts:['Immediately delete the repository and start over','Ask the AI to keep patching until it works','Determine whether it is a spec bug (you specified wrongly) or an implementation bug (AI implemented wrongly)','Increase the temperature and try again'],
+   ans:2,exp:'✅ Diagnosis first: Spec bug → update SPEC.md, re-implement from scratch. Implementation bug → rewind the agent\'s changes, retry against existing spec. Patching without diagnosis violates SDD principles and creates deeper problems.'},
+  {q:'Why is "code disposable, spec permanent" the key insight of SDD?',
+   opts:['Generated code is always buggy and needs to be discarded','Code is cheap to regenerate from a good spec — the intellectual investment is in the spec, not the code','AI code is not legally owned by the developer','Specs are more readable than code in all programming languages'],
+   ans:1,exp:'✅ Code generation is now instant and cheap. The valuable, irreplaceable asset is the specification — it encodes business understanding, edge cases, and design decisions. A good spec re-generates correct code. A bad spec regenerates the same bugs every time.'}
+]},
+{title:'SDD Workflow · Bug Taxonomy',qs:[
+  {q:'The PLAN.md file in SDD is generated by:',
+   opts:['The product manager during sprint planning','The AI agent after reading SPEC.md — it breaks the spec into numbered, sequential implementation steps','The QA team during testing','The DevOps team during deployment'],
+   ans:1,exp:'✅ After writing SPEC.md, you prompt the AI: "Read SPEC.md and create a PLAN.md with step-by-step implementation steps." The AI generates a numbered plan; you review and approve before any code is written. It is the contractor\'s project schedule.'},
+  {q:'A library function you are using returns the wrong value regardless of how you call it. In SDD bug taxonomy, this is:',
+   opts:['A spec bug — your specification was wrong','An implementation bug — the AI wrote incorrect code','An upstream bug — an external dependency has a bug','A hyperparameter bug — wrong settings'],
+   ans:2,exp:'✅ Upstream bug = the bug lives in an external dependency you cannot control. In SDD: document a workaround in the spec (e.g., "do not use library X\'s sort function — it has a known bug; implement sort manually"), then re-implement.'},
+  {q:'The 5 key elements of a good SPEC.md are:',
+   opts:['Deadline, budget, team size, risk assessment, success metrics','Goal, constraints, input/output format, acceptance criteria, output files','User stories, epics, tasks, bugs, improvements','Architecture diagram, API docs, test plan, deployment guide, rollback plan'],
+   ans:1,exp:'✅ (1) Goal — one-sentence what we are building. (2) Constraints — libraries, languages, performance limits. (3) Input/Output — exact shapes, formats, APIs. (4) Acceptance Criteria — measurable pass/fail. (5) Output Files — explicit list of files to be created.'},
+  {q:'An anti-pattern in spec writing is: "Make the code faster." Why is this bad?',
+   opts:['It is too technical for a non-engineer to write','It is not measurable — "faster" is undefined. A good spec says: "Reduce inference latency from 50ms to < 10ms per image"','It focuses on implementation details rather than architecture','Specifications should never include performance requirements'],
+   ans:1,exp:'✅ "Faster" is unmeasurable. The AI cannot determine when it has succeeded. Every acceptance criterion must have a number: before-value, target-value, and unit. Without this, the agent will attempt optimizations that may or may not satisfy your actual need.'},
+  {q:'SDD is LEAST effective for which type of task?',
+   opts:['Building a REST API with CRUD endpoints','Generating unit tests for existing functions','Designing a genuinely novel neural architecture that has never been published','Refactoring legacy code to use a new framework'],
+   ans:2,exp:'✅ SDD works on tasks the AI has seen (community knowledge). Novel research — a new architecture, an unpublished algorithm, an original theorem — is outside training data. The AI cannot implement what it has never seen. Use AI for the 80% engineering; invest human intelligence in the 20% that is novel.'}
+]},
+{title:'Agentic Loop · Tool Calling',qs:[
+  {q:'The THREE phases of the agentic loop are:',
+   opts:['Read → Write → Test','Plan → Execute → Review','Gather Context → Take Action → Verify Results (repeat until goal met)','Prompt → Generate → Deploy'],
+   ans:2,exp:'✅ Every agentic system — Claude Code, AutoGPT, Cursor Agent — runs this loop: (1) Gather Context (read files, search codebase, check docs). (2) Take Action (write code, edit files, run commands). (3) Verify Results (run tests, check output, compare to spec). Repeat until goal met.'},
+  {q:'Claude (the LLM) can DIRECTLY perform which of the following?',
+   opts:['Read files from disk','Run shell commands','Write to a database','Generate text, including structured tool call requests (JSON)'],
+   ans:3,exp:'✅ Claude can ONLY generate text. When it "reads a file," it generates a tool call like read_file("path"). The scaffold/harness (Claude Code) intercepts this, actually reads the file, and returns the content as text to Claude. The LLM never directly touches the filesystem.'},
+  {q:'Context engineering differs from prompt engineering in that:',
+   opts:['Context engineering requires a PhD in linguistics','Prompt engineering is about crafting a single turn; context engineering manages what information the agent has access to across multiple turns — files, memory, tools, history','Context engineering only applies to RAG systems','Prompt engineering is used at inference time; context engineering is used at training time'],
+   ans:1,exp:'✅ Prompt engineering = "say the magic words." Context engineering = "ensure the agent has the right information at the right time." As agents operate over long tasks, what matters most is not how you phrase one prompt but what context the agent carries through its entire execution.'},
+  {q:'In the tool calling flow, who actually EXECUTES the tool?',
+   opts:['The LLM (Claude) — it has direct system access','The user — they must manually run the tool and paste results','The scaffold/harness (e.g., Claude Code CLI) — it intercepts tool call requests, executes them, and returns results to the LLM','The MCP server — it runs all tools automatically'],
+   ans:2,exp:'✅ The LLM generates a structured tool call request. The scaffold (harness) program parses it, executes the real operation (reads file, runs command, calls API), and injects the result back into the conversation as text. The LLM then reads that result and decides next steps.'},
+  {q:'Vision-Language-Action (VLA) models extend the agentic framework to the physical world. In this context, "actions" are analogous to what in software agents?',
+   opts:['System prompts','Model checkpoints','Tool calls — the agent generates physical actions (gripper position, steering angle) instead of API calls','Training data labels'],
+   ans:2,exp:'✅ In software agents: LLM generates tool calls → harness executes → returns result. In VLA: LLM generates action commands (move gripper, press brake) → robot hardware executes → camera observes result → loop continues. The architecture is identical; only the "tools" are physical actuators.'}
+]},
+{title:'CLAUDE.md · Token Management · Skills',qs:[
+  {q:'How many levels does the CLAUDE.md hierarchy have, and what are they?',
+   opts:['One level — a single global file','Two levels — global and project','Three levels — global (~/.claude/), project (./), and subdirectory (./src/)','Four levels — global, org, project, and file'],
+   ans:2,exp:'✅ Three levels: (1) Global: ~/.claude/CLAUDE.md — applies to ALL projects on this machine. (2) Project: ./CLAUDE.md — applies to this project. (3) Subdirectory: ./src/CLAUDE.md — applies when working in files under that path. All three are merged at session start; most specific wins on conflicts.'},
+  {q:'To save tokens when editing CLAUDE.md, Prof. Subramani recommends:',
+   opts:['Using /compact to auto-compress the file','Asking Claude to summarize and rewrite it','Editing CLAUDE.md directly in your text editor — do not waste tokens asking Claude to do trivial text edits','Deleting CLAUDE.md and regenerating it from scratch each session'],
+   ans:2,exp:'✅ CLAUDE.md is just a text file. For simple edits, open it in VS Code and type. Every time you ask Claude to edit CLAUDE.md, you spend input + output tokens on a task any text editor can do in 2 seconds. Save tokens for actual coding tasks.'},
+  {q:'The /compact command in Claude Code:',
+   opts:['Minifies all JavaScript files in the project','Compresses the conversation history — removes older messages and replaces with summaries — to save context window space','Deletes all temporary files from the project','Formats code with a code formatter'],
+   ans:1,exp:'✅ /compact summarizes earlier parts of the conversation to free up context window space. This is different from /clear (which wipes everything). Use /compact regularly during long sessions. Use /clear when switching tasks entirely.'},
+  {q:'What is the difference between Skills and Commands in Claude Code?',
+   opts:['Skills run in the cloud; Commands run locally','Skills are Python scripts; Commands are shell scripts','Skills are newer (auto-invoked by keywords, .claude/skills/); Commands are legacy (explicitly invoked with /, .claude/commands/). Skills take precedence.','Skills require internet access; Commands work offline'],
+   ans:2,exp:'✅ Both are markdown instruction files stored in the .claude/ directory. Skills = modern, triggered automatically when Claude recognises matching keywords. Commands = legacy, must be explicitly called with /command-name. Both are shareable via git — commit .claude/ to share standardised workflows across a team.'},
+  {q:'Which category of tasks is SDD MOST effective for?',
+   opts:['Proving new mathematical theorems','Designing a novel transformer architecture not yet published','Building a REST API, data pipeline, unit tests, refactoring, documentation — standard engineering patterns','Solving open scientific questions at the frontier of research'],
+   ans:2,exp:'✅ SDD excels when the task relies on patterns the AI has seen many times: REST APIs (millions of examples in training data), data pipelines (standard ETL), unit tests, refactoring, documentation. The AI can implement these reliably from a spec. Novel research lies outside training data and cannot be implemented from a spec alone.'}
+]}
+];
+var qState={};for(var qi=1;qi<=4;qi++)qState[qi]={answered:0,correct:0,done:[]};
+function buildQuiz(n){var quiz=QUIZZES[n];var c=document.getElementById('q'+n+'qs');if(!c)return;c.innerHTML='';qState[n]={answered:0,correct:0,done:[]};updateBar(n);quiz.qs.forEach(function(q,i){var card=document.createElement('div');card.className='qcard';card.id='qcard'+n+'_'+i;var keys=['A','B','C','D'];var opts=q.opts.map(function(o,oi){return '<div class="qopt" onclick="pickOpt('+n+','+i+','+oi+')">'+'<span class="qkey">'+keys[oi]+'</span><span class="qopttext">'+o+'</span></div>';}).join('');card.innerHTML='<div class="qn">Q'+(i+1)+' of '+quiz.qs.length+'</div><div class="qq">'+q.q+'</div><div class="qopts">'+opts+'</div><div class="qfb" id="qfb'+n+'_'+i+'"></div>';c.appendChild(card);});var res=document.getElementById('q'+n+'res');if(res)res.classList.remove('qrshow');}
+function pickOpt(n,qi,oi){var state=qState[n];if(state.done.indexOf(qi)!==-1)return;state.done.push(qi);var q=QUIZZES[n].qs[qi];var isOk=oi===q.ans;var card=document.getElementById('qcard'+n+'_'+qi);var fb=document.getElementById('qfb'+n+'_'+qi);var opts=card.querySelectorAll('.qopt');opts.forEach(function(o){o.classList.add('qlocked');});opts[oi].classList.add(isOk?'qok':'qbad');if(!isOk)opts[q.ans].classList.add('qshow');fb.textContent=q.exp;fb.className='qfb qfbshow '+(isOk?'qfbok':'qfbbad');card.classList.add(isOk?'qcorrect':'qwrong');state.answered++;if(isOk)state.correct++;updateBar(n);if(state.answered===QUIZZES[n].qs.length)setTimeout(function(){showResult(n);},600);}
+function updateBar(n){var s=qState[n];var t=QUIZZES[n].qs.length;var f=document.getElementById('q'+n+'fill');var sc=document.getElementById('q'+n+'score');if(f)f.style.width=(s.answered/t*100)+'%';if(sc)sc.textContent=s.correct+' / '+t;}
+function showResult(n){var s=qState[n];var t=QUIZZES[n].qs.length;var p=Math.round(s.correct/t*100);var panel=document.getElementById('q'+n+'res');if(!panel)return;var em=['😅','😬','🤔','👍','🎯','🏆'];var ms=['Review and try again!','Getting there!','Solid effort!','Good work!','Excellent!','Perfect score!'];var tier=Math.min(Math.floor(s.correct/t*5),5);document.getElementById('q'+n+'emoji').textContent=em[tier];document.getElementById('q'+n+'rtxt').textContent=s.correct+' / '+t+' ('+p+'%)';document.getElementById('q'+n+'rmsg').textContent=ms[tier];panel.classList.add('qrshow');panel.scrollIntoView({behavior:'smooth',block:'center'});}
+function retryQuiz(n){buildQuiz(n);document.getElementById('q'+n+'qs').scrollIntoView({behavior:'smooth',block:'start'});}
+document.addEventListener('DOMContentLoaded',function(){for(var n=1;n<=4;n++)buildQuiz(n);});
+(function(){for(var n=1;n<=4;n++)buildQuiz(n);})();
+</script>
+</body>
+</html>

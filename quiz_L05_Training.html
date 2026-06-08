@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DA 225o — Lecture 5: Training Neural Networks</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b12;--bg2:#13131d;--card:#17171f;--border:#26263a;--a1:#6bd490;--a2:#f06b6b;--a3:#4ecdc4;--a4:#f7c948;--a5:#7c6af7;--text:#e6e4f0;--muted:#7a7a90}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.65;overflow-x:hidden}
+#pbar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--a1),var(--a3));z-index:300;width:0;transition:width .1s}
+nav{position:sticky;top:0;z-index:200;background:rgba(11,11,18,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:.6rem 1.5rem;display:flex;gap:.2rem;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.ni{font-family:'Space Mono',monospace;font-size:.62rem;color:var(--muted);padding:.35rem .8rem;white-space:nowrap;cursor:pointer;border-radius:6px;transition:all .2s;text-decoration:none;border:1px solid transparent}
+.ni:hover,.ni.active{color:var(--a1);background:rgba(107,212,144,.1);border-color:rgba(107,212,144,.25)}
+.ni.qlink{color:var(--a4)}.ni.qlink:hover{color:var(--a4);border-color:rgba(247,201,72,.3);background:rgba(247,201,72,.08)}
+#hero{min-height:55vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(107,212,144,.1) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.htag{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);border:1px solid var(--a1);padding:.3rem .9rem;border-radius:100px;margin-bottom:1.5rem;display:inline-block}
+.htitle{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:1rem}
+.htitle span{color:var(--a1)}.htitle em{font-style:normal;color:var(--a4)}
+.hsub{font-size:.95rem;color:var(--muted);max-width:500px;margin:0 auto 2rem}
+.sec{max-width:900px;margin:0 auto;padding:4rem 2rem}
+.slabel{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);margin-bottom:.7rem;display:flex;align-items:center;gap:.6rem}
+.slabel::after{content:'';flex:1;height:1px;background:var(--border);max-width:50px}
+.stitle{font-family:'Syne',sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;line-height:1.1;margin-bottom:.9rem}
+.sdesc{color:var(--muted);max-width:600px;margin-bottom:1.5rem;font-size:.9rem}
+hr.div{border:none;border-top:1px solid var(--border);margin:0 2rem}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+@media(max-width:680px){.g2,.g3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;transition:all .3s}
+.card:hover{border-color:var(--a1);transform:translateY(-3px)}
+.ct{font-family:'Syne',sans-serif;font-weight:700;font-size:.92rem;margin-bottom:.4rem}.cb{color:var(--muted);font-size:.85rem}
+.ci{font-size:1.5rem;margin-bottom:.6rem;display:block}
+.kfact{background:var(--card);border-left:3px solid var(--a1);border-radius:0 10px 10px 0;padding:1rem 1.2rem;margin-bottom:.7rem;font-size:.88rem}
+.kfact strong{color:var(--a1)}
+.quizsec{background:linear-gradient(135deg,rgba(107,212,144,.05) 0%,rgba(78,205,196,.04) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3.5rem 0}
+.qinner{max-width:760px;margin:0 auto;padding:0 2rem}
+.qheader{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.8rem}
+.qbadge{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;background:linear-gradient(135deg,var(--a1),var(--a3));color:var(--bg);padding:.32rem .85rem;border-radius:100px;font-weight:700;white-space:nowrap;margin-top:.3rem}
+.qtitle{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem}.qsubtitle{font-size:.8rem;color:var(--muted);margin-top:.2rem}
+.scorebar{display:flex;align-items:center;gap:.9rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.7rem 1rem;margin-bottom:1.5rem;font-family:'Space Mono',monospace;font-size:.7rem}
+.sblabel{color:var(--muted)}.sbtrack{flex:1;height:5px;background:var(--border);border-radius:100px;overflow:hidden}
+.sbfill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--a1),var(--a3));transition:width .5s;width:0%}
+.sbval{color:var(--a4);font-weight:700;white-space:nowrap}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1rem;transition:border-color .3s}
+.qcard.qcorrect{border-color:var(--a1)}.qcard.qwrong{border-color:var(--a2)}
+.qn{font-family:'Space Mono',monospace;font-size:.6rem;color:var(--muted);margin-bottom:.5rem}
+.qq{font-family:'Syne',sans-serif;font-weight:600;font-size:.94rem;margin-bottom:1rem;line-height:1.4}
+.qopts{display:flex;flex-direction:column;gap:.45rem}
+.qopt{display:flex;align-items:flex-start;gap:.7rem;padding:.65rem .9rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .2s;background:var(--bg2);user-select:none}
+.qopt:hover:not(.qlocked){border-color:var(--a1);background:rgba(107,212,144,.08)}
+.qopt.qok{border-color:var(--a1);background:rgba(107,212,144,.11)}.qopt.qbad{border-color:var(--a2);background:rgba(240,107,107,.09)}
+.qopt.qshow{border-color:var(--a1);background:rgba(107,212,144,.06);opacity:.75}.qopt.qlocked{cursor:default}
+.qkey{font-family:'Space Mono',monospace;font-size:.66rem;width:20px;height:20px;border-radius:5px;background:var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted);margin-top:1px}
+.qopt.qok .qkey{background:var(--a1);color:var(--bg)}.qopt.qbad .qkey{background:var(--a2);color:var(--bg)}.qopt.qshow .qkey{background:var(--a1);color:var(--bg)}
+.qopttext{font-size:.86rem;line-height:1.4}
+.qfb{margin-top:.8rem;padding:.7rem .9rem;border-radius:8px;font-size:.82rem;line-height:1.5;display:none}
+.qfb.qfbshow{display:block}
+.qfbok{background:rgba(107,212,144,.09);border:1px solid rgba(107,212,144,.28);color:var(--a1)}
+.qfbbad{background:rgba(240,107,107,.07);border:1px solid rgba(240,107,107,.22);color:var(--a2)}
+.qresult{display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.8rem;text-align:center;margin-top:1.2rem}
+.qresult.qrshow{display:block;animation:fadeup .4s ease}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.remoji{font-size:2.5rem;margin-bottom:.6rem}.rscore{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--a4);margin-bottom:.3rem}
+.rmsg{color:var(--muted);font-size:.86rem;margin-bottom:1rem}
+.rretry{font-family:'Space Mono',monospace;font-size:.68rem;padding:.5rem 1.2rem;background:rgba(107,212,144,.1);border:1px solid var(--a1);color:var(--a1);border-radius:8px;cursor:pointer;transition:all .2s}
+.rretry:hover{background:var(--a1);color:var(--bg)}
+footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);font-family:'Space Mono',monospace;font-size:.68rem;color:var(--muted);line-height:2}
+</style>
+</head>
+<body>
+<div id="pbar"></div>
+<nav>
+  <a class="ni" href="#s1">Parameters</a>
+  <a class="ni qlink" href="#quiz1">📝 Quiz 1</a>
+  <a class="ni" href="#s2">Loss & Training</a>
+  <a class="ni qlink" href="#quiz2">📝 Quiz 2</a>
+  <a class="ni" href="#s3">Gradient Descent</a>
+  <a class="ni qlink" href="#quiz3">📝 Quiz 3</a>
+  <a class="ni" href="#s4">Learning ≠ Optim.</a>
+  <a class="ni qlink" href="#quiz4">📝 Quiz 4</a>
+</nav>
+<section id="hero">
+  <div class="htag">DA 225o · Lecture 5 · Summer 2026</div>
+  <h1 class="htitle"><span>Training</span> Neural Networks<br>& <em>Gradient Descent</em></h1>
+  <p class="hsub">20 questions on parameters, loss functions, the training loop, SGD, and the critical distinction between learning and optimization.</p>
+</section>
+
+<section class="sec" id="s1">
+  <div class="slabel">01 · Parameters</div>
+  <h2 class="stitle">Neurons, Layers & <span style="color:var(--a3)">Parameter Counting</span></h2>
+  <p class="sdesc">Parameters are weights and biases — learned from data. Hyperparameters are set before training.</p>
+  <div class="g3">
+    <div class="card"><span class="ci">⚡</span><div class="ct">The Neuron</div><div class="cb">Job 1: linear combination z = Σwᵢxᵢ + b (rotation + translation). Job 2: nonlinear activation a = σ(z).</div></div>
+    <div class="card"><span class="ci">📐</span><div class="ct">Dense Layer Formula</div><div class="cb">Parameters = N×M + M where N = inputs, M = neurons. Weights: N×M. Biases: M. Don't forget the bias term!</div></div>
+    <div class="card"><span class="ci">🎛️</span><div class="ct">Hyperparameters</div><div class="cb">Model: #layers, #neurons, activation type. Algorithmic: learning rate η, batch size, optimizer (SGD/Adam). Set BEFORE training.</div></div>
+  </div>
+  <div class="kfact" style="margin-top:1.2rem"><strong>LLM scale:</strong> "GPT has 70 billion parameters" = 70 billion weights and biases that must be estimated from data. Classification is the core task — next-token prediction = picking 1 of ~200,000 vocabulary tokens.</div>
+</section>
+
+<div class="quizsec" id="quiz1">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">📝 Quiz 1</div><div><div class="qtitle">Neurons · Parameters · Dense Layer Counting</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q1fill"></div></div><span class="sbval" id="q1score">0 / 5</span></div>
+    <div id="q1qs"></div>
+    <div class="qresult" id="q1res"><div class="remoji" id="q1emoji"></div><div class="rscore" id="q1rtxt"></div><div class="rmsg" id="q1rmsg"></div><button class="rretry" onclick="retryQuiz(1)">↺ Retry</button></div>
+  </div>
+</div>
+
+<hr class="div">
+<section class="sec" id="s2">
+  <div class="slabel">02 · Loss & Training</div>
+  <h2 class="stitle">Loss Functions & <span style="color:var(--a4)">The Training Loop</span></h2>
+  <p class="sdesc">Cross-entropy for classification. MSE for regression. Training updates ALL parameters every iteration.</p>
+  <div class="g2">
+    <div class="card"><div class="ct" style="color:var(--a3)">Cross-Entropy Loss</div><div class="cb">L = −(1/N) Σ Σ yᵢₖ log(p̂ᵢₖ). For classification. Used with Softmax output. Measures divergence between predicted distribution and true one-hot label.</div></div>
+    <div class="card"><div class="ct" style="color:var(--a4)">MSE Loss</div><div class="cb">L = (1/N) Σ (ŷᵢ − yᵢ)². For regression. Penalizes large errors quadratically. Sensitive to outliers. Used with Linear output.</div></div>
+  </div>
+  <div class="kfact" style="margin-top:1.2rem"><strong>Batch / Iteration / Epoch:</strong> Batch = subset of data for one update. Iteration = one forward pass + backprop + weight update using one batch. Epoch = one complete pass through all training data. Weights are NEVER reset between epochs — epoch N starts from where epoch N-1 ended.</div>
+  <div class="kfact"><strong>ALL parameters updated every iteration</strong> — not just some. Every weight and bias across all layers is updated simultaneously in each gradient descent step.</div>
+</section>
+
+<div class="quizsec" id="quiz2">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">📝 Quiz 2</div><div><div class="qtitle">Loss Functions · Batch/Epoch · Training Loop</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q2fill"></div></div><span class="sbval" id="q2score">0 / 5</span></div>
+    <div id="q2qs"></div>
+    <div class="qresult" id="q2res"><div class="remoji" id="q2emoji"></div><div class="rscore" id="q2rtxt"></div><div class="rmsg" id="q2rmsg"></div><button class="rretry" onclick="retryQuiz(2)">↺ Retry</button></div>
+  </div>
+</div>
+
+<hr class="div">
+<section class="sec" id="s3">
+  <div class="slabel">03 · Gradient Descent</div>
+  <h2 class="stitle">SGD & <span style="color:var(--a5)">Non-Convex Landscapes</span></h2>
+  <p class="sdesc">Gradient descent navigates parameter space, not physical space. SGD escapes local minima through noise.</p>
+  <div class="kfact"><strong>Gradient descent formula:</strong> w⁽ᵗ⁺¹⁾ = w⁽ᵗ⁾ − η · ∂L/∂w. We move in PARAMETER space (w₁, w₂, ...) using the loss value as elevation signal. The learning rate η is the step size.</div>
+  <div class="kfact"><strong>SGD's key insight (the "changing mountain"):</strong> Each mini-batch produces a different loss surface. A local minimum on batch 1's surface may not be a minimum on batch 2's surface → the gradient is almost never exactly zero → SGD escapes local minima naturally.</div>
+  <div class="kfact"><strong>SGD is an unbiased estimator:</strong> E[∇batch L] = ∇full L. On average, the batch gradient points in the correct direction. The noise is beneficial — it finds flatter, more generalizable minima.</div>
+</section>
+
+<div class="quizsec" id="quiz3">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">📝 Quiz 3</div><div><div class="qtitle">Gradient Descent · SGD · Non-Convex Landscapes</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q3fill"></div></div><span class="sbval" id="q3score">0 / 5</span></div>
+    <div id="q3qs"></div>
+    <div class="qresult" id="q3res"><div class="remoji" id="q3emoji"></div><div class="rscore" id="q3rtxt"></div><div class="rmsg" id="q3rmsg"></div><button class="rretry" onclick="retryQuiz(3)">↺ Retry</button></div>
+  </div>
+</div>
+
+<hr class="div">
+<section class="sec" id="s4">
+  <div class="slabel">04 · Learning ≠ Optimization</div>
+  <h2 class="stitle">The <span style="color:var(--a2)">Critical Distinction</span> & Test Set Sanctity</h2>
+  <p class="sdesc">The goal of training is generalization — NOT finding the global minimum. The test set is sacred.</p>
+  <div class="g2">
+    <div class="card"><div class="ct" style="color:var(--a2)">Global Minimum = Overfitting</div><div class="cb">A model with more parameters than data CAN memorize every training sample → training loss = 0 → global minimum reached → complete generalization failure.</div></div>
+    <div class="card"><div class="ct" style="color:var(--a1)">Validation Controls Training</div><div class="cb">Use validation loss to decide WHEN TO STOP. The checkpoint where validation loss is lowest is the best model. Never use validation loss to compute gradients.</div></div>
+  </div>
+  <div class="kfact" style="margin-top:1.2rem"><strong>Cardinal rule:</strong> NEVER use test data during development. Test set leakage → model appears to work → deployed → fails in real world. Many AI projects fail this way. If test performance is bad, get more data — never tune on the test set.</div>
+  <div class="kfact"><strong>Hyperparameter tuning:</strong> Parameters and hyperparameters CANNOT be optimized simultaneously — it is mathematically ill-posed. Tune hyperparameters (manually/via cross-validation) separately from learning parameters (via SGD).</div>
+</section>
+
+<div class="quizsec" id="quiz4">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">📝 Quiz 4</div><div><div class="qtitle">Learning ≠ Optimization · Test Set Sanctity</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q4fill"></div></div><span class="sbval" id="q4score">0 / 5</span></div>
+    <div id="q4qs"></div>
+    <div class="qresult" id="q4res"><div class="remoji" id="q4emoji"></div><div class="rscore" id="q4rtxt"></div><div class="rmsg" id="q4rmsg"></div><button class="rretry" onclick="retryQuiz(4)">↺ Retry</button></div>
+  </div>
+</div>
+
+<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 5<br>Prof. Deepak Subramani · IISc Bengaluru</footer>
+
+<script>
+window.addEventListener('scroll',function(){document.getElementById('pbar').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%'});
+var QUIZZES=[null,
+{title:'Neurons · Parameters · Dense Layers',qs:[
+  {q:'A dense layer has 256 input neurons and 128 output neurons. How many TOTAL trainable parameters does it have?',
+   opts:['256 × 128 = 32,768','256 + 128 = 384','256 × 128 + 128 = 32,896','256 × 128 + 256 = 33,024'],
+   ans:2,exp:'✅ Dense layer parameters = (inputs × neurons) + neurons = N×M + M. Weights: 256×128 = 32,768. Biases: 128 (one per output neuron). Total: 32,768 + 128 = 32,896. The +M term (biases) is easy to forget but always included.'},
+  {q:'The two JOBS of every neuron are:',
+   opts:['Forward pass and backward pass','Tokenization and embedding','Linear combination of inputs (z = Σwᵢxᵢ + b) and nonlinear activation (a = σ(z))','Encoding and decoding'],
+   ans:2,exp:'✅ Job 1: compute weighted sum of all inputs plus bias — z = w₁x₁ + w₂x₂ + ... + wₙxₙ + b. This is a rotation and translation in the data space. Job 2: apply a nonlinear activation function — a = σ(z). Both jobs are essential; without the nonlinearity, stacking layers adds no representational power.'},
+  {q:'In the MNIST classifier with architecture 784 → 100 → 10, how many total parameters does the FIRST hidden layer (784 → 100) have?',
+   opts:['784 × 100 = 78,400','784 × 100 + 100 = 78,500','784 + 100 = 884','784 × 100 + 784 = 79,184'],
+   ans:1,exp:'✅ First hidden layer: 784 inputs × 100 neurons = 78,400 weights. Plus 100 biases (one per neuron in this layer). Total = 78,500. Note: the input layer itself has 0 parameters — it is a pass-through that simply receives data.'},
+  {q:'Why does every LLM\'s final prediction step reduce to a classification problem?',
+   opts:['Because LLMs are trained on labeled datasets','Because next-token prediction = choosing one of ~200,000 vocabulary tokens — a multi-class classification over the vocabulary','Because transformers cannot perform regression','Because the softmax function only works for classification'],
+   ans:1,exp:'✅ At each generation step, the model must pick the next token from the entire vocabulary (e.g., 50,257 tokens for GPT-2 or 200,000 for GPT-4). Choosing one option from K classes = multi-class classification. This is why understanding classification — loss functions, softmax, cross-entropy — is foundational for LLMs.'},
+  {q:'Why is it mathematically impossible to optimize parameters and hyperparameters simultaneously?',
+   opts:['Computers lack sufficient memory to hold both in RAM','Hyperparameters are discrete, so gradient descent cannot update them','It is an ill-posed problem — each hyperparameter configuration defines a different optimization problem; you cannot optimize within one problem while also searching across problems','Hyperparameters must be fixed by regulatory requirements'],
+   ans:2,exp:'✅ Each set of hyperparameters (learning rate, layer count, etc.) defines a completely different loss function and model. You cannot simultaneously minimize within ONE model AND search across ALL possible models. They must be separated: fix hyperparameters → train parameters → evaluate → repeat with different hyperparameters.'}
+]},
+{title:'Loss Functions · Training Loop',qs:[
+  {q:'You are predicting house prices (continuous values). Which loss function and output activation are appropriate?',
+   opts:['Cross-Entropy Loss with Softmax output','Binary Cross-Entropy with Sigmoid output','MSE Loss with Linear (no) activation output','Hinge Loss with Tanh output'],
+   ans:2,exp:'✅ Regression (continuous output) → MSE Loss + Linear activation. MSE = (1/N)Σ(ŷ − y)² measures average squared error. Linear output means no squashing — the output can be any real value, matching continuous price predictions. Cross-entropy is for discrete class probabilities.'},
+  {q:'A dataset has 5,000 training samples. You use batch size = 50. How many ITERATIONS make one EPOCH?',
+   opts:['50','100','500','5,000'],
+   ans:1,exp:'✅ Iterations per epoch = total training samples ÷ batch size = 5,000 ÷ 50 = 100. One epoch = 100 iterations, each processing 50 samples and performing one weight update. After 100 iterations, the model has seen all 5,000 training examples once.'},
+  {q:'At the start of Epoch 3, the model\'s weights are:',
+   opts:['Randomly re-initialized to break symmetry','Exactly the same as at the start of Epoch 1','Exactly where Epoch 2 left them — training is continuous, weights are never reset','Frozen until all epochs are complete'],
+   ans:2,exp:'✅ Training is a continuous process. Epoch 3 begins from the parameter state at the end of Epoch 2. Weights are never re-initialized between epochs. Each epoch refines the weights further from wherever the previous epoch ended.'},
+  {q:'In every single iteration of training, how many parameters are updated?',
+   opts:['Only the parameters in the layer closest to the output','Only parameters in layers that received non-zero gradients','Only the parameters associated with the current mini-batch','ALL trainable parameters across ALL layers simultaneously'],
+   ans:3,exp:'✅ Every iteration: forward pass → compute loss → backpropagate through ALL layers → update ALL weights and biases. Even layers deep in the network receive gradient signals (via the chain rule) and are updated. There is no partial update — every trainable parameter moves every step.'},
+  {q:'Softmax is required as the output activation for multi-class classification because:',
+   opts:['Softmax makes training faster by reducing gradient magnitude','Softmax converts raw logits (unbounded values) into a probability distribution over all K classes that sums to exactly 1','Softmax prevents the model from predicting any class with probability > 0.5','Softmax replaces cross-entropy loss during backpropagation'],
+   ans:1,exp:'✅ Softmax: P(class k) = exp(zₖ) / Σⱼ exp(zⱼ). Properties: all outputs in (0,1), all outputs sum to 1 — a valid probability distribution. Raw logits can be any real number (unbounded). Cross-entropy then measures divergence between this predicted distribution and the true one-hot target.'}
+]},
+{title:'Gradient Descent · SGD',qs:[
+  {q:'In the Nandi Hills analogy for gradient descent, what does "feeling the ground 360° around your foot" correspond to?',
+   opts:['Computing the forward pass through the network','Collecting a new mini-batch of training data','Computing the partial derivative ∂L/∂w — the gradient of loss with respect to each parameter','Applying the learning rate to scale the step size'],
+   ans:2,exp:'✅ Feeling the slope of the ground = computing the gradient. The gradient tells you in which direction loss increases fastest. You then take a step in the OPPOSITE direction (steepest descent). The partial derivatives ∂L/∂w₁, ∂L/∂w₂, ... are the gradient components in parameter space.'},
+  {q:'The "learning rate" η in gradient descent corresponds to what in the Nandi Hills analogy?',
+   opts:['The height of the hill (loss value)','The number of steps taken in each epoch','The size of each measured step — how far you move in the direction of steepest descent','The total distance from starting point to valley'],
+   ans:2,exp:'✅ η (eta) = the "small measured step" size. Too large → overshoot the valley (diverge). Too small → take forever to converge (or get stuck). η is an algorithmic hyperparameter — it controls how aggressively we update parameters at each step.'},
+  {q:'Why does SGD (using mini-batches) escape local minima more effectively than full-batch gradient descent?',
+   opts:['SGD uses a larger learning rate by default','Mini-batches introduce noise — each batch\'s loss surface is slightly different, so a local minimum on one surface may not be a minimum on the next batch\'s surface','SGD computes exact gradients from all data','SGD uses momentum which bounces the optimizer out of minima'],
+   ans:1,exp:'✅ Full-batch GD: same gradient every step → gets stuck in local minima. SGD: each batch = different data sample = different loss surface = different gradient direction. A local minimum in one surface is rarely a minimum in another → stochasticity provides natural escape from local traps.'},
+  {q:'The gradient of the loss computed on a random mini-batch is:',
+   opts:['Always larger than the full-batch gradient','Always smaller than the full-batch gradient','An unbiased estimator of the full-batch gradient — on average, points in the correct direction','Always in a completely random direction unrelated to the true gradient'],
+   ans:2,exp:'✅ E[∇batch L] = ∇full L. The mini-batch gradient is a noisy but unbiased estimate of the true gradient. On average, it points toward reduced loss. The noise makes it stochastic (helpful for escaping local minima) but directionally correct in expectation.'},
+  {q:'Gradient descent is guaranteed to find the GLOBAL minimum ONLY when:',
+   opts:['The learning rate is set to exactly 0.01','The batch size equals the full training set','The loss landscape is CONVEX — smooth, with no local valleys or saddle points','The model has fewer than 1000 parameters'],
+   ans:2,exp:'✅ Convex loss landscape (one smooth bowl shape) → gradient descent ALWAYS reaches the global minimum regardless of starting point. Neural network loss landscapes are ALWAYS non-convex (multiple local minima, saddle points, plateaus). This is why we use SGD (noise helps) and why we accept local minima as "good enough."'}
+]},
+{title:'Learning ≠ Optimization · Test Set',qs:[
+  {q:'Training loss reaches 0.001 but validation loss is 0.45. This is a clear sign of:',
+   opts:['Excellent generalization — low training loss is always good','Underfitting — the model is too simple','Overfitting — the model memorized training data and fails to generalize to unseen examples','Gradient explosion — the learning rate is too high'],
+   ans:2,exp:'✅ Training loss → 0 while validation loss is high = overfitting = memorization. The model learned the training data perfectly (including noise) but failed to learn the underlying pattern. Remedies: early stopping (stop before validation loss rises), regularization (L2/dropout), or collecting more diverse training data.'},
+  {q:'The CORRECT reason why we do NOT want to reach the global minimum of training loss is:',
+   opts:['It takes too long to compute','A model with enough parameters can memorize training data to achieve training loss = 0 — this is overfitting, not generalization','Global minima are computationally unstable','Models at the global minimum cannot be saved as checkpoints'],
+   ans:1,exp:'✅ A sufficiently large model can memorize every training example — driving training loss to 0 (global minimum). But a model that memorized rather than learned will fail on any unseen example. The goal is generalization (doing well on new data), not minimizing training loss. We stop when VALIDATION loss is minimized, not training loss.'},
+  {q:'What is the CORRECT response when the model performs poorly on the test set?',
+   opts:['Tune hyperparameters using the test set performance until test accuracy improves','Go back to the drawing board, collect more diverse training data, and use the test set only for the FINAL evaluation','Remove difficult examples from the test set','Report the training accuracy instead'],
+   ans:1,exp:'✅ The test set must remain pristine. If you tune on test set feedback, it is no longer an unbiased estimate — you have effectively trained on the test set. Correct action: investigate why (underfitting? data quality? mismatch?), collect better training data, and ONLY then evaluate on a fresh test set.'},
+  {q:'The VALIDATION set is used for which purpose during training?',
+   opts:['Computing gradients for backpropagation','Training the model on hard examples not in the training set','Monitoring performance to: (a) decide when to stop training and (b) tune hyperparameters — NOT for computing gradients','Reporting the final model performance to stakeholders'],
+   ans:2,exp:'✅ Validation set role: (a) Monitor loss curves to detect overfitting and decide when to stop (early stopping). (b) Compare hyperparameter configurations during tuning. Critically: validation data is NEVER used to compute gradients — its gradient would "contaminate" the model. Test set reports final performance.'},
+  {q:'Why can parameters and hyperparameters NOT be optimized simultaneously?',
+   opts:['Modern computers lack sufficient RAM','It is mathematically ill-posed — each hyperparameter setting defines a different optimization problem; you cannot optimize across configurations while simultaneously solving one of them','Regulatory requirements mandate they be trained separately','Gradient descent cannot compute derivatives of hyperparameters'],
+   ans:1,exp:'✅ Parameters (weights) are optimized within a fixed model configuration via gradient descent. Hyperparameters (layer count, learning rate) define the model configuration itself. Changing hyperparameters creates a fundamentally different optimization problem. The correct approach: fix hyperparameters → run optimization → evaluate → choose different hyperparameters → repeat. Two nested loops, not one joint optimization.'}
+]}
+];
+var qState={};for(var qi=1;qi<=4;qi++)qState[qi]={answered:0,correct:0,done:[]};
+function buildQuiz(n){var quiz=QUIZZES[n];var c=document.getElementById('q'+n+'qs');if(!c)return;c.innerHTML='';qState[n]={answered:0,correct:0,done:[]};updateBar(n);quiz.qs.forEach(function(q,i){var card=document.createElement('div');card.className='qcard';card.id='qcard'+n+'_'+i;var keys=['A','B','C','D'];var opts=q.opts.map(function(o,oi){return '<div class="qopt" onclick="pickOpt('+n+','+i+','+oi+')">'+'<span class="qkey">'+keys[oi]+'</span><span class="qopttext">'+o+'</span></div>';}).join('');card.innerHTML='<div class="qn">Q'+(i+1)+' of '+quiz.qs.length+'</div><div class="qq">'+q.q+'</div><div class="qopts">'+opts+'</div><div class="qfb" id="qfb'+n+'_'+i+'"></div>';c.appendChild(card);});var res=document.getElementById('q'+n+'res');if(res)res.classList.remove('qrshow');}
+function pickOpt(n,qi,oi){var state=qState[n];if(state.done.indexOf(qi)!==-1)return;state.done.push(qi);var q=QUIZZES[n].qs[qi];var isOk=oi===q.ans;var card=document.getElementById('qcard'+n+'_'+qi);var fb=document.getElementById('qfb'+n+'_'+qi);var opts=card.querySelectorAll('.qopt');opts.forEach(function(o){o.classList.add('qlocked');});opts[oi].classList.add(isOk?'qok':'qbad');if(!isOk)opts[q.ans].classList.add('qshow');fb.textContent=q.exp;fb.className='qfb qfbshow '+(isOk?'qfbok':'qfbbad');card.classList.add(isOk?'qcorrect':'qwrong');state.answered++;if(isOk)state.correct++;updateBar(n);if(state.answered===QUIZZES[n].qs.length)setTimeout(function(){showResult(n);},600);}
+function updateBar(n){var s=qState[n];var t=QUIZZES[n].qs.length;var f=document.getElementById('q'+n+'fill');var sc=document.getElementById('q'+n+'score');if(f)f.style.width=(s.answered/t*100)+'%';if(sc)sc.textContent=s.correct+' / '+t;}
+function showResult(n){var s=qState[n];var t=QUIZZES[n].qs.length;var p=Math.round(s.correct/t*100);var panel=document.getElementById('q'+n+'res');if(!panel)return;var em=['😅','😬','🤔','👍','🎯','🏆'];var ms=['Review and try again!','Getting there!','Solid effort!','Good work!','Excellent!','Perfect score!'];var tier=Math.min(Math.floor(s.correct/t*5),5);document.getElementById('q'+n+'emoji').textContent=em[tier];document.getElementById('q'+n+'rtxt').textContent=s.correct+' / '+t+' ('+p+'%)';document.getElementById('q'+n+'rmsg').textContent=ms[tier];panel.classList.add('qrshow');panel.scrollIntoView({behavior:'smooth',block:'center'});}
+function retryQuiz(n){buildQuiz(n);document.getElementById('q'+n+'qs').scrollIntoView({behavior:'smooth',block:'start'});}
+document.addEventListener('DOMContentLoaded',function(){for(var n=1;n<=4;n++)buildQuiz(n);});
+(function(){for(var n=1;n<=4;n++)buildQuiz(n);})();
+</script>
+</body>
+</html>

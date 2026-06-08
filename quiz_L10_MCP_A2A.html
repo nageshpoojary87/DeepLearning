@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DA 225o — Lecture 10: MCP, A2A & Agentic Implementation</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b12;--bg2:#13131d;--card:#17171f;--border:#26263a;--a1:#6bd490;--a2:#f06b6b;--a3:#7c6af7;--a4:#f7c948;--a5:#4ecdc4;--text:#e6e4f0;--muted:#7a7a90}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.65;overflow-x:hidden}
+#pbar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--a1),var(--a3));z-index:300;width:0;transition:width .1s}
+nav{position:sticky;top:0;z-index:200;background:rgba(11,11,18,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:.6rem 1.5rem;display:flex;gap:.2rem;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.ni{font-family:'Space Mono',monospace;font-size:.62rem;color:var(--muted);padding:.35rem .8rem;white-space:nowrap;cursor:pointer;border-radius:6px;transition:all .2s;text-decoration:none;border:1px solid transparent}
+.ni:hover,.ni.active{color:var(--a1);background:rgba(107,212,144,.1);border-color:rgba(107,212,144,.25)}
+.ni.qlink{color:var(--a4)}.ni.qlink:hover{color:var(--a4);border-color:rgba(247,201,72,.3);background:rgba(247,201,72,.08)}
+#hero{min-height:55vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(107,212,144,.1) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.htag{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);border:1px solid var(--a1);padding:.3rem .9rem;border-radius:100px;margin-bottom:1.5rem;display:inline-block}
+.htitle{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:1rem}
+.htitle span{color:var(--a1)}.htitle em{font-style:normal;color:var(--a5)}
+.hsub{font-size:.95rem;color:var(--muted);max-width:500px;margin:0 auto 2rem}
+.sec{max-width:900px;margin:0 auto;padding:4rem 2rem}
+.slabel{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);margin-bottom:.7rem;display:flex;align-items:center;gap:.6rem}
+.slabel::after{content:'';flex:1;height:1px;background:var(--border);max-width:50px}
+.stitle{font-family:'Syne',sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;line-height:1.1;margin-bottom:.9rem}
+.sdesc{color:var(--muted);max-width:600px;margin-bottom:1.5rem;font-size:.9rem}
+hr.div{border:none;border-top:1px solid var(--border);margin:0 2rem}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+@media(max-width:680px){.g2,.g3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;transition:all .3s}
+.card:hover{border-color:var(--a1);transform:translateY(-3px)}
+.ct{font-family:'Syne',sans-serif;font-weight:700;font-size:.92rem;margin-bottom:.4rem}.cb{color:var(--muted);font-size:.85rem}
+.ci{font-size:1.5rem;margin-bottom:.6rem;display:block}
+.kfact{background:var(--card);border-left:3px solid var(--a1);border-radius:0 10px 10px 0;padding:1rem 1.2rem;margin-bottom:.7rem;font-size:.88rem}
+.kfact strong{color:var(--a1)}
+.quizsec{background:linear-gradient(135deg,rgba(107,212,144,.05) 0%,rgba(124,106,247,.04) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3.5rem 0}
+.qinner{max-width:760px;margin:0 auto;padding:0 2rem}
+.qheader{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.8rem}
+.qbadge{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;background:linear-gradient(135deg,var(--a1),var(--a5));color:var(--bg);padding:.32rem .85rem;border-radius:100px;font-weight:700;white-space:nowrap;margin-top:.3rem}
+.qtitle{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem}.qsubtitle{font-size:.8rem;color:var(--muted);margin-top:.2rem}
+.scorebar{display:flex;align-items:center;gap:.9rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.7rem 1rem;margin-bottom:1.5rem;font-family:'Space Mono',monospace;font-size:.7rem}
+.sblabel{color:var(--muted)}.sbtrack{flex:1;height:5px;background:var(--border);border-radius:100px;overflow:hidden}
+.sbfill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--a1),var(--a5));transition:width .5s;width:0%}
+.sbval{color:var(--a4);font-weight:700;white-space:nowrap}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1rem;transition:border-color .3s}
+.qcard.qcorrect{border-color:var(--a1)}.qcard.qwrong{border-color:var(--a2)}
+.qn{font-family:'Space Mono',monospace;font-size:.6rem;color:var(--muted);margin-bottom:.5rem}
+.qq{font-family:'Syne',sans-serif;font-weight:600;font-size:.94rem;margin-bottom:1rem;line-height:1.4}
+.qopts{display:flex;flex-direction:column;gap:.45rem}
+.qopt{display:flex;align-items:flex-start;gap:.7rem;padding:.65rem .9rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .2s;background:var(--bg2);user-select:none}
+.qopt:hover:not(.qlocked){border-color:var(--a1);background:rgba(107,212,144,.08)}
+.qopt.qok{border-color:var(--a1);background:rgba(107,212,144,.11)}.qopt.qbad{border-color:var(--a2);background:rgba(240,107,107,.09)}
+.qopt.qshow{border-color:var(--a1);background:rgba(107,212,144,.06);opacity:.75}.qopt.qlocked{cursor:default}
+.qkey{font-family:'Space Mono',monospace;font-size:.66rem;width:20px;height:20px;border-radius:5px;background:var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted);margin-top:1px}
+.qopt.qok .qkey{background:var(--a1);color:var(--bg)}.qopt.qbad .qkey{background:var(--a2);color:var(--bg)}.qopt.qshow .qkey{background:var(--a1);color:var(--bg)}
+.qopttext{font-size:.86rem;line-height:1.4}
+.qfb{margin-top:.8rem;padding:.7rem .9rem;border-radius:8px;font-size:.82rem;line-height:1.5;display:none}
+.qfb.qfbshow{display:block}
+.qfbok{background:rgba(107,212,144,.09);border:1px solid rgba(107,212,144,.28);color:var(--a1)}
+.qfbbad{background:rgba(240,107,107,.07);border:1px solid rgba(240,107,107,.22);color:var(--a2)}
+.qresult{display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.8rem;text-align:center;margin-top:1.2rem}
+.qresult.qrshow{display:block;animation:fadeup .4s ease}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.remoji{font-size:2.5rem;margin-bottom:.6rem}.rscore{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--a4);margin-bottom:.3rem}
+.rmsg{color:var(--muted);font-size:.86rem;margin-bottom:1rem}
+.rretry{font-family:'Space Mono',monospace;font-size:.68rem;padding:.5rem 1.2rem;background:rgba(107,212,144,.1);border:1px solid var(--a1);color:var(--a1);border-radius:8px;cursor:pointer;transition:all .2s}
+.rretry:hover{background:var(--a1);color:var(--bg)}
+footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);font-family:'Space Mono',monospace;font-size:.68rem;color:var(--muted);line-height:2}
+</style>
+</head>
+<body>
+<div id="pbar"></div>
+<nav>
+  <a class="ni" href="#s1">MCP Architecture</a>
+  <a class="ni qlink" href="#quiz1">📝 Quiz 1</a>
+  <a class="ni" href="#s2">MCP vs A2A</a>
+  <a class="ni qlink" href="#quiz2">📝 Quiz 2</a>
+  <a class="ni" href="#s3">Agent Loop</a>
+  <a class="ni qlink" href="#quiz3">📝 Quiz 3</a>
+  <a class="ni" href="#s4">LangGraph & SDD</a>
+  <a class="ni qlink" href="#quiz4">📝 Quiz 4</a>
+</nav>
+<section id="hero">
+  <div class="htag">DA 225o · Lecture 10 (Thursday) · Summer 2026</div>
+  <h1 class="htitle"><span>MCP</span>, A2A &<br><em>Agentic Implementation</em></h1>
+  <p class="hsub">20 questions on MCP architecture, A2A protocol, the agent loop, LangGraph, production patterns, and SDD anti-patterns.</p>
+</section>
+
+<section class="sec" id="s1">
+  <div class="slabel">01 · MCP</div>
+  <h2 class="stitle">Model Context Protocol — <span style="color:var(--a3)">USB-C for AI</span></h2>
+  <p class="sdesc">MCP solves the N×M integration problem. Without standards: 10 agents × 100 tools = 1,000 custom integrations. With MCP: 10 + 100 = 110.</p>
+  <div class="g3">
+    <div class="card"><span class="ci">🔧</span><div class="ct" style="color:var(--a4)">Tools</div><div class="cb">Executable functions the LLM can call. Example: search(), compute(), place_order(). The primary MCP primitive.</div></div>
+    <div class="card"><span class="ci">📄</span><div class="ct" style="color:var(--a5)">Resources</div><div class="cb">Data the LLM can READ. Files, database rows, API responses. Read-only access to external information.</div></div>
+    <div class="card"><span class="ci">💬</span><div class="ct" style="color:var(--a1)">Prompts</div><div class="cb">Reusable prompt templates from the tool provider. The tool developer knows what prompts work best with their tools.</div></div>
+  </div>
+  <div class="kfact" style="margin-top:1.2rem"><strong>MCP Architecture:</strong> Host (your application with embedded LLM + MCP Client) ↔ JSON-RPC 2.0 ↔ MCP Server (external process exposing Tools/Resources/Prompts). One client can connect to MULTIPLE servers.</div>
+  <div class="kfact"><strong>Transport layers:</strong> STDIO (client and server on same machine — for development). HTTP Streaming (server on the internet — for production). MCP is transport-agnostic by design.</div>
+</section>
+
+<div class="quizsec" id="quiz1">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">📝 Quiz 1</div><div><div class="qtitle">MCP Architecture · 3 Primitives · Transport</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q1fill"></div></div><span class="sbval" id="q1score">0 / 5</span></div>
+    <div id="q1qs"></div>
+    <div class="qresult" id="q1res"><div class="remoji" id="q1emoji"></div><div class="rscore" id="q1rtxt"></div><div class="rmsg" id="q1rmsg"></div><button class="rretry" onclick="retryQuiz(1)">↺ Retry</button></div>
+  </div>
+</div>
+
+<hr class="div">
+<section class="sec" id="s2">
+  <div class="slabel">02 · A2A Protocol</div>
+  <h2 class="stitle">MCP vs <span style="color:var(--a2)">A2A</span> Protocol</h2>
+  <p class="sdesc">MCP = agent ↔ tool. A2A = agent ↔ agent. A2A allows agents from different frameworks (Vertex AI, Claude) to communicate.</p>
+  <div class="g2">
+    <div class="card"><div class="ct" style="color:var(--a1)">MCP (Anthropic → Open)</div><div class="cb">Agent ↔ Tool. Widely adopted. Production-ready. Uses JSON-RPC 2.0. Client discovers tools at runtime via list_tools(). Tool result is the output.</div></div>
+    <div class="card"><div class="ct" style="color:var(--a2)">A2A (Google → Linux Foundation)</div><div class="cb">Agent ↔ Agent. Still developing. Limited adoption. Uses Agent Card for discovery. Task Artifact as output. May become unnecessary if agents can be exposed as MCP tools.</div></div>
+  </div>
+  <div class="kfact" style="margin-top:1.2rem"><strong>A2A's 3 layers:</strong> (1) Canonical Data Model — core data structures (task, message, agent card) as protocol buffers. (2) Abstract Operations — send_message, get_task, cancel_task, get_agent_card. (3) Protocol Binding — JSON-RPC, gRPC, HTTP REST.</div>
+  <div class="kfact"><strong>Vision:</strong> "Build with any ADK, equip with MCP, talk to each other using A2A." A2A adoption is slow because agents exposed as MCP tools may make A2A redundant for many use cases.</div>
+</section>
+
+<div class="quizsec" id="quiz2">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">📝 Quiz 2</div><div><div class="qtitle">MCP vs A2A · Interoperability · Runtime Discovery</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q2fill"></div></div><span class="sbval" id="q2score">0 / 5</span></div>
+    <div id="q2qs"></div>
+    <div class="qresult" id="q2res"><div class="remoji" id="q2emoji"></div><div class="rscore" id="q2rtxt"></div><div class="rmsg" id="q2rmsg"></div><button class="rretry" onclick="retryQuiz(2)">↺ Retry</button></div>
+  </div>
+</div>
+
+<hr class="div">
+<section class="sec" id="s3">
+  <div class="slabel">03 · Agent Loop</div>
+  <h2 class="stitle">The <span style="color:var(--a5)">Core Agent Loop</span></h2>
+  <p class="sdesc">Every agent runs a while loop. Three stop reasons determine what happens next.</p>
+  <div class="kfact"><strong>Agent loop pseudocode:</strong> while True → call LLM → if stop_reason == "end_turn": return answer → if stop_reason == "tool_use": run tool, append result, continue → if stop_reason == "max_tokens": handle gracefully.</div>
+  <div class="kfact"><strong>Three stop reasons:</strong> end_turn (LLM is done — return response). tool_use (LLM wants a tool — execute, inject result, loop). max_tokens (context limit hit — handle gracefully).</div>
+  <div class="kfact"><strong>Stateless calls:</strong> The ENTIRE conversation history is sent with every LLM call. The LLM has no memory — the harness manages state. A single LLM turn can request MULTIPLE tools (parallel tool calls).</div>
+  <div class="kfact"><strong>FastMCP @mcp.tool decorator:</strong> (1) Registers the function as discoverable via list_tools(). (2) Auto-generates input schema from Python type hints. (3) Auto-generates description from docstring. Eliminates manual schema writing.</div>
+</section>
+
+<div class="quizsec" id="quiz3">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">📝 Quiz 3</div><div><div class="qtitle">Agent Loop · Stop Reasons · MCP Implementation</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q3fill"></div></div><span class="sbval" id="q3score">0 / 5</span></div>
+    <div id="q3qs"></div>
+    <div class="qresult" id="q3res"><div class="remoji" id="q3emoji"></div><div class="rscore" id="q3rtxt"></div><div class="rmsg" id="q3rmsg"></div><button class="rretry" onclick="retryQuiz(3)">↺ Retry</button></div>
+  </div>
+</div>
+
+<hr class="div">
+<section class="sec" id="s4">
+  <div class="slabel">04 · LangGraph & SDD</div>
+  <h2 class="stitle">LangGraph, Production Patterns & <span style="color:var(--a4)">SDD Anti-Patterns</span></h2>
+  <p class="sdesc">LangGraph makes orchestration explicit via a graph model. Production patterns add memory, dynamic tools, and fan-out.</p>
+  <div class="g3">
+    <div class="card"><span class="ci">🧠</span><div class="ct" style="color:var(--a3)">Memory</div><div class="cb">Maintain user preferences and history across sessions. Personalised greetings and behaviour based on past interactions.</div></div>
+    <div class="card"><span class="ci">⚡</span><div class="ct" style="color:var(--a4)">Dynamic Tools</div><div class="cb">Pricing, availability, or recommendations change based on real-time context (queue length, demand, customer profile).</div></div>
+    <div class="card"><span class="ci">🔀</span><div class="ct" style="color:var(--a5)">Fan-Out</div><div class="cb">Inventory agent + Nutrition agent run simultaneously for the same order → merge → billing agent. Parallel independent subtasks.</div></div>
+  </div>
+  <div class="kfact" style="margin-top:1.2rem"><strong>SDD anti-pattern detected in class:</strong> Vibe coding first, then retroactively updating the spec to satisfy the course requirement. This defeats the purpose — the spec should drive development, not document what was already built.</div>
+  <div class="kfact"><strong>Harness engineering > Context engineering > Prompt engineering.</strong> In 2026: "Prompt engineering as a field does not exist anymore. It is context engineering and harness engineering."</div>
+</section>
+
+<div class="quizsec" id="quiz4">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">📝 Quiz 4</div><div><div class="qtitle">LangGraph · Production Patterns · SDD Anti-Patterns</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q4fill"></div></div><span class="sbval" id="q4score">0 / 5</span></div>
+    <div id="q4qs"></div>
+    <div class="qresult" id="q4res"><div class="remoji" id="q4emoji"></div><div class="rscore" id="q4rtxt"></div><div class="rmsg" id="q4rmsg"></div><button class="rretry" onclick="retryQuiz(4)">↺ Retry</button></div>
+  </div>
+</div>
+
+<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 10 (Thursday)<br>Prof. Deepak Subramani · IISc Bengaluru</footer>
+
+<script>
+window.addEventListener('scroll',function(){document.getElementById('pbar').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%'});
+var QUIZZES=[null,
+{title:'MCP Architecture · 3 Primitives',qs:[
+  {q:'The "USB-C analogy" for MCP means that:',
+   opts:['MCP only works with USB-C-powered hardware','MCP is a hardware protocol for connecting AI accelerators','MCP is a universal standard interface — any agent that supports MCP can connect to any MCP-compliant tool, just as USB-C provides a universal hardware connection regardless of device brand','MCP transfers data at USB-C speeds'],
+   ans:2,exp:'✅ USB-C solved the charger/connector fragmentation problem with one universal interface. MCP solves the N×M agent-tool integration problem the same way. Before: every agent needs custom code for every tool. After: every tool implements one MCP interface; every agent speaks MCP. Any combination works automatically.'},
+  {q:'The THREE primitives exposed by an MCP server are:',
+   opts:['Input, Processing, Output','Models, Data, Compute','Tools (executable functions), Resources (readable data), Prompts (reusable prompt templates)','Agents, Tasks, Memory'],
+   ans:2,exp:'✅ MCP defines three server primitives: (1) Tools — callable functions (search, compute, place_order). (2) Resources — read-only data (files, database rows). (3) Prompts — pre-written prompt templates the tool provider knows work well with their tools. This separation allows modular capability exposure.'},
+  {q:'In MCP architecture, the HOST application contains which component?',
+   opts:['The MCP Server — which exposes tools to external clients','The MCP Client — which manages connections to one or more MCP servers on behalf of the embedded LLM','Only the user interface — no AI components','The tool execution engine — which runs tools directly'],
+   ans:1,exp:'✅ Host = the application that runs the LLM (e.g., your Claude-powered app, Claude Desktop, VS Code Agent). The MCP Client lives INSIDE the host and manages outbound connections to external MCP servers. The host contains: LLM + MCP Client. External MCP servers contain: tool implementations.'},
+  {q:'Which transport is used for MCP in PRODUCTION environments where the server is hosted remotely?',
+   opts:['STDIO (Standard Input/Output) — the default for all environments','Bluetooth Low Energy','HTTP Streaming — the server sits on the internet, the client communicates over HTTP','WebSocket with binary encoding only'],
+   ans:2,exp:'✅ Two MCP transports: (1) STDIO — client and server on the SAME machine, communicate via stdin/stdout. Used for local development and learning. (2) HTTP Streaming — client and server on DIFFERENT machines. Production standard for remote MCP servers accessible over the internet.'},
+  {q:'A key advantage of MCP\'s runtime tool discovery (via list_tools()) is:',
+   opts:['It reduces the LLM\'s context window usage','It makes the system faster by caching tool schemas','When an MCP server adds a new tool, the client discovers it AUTOMATICALLY on the next call — no client code change required','It allows tools to be called without LLM authorization'],
+   ans:2,exp:'✅ Without MCP: tool list hard-coded at build time. To add a new tool → redeploy client. With MCP: client calls list_tools() at runtime → gets current tool list from server → LLM sees new tools immediately. When the server adds "send_email" as a new tool, every connected client can use it instantly without any code change on the client side.'}
+]},
+{title:'MCP vs A2A · Interoperability',qs:[
+  {q:'MCP solves which specific integration problem?',
+   opts:['Agent-to-Agent communication across frameworks','Agent-to-Tool communication — standardizing how AI agents call external tools and data sources','Training data management for LLMs','Human-to-AI interface design'],
+   ans:1,exp:'✅ MCP scope: Agent ↔ Tool. An agent uses MCP to call tools (functions, data sources, APIs). MCP does NOT handle agent-to-agent communication — that is A2A\'s scope. MCP reduces N×M agent-tool integrations to N+M by providing one standard interface.'},
+  {q:'A2A (Agent-to-Agent) protocol was created by which organization and is now governed by:',
+   opts:['Anthropic, governed by Anthropic','OpenAI, governed by Microsoft','Google, now handed to the Linux Foundation as an open standard','Meta, governed by the IEEE'],
+   ans:2,exp:'✅ A2A was created by Google and donated to the Linux Foundation to become a vendor-neutral open standard. Unlike MCP (Anthropic-originated but open), A2A was industry-handed from day one. It addresses agent-to-agent communication across different frameworks (Vertex AI agents talking to Claude agents).'},
+  {q:'Why is A2A adoption slower than MCP adoption as of June 2026?',
+   opts:['A2A requires proprietary hardware','A2A has a more complex API that developers find harder to use','If an agent can be exposed as an MCP tool (tool calling is the interface), then MCP alone may be sufficient for agent-to-agent communication — removing A2A\'s primary use case','A2A is not yet open source'],
+   ans:2,exp:'✅ Prof. Subramani\'s analysis: "If you consider an agent as a tool sitting on a server, then MCP is enough. Maybe that\'s why A2A isn\'t picking up as well." If Agent B can be wrapped as an MCP tool that Agent A calls, you don\'t need a separate agent-to-agent protocol. A2A is useful specifically when agents need richer interaction semantics than simple tool calls.'},
+  {q:'The N×M integration problem before standards like MCP means:',
+   opts:['N agents × M tools = N+M code files needed','N agents × M tools = N×M CUSTOM INTEGRATIONS — each agent must contain custom code for each tool it needs to use','N agents can only ever use M tools concurrently','N developers × M engineers = N×M meetings required'],
+   ans:1,exp:'✅ Without standards: Agent 1 needs code for Tool A, B, C, D. Agent 2 needs the same. 2 agents × 4 tools = 8 custom integrations. 10 agents × 100 tools = 1,000 integrations. Each breaks when the tool\'s API changes. With MCP: each agent implements MCP client once; each tool implements MCP server once. 10 + 100 = 110 integrations. Tool updates propagate automatically.'},
+  {q:'In MCP, the @mcp.tool Python decorator does which THREE things automatically?',
+   opts:['Authenticates the function, rate-limits calls, and logs usage','Registers the function as a discoverable tool, generates input schema from type hints, and generates description from docstring','Encrypts tool parameters, caches responses, and monitors performance','Validates return types, handles exceptions, and retries on failure'],
+   ans:1,exp:'✅ The @mcp.tool decorator: (1) REGISTERS the function — it appears in list_tools() responses so clients can discover it. (2) AUTO-GENERATES INPUT SCHEMA from Python type hints (str, int, Optional[str], etc.) — no manual JSON schema writing. (3) AUTO-GENERATES DESCRIPTION from the function\'s docstring — what the LLM reads to understand when to call this tool.'}
+]},
+{title:'Agent Loop · Stop Reasons',qs:[
+  {q:'Every AI agent, regardless of framework complexity, fundamentally runs:',
+   opts:['A recursive function that calls itself until memory is exhausted','A single LLM call with a very long prompt','A WHILE LOOP: call LLM → check stop reason → if tool_use: run tool and loop; if end_turn: exit','A batch processing pipeline that runs once per user session'],
+   ans:2,exp:'✅ The agent loop is universal: while not done → (1) call LLM with context + tools. (2) Check stop reason. (3) If end_turn → return response. (4) If tool_use → execute tool(s), append result(s) to messages, go to step 1. (5) If max_tokens → handle gracefully. LangGraph, AutoGPT, Claude Code, OpenAI Agents SDK — all implement this same fundamental loop.'},
+  {q:'When an LLM returns stop_reason = "tool_use", the harness should:',
+   opts:['Terminate the session and return an error','Return the tool call to the user for manual execution','Execute the requested tool(s), append the tool call + result to the conversation messages, then call the LLM again with the updated context','Start a new independent conversation with a fresh context'],
+   ans:2,exp:'✅ tool_use stop reason protocol: (1) Parse the tool call from LLM response (tool name + arguments). (2) Execute the tool (file read, API call, database query, etc.). (3) Append: the LLM\'s tool call request AND the tool result to messages. (4) Call LLM again with the full updated context. The LLM now sees the tool result and continues toward the goal.'},
+  {q:'The agent loop is described as "stateless" for LLM calls. This means:',
+   opts:['The agent has no memory between user sessions','Each LLM API call is independent — the ENTIRE conversation history must be sent in every request because the LLM API retains no state between calls','The agent cannot write to databases or files','Tool results are not persisted between iterations'],
+   ans:1,exp:'✅ LLM APIs are stateless — each call is independent. The LLM has no memory of previous calls. The HARNESS must maintain state by accumulating all messages (user, assistant, tool calls, tool results) and sending the complete history with every LLM call. This is why context grows during long agent tasks, and why /compact is needed.'},
+  {q:'A user asks a barista agent for "ice latte" but the inventory has "Iced Latte" (different capitalization). Which approach resolves this WITHOUT adding new code?',
+   opts:['Add a fuzzy matching library (RapidFuzz) for approximate string matching','Write a custom normalization function to lowercase all strings','Use canonical matching with drink.lower() == query.lower()','Add to the system prompt: "Always call get_menu first and use the drink name exactly as it appears in the menu" — the LLM resolves the case before calling check_inventory'],
+   ans:3,exp:'✅ Approach 3 (prompt engineering): The LLM, when instructed to check the menu first, will see "Iced Latte" and use that exact name for the inventory check. No code changes needed. This demonstrates a key principle: before adding code complexity (fuzzy matching), consider whether the LLM can handle the ambiguity through its instruction. Modern capable models handle this well.'},
+  {q:'When the LLM returns stop_reason = "max_tokens", the harness should:',
+   opts:['Restart the agent loop from the beginning with a fresh context','Silently ignore the response and wait for the next user message','Handle it gracefully — options include: summarize context and continue, return a partial response, or report the limitation to the user','Increase the max_tokens parameter and immediately retry the exact same call'],
+   ans:2,exp:'✅ max_tokens means the LLM hit the token limit mid-generation. Options for graceful handling: (1) Use /compact equivalent to summarize earlier context, then continue. (2) Return what was generated so far with a note that it was truncated. (3) Raise an application-level error with a user-friendly message. Never silently drop the response or enter an infinite retry loop without context management.'}
+]},
+{title:'LangGraph · Production Patterns · SDD',qs:[
+  {q:'In LangGraph, how do agents communicate with each other?',
+   opts:['Direct function calls between agent objects','REST API calls between containerized agents','Via a SHARED STATE object — each node reads from state, performs work, and returns a partial state update; LangGraph merges updates and routes to the next node based on conditional edges','Through a central message broker (Kafka/RabbitMQ)'],
+   ans:2,exp:'✅ LangGraph core pattern: Shared State → Node A reads state, does work, returns {key: new_value}. LangGraph merges. Conditional edge: if state["valid"] → go to Node B, else → End. Agents never call each other directly. All communication is through shared state updates. This makes the workflow explicitly visualizable as a directed graph.'},
+  {q:'The "Fan-Out" production pattern in agentic systems refers to:',
+   opts:['Expanding the system prompt to include all specialist contexts','Distributing queries across multiple data centers','Sending the SAME input to MULTIPLE INDEPENDENT agents simultaneously and merging their results — for example, Inventory Agent + Nutrition Agent both process the same order in parallel, then merge before billing','Scaling a single agent horizontally to handle more concurrent users'],
+   ans:2,exp:'✅ Fan-Out = parallelization at the agent level. Example: order placed → simultaneously: Inventory Agent checks stock, Nutrition Agent computes calories, Allergy Agent checks contraindications. All three run in parallel. Results merged. Billing Agent proceeds with complete information. Faster than sequential processing because independent tasks overlap.'},
+  {q:'Prof. Subramani states that "Prompt engineering as a field does not exist anymore" in 2026. What has replaced it?',
+   opts:['Model fine-tuning engineering','Prompt engineering still exists but is now called "instruction design"','Context Engineering (providing right info + structure) and Harness Engineering (designing the scaffold around the LLM) — the focus shifted from crafting magic words to managing information and building robust execution infrastructure','Retrieval engineering — all problems solved by better search'],
+   ans:2,exp:'✅ Evolution: Prompt Engineering (2022-23) — craft specific word sequences for weak models. Context Engineering (2024) — manage what information the LLM has access to: retrieved context, conversation history, structured instructions. Harness Engineering (2025+) — design the scaffold (tool routing, error handling, state management, observation loops) around the LLM. The frontier shifted from "say the magic words" to "build the right infrastructure."'},
+  {q:'The SDD anti-pattern identified from student work is:',
+   opts:['Writing too detailed specifications that constrain AI freedom','Using automated tests instead of manual code review','Vibe coding first, then retroactively adding spec documentation to meet course requirements — spec is written AFTER the code to describe what was built, not to drive what should be built','Writing specs in Markdown instead of formal specification languages'],
+   ans:2,exp:'✅ The correct SDD flow: SPEC → PLAN → IMPLEMENT → VERIFY. The anti-pattern: Vibe code → discover it works → paste into spec → claim SDD compliance. This defeats the entire purpose. The spec\'s value is in FORCING you to think through requirements BEFORE building. A spec written after the code is just documentation, not specification-driven development.'},
+  {q:'Which statement best summarizes the relationship between RAG and Agents as context engineering patterns?',
+   opts:['RAG and Agents are competing approaches — use one or the other','RAG is for documents; Agents are for code','Both RAG and Agents are context engineering patterns — RAG retrieves context from external memory (passive), Agents gather context by interacting with the environment (active). They are complementary and often combined (Agentic RAG)','RAG is a subset of Agents — all RAG systems are also agents'],
+   ans:2,exp:'✅ Both solve the same problem: "give the LLM the right context to answer correctly." RAG: query → retrieve → inject context → generate. Passive retrieval. Agents: perceive → plan → act → observe → replan. Active context gathering through tool calls. Agentic RAG combines both: the agent DECIDES what to retrieve, can do multi-hop retrieval, and synthesizes across multiple retrievals.'}
+]}
+];
+var qState={};for(var qi=1;qi<=4;qi++)qState[qi]={answered:0,correct:0,done:[]};
+function buildQuiz(n){var quiz=QUIZZES[n];var c=document.getElementById('q'+n+'qs');if(!c)return;c.innerHTML='';qState[n]={answered:0,correct:0,done:[]};updateBar(n);quiz.qs.forEach(function(q,i){var card=document.createElement('div');card.className='qcard';card.id='qcard'+n+'_'+i;var keys=['A','B','C','D'];var opts=q.opts.map(function(o,oi){return '<div class="qopt" onclick="pickOpt('+n+','+i+','+oi+')">'+'<span class="qkey">'+keys[oi]+'</span><span class="qopttext">'+o+'</span></div>';}).join('');card.innerHTML='<div class="qn">Q'+(i+1)+' of '+quiz.qs.length+'</div><div class="qq">'+q.q+'</div><div class="qopts">'+opts+'</div><div class="qfb" id="qfb'+n+'_'+i+'"></div>';c.appendChild(card);});var res=document.getElementById('q'+n+'res');if(res)res.classList.remove('qrshow');}
+function pickOpt(n,qi,oi){var state=qState[n];if(state.done.indexOf(qi)!==-1)return;state.done.push(qi);var q=QUIZZES[n].qs[qi];var isOk=oi===q.ans;var card=document.getElementById('qcard'+n+'_'+qi);var fb=document.getElementById('qfb'+n+'_'+qi);var opts=card.querySelectorAll('.qopt');opts.forEach(function(o){o.classList.add('qlocked');});opts[oi].classList.add(isOk?'qok':'qbad');if(!isOk)opts[q.ans].classList.add('qshow');fb.textContent=q.exp;fb.className='qfb qfbshow '+(isOk?'qfbok':'qfbbad');card.classList.add(isOk?'qcorrect':'qwrong');state.answered++;if(isOk)state.correct++;updateBar(n);if(state.answered===QUIZZES[n].qs.length)setTimeout(function(){showResult(n);},600);}
+function updateBar(n){var s=qState[n];var t=QUIZZES[n].qs.length;var f=document.getElementById('q'+n+'fill');var sc=document.getElementById('q'+n+'score');if(f)f.style.width=(s.answered/t*100)+'%';if(sc)sc.textContent=s.correct+' / '+t;}
+function showResult(n){var s=qState[n];var t=QUIZZES[n].qs.length;var p=Math.round(s.correct/t*100);var panel=document.getElementById('q'+n+'res');if(!panel)return;var em=['😅','😬','🤔','👍','🎯','🏆'];var ms=['Review and try again!','Getting there!','Solid effort!','Good work!','Excellent!','Perfect score!'];var tier=Math.min(Math.floor(s.correct/t*5),5);document.getElementById('q'+n+'emoji').textContent=em[tier];document.getElementById('q'+n+'rtxt').textContent=s.correct+' / '+t+' ('+p+'%)';document.getElementById('q'+n+'rmsg').textContent=ms[tier];panel.classList.add('qrshow');panel.scrollIntoView({behavior:'smooth',block:'center'});}
+function retryQuiz(n){buildQuiz(n);document.getElementById('q'+n+'qs').scrollIntoView({behavior:'smooth',block:'start'});}
+document.addEventListener('DOMContentLoaded',function(){for(var n=1;n<=4;n++)buildQuiz(n);});
+(function(){for(var n=1;n<=4;n++)buildQuiz(n);})();
+</script>
+</body>
+</html>
