@@ -7,442 +7,583 @@
 <style>
 :root{--bg:#0b0b12;--bg2:#13131d;--card:#17171f;--border:#26263a;--a1:#f06b6b;--a2:#f7c948;--a3:#4ecdc4;--a4:#7c6af7;--a5:#6bd490;--text:#e6e4f0;--muted:#7a7a90}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.65;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden}
 #pbar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--a1),var(--a3));z-index:300;width:0;transition:width .1s}
-nav{position:sticky;top:0;z-index:200;background:rgba(11,11,18,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:.6rem 1.5rem;display:flex;gap:.2rem;overflow-x:auto;scrollbar-width:none}
+nav{position:sticky;top:0;z-index:200;background:rgba(11,11,18,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:.55rem 1.2rem;display:flex;gap:.15rem;overflow-x:auto;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-.ni{font-family:'Space Mono',monospace;font-size:.62rem;color:var(--muted);padding:.35rem .8rem;white-space:nowrap;cursor:pointer;border-radius:6px;transition:all .2s;text-decoration:none;border:1px solid transparent}
-.ni:hover,.ni.active{color:var(--a1);background:rgba(240,107,107,.1);border-color:rgba(240,107,107,.25)}
-.ni.qlink{color:var(--a2)}.ni.qlink:hover{color:var(--a2);border-color:rgba(247,201,72,.3);background:rgba(247,201,72,.08)}
-#hero{min-height:55vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem;position:relative;overflow:hidden}
-#hero::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(240,107,107,.1) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
-.htag{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);border:1px solid var(--a1);padding:.3rem .9rem;border-radius:100px;margin-bottom:1.5rem;display:inline-block}
-.htitle{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:1rem}
+.ni{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.04em;color:var(--muted);padding:.3rem .65rem;white-space:nowrap;cursor:pointer;border-radius:6px;transition:all .2s;text-decoration:none;border:1px solid transparent}
+.ni:hover,.ni.active{color:var(--a1);background:rgba(240,107,107,.1);border-color:rgba(240,107,107,.22)}
+.ni.qlink{color:var(--a2)}.ni.qlink:hover{color:var(--a2);border-color:rgba(247,201,72,.28);background:rgba(247,201,72,.07)}
+#hero{min-height:52vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3.5rem 2rem;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(240,107,107,.12) 0%,transparent 68%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.htag{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);border:1px solid var(--a1);padding:.28rem .85rem;border-radius:100px;margin-bottom:1.4rem;display:inline-block}
+.htitle{font-family:'Syne',sans-serif;font-size:clamp(1.9rem,5vw,4rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:1rem}
 .htitle span{color:var(--a1)}.htitle em{font-style:normal;color:var(--a3)}
-.hsub{font-size:.95rem;color:var(--muted);max-width:560px;margin:0 auto 2rem}
-.hpills{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:.5rem}
-.hpill{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.08em;padding:.28rem .75rem;border-radius:100px;background:rgba(240,107,107,.1);border:1px solid rgba(240,107,107,.25);color:var(--a1)}
-.hpill.p2{background:rgba(247,201,72,.1);border-color:rgba(247,201,72,.25);color:var(--a2)}
-.hpill.p3{background:rgba(78,205,196,.1);border-color:rgba(78,205,196,.25);color:var(--a3)}
-.hpill.p4{background:rgba(124,106,247,.1);border-color:rgba(124,106,247,.25);color:var(--a4)}
-.hpill.p5{background:rgba(107,212,144,.1);border-color:rgba(107,212,144,.25);color:var(--a5)}
-.sec{max-width:900px;margin:0 auto;padding:4rem 2rem}
-.slabel{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);margin-bottom:.7rem;display:flex;align-items:center;gap:.6rem}
-.slabel::after{content:'';flex:1;height:1px;background:var(--border);max-width:50px}
-.stitle{font-family:'Syne',sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;line-height:1.1;margin-bottom:.9rem}
-.sdesc{color:var(--muted);max-width:620px;margin-bottom:1.5rem;font-size:.9rem}
+.hsub{font-size:.93rem;color:var(--muted);max-width:540px;margin:0 auto 1.5rem}
+.hpills{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}
+.hpill{font-family:'Space Mono',monospace;font-size:.62rem;padding:.25rem .7rem;border-radius:100px;border:1px solid var(--border);color:var(--muted)}
+.hpill.p1{border-color:rgba(240,107,107,.4);color:var(--a1);background:rgba(240,107,107,.07)}
+.hpill.p2{border-color:rgba(247,201,72,.4);color:var(--a2);background:rgba(247,201,72,.07)}
+.hpill.p3{border-color:rgba(78,205,196,.4);color:var(--a3);background:rgba(78,205,196,.07)}
+.hpill.p4{border-color:rgba(124,106,247,.4);color:var(--a4);background:rgba(124,106,247,.07)}
+.hpill.p5{border-color:rgba(107,212,144,.4);color:var(--a5);background:rgba(107,212,144,.07)}
+.sec{max-width:920px;margin:0 auto;padding:3.5rem 2rem}
+.slabel{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);margin-bottom:.6rem;display:flex;align-items:center;gap:.55rem}
+.slabel::after{content:'';flex:1;height:1px;background:var(--border);max-width:45px}
+.stitle{font-family:'Syne',sans-serif;font-size:clamp(1.45rem,3vw,2.1rem);font-weight:700;line-height:1.1;margin-bottom:.8rem}
+.sdesc{color:var(--muted);max-width:640px;margin-bottom:1.4rem;font-size:.9rem;line-height:1.65}
 hr.div{border:none;border-top:1px solid var(--border);margin:0 2rem}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 @media(max-width:680px){.g2,.g3{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;transition:all .3s}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.35rem;transition:all .28s}
 .card:hover{border-color:var(--a1);transform:translateY(-3px)}
-.ct{font-family:'Syne',sans-serif;font-weight:700;font-size:.92rem;margin-bottom:.4rem}.cb{color:var(--muted);font-size:.85rem}
-.ci{font-size:1.5rem;margin-bottom:.6rem;display:block}
-.kfact{background:var(--card);border-left:3px solid var(--a1);border-radius:0 10px 10px 0;padding:1rem 1.2rem;margin-bottom:.7rem;font-size:.88rem}
+.ct{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:.38rem}.cb{color:var(--muted);font-size:.84rem;line-height:1.55}
+.ci{font-size:1.4rem;margin-bottom:.55rem;display:block}
+.tbox{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.6rem;margin-bottom:1.2rem}
+.tbox-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+.tbox p{color:var(--muted);font-size:.88rem;line-height:1.7;margin-bottom:.8rem}
+.tbox p:last-child{margin-bottom:0}
+.tbox p strong{color:var(--text)}
+.example-row{display:flex;gap:.8rem;margin:.9rem 0;flex-wrap:wrap}
+.ex-card{flex:1;min-width:180px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1rem}
+.ex-label{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+.ex-content{font-size:.84rem;line-height:1.55}
+.step-list{counter-reset:step-counter;list-style:none;padding:0;margin:.7rem 0}
+.step-list li{counter-increment:step-counter;display:flex;gap:.8rem;align-items:flex-start;margin-bottom:.6rem;font-size:.87rem;color:var(--muted)}
+.step-list li::before{content:counter(step-counter);font-family:'Syne',sans-serif;font-weight:800;font-size:.82rem;color:var(--a1);background:rgba(240,107,107,.12);border:1px solid rgba(240,107,107,.25);width:25px;height:25px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-list li strong{color:var(--text)}
+.compare-table{width:100%;border-collapse:collapse;font-size:.84rem;margin:.8rem 0}
+.compare-table th{background:rgba(240,107,107,.1);color:var(--a1);font-family:'Syne',sans-serif;padding:.6rem .9rem;text-align:left;border-bottom:1px solid var(--border)}
+.compare-table td{padding:.55rem .9rem;border-bottom:1px solid rgba(38,38,58,.5);color:var(--muted);vertical-align:top}
+.compare-table tr:hover td{background:rgba(240,107,107,.04);color:var(--text)}
+.compare-table td:first-child{color:var(--a1);font-family:'Space Mono',monospace;font-size:.8rem}
+.misconception{background:rgba(240,107,107,.06);border:1px solid rgba(240,107,107,.2);border-radius:10px;padding:.9rem 1.1rem;margin:.8rem 0;font-size:.86rem}
+.misconception-label{font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;color:var(--a1);margin-bottom:.35rem}
+.correction{background:rgba(107,212,144,.06);border:1px solid rgba(107,212,144,.2);border-radius:10px;padding:.9rem 1.1rem;margin:.5rem 0;font-size:.86rem}
+.correction-label{font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;color:var(--a5);margin-bottom:.35rem}
+.highlight{background:rgba(247,201,72,.07);border:1px solid rgba(247,201,72,.22);border-radius:10px;padding:.75rem 1rem;font-size:.86rem;color:var(--a2);margin:.7rem 0}
+.kfact{background:var(--card);border-left:3px solid var(--a1);border-radius:0 10px 10px 0;padding:.9rem 1.2rem;margin-bottom:.7rem;font-size:.87rem}
 .kfact strong{color:var(--a1)}
-/* tbox: tutorial content box */
-.tbox{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.6rem;margin-bottom:1rem}
-.tbox-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem;color:var(--a2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem}
-.tbox-title::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--a2);flex-shrink:0}
-/* compare-table */
-.compare-table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.84rem}
-.compare-table th{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:.55rem .9rem;text-align:left;border-bottom:1px solid var(--border)}
-.compare-table td{padding:.55rem .9rem;border-bottom:1px solid rgba(38,38,58,.5);vertical-align:top}
-.compare-table tr:last-child td{border-bottom:none}
-.compare-table td:first-child{color:var(--a3);font-weight:600;font-size:.82rem;white-space:nowrap;font-family:'Space Mono',monospace}
-.compare-table .ok{color:var(--a5)}.compare-table .warn{color:var(--a1)}
-/* step-list */
-.step-list{list-style:none;margin:.6rem 0}
-.step-list li{display:flex;gap:.9rem;align-items:flex-start;padding:.55rem 0;border-bottom:1px solid rgba(38,38,58,.4);font-size:.87rem}
-.step-list li:last-child{border-bottom:none}
-.step-num{font-family:'Space Mono',monospace;font-size:.64rem;width:22px;height:22px;border-radius:50%;background:var(--a1);color:var(--bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;font-weight:700}
-/* code-box */
 .code-box{background:#0e0e18;border:1px solid var(--border);border-radius:8px;padding:.9rem 1.1rem;font-family:'Space Mono',monospace;font-size:.76rem;color:var(--a3);line-height:1.7;margin:.7rem 0;overflow-x:auto}
-/* highlight / misconception+correction */
-.highlight{background:rgba(247,201,72,.07);border:1px solid rgba(247,201,72,.2);border-radius:8px;padding:.6rem 1rem;font-size:.87rem;color:var(--a2);margin:.7rem 0}
-.misconception{background:rgba(240,107,107,.07);border-left:3px solid var(--a1);border-radius:0 8px 8px 0;padding:.65rem 1rem;font-size:.84rem;margin:.5rem 0}
-.misconception strong{color:var(--a1)}
-.correction{background:rgba(107,212,144,.07);border-left:3px solid var(--a5);border-radius:0 8px 8px 0;padding:.65rem 1rem;font-size:.84rem;margin:.5rem 0}
-.correction strong{color:var(--a5)}
-/* quiz sections */
-.quizsec{background:linear-gradient(135deg,rgba(240,107,107,.05) 0%,rgba(78,205,196,.04) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3.5rem 0}
-.qinner{max-width:760px;margin:0 auto;padding:0 2rem}
-.qheader{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.8rem}
-.qbadge{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;background:linear-gradient(135deg,var(--a1),var(--a3));color:var(--bg);padding:.32rem .85rem;border-radius:100px;font-weight:700;white-space:nowrap;margin-top:.3rem}
-.qtitle{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem}.qsubtitle{font-size:.8rem;color:var(--muted);margin-top:.2rem}
-.scorebar{display:flex;align-items:center;gap:.9rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.7rem 1rem;margin-bottom:1.5rem;font-family:'Space Mono',monospace;font-size:.7rem}
-.sblabel{color:var(--muted)}.sbtrack{flex:1;height:5px;background:var(--border);border-radius:100px;overflow:hidden}
-.sbfill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--a1),var(--a3));transition:width .5s;width:0%}
-.sbval{color:var(--a2);font-weight:700;white-space:nowrap}
-.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1rem;transition:border-color .3s}
+.quizsec{background:linear-gradient(135deg,rgba(240,107,107,.06) 0%,rgba(78,205,196,.04) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3rem 0}
+.qinner{max-width:780px;margin:0 auto;padding:0 2rem}
+.qheader{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.6rem}
+.qbadge{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(135deg,var(--a1),var(--a3));color:var(--bg);padding:.3rem .8rem;border-radius:100px;font-weight:700;white-space:nowrap;margin-top:.25rem}
+.qtitle{font-family:'Syne',sans-serif;font-weight:800;font-size:1.15rem;line-height:1.25}
+.qsubtitle{font-size:.78rem;color:var(--muted);margin-top:.18rem}
+.scorebar{display:flex;align-items:center;gap:.8rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.65rem 1rem;margin-bottom:1.3rem;font-family:'Space Mono',monospace;font-size:.68rem}
+.sblabel{color:var(--muted)}.sbtrack{flex:1;height:4px;background:var(--border);border-radius:100px;overflow:hidden}
+.sbfill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--a1),var(--a3));transition:width .45s;width:0%}
+.sbval{color:var(--a4);font-weight:700;white-space:nowrap}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.45rem;margin-bottom:.95rem;transition:border-color .3s}
 .qcard.qcorrect{border-color:var(--a5)}.qcard.qwrong{border-color:var(--a1)}
-.qn{font-family:'Space Mono',monospace;font-size:.6rem;color:var(--muted);margin-bottom:.5rem}
-.qq{font-family:'Syne',sans-serif;font-weight:600;font-size:.94rem;margin-bottom:1rem;line-height:1.4}
-.qopts{display:flex;flex-direction:column;gap:.45rem}
-.qopt{display:flex;align-items:flex-start;gap:.7rem;padding:.65rem .9rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .2s;background:var(--bg2);user-select:none}
+.qn{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.08em;color:var(--muted);margin-bottom:.45rem}
+.qq{font-family:'Syne',sans-serif;font-weight:600;font-size:.93rem;margin-bottom:.95rem;line-height:1.45}
+.qopts{display:flex;flex-direction:column;gap:.42rem}
+.qopt{display:flex;align-items:flex-start;gap:.65rem;padding:.62rem .88rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .18s;background:var(--bg2);user-select:none}
 .qopt:hover:not(.qlocked){border-color:var(--a1);background:rgba(240,107,107,.08)}
-.qopt.qok{border-color:var(--a5);background:rgba(107,212,144,.11)}.qopt.qbad{border-color:var(--a1);background:rgba(240,107,107,.09)}
-.qopt.qshow{border-color:var(--a5);background:rgba(107,212,144,.06);opacity:.75}.qopt.qlocked{cursor:default}
-.qkey{font-family:'Space Mono',monospace;font-size:.66rem;width:20px;height:20px;border-radius:5px;background:var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted);margin-top:1px}
+.qopt.qok{border-color:var(--a5);background:rgba(107,212,144,.1)}.qopt.qbad{border-color:var(--a1);background:rgba(240,107,107,.08)}
+.qopt.qshow{border-color:var(--a5);background:rgba(107,212,144,.05);opacity:.72}.qopt.qlocked{cursor:default}
+.qkey{font-family:'Space Mono',monospace;font-size:.64rem;width:19px;height:19px;border-radius:4px;background:var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted);margin-top:2px}
 .qopt.qok .qkey{background:var(--a5);color:var(--bg)}.qopt.qbad .qkey{background:var(--a1);color:var(--bg)}.qopt.qshow .qkey{background:var(--a5);color:var(--bg)}
-.qopttext{font-size:.86rem;line-height:1.4}
-.qfb{margin-top:.8rem;padding:.7rem .9rem;border-radius:8px;font-size:.82rem;line-height:1.5;display:none}
+.qopttext{font-size:.85rem;line-height:1.42}
+.qfb{margin-top:.75rem;padding:.65rem .88rem;border-radius:8px;font-size:.81rem;line-height:1.55;display:none}
 .qfb.qfbshow{display:block}
-.qfbok{background:rgba(107,212,144,.09);border:1px solid rgba(107,212,144,.28);color:var(--a5)}
-.qfbbad{background:rgba(240,107,107,.07);border:1px solid rgba(240,107,107,.22);color:var(--a1)}
-.qresult{display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.8rem;text-align:center;margin-top:1.2rem}
+.qfbok{background:rgba(107,212,144,.08);border:1px solid rgba(107,212,144,.25);color:var(--a5)}
+.qfbbad{background:rgba(240,107,107,.06);border:1px solid rgba(240,107,107,.2);color:var(--a1)}
+.qresult{display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.7rem;text-align:center;margin-top:1.1rem}
 .qresult.qrshow{display:block;animation:fadeup .4s ease}
-@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-.remoji{font-size:2.5rem;margin-bottom:.6rem}.rscore{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--a2);margin-bottom:.3rem}
-.rmsg{color:var(--muted);font-size:.86rem;margin-bottom:1rem}
-.rretry{font-family:'Space Mono',monospace;font-size:.68rem;padding:.5rem 1.2rem;background:rgba(240,107,107,.1);border:1px solid var(--a1);color:var(--a1);border-radius:8px;cursor:pointer;transition:all .2s}
+@keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.remoji{font-size:2.4rem;margin-bottom:.55rem}.rscore{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;color:var(--a2);margin-bottom:.28rem}
+.rmsg{color:var(--muted);font-size:.84rem;margin-bottom:.95rem}
+.rretry{font-family:'Space Mono',monospace;font-size:.66rem;padding:.48rem 1.1rem;background:rgba(240,107,107,.09);border:1px solid var(--a1);color:var(--a1);border-radius:8px;cursor:pointer;transition:all .18s}
 .rretry:hover{background:var(--a1);color:var(--bg)}
-footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);font-family:'Space Mono',monospace;font-size:.68rem;color:var(--muted);line-height:2}
+footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);font-family:'Space Mono',monospace;font-size:.66rem;color:var(--muted);line-height:2}
 </style>
 </head>
 <body>
 <div id="pbar"></div>
 <nav>
   <a class="ni" href="#s1">Spectrum of Agency</a>
-  <a class="ni qlink" href="#quiz1">&#128221; Quiz 1</a>
-  <a class="ni" href="#s2">Tool Calling</a>
-  <a class="ni qlink" href="#quiz2">&#128221; Quiz 2</a>
-  <a class="ni" href="#s3">3 Simple Patterns</a>
-  <a class="ni qlink" href="#quiz3">&#128221; Quiz 3</a>
-  <a class="ni" href="#s4">Advanced Patterns</a>
-  <a class="ni qlink" href="#quiz4">&#128221; Quiz 4</a>
-  <a class="ni" href="#s5">Design Guidelines</a>
-  <a class="ni qlink" href="#quiz5">&#128221; Quiz 5</a>
+  <a class="ni qlink" href="#quiz1">📝 Q1</a>
+  <a class="ni" href="#s2">Augmented LLM</a>
+  <a class="ni qlink" href="#quiz2">📝 Q2</a>
+  <a class="ni" href="#s3">7 LLM Components</a>
+  <a class="ni qlink" href="#quiz3">📝 Q3</a>
+  <a class="ni" href="#s4">3 Simple Patterns</a>
+  <a class="ni qlink" href="#quiz4">📝 Q4</a>
+  <a class="ni" href="#s5">Advanced Patterns</a>
+  <a class="ni qlink" href="#quiz5">📝 Q5</a>
   <a class="ni" href="#s6">Level 3 Agents</a>
-  <a class="ni qlink" href="#quiz6">&#128221; Quiz 6</a>
+  <a class="ni qlink" href="#quiz6">📝 Q6</a>
 </nav>
 
 <section id="hero">
-  <div class="htag">DA 225o &middot; Lecture 9 (Saturday) &middot; Summer 2026</div>
+  <div class="htag">DA 225o · Lecture 9 (Saturday) · May 31, 2026</div>
   <h1 class="htitle"><span>Agentic</span> Patterns<br>&amp; <em>Workflow Architecture</em></h1>
-  <p class="hsub">30 questions across 6 quizzes covering the full agentic stack: spectrum of agency, tool calling, 5 workflow patterns, design guidelines, anti-patterns, and Level 3 autonomous agents.</p>
+  <p class="hsub">36 questions across 6 quizzes — spectrum of agency, tool calling mechanics, 7 LLM call components, 5 workflow patterns, thermostat vs AI agent, Lego blocks metaphor, and Level 3 autonomous agents.</p>
   <div class="hpills">
-    <span class="hpill">Level 1-3 Spectrum</span>
+    <span class="hpill p1">Level 1-3 Spectrum</span>
     <span class="hpill p2">Tool Calling</span>
-    <span class="hpill p3">Chaining &bull; Routing &bull; Parallelization</span>
-    <span class="hpill p4">Orchestrator-Worker &bull; Eval-Optimizer</span>
-    <span class="hpill p5">Design Guidelines &bull; Anti-patterns</span>
-    <span class="hpill">Level 3 Autonomous Agents</span>
+    <span class="hpill p3">Chaining · Routing · Parallelization</span>
+    <span class="hpill p4">Orchestrator-Worker</span>
+    <span class="hpill p5">Evaluator-Optimizer</span>
+    <span class="hpill p1">Level 3 Agents</span>
+    <span class="hpill p2">7 LLM Components</span>
+    <span class="hpill p3">SDD &amp; Anti-patterns</span>
   </div>
 </section>
 
-<!-- SECTION 1 -->
+<!-- ========== SECTION 1 ========== -->
 <section class="sec" id="s1">
-  <div class="slabel">01 &middot; Spectrum</div>
+  <div class="slabel">01 · Spectrum of Agency</div>
   <h2 class="stitle">The <span style="color:var(--a3)">3 Levels</span> of Autonomy</h2>
-  <p class="sdesc">Start at the lowest level that solves the problem. Don't skip to Level 3 multi-agent systems when Level 1 would suffice.</p>
-  <div class="g3">
-    <div class="card"><span class="ci">&#128296;</span><div class="ct" style="color:var(--a5)">Level 1: Augmented LLM</div><div class="cb">LLM + Tools + Memory + Structured Output. Responds to a single prompt. Can reach beyond context via tools. Most use cases start here.</div></div>
-    <div class="card"><span class="ci">&#128256;</span><div class="ct" style="color:var(--a2)">Level 2: Workflows</div><div class="cb">Multiple LLM calls in structured, engineer-defined sequences. Control flow decided by the developer. 70-80% of real applications.</div></div>
-    <div class="card"><span class="ci">&#129302;</span><div class="ct" style="color:var(--a1)">Level 3: Autonomous</div><div class="cb">Open-ended goal pursuit. Agent plans, acts, observes, replans. Control flow not pre-specified. Highest cost, lowest predictability.</div></div>
+  <p class="sdesc">Russell &amp; Norvig's definition of AI: "the study of intelligent agents." Modern LLMs make us return to this original definition — dynamic perception, reasoning, and action in a loop.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">Thermostat vs. AI Agent: What's Actually New</div>
+    <div class="example-row">
+      <div class="ex-card">
+        <div class="ex-label">AC Thermostat (Classical Agent)</div>
+        <div class="ex-content"><strong>Perceive:</strong> Read room temperature.<br><strong>Reason:</strong> Is temp > setpoint?<br><strong>Act:</strong> Turn AC on/off.<br><strong>Observe:</strong> Check temp again.<br><br>This IS the perceive→reason→act→observe loop. But: rules are fixed, hard-coded, deterministic. No new reasoning, no tool selection, no dynamic planning.</div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-label">LLM-Based Agent (Modern Agent)</div>
+        <div class="ex-content"><strong>Perceive:</strong> Read query + context + tool results.<br><strong>Reason:</strong> LLM dynamically generates a reasoning chain — steps are NOT predetermined.<br><strong>Act:</strong> LLM chooses which tool(s) to call, how to call them.<br><strong>Observe:</strong> LLM reads tool output and updates plan.<br><br>The steps are not fixed — the LLM invents them at runtime.</div>
+      </div>
+    </div>
+    <p><strong>Prof.'s quote:</strong> <em>"A language model comes in as a control in this loop and can dynamically perceive, reason, and act in steps that were NOT predetermined. That's the new capability."</em> The thermostat always does the same thing. The AI agent decides what to do based on context.</p>
   </div>
-  <div class="kfact" style="margin-top:1.2rem"><strong>Key tradeoff:</strong> &#8593; Autonomy = &#8595; Predictability + &#8593; Cost (more tokens). SDD brings predictability to agentic environments by telling the agent how to navigate &mdash; reducing token waste.</div>
+
+  <div class="tbox">
+    <div class="tbox-title">Spectrum of Agency: The Trade-off Table</div>
+    <table class="compare-table">
+      <thead><tr><th>Position</th><th>Description</th><th>Predictability</th><th>Cost</th><th>Flexibility</th></tr></thead>
+      <tbody>
+        <tr><td>Leftmost</td><td>Fixed prompt, single LLM call (ChatGPT 2022)</td><td>Highest</td><td>Lowest</td><td>Lowest</td></tr>
+        <tr><td>Left-Center</td><td>Augmented LLM: tools + memory (Claude.ai today)</td><td>High</td><td>Low</td><td>Low-Medium</td></tr>
+        <tr><td>Center</td><td>Level 2 Workflow Patterns (~70% of production apps)</td><td>Medium</td><td>Medium</td><td>Medium</td></tr>
+        <tr><td>Rightmost</td><td>Level 3 Autonomous Agents (Claude Code, Cursor)</td><td>Lowest</td><td>Highest</td><td>Highest</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Key insight:</strong> "The less specified your intention and goal, the more tokens and more agentic requirements are needed." Specification-Driven Development (SDD) brings predictability to high-autonomy environments by reducing token waste from aimless exploration. In the class poll: <strong>26% of students had not yet tried SDD</strong> — but those who had found it dramatically improved agentic quality.</p>
+    <p><strong>Critical principle:</strong> "Start at the lowest level that solves your problem. Don't skip to Level 3 multi-agent systems when Level 1 would suffice." Examples of over-engineering: waste segregation advice, basic finance guidance — Level 1 works fine for these.</p>
+  </div>
+
+  <div class="g3">
+    <div class="card"><span class="ci">🔧</span><div class="ct" style="color:var(--a5)">Level 1: Augmented LLM</div><div class="cb">LLM + Tools + Memory + Structured Output. Responds to a single prompt. Can reach beyond context via tools.</div></div>
+    <div class="card"><span class="ci">🔄</span><div class="ct" style="color:var(--a2)">Level 2: Workflows</div><div class="cb">Multiple LLM calls in structured, engineer-defined sequences. 5 named patterns. 70-80% of real applications.</div></div>
+    <div class="card"><span class="ci">🤖</span><div class="ct" style="color:var(--a1)">Level 3: Autonomous</div><div class="cb">Open-ended goal pursuit. Plan→act→observe→replan. Control flow not pre-specified. Highest cost, lowest predictability.</div></div>
+  </div>
 </section>
 
 <div class="quizsec" id="quiz1">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">&#128221; Quiz 1</div><div><div class="qtitle">Spectrum of Agency &middot; 3 Levels &middot; Augmented LLM</div><div class="qsubtitle">5 questions &middot; instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q1fill"></div></div><span class="sbval" id="q1score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 1</div><div><div class="qtitle">Spectrum of Agency · 3 Levels · Thermostat vs AI Agent</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q1fill"></div></div><span class="sbval" id="q1score">0 / 6</span></div>
     <div id="q1qs"></div>
-    <div class="qresult" id="q1res"><div class="remoji" id="q1emoji"></div><div class="rscore" id="q1rtxt"></div><div class="rmsg" id="q1rmsg"></div><button class="rretry" onclick="retryQuiz(1)">&#8634; Retry</button></div>
+    <div class="qresult" id="q1res"><div class="remoji" id="q1emoji"></div><div class="rscore" id="q1rtxt"></div><div class="rmsg" id="q1rmsg"></div><button class="rretry" onclick="retryQuiz(1)">↺ Retry</button></div>
   </div>
 </div>
 
+<!-- ========== SECTION 2 ========== -->
 <hr class="div">
-<!-- SECTION 2 -->
 <section class="sec" id="s2">
-  <div class="slabel">02 &middot; Tool Calling</div>
-  <h2 class="stitle">Tool Calling &amp; <span style="color:var(--a4)">LLM Call Structure</span></h2>
-  <p class="sdesc">Tool calling is where agency begins. The LLM decides which tool to call; the harness executes it.</p>
-  <div class="kfact"><strong>7 components of an LLM call:</strong> (1) System Prompt &mdash; identity, behavior, tools (fixed cost). (2) User Prompt. (3) Assistant Turns &mdash; few-shot examples. (4) Tool Descriptions &mdash; from MCP. (5) Tool Results &mdash; injected after execution. (6) Retrieved Context &mdash; from vector store. (7) CoT Prefix &mdash; primes reasoning.</div>
-  <div class="kfact"><strong>System prompt = sunk cost.</strong> Every call includes the system prompt. Packing ALL specialist contexts into one agent &rarr; too many tokens consumed. Better: specialist agents with focused system prompts, route to the right one.</div>
+  <div class="slabel">02 · Level 1: Augmented LLM</div>
+  <h2 class="stitle">Level 1: <span style="color:var(--a4)">Augmented LLM</span> &amp; Tool Calling</h2>
+  <p class="sdesc">A Level 1 agent extends a single LLM with three capabilities: tools, memory, and structured output. Tool calling is where agency begins.</p>
+
   <div class="tbox">
-    <div class="tbox-title">Priming Analogy</div>
-    <p style="font-size:.87rem;color:var(--muted)">The CoT Prefix component works like priming a groundwater motor &mdash; "give it some water from the outlet side so it starts working." Seeding the assistant turn with partial reasoning primes the LLM to reason along the intended track before generating the rest of its response.</p>
+    <div class="tbox-title">The Three Level 1 Capabilities</div>
+    <table class="compare-table">
+      <thead><tr><th>Capability</th><th>What it provides</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>Tools</td><td>Reach beyond the context window to real-world systems</td><td>Web search, code execution, file I/O, external API calls, database queries</td></tr>
+        <tr><td>Memory</td><td>Persistent information across interactions</td><td>In-context (CLAUDE.md), external stores (vector DB, BM25), conversation history</td></tr>
+        <tr><td>Structured Output</td><td>Reliable data extraction in machine-readable formats</td><td>JSON responses, field extraction, type-validated outputs</td></tr>
+      </tbody>
+    </table>
+    <p>Without tools: the model is limited to its training data (knowledge cutoff). With tools: it can access real-time information, execute code to get exact answers, read your actual files. This solves the "stale information" problem fundamentally.</p>
   </div>
-  <div class="kfact"><strong>Tool call loop:</strong> LLM generates tool call (JSON) &rarr; harness executes &rarr; result injected as text &rarr; LLM continues. The LLM never directly executes anything.</div>
+
+  <div class="tbox">
+    <div class="tbox-title">Tool Calling: The Synchronous Loop</div>
+    <p>Prof.: <em>"The language model generates a token that says 'call calculator with 3, comma 3.' Then generation PAUSES, the harness runs the tool, and the result enters the context."</em></p>
+    <div class="code-box">User: "What is 3 + 3?"
+LLM decides: → call_calculator(3, 3, "add")     ← generation pauses here
+Harness executes tool
+Tool returns: 6                                  ← result injected into context
+LLM continues: "The answer is 6"</div>
+    <p><strong>Parallel tool calls:</strong> If the LLM needs to look up two independent facts (current weather AND stock price), it can request both simultaneously. The harness executes them concurrently. Without parallel calls: sequential latency = latency_A + latency_B. With parallel calls: latency = max(latency_A, latency_B). For tools each taking 500ms, parallel saves 500ms per pair.</p>
+    <p><strong>LLM never directly executes anything</strong> — it generates structured tool call requests (JSON). The harness interprets and runs them. This separation is crucial: the LLM remains stateless; the harness manages execution state, retries, timeouts, and schema validation.</p>
+  </div>
+
+  <div class="misconception">
+    <div class="misconception-label">Misconception</div>
+    When the LLM decides to call a tool, it directly makes an API call to the external service.
+  </div>
+  <div class="correction">
+    <div class="correction-label">Correct</div>
+    The LLM generates a <strong>structured request</strong> (JSON) describing which tool to call and with what arguments. The <strong>harness/SDK</strong> intercepts this, executes the real function call, and injects the result back into the conversation context. The LLM only sees text — it never directly calls external services.
+  </div>
 </section>
 
 <div class="quizsec" id="quiz2">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">&#128221; Quiz 2</div><div><div class="qtitle">Tool Calling Mechanics &middot; LLM Call Components</div><div class="qsubtitle">5 questions &middot; instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q2fill"></div></div><span class="sbval" id="q2score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 2</div><div><div class="qtitle">Level 1 Augmented LLM · Tool Calling · Parallel Calls</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q2fill"></div></div><span class="sbval" id="q2score">0 / 6</span></div>
     <div id="q2qs"></div>
-    <div class="qresult" id="q2res"><div class="remoji" id="q2emoji"></div><div class="rscore" id="q2rtxt"></div><div class="rmsg" id="q2rmsg"></div><button class="rretry" onclick="retryQuiz(2)">&#8634; Retry</button></div>
+    <div class="qresult" id="q2res"><div class="remoji" id="q2emoji"></div><div class="rscore" id="q2rtxt"></div><div class="rmsg" id="q2rmsg"></div><button class="rretry" onclick="retryQuiz(2)">↺ Retry</button></div>
   </div>
 </div>
 
+<!-- ========== SECTION 3 ========== -->
 <hr class="div">
-<!-- SECTION 3 -->
 <section class="sec" id="s3">
-  <div class="slabel">03 &middot; Simple Patterns</div>
-  <h2 class="stitle">Chaining, Routing &amp; <span style="color:var(--a5)">Parallelization</span></h2>
-  <p class="sdesc">These three patterns cover 70-80% of production agentic applications. They are Lego blocks &mdash; mix and match freely.</p>
-  <div class="g3">
-    <div class="card"><span class="ci">&#128279;</span><div class="ct" style="color:var(--a3)">Prompt Chaining</div><div class="cb">Sequential: output of LLM call N becomes input of LLM call N+1. Each step refines or transforms. Gates (guardrails) inserted between calls.</div></div>
-    <div class="card"><span class="ci">&#128678;</span><div class="ct" style="color:var(--a2)">Routing</div><div class="cb">Classify query intent &rarr; route to ONE specialist. Only one branch executes. Each specialist has own focused system prompt. Common in customer support.</div></div>
-    <div class="card"><span class="ci">&#9889;</span><div class="ct" style="color:var(--a5)">Parallelization</div><div class="cb">ALL branches execute simultaneously. Independent subtasks. Results combined by aggregator. Reduces latency. Branches pre-decided by developer in Level 2.</div></div>
-  </div>
+  <div class="slabel">03 · 7 Components of an LLM Call</div>
+  <h2 class="stitle">The <span style="color:var(--a2)">7 Components</span> of an LLM Call</h2>
+  <p class="sdesc">Understanding what goes into each LLM API call — and its cost behavior — is essential for efficient agent design.</p>
 
-  <div class="tbox" style="margin-top:1.2rem">
-    <div class="tbox-title">Routing vs Parallelization: Side-by-Side</div>
+  <div class="tbox">
+    <div class="tbox-title">All 7 Components with Cost Behavior</div>
     <table class="compare-table">
-      <tr><th>Dimension</th><th>Routing</th><th>Parallelization</th></tr>
-      <tr><td>Branches that run</td><td class="ok">ONE (exclusive)</td><td class="warn">ALL (inclusive)</td></tr>
-      <tr><td>Aggregation step</td><td>None — path is terminal</td><td class="warn">Required</td></tr>
-      <tr><td>Router type</td><td>Rule-based, classifier, or LLM call</td><td>No router — all start simultaneously</td></tr>
-      <tr><td>Specialist prompts</td><td>Each specialist has own system prompt</td><td>Each branch may have own prompt</td></tr>
-      <tr><td>Token cost</td><td>Low (one branch pays)</td><td>Higher (all branches pay)</td></tr>
-      <tr><td>Latency</td><td>Single-branch latency</td><td class="ok">Reduced (parallel execution)</td></tr>
-      <tr><td>Example</td><td>Credit card fraud query &rarr; fraud specialist</td><td>Sales query: retrieve history + inventory + promos</td></tr>
+      <thead><tr><th>#</th><th>Component</th><th>Description</th><th>Cost Behavior</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>System Prompt</td><td>Identity, behavior constraints, available tools, persona</td><td><strong>Fixed cost</strong> — always present on every call</td></tr>
+        <tr><td>2</td><td>User Prompt</td><td>The actual task input from the user</td><td>Variable per request</td></tr>
+        <tr><td>3</td><td>Assistant Turns</td><td>Few-shot examples showing desired output style or format</td><td>Optional — one-time setup cost</td></tr>
+        <tr><td>4</td><td>Tool Descriptions</td><td>What tools exist and when to call them (often from MCP)</td><td>Fixed per session</td></tr>
+        <tr><td>5</td><td>Tool Results</td><td>Observations returned after tool execution — injected into context</td><td>Variable — depends on tool output size</td></tr>
+        <tr><td>6</td><td>Retrieved Context</td><td>External knowledge from vector store, conversation summaries</td><td>Variable — depends on retrieval</td></tr>
+        <tr><td>7</td><td>CoT Prefix</td><td>Chain-of-thought prefix to "prime" the reasoning style</td><td>Optional — small fixed overhead</td></tr>
+      </tbody>
     </table>
   </div>
 
-  <div class="kfact"><strong>Routing &mdash; Real Example:</strong> Customer says "I find an entry I don't recognize on my statement." Router classifies as fraud intent &rarr; dispatches to fraud specialist &rarr; fraud specialist may internally use chaining or parallelization to investigate. The pattern nesting is transparent to the original router.</div>
+  <div class="tbox">
+    <div class="tbox-title">Priming Analogy for CoT Prefix</div>
+    <p>Prof.'s analogy: <em>"Like priming a groundwater motor — you give it some water from the outlet side so the machinery has water inside and starts working. Similarly, you kickstart the LLM's reasoning by seeding the assistant turn with partial reasoning: 'Let me break this down step by step:' and the LLM continues from there."</em></p>
+    <p>The CoT Prefix appears as the beginning of the assistant's turn — a partially written response that "primes" the model to reason in a particular style before generating the rest. It exploits the autoregressive nature of LLMs: what's already in context heavily influences what comes next.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">Why Specialist Agents Beat One Generalist Agent</div>
+    <p><strong>The problem with one big generalist agent:</strong> System prompt = sunk cost, paid on every call. If you pack billing + fraud + technical support + HR policy into one 4,000-token system prompt, every single call — even a simple "what's my balance?" — burns 4,000 tokens of irrelevant context overhead.</p>
+    <p><strong>The specialist agent solution:</strong> Have 5 small agents (billing, fraud, tech, HR, general) each with ~300-token focused system prompts. Route each query to the right specialist. Each call pays only 300 tokens of overhead. At 10,000 calls/day: generalist = 40M tokens overhead; specialists + router = ~4M tokens overhead. 10× cost reduction, plus higher quality (focused prompts perform better).</p>
+    <p><strong>Same model, different system prompts</strong> — you don't need separate models. Route: "Classify this query into: billing / fraud / technical / HR / general" → dispatch to the right agent.</p>
+  </div>
 </section>
 
 <div class="quizsec" id="quiz3">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">&#128221; Quiz 3</div><div><div class="qtitle">Prompt Chaining &middot; Routing &middot; Parallelization</div><div class="qsubtitle">5 questions &middot; instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q3fill"></div></div><span class="sbval" id="q3score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 3</div><div><div class="qtitle">7 LLM Components · System Prompt Sunk Cost · CoT Prefix Priming</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q3fill"></div></div><span class="sbval" id="q3score">0 / 6</span></div>
     <div id="q3qs"></div>
-    <div class="qresult" id="q3res"><div class="remoji" id="q3emoji"></div><div class="rscore" id="q3rtxt"></div><div class="rmsg" id="q3rmsg"></div><button class="rretry" onclick="retryQuiz(3)">&#8634; Retry</button></div>
+    <div class="qresult" id="q3res"><div class="remoji" id="q3emoji"></div><div class="rscore" id="q3rtxt"></div><div class="rmsg" id="q3rmsg"></div><button class="rretry" onclick="retryQuiz(3)">↺ Retry</button></div>
   </div>
 </div>
 
+<!-- ========== SECTION 4 ========== -->
 <hr class="div">
-<!-- SECTION 4 -->
 <section class="sec" id="s4">
-  <div class="slabel">04 &middot; Advanced Patterns</div>
-  <h2 class="stitle">Orchestrator-Worker &amp; <span style="color:var(--a4)">Evaluator-Optimizer</span></h2>
-  <p class="sdesc">These patterns involve more autonomy &mdash; the LLM reasons about task decomposition or iteratively improves output quality.</p>
-  <div class="g2">
-    <div class="card"><div class="ct" style="color:var(--a4)">Orchestrator-Worker</div><div class="cb">Orchestrator LLM decomposes task dynamically &rarr; spawns workers &rarr; Synthesizer combines results with reasoning. More expensive than routing. Handler list can be dynamic.</div></div>
-    <div class="card"><div class="ct" style="color:var(--a1)">Evaluator-Optimizer</div><div class="cb">Generator LLM produces output &rarr; Evaluator scores against rubric &rarr; Actionable feedback &rarr; Generator improves &rarr; repeat until threshold or max rounds. Closest to Level 3.</div></div>
+  <div class="slabel">04 · Patterns 1-3: Simple Patterns</div>
+  <h2 class="stitle">Chaining, Routing &amp; <span style="color:var(--a5)">Parallelization</span></h2>
+  <p class="sdesc">These three patterns cover 70-80% of production agentic applications. All are Lego blocks — not mutually exclusive, mix and match freely.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">The Three Simple Patterns Side-by-Side</div>
+    <table class="compare-table">
+      <thead><tr><th>Pattern</th><th>Control flow</th><th>Branches that run</th><th>Aggregation</th><th>Best for</th></tr></thead>
+      <tbody>
+        <tr><td>Chaining</td><td>Sequential — output N → input N+1</td><td>All, in sequence</td><td>No (pipeline)</td><td>Multi-step refinement, dependent transforms</td></tr>
+        <tr><td>Routing</td><td>Classify → dispatch ONE branch</td><td>One (exclusive)</td><td>No (terminal)</td><td>Intent classification, specialist dispatch</td></tr>
+        <tr><td>Parallelization</td><td>All branches start simultaneously</td><td>All (concurrent)</td><td>Yes (aggregator)</td><td>Independent subtasks, latency reduction</td></tr>
+      </tbody>
+    </table>
   </div>
-  <div class="kfact" style="margin-top:1.2rem"><strong>Aggregator vs Synthesizer:</strong> Aggregator = simple combination of outputs (YouTube compilation). Synthesizer = reasons about how pieces connect (this lecture &mdash; synthesizes patterns into a framework). More agency = more tokens = higher cost.</div>
-  <div class="kfact"><strong>Evaluator options (cheapest to most expensive):</strong> (1) Rule-based (test runner, schema validator). (2) LLM-as-judge with rubric. (3) Human-in-the-loop. The evaluator prompt matters AS MUCH as the generator prompt.</div>
+
+  <div class="tbox">
+    <div class="tbox-title">Routing: The Credit Card Example</div>
+    <p>Customer says: <em>"I find an entry I don't recognize on my statement."</em></p>
+    <ol class="step-list">
+      <li><strong>Router call:</strong> LLM classifies intent → "fraud report" (not billing, not technical support)</li>
+      <li><strong>Single dispatch:</strong> Routes ONLY to fraud specialist. Billing and tech specialists do NOT run.</li>
+      <li><strong>Fraud specialist internally:</strong> May itself use chaining (retrieve transaction → compare merchant DB → draft response) or parallelization (simultaneously query transaction history + fraud pattern DB)</li>
+      <li><strong>Pattern nesting:</strong> The outer router doesn't care what the fraud specialist does internally. Patterns nest transparently.</li>
+    </ol>
+    <p>The router can be: (1) rule-based keyword matching, (2) trained ML classifier, (3) LLM call with prompt "Classify this into: fraud / billing / technical / general." Each specialist has its own focused system prompt optimized for its domain.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">Gates: The 4 Types of Guardrails</div>
+    <p>Gates are programmatic harness-level checks — NOT a separate workflow pattern. They can be inserted between any two steps in any pattern.</p>
+    <table class="compare-table">
+      <thead><tr><th>Gate Type</th><th>What it checks</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Ethical</td><td>Harmful, offensive, or policy-violating content</td><td>"Does this response describe how to make weapons? → block"</td></tr>
+        <tr><td>Legal</td><td>PII exposure, regulatory violations, legally risky content</td><td>"Does this response contain email addresses or phone numbers? → redact"</td></tr>
+        <tr><td>Hallucination</td><td>Claims not supported by retrieved sources</td><td>"Is this claim present in the retrieved documents? → flag if not"</td></tr>
+        <tr><td>Schema Validation</td><td>Structured output matches expected format</td><td>"Is this valid JSON with required fields? → retry if not"</td></tr>
+      </tbody>
+    </table>
+    <p>Prof.: <em>"Guardrails are programmatic checks in the harness to see whether the output satisfies the requirements of your application."</em> They are NOT expensive — they are fast code checks, not additional LLM calls (unless using LLM-as-judge for hallucination checking).</p>
+  </div>
 </section>
 
 <div class="quizsec" id="quiz4">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">&#128221; Quiz 4</div><div><div class="qtitle">Orchestrator-Worker &middot; Evaluator-Optimizer &middot; Level 3</div><div class="qsubtitle">5 questions &middot; instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q4fill"></div></div><span class="sbval" id="q4score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 4</div><div><div class="qtitle">Chaining · Routing · Parallelization · Gates</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q4fill"></div></div><span class="sbval" id="q4score">0 / 6</span></div>
     <div id="q4qs"></div>
-    <div class="qresult" id="q4res"><div class="remoji" id="q4emoji"></div><div class="rscore" id="q4rtxt"></div><div class="rmsg" id="q4rmsg"></div><button class="rretry" onclick="retryQuiz(4)">&#8634; Retry</button></div>
+    <div class="qresult" id="q4res"><div class="remoji" id="q4emoji"></div><div class="rscore" id="q4rtxt"></div><div class="rmsg" id="q4rmsg"></div><button class="rretry" onclick="retryQuiz(4)">↺ Retry</button></div>
   </div>
 </div>
 
+<!-- ========== SECTION 5 ========== -->
 <hr class="div">
-<!-- SECTION 5 -->
 <section class="sec" id="s5">
-  <div class="slabel">05 &middot; Design Guidelines</div>
-  <h2 class="stitle">Pattern Design Guidelines &amp; <span style="color:var(--a1)">Anti-patterns</span></h2>
-  <p class="sdesc">Knowing which pattern to use is half the battle. Knowing how to configure it correctly &mdash; and what to avoid &mdash; is the other half.</p>
+  <div class="slabel">05 · Patterns 4-5: Advanced Patterns</div>
+  <h2 class="stitle">Orchestrator-Worker &amp; <span style="color:var(--a4)">Evaluator-Optimizer</span></h2>
+  <p class="sdesc">The two advanced Level 2 patterns involve more LLM reasoning: dynamic task decomposition (Orchestrator-Worker) and iterative quality refinement (Evaluator-Optimizer).</p>
 
   <div class="tbox">
-    <div class="tbox-title">Guards / Gates: Programmatic Checks</div>
-    <p style="font-size:.87rem;color:var(--muted);margin-bottom:.7rem">Guards are NOT a separate workflow pattern &mdash; they are harness-level code inserted between any two steps. Four types:</p>
-    <div class="g2" style="gap:.7rem">
-      <div class="card" style="padding:1rem"><div class="ct" style="color:var(--a1);font-size:.82rem">Ethical Guards</div><div class="cb">Block harmful, offensive, or policy-violating content before it reaches the user.</div></div>
-      <div class="card" style="padding:1rem"><div class="ct" style="color:var(--a2);font-size:.82rem">Legal Guards</div><div class="cb">Prevent PII leakage, regulatory violations, or legally risky output.</div></div>
-      <div class="card" style="padding:1rem"><div class="ct" style="color:var(--a3);font-size:.82rem">Hallucination Guards</div><div class="cb">Cross-check LLM claims against retrieved sources or ground-truth data.</div></div>
-      <div class="card" style="padding:1rem"><div class="ct" style="color:var(--a4);font-size:.82rem">Schema Validation Guards</div><div class="cb">Ensure structured outputs (JSON, SQL) match expected format before passing downstream.</div></div>
+    <div class="tbox-title">Orchestrator-Worker: Routing vs. the Full Upgrade</div>
+    <table class="compare-table">
+      <thead><tr><th>Dimension</th><th>Routing</th><th>Orchestrator-Worker</th></tr></thead>
+      <tbody>
+        <tr><td>Handler list</td><td>Fixed at build time by developer</td><td>Can be dynamic — orchestrator decides which workers to call</td></tr>
+        <tr><td>Decision maker</td><td>Simple classifier or LLM single-call</td><td>Full LLM reasoning call — task decomposition</td></tr>
+        <tr><td>After dispatch</td><td>Terminal — path ends at handler</td><td>Synthesizer combines results with reasoning</td></tr>
+        <tr><td>Plan can change</td><td>No — fixed route</td><td>Yes — based on intermediate worker results</td></tr>
+        <tr><td>Token cost</td><td>Lower</td><td>Higher (orchestrator reasoning + synthesis)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">Aggregator vs. Synthesizer: The YouTube Analogy</div>
+    <p>Prof.'s analogy illuminates the difference beautifully:</p>
+    <div class="example-row">
+      <div class="ex-card">
+        <div class="ex-label">Aggregator = YouTube Compilations</div>
+        <div class="ex-content">A "Best Goals 2024" compilation: collect clips, concatenate them. No reasoning about how they connect. Low agency. Cheap. The compiler just lists what each worker returned.</div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-label">Synthesizer = This Lecture</div>
+        <div class="ex-content">Prof. collected 5 workflow patterns from different papers and practice, then reasoned about how they connect, which covers 70-80% of cases, how to combine them, and where they fit in the 3-level hierarchy. High agency. Expensive. The synthesizer reasons about relationships.</div>
+      </div>
     </div>
+    <p><strong>When to use which:</strong> If you need a list ("give me all relevant documents"), use an aggregator. If you need an integrated answer ("what does all this evidence suggest?"), use a synthesizer. Synthesizer = more LLM tokens, more coherent output.</p>
   </div>
 
   <div class="tbox">
-    <div class="tbox-title">Evaluator-Optimizer: Design Guidelines</div>
-    <ul class="step-list">
-      <li><span class="step-num">1</span><span>Write the <strong style="color:var(--a2)">evaluator prompt as carefully as the generator prompt</strong> &mdash; vague rubrics produce vague feedback that cannot improve the output.</span></li>
-      <li><span class="step-num">2</span><span>Feedback must be <strong style="color:var(--a2)">actionable</strong>: "Readability score 6/10. Variable names like 'x' and 'tmp' are unclear &mdash; rename them to describe their content." Not just "score: 6".</span></li>
-      <li><span class="step-num">3</span><span>Define explicit <strong style="color:var(--a2)">stop criteria</strong>: threshold score reached, maximum number of rounds exhausted, OR human-in-the-loop approval. Never run open-ended loops.</span></li>
-      <li><span class="step-num">4</span><span>Choose the <strong style="color:var(--a2)">cheapest evaluator that meets quality needs</strong>: rule-based (test runner, no LLM cost) &rarr; LLM-as-judge with rubric &rarr; human-in-the-loop (slowest, highest cost).</span></li>
-      <li><span class="step-num">5</span><span>This pattern is <strong style="color:var(--a2)">close to Level 3 but the workflow is still fixed</strong> &mdash; always a generator, always an evaluator, always a fixed threshold. Level 3 begins when the agent decides its own stop criteria.</span></li>
-    </ul>
+    <div class="tbox-title">Evaluator-Optimizer: Design Rules</div>
+    <ol class="step-list">
+      <li><strong>Evaluator prompt quality = Generator prompt quality.</strong> Vague rubrics ("is this good?") produce vague feedback ("could be improved") that the generator cannot act on. Specific rubrics produce specific feedback.</li>
+      <li><strong>Feedback must be actionable.</strong> Bad: "Readability: 6/10." Good: "Variable names 'x' and 'tmp' are unclear — rename them to describe their purpose. Split the 50-line function into smaller functions."</li>
+      <li><strong>Explicit stop criteria required.</strong> Either: (a) threshold score reached, (b) maximum rounds exhausted, or (c) human approval. Never run open-ended improvement loops.</li>
+      <li><strong>Choose cheapest evaluator that meets quality.</strong> Rule-based (no LLM cost, fastest) → LLM-as-judge with rubric → human-in-the-loop (slowest, highest cost).</li>
+      <li><strong>Still Level 2, not Level 3.</strong> Even with LLM-as-judge, the workflow is fixed: always a generator, always an evaluator, always a threshold. Level 3 would let the agent DECIDE its own evaluation criteria and stop conditions.</li>
+    </ol>
   </div>
 
-  <div class="misconception"><strong>Misconception:</strong> "I should pack all my specialist knowledge into one large system prompt so the agent can handle anything."</div>
-  <div class="correction"><strong>Correction:</strong> System prompt = sunk cost on every call. Specialist agents with focused system prompts + routing = 10x cheaper and more maintainable. Route to the right specialist, not one bloated generalist.</div>
-
-  <div class="misconception"><strong>Misconception:</strong> "In Level 2 parallelization, the LLM decides which tasks run in parallel based on what it figures out at runtime."</div>
-  <div class="correction"><strong>Correction:</strong> In Level 2, the DEVELOPER pre-decides which tasks are parallel at build time. The workflow structure is fixed. Only in Level 3 does the agent itself decide what to run in parallel.</div>
-
-  <div class="highlight">Patterns are Lego blocks &mdash; NOT mutually exclusive. A routing system can dispatch to a sub-workflow that uses chaining internally. A parallelization branch can itself contain an evaluator-optimizer loop. Mix and match freely based on what each sub-task requires.</div>
+  <div class="misconception">
+    <div class="misconception-label">Misconception</div>
+    The Evaluator-Optimizer pattern becomes Level 3 autonomous once the evaluator uses an LLM instead of rule-based checks.
+  </div>
+  <div class="correction">
+    <div class="correction-label">Correct</div>
+    <strong>Still Level 2.</strong> The workflow structure remains fixed: generator → evaluator → feedback → generator → ... → stop. The developer pre-defines all this. Level 3 means the agent itself decides the loop structure, stop criteria, and evaluation approach at runtime. The evaluator's implementation (LLM vs. rule-based) does not change the autonomy level.
+  </div>
 </section>
 
 <div class="quizsec" id="quiz5">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">&#128221; Quiz 5</div><div><div class="qtitle">Pattern Design Guidelines &middot; Anti-patterns &middot; Guards</div><div class="qsubtitle">5 questions &middot; instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q5fill"></div></div><span class="sbval" id="q5score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 5</div><div><div class="qtitle">Orchestrator-Worker · Evaluator-Optimizer · Aggregator vs Synthesizer</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q5fill"></div></div><span class="sbval" id="q5score">0 / 6</span></div>
     <div id="q5qs"></div>
-    <div class="qresult" id="q5res"><div class="remoji" id="q5emoji"></div><div class="rscore" id="q5rtxt"></div><div class="rmsg" id="q5rmsg"></div><button class="rretry" onclick="retryQuiz(5)">&#8634; Retry</button></div>
+    <div class="qresult" id="q5res"><div class="remoji" id="q5emoji"></div><div class="rscore" id="q5rtxt"></div><div class="rmsg" id="q5rmsg"></div><button class="rretry" onclick="retryQuiz(5)">↺ Retry</button></div>
   </div>
 </div>
 
+<!-- ========== SECTION 6 ========== -->
 <hr class="div">
-<!-- SECTION 6 -->
 <section class="sec" id="s6">
-  <div class="slabel">06 &middot; Level 3 Agents</div>
-  <h2 class="stitle">Level 3 Autonomous Agents &amp; <span style="color:var(--a3)">Foundations</span></h2>
-  <p class="sdesc">Level 3 is appropriate only when control flow cannot be pre-specified. Understand what this actually means &mdash; and when NOT to use it.</p>
-
-  <div class="g2">
-    <div class="card"><div class="ct" style="color:var(--a3)">When Level 3 is Appropriate</div><div class="cb">Open-ended goals with dynamic requirements. Long-horizon tasks where sub-tasks are discovered through observation. The path to completion cannot be fully specified before execution begins.</div></div>
-    <div class="card"><div class="ct" style="color:var(--a1)">When Level 3 is an Anti-pattern</div><div class="cb">Waste segregation advice, basic finance guidance, customer support routing &mdash; any task solvable by Level 1 or Level 2. Jumping to multi-agent orchestration wastes tokens and introduces failure points.</div></div>
-  </div>
-
-  <div class="tbox" style="margin-top:1.2rem">
-    <div class="tbox-title">Level 3 Agent: Core Loop</div>
-    <div class="code-box">Goal received
-  &darr; Plan: what steps are needed? (LLM reasons)
-  &darr; Act:  execute tool / sub-agent call
-  &darr; Observe: inspect result
-  &darr; Replan: did the result change what I should do next?
-  &darr; Repeat until goal achieved or abort condition met</div>
-    <p style="font-size:.84rem;color:var(--muted);margin-top:.6rem">This plan-act-observe-replan loop is what distinguishes Level 3 from Level 2. In Level 2, the loop structure is fixed by the developer. In Level 3, the agent constructs and modifies the loop itself.</p>
-  </div>
-
-  <div class="kfact"><strong>Key frameworks (May 2026):</strong> LangGraph (graph-based orchestration with state), AutoGPT (early autonomous agent, spawned the field), Claude Agents API, OpenAI Agents SDK. These frameworks manage state, tool dispatch, and loop control so developers don't implement from scratch.</div>
+  <div class="slabel">06 · Level 3 Autonomous Agents</div>
+  <h2 class="stitle">Level 3: <span style="color:var(--a1)">Autonomous Agents</span></h2>
+  <p class="sdesc">Level 3 is for open-ended goals where control flow cannot be pre-specified. The agent plans, acts, observes, and replans dynamically. Most expensive — use only when required.</p>
 
   <div class="tbox">
-    <div class="tbox-title">Russell &amp; Norvig: Back to First Principles</div>
-    <p style="font-size:.87rem;color:var(--muted)">"AI is the study of intelligent agents." &mdash; Russell &amp; Norvig. Modern LLM-based autonomous agents return to this original definition of AI. The shift from "AI as a model that produces outputs" to "AI as an agent that pursues goals through action" is the conceptual leap of the agentic era.</p>
+    <div class="tbox-title">Plan→Act→Observe→Replan: The Core Loop</div>
+    <div class="code-box">Goal received
+  ↓ Plan:    LLM reasons: what steps are needed? (not predetermined)
+  ↓ Act:     Execute tool / call sub-agent
+  ↓ Observe: Read result — did it work? What did it reveal?
+  ↓ Replan:  Update the plan based on observations
+  ↓          Repeat until: goal achieved OR abort condition met</div>
+    <p><strong>What makes this Level 3:</strong> The plan is not fixed in advance. The LLM invents the next step based on what it observed. A Level 2 evaluator-optimizer has: fixed generator, fixed evaluator, fixed threshold. A Level 3 agent decides its own evaluation criteria, its own next actions, and its own termination conditions at runtime.</p>
+    <p><strong>Tools available to Level 3 agents</strong> include everything in Level 1 plus: sub-agents (other LLM instances), memory management, spawning new workflows, and even modifying their own tool set. Claude Code's tools: file read/write, bash execution, web search, multi-file editing — all invoked at the agent's discretion.</p>
   </div>
 
-  <div class="kfact"><strong>No training in agentic applications.</strong> Agentic systems are built entirely at the application layer on top of pre-trained models. No fine-tuning, no gradient updates at inference time. Everything is prompt engineering, tool design, and workflow orchestration.</div>
+  <div class="tbox">
+    <div class="tbox-title">The Lego Blocks Metaphor (Prof.'s Framing)</div>
+    <p>All 5 patterns are Lego blocks — NOT mutually exclusive. From the lecture:</p>
+    <table class="compare-table">
+      <thead><tr><th>Combination</th><th>How it works</th></tr></thead>
+      <tbody>
+        <tr><td>Routing → Chaining</td><td>Router classifies query → dispatches to fraud specialist → fraud specialist internally chains steps (retrieve → analyze → draft)</td></tr>
+        <tr><td>Chaining + Gates</td><td>Every step in a chain has a gate: validate output before passing to next step</td></tr>
+        <tr><td>Orchestrator-Worker with Parallel Workers</td><td>Orchestrator decomposes task → spawns workers that run in parallel → synthesizer combines</td></tr>
+        <tr><td>Evaluator-Optimizer inside Parallelization</td><td>One branch of parallelization contains an eval-optimizer loop while other branches run independently</td></tr>
+      </tbody>
+    </table>
+    <p>The field evolved so fast that by the time the professor returned from a 20-day medical emergency, <strong>Claude Managed Agents</strong> had been released — a new high-level abstraction for building Level 3 agents. The pace: what was impossible last week becomes standard practice this week.</p>
+  </div>
 
-  <div class="highlight">"As models improve, some of these patterns will disappear &mdash; they exist because of current model limitations." (May 2026 context). The patterns are engineering workarounds for limitations like context length, reliability, and reasoning depth. Stronger models need fewer workarounds.</div>
-
-  <div class="kfact"><strong>Why SDD matters for agentic systems:</strong> Solution Design Documents bring predictability to high-autonomy environments. They specify the agentic navigation path, reducing token waste from aimless exploration and making behavior auditable.</div>
+  <div class="kfact"><strong>No training in agentic applications.</strong> Agentic systems are 100% at the application layer on pre-trained, frozen models. No weight updates, no gradient computation, no fine-tuning at inference time. Everything is: prompt design, tool selection, workflow orchestration, output parsing. The LLM stays fixed.</div>
+  <div class="kfact"><strong>Current Level 3 frameworks (May 2026):</strong> LangGraph (graph-based orchestration with shared state, fan-out/in), Claude Agents API, OpenAI Agents SDK, AutoGPT (early autonomous, spawned the field). These manage state, tool dispatch, and loop control. Next lecture: MCP (tool protocol) + A2A (agent-to-agent protocol).</div>
+  <div class="highlight">"As models improve, some of these patterns will become unnecessary — they exist because of current model limitations (context length, reliability, reasoning depth). Stronger models will handle tasks directly that today require multi-step scaffolding." — May 2026 observation.</div>
 </section>
 
 <div class="quizsec" id="quiz6">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">&#128221; Quiz 6</div><div><div class="qtitle">Level 3 Autonomous Agents &middot; Foundations &middot; Design Principles</div><div class="qsubtitle">5 questions &middot; instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q6fill"></div></div><span class="sbval" id="q6score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 6</div><div><div class="qtitle">Level 3 Agents · Plan-Act-Observe · Lego Blocks · Design Principles</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q6fill"></div></div><span class="sbval" id="q6score">0 / 6</span></div>
     <div id="q6qs"></div>
-    <div class="qresult" id="q6res"><div class="remoji" id="q6emoji"></div><div class="rscore" id="q6rtxt"></div><div class="rmsg" id="q6rmsg"></div><button class="rretry" onclick="retryQuiz(6)">&#8634; Retry</button></div>
+    <div class="qresult" id="q6res"><div class="remoji" id="q6emoji"></div><div class="rscore" id="q6rtxt"></div><div class="rmsg" id="q6rmsg"></div><button class="rretry" onclick="retryQuiz(6)">↺ Retry</button></div>
   </div>
 </div>
 
-<footer>DA 225o &middot; Deep Learning &middot; Summer 2026 &middot; Lecture 9 (Saturday)<br>Prof. Deepak Subramani &middot; IISc Bengaluru</footer>
+<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 9 (Saturday) · May 31<br>Prof. Deepak Subramani · IISc Bengaluru · 6 Quizzes · 36 Questions</footer>
 
 <script>
 window.addEventListener('scroll',function(){document.getElementById('pbar').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%'});
 var QUIZZES=[null,
-/* QUIZ 1 */
-{title:'Spectrum of Agency · 3 Levels',qs:[
-  {q:'The spectrum of agency runs from lowest to highest autonomy. What are the THREE levels in order?',
-   opts:['Retrieval → Generation → Reasoning','Fixed prompt → Augmented LLM → Workflow Patterns → Autonomous Agents','Supervised → Unsupervised → Reinforcement Learning','Pre-training → Fine-tuning → RLHF'],
-   ans:1,exp:'✅ Full spectrum: Fixed prompt (single LLM call, no tools) → Augmented LLM (tools + memory, single prompt) → Workflow Patterns (multiple structured LLM calls) → Autonomous Agents (open-ended, self-directed). Each level adds autonomy, flexibility, and cost.'},
-  {q:'A Level 1 (Augmented LLM) agent is enhanced with THREE capabilities. What are they?',
-   opts:['Larger context window, faster inference, lower cost','Tools (API calls, code execution), Memory (in-context + external), Structured Output','Training data, validation data, test data','Pre-training, fine-tuning, RLHF'],
-   ans:1,exp:'✅ Level 1 augmentations: (1) Tools — web search, code execution, file I/O, external APIs (reach beyond context). (2) Memory — in-context (CLAUDE.md), external stores (vector DB, BM25), conversation history. (3) Structured Output — reliable JSON extraction. These three extend what a single LLM call can accomplish.'},
-  {q:'Why does higher autonomy correlate with higher token cost?',
-   opts:['Autonomous agents use larger model weights','Higher autonomy = less specified instructions = agent must reason more about what to do → more tokens consumed for planning, tool calls, and error recovery','Autonomous agents always process longer input sequences','Higher autonomy requires more training data'],
-   ans:1,exp:'✅ "The less specified your intention, the more tokens required." A fixed workflow (Level 2) with explicit steps wastes no tokens on deciding what to do. An autonomous agent (Level 3) with an open-ended goal must reason about: what to do next, how to do it, whether it succeeded — consuming many more tokens per task completion.'},
-  {q:'The critical design principle "Start at the lowest level that solves your problem" warns against:',
-   opts:['Using any LLM tools','Fine-tuning when prompting would suffice','Building complex 6-agent autonomous systems when a single Augmented LLM with 2 tools would solve the problem — over-engineering wastes money and introduces unnecessary failure points','Deploying agentic systems to production without testing'],
-   ans:2,exp:'✅ Common anti-pattern: jump straight to multi-agent orchestration frameworks because they look impressive. If a single LLM with a database tool answers the question, adding orchestration agents, parallelization, and eval-optimizers wastes tokens, adds latency, and creates more things to debug. Start simple, escalate only when needed.'},
-  {q:'In a Level 2 Workflow, who decides which tasks execute in parallel?',
-   opts:['The LLM decides dynamically based on task dependencies','The reward model decides based on latency requirements','The DEVELOPER pre-decides at build time — the workflow structure is fixed','The user decides at runtime through a configuration file'],
-   ans:2,exp:'✅ Level 2 = developer-controlled workflow. The engineer analyzes the business problem, identifies independent subtasks, and hard-codes the parallel structure into the application. The LLM executes each call but has no decision-making role in the orchestration. In Level 3, the AGENT decides what runs in parallel.'}
+/* ===== QUIZ 1 ===== */
+{title:'Spectrum of Agency · 3 Levels · Thermostat vs AI Agent',qs:[
+  {q:'An AC thermostat and a modern LLM-based agent both follow the perceive→reason→act→observe loop. What is the fundamental difference between them?',
+   opts:['The thermostat is electronic while the LLM is software','The thermostat perceives temperature; the LLM perceives text — they perceive different input modalities','The thermostat follows deterministic, fixed, pre-programmed rules; the LLM DYNAMICALLY generates reasoning steps at runtime that were not predetermined — the LLM invents its next action based on context','The thermostat has no memory; the LLM has unlimited memory'],
+   ans:2,exp:'✅ Prof.: "A language model comes in and can dynamically perceive, reason, and act in steps that were NOT predetermined. That\'s the new capability." The thermostat always does the same thing (if temp > setpoint: cool). The LLM agent decides WHAT to do, HOW to do it, and WHICH tools to use — at runtime, based on the current context. The loop structure is the same; the reasoning is fundamentally different.'},
+  {q:'The spectrum trade-off: moving from low autonomy (Level 1) to high autonomy (Level 3) means:',
+   opts:['Higher predictability and higher cost','Lower predictability and lower cost','Lower predictability and higher cost — more autonomy = more token consumption for reasoning + planning, with less guaranteed behavior','Higher predictability and lower cost — LLMs make fewer mistakes with autonomy'],
+   ans:2,exp:'✅ The trade-off is stark: LOW autonomy = HIGH predictability (deterministic workflow), LOW cost (few tokens, short calls). HIGH autonomy = LOW predictability (agent decisions are unpredictable), HIGH cost (planning tokens, tool calls, error recovery, replanning all consume tokens). SDD mitigates this by reducing aimless exploration.'},
+  {q:'The spectrum of agency runs from "Fixed prompt, single LLM call" to "Autonomous Agents." What correctly represents the FULL spectrum from left to right?',
+   opts:['Retrieval → Generation → Reasoning → Action','Supervised → Unsupervised → Reinforcement → Self-supervised','Fixed prompt → Augmented LLM (tools + memory) → Workflow Patterns → Autonomous Agents','Pre-training → SFT → RLHF → RAG'],
+   ans:2,exp:'✅ Full spectrum (left to right): Fixed prompt single call (ChatGPT 2022 style) → Augmented LLM (tools + memory, single prompt boundary, today\'s Claude.ai) → Level 2 Workflow Patterns (orchestrated sequences, engineer-defined control flow, ~70% of production apps) → Level 3 Autonomous Agents (open-ended goal pursuit, Claude Code, Cursor).'},
+  {q:'Level 1 (Augmented LLM) adds three capabilities to a base LLM. Which set is correct?',
+   opts:['Larger context window, faster inference, lower cost','SFT, RLHF, and RAG — the three post-training stages','Tools (web search/API/code execution), Memory (in-context/external/history), Structured Output (JSON)','Temperature control, top-K/P sampling, beam search'],
+   ans:2,exp:'✅ Level 1 augmentations: (1) TOOLS — the model can reach beyond its context via API calls, web search, code execution, file I/O. (2) MEMORY — in-context (CLAUDE.md), external (vector DB), conversation history. (3) STRUCTURED OUTPUT — reliable JSON extraction, type-validated responses. These three extend the boundary of what a single LLM call can accomplish without changing the model weights.'},
+  {q:'The critical design principle "Start at the lowest level that solves your problem" means:',
+   opts:['Always use Level 1 since it\'s cheapest','Never build autonomous agents','Before reaching for orchestrator-worker or Level 3 agents, verify that chaining, routing, or a simple augmented LLM would not solve the problem — most tasks (70-80%) need only simple patterns','Level 3 agents are unfinished technology not ready for production'],
+   ans:2,exp:'✅ Counter-examples from the lecture: waste segregation advice, basic finance guidance — Level 1 augmented LLM with one or two tools handles these perfectly. Building 6-agent autonomous systems for these wastes money, adds latency, and introduces unnecessary failure modes. "Start simple, escalate only when needed" is a practical engineering principle, not theoretical preference.'},
+  {q:'In the class poll, 26% of students had not yet tried SDD (Specification-Driven Development). Why does SDD matter specifically for agentic AI?',
+   opts:['SDD prevents the model from hallucinating by providing factual grounding','SDD is required by the Anthropic API terms of service for production deployments','SDD brings PREDICTABILITY to high-autonomy environments — by specifying how the agent should navigate a task, it reduces token waste from aimless exploration and makes behavior auditable','SDD is a training technique that improves model reasoning ability'],
+   ans:2,exp:'✅ Agentic environments are unpredictable: without guidance, a Level 3 agent might spend 50 tokens of reasoning where 10 would suffice, or explore unproductive branches before finding the right approach. SDD provides: (1) a navigation specification (here\'s how to approach this task), (2) predictable behavior (the agent follows a known path), (3) auditability (you can check if the agent followed the spec). Higher autonomy = more SDD value.'}
 ]},
-/* QUIZ 2 */
-{title:'Tool Calling · LLM Call Components',qs:[
-  {q:'In a tool-calling loop, what triggers the harness to execute a tool?',
-   opts:['The user explicitly types "execute tool" in their message','A timer fires after every 30 seconds of LLM idle time','The LLM generates a structured tool call request (JSON with tool name + arguments) as part of its text output','The embedding of the current state exceeds a threshold'],
-   ans:2,exp:'✅ The LLM generates a structured response containing a tool call: {"tool": "get_weather", "arguments": {"city": "Bangalore"}}. The harness intercepts this, executes the real function, and injects the result back: "Tool result: 28°C, partly cloudy." The LLM then incorporates this result into its next response.'},
-  {q:'Which component of an LLM call has a FIXED token cost — always present regardless of conversation state?',
-   opts:['User prompt','Tool results','Assistant turn examples','System prompt'],
-   ans:3,exp:'✅ The system prompt is included in EVERY API call — it is prepended to every turn. If your system prompt is 500 tokens and you make 100 calls, that\'s 50,000 tokens of overhead from the system prompt alone. This is why specialist agents with focused system prompts are more efficient than one bloated agent with all context crammed into one system prompt.'},
-  {q:'Gates (guardrails) in a workflow pattern are:',
-   opts:['Hardware network firewalls between agent instances','A specific type of LLM call used for safety checking','Programmatic checks in the harness between LLM calls that validate output quality, legal/ethical compliance, schema correctness, or hallucination risks — NOT a separate workflow pattern','The final output validation step only, run once after all LLM calls'],
-   ans:2,exp:'✅ Gates are harness-level code (not LLM calls) inserted between workflow steps. Examples: "Does this SQL query include any DROP TABLE statements?" (legal check), "Does this JSON conform to expected schema?" (format check), "Does this response contain PII that should be redacted?" (privacy check). They can be inserted between ANY steps in ANY pattern.'},
-  {q:'Why is it more efficient to have MULTIPLE SPECIALIST agents (each with a focused system prompt) rather than ONE GENERALIST agent (with a large comprehensive system prompt)?',
-   opts:['Multiple specialist agents require fewer total LLM calls','Specialist agents have lower API costs per token','The system prompt is always included in EVERY call — a large generalist system prompt burns tokens even for simple queries that only need one specialist\'s knowledge. Routing to the right specialist means paying only for relevant context.','Specialist agents can be trained on specific domains; generalist cannot'],
-   ans:2,exp:'✅ System prompt = fixed overhead per call. If your generalist has 3,000-token system prompt covering 10 specializations, every call pays 3,000 tokens overhead. With routing: classify → send to the right specialist (300-token focused system prompt) → pay 300 tokens. At scale, this 10× reduction in system prompt overhead matters significantly.'},
-  {q:'Tool calling is synchronous in most agent frameworks. This means:',
-   opts:['All tools execute simultaneously in background threads','The agent continues generating tokens while the tool executes','LLM generation PAUSES when a tool call is generated — execution resumes only after the tool result is returned and injected into context','Tools execute every 5 seconds regardless of LLM state'],
-   ans:2,exp:'✅ Synchronous tool calling: (1) LLM generates tool call → (2) generation STOPS. (3) Harness executes tool. (4) Result injected into context. (5) LLM continues. This is why parallel tool calls (requesting multiple tools simultaneously) can reduce latency — the harness executes them concurrently before returning all results at once.'}
+/* ===== QUIZ 2 ===== */
+{title:'Level 1 Augmented LLM · Tool Calling · Parallel Calls',qs:[
+  {q:'In a synchronous tool-calling loop, when does LLM token generation PAUSE?',
+   opts:['When the user pauses typing','Every 30 seconds, regardless of state','When the LLM outputs a structured tool call request — generation stops until the harness executes the tool and injects the result back into context','When the system prompt is being loaded'],
+   ans:2,exp:'✅ Flow: (1) LLM generates tool call JSON → (2) generation PAUSES. (3) Harness executes the tool (API call, code execution, search). (4) Result injected back into context as a message. (5) LLM continues generating from that result. The synchronous pause is fundamental — the LLM cannot proceed without the tool result because it needs that information for its next output.'},
+  {q:'What is the LATENCY advantage of parallel tool calls?',
+   opts:['Parallel calls use smaller models, reducing per-token latency','Parallel tool calls reduce total memory consumption','If two independent tools each take 500ms, sequential = 1000ms; parallel = max(500ms, 500ms) = 500ms — cutting total wait time in half','Parallel calls bypass the harness and execute directly in the LLM'],
+   ans:2,exp:'✅ When the LLM needs multiple independent facts simultaneously (current weather + stock price), it can request both tools in one message. The harness executes them concurrently. Latency = max(latency_A, latency_B) instead of latency_A + latency_B. For N=2 tools at equal latency, this is 2× speedup. For N tools: up to N× speedup. Crucial for real-time applications with multiple external API dependencies.'},
+  {q:'The Level 1 "Memory" capability refers to which of the following?',
+   opts:['GPU memory used for model weights','Fine-tuning the model on new information between calls','A combination of: in-context working memory (CLAUDE.md/system prompt), external stores (vector DB, BM25 index), and conversation history injected into context','The LLM\'s internal parameters which store knowledge from pre-training'],
+   ans:2,exp:'✅ Memory in Level 1 = 3 types: (1) In-context: CLAUDE.md, memory files, key facts in the system prompt — present every call. (2) External stores: vector databases (semantic search), BM25 indices (keyword search) — queried at need via the retrieved context component. (3) Conversation history: past turns injected to maintain multi-turn coherence. None of this modifies the model weights — it\'s all context injection.'},
+  {q:'Why does Level 1 NOT involve any training or parameter updates?',
+   opts:['Level 1 is too computationally expensive to update parameters','Level 1 agents are too simple for training','The LLM weights are frozen after pre-training + post-training. Level 1 (and all agentic layers) are application-layer abstractions built on top of fixed models. "No training happens in agentic applications."','Level 1 would break safety alignment if training occurred'],
+   ans:2,exp:'✅ Agentic applications = application layer on pre-trained models. Zero weight updates, zero gradient computation. Everything is: (1) prompt engineering (what goes in the context), (2) tool integration (what external systems are available), (3) output parsing (what to do with the response). The model checkpoint stays fixed; you engineer the context, not the weights.'},
+  {q:'The "Tools" capability in Level 1 solves which fundamental limitation of base LLMs?',
+   opts:['Tools solve the hallucination problem by making LLMs more accurate','Tools solve the token limit problem by compressing context','Tools solve the KNOWLEDGE CUTOFF problem — the model\'s training data has a fixed date; tools (web search, live APIs) enable access to real-time information that was not in the training data','Tools solve the reasoning problem by outsourcing thinking to external systems'],
+   ans:2,exp:'✅ Base LLM limitation: knowledge frozen at training cutoff. No access to today\'s news, live prices, current system state. Tools bridge this: web search retrieves current information; code execution computes exact answers (avoiding hallucinated math); file I/O reads the actual current state of files. The LLM reasons with live information rather than potentially stale training data.'},
+  {q:'The harness/SDK in an agentic system is responsible for:',
+   opts:['Training the LLM on new user interactions','Compressing long documents before they enter the context window','Intercepting LLM tool call requests, executing the actual tools (API calls, code, search), and injecting results back into context — the LLM itself never directly calls external services','Generating the system prompt automatically based on user intent'],
+   ans:2,exp:'✅ The harness is the execution environment that wraps the LLM: (1) Receives LLM output. (2) Detects tool call requests in the output. (3) Executes the actual functions (makes real HTTP calls, runs real code, etc.). (4) Handles errors, timeouts, retries. (5) Injects results as new context messages. (6) Manages the conversation loop. The Anthropic SDK, LangChain, and LlamaIndex are all harness implementations.'}
 ]},
-/* QUIZ 3 */
-{title:'Chaining · Routing · Parallelization',qs:[
+/* ===== QUIZ 3 ===== */
+{title:'7 LLM Components · System Prompt Sunk Cost · CoT Prefix Priming',qs:[
+  {q:'Which of the 7 LLM call components has a FIXED cost — paid on every single API call, regardless of the user\'s query?',
+   opts:['Tool Results — tool execution is always triggered','User Prompt — the user always sends something','Retrieved Context — the retriever always returns chunks','System Prompt — prepended to every API call; if 500 tokens, that\'s 500 tokens of overhead per call regardless of query'],
+   ans:3,exp:'✅ The system prompt is sent with EVERY API call. At 1,000 tokens of system prompt × 10,000 calls/day = 10M tokens of overhead per day — before the user has said anything. This is why the "sunk cost" framing matters: large system prompts that contain irrelevant specialist context burn tokens even for simple queries. Minimize it to only what\'s relevant for the current agent type.'},
+  {q:'The CoT (Chain-of-Thought) Prefix component works like "priming a groundwater motor." What does this analogy mean technically?',
+   opts:['CoT Prefix starts the LLM computation before the user types anything','CoT Prefix provides water molecules that the LLM needs for thermodynamic reasons','CoT Prefix seeds the assistant turn with partial reasoning ("Let me analyze this step by step:") — priming the LLM\'s autoregressive generation to continue in that reasoning style, before it generates the actual answer','CoT Prefix trains the LLM to reason better over multiple fine-tuning rounds'],
+   ans:2,exp:'✅ Prof.: "Like priming a groundwater motor — give it water from the outlet so it starts working." CoT Prefix = partial assistant turn already in context: "Thinking through this carefully: First I should..." The LLM, being autoregressive, continues generating from this seed. It\'s forced to reason step-by-step before concluding — because the beginning of its response is already written in that style. This exploits the model\'s tendency to continue the established pattern.'},
+  {q:'Tool Descriptions (component #4) are most commonly sourced from which technology discussed in Lecture 10?',
+   opts:['RLHF preference datasets that describe tool capabilities','The LLM\'s pre-training data, which included API documentation','MCP (Model Context Protocol) — a standard that allows LLM clients to discover what tools an MCP server exposes, with auto-generated descriptions from type hints and docstrings','The vector database where tool specifications are stored'],
+   ans:2,exp:'✅ MCP (Model Context Protocol, Lecture 10) provides a standard for tool discovery: an MCP server exposes its tools; the LLM client discovers them at runtime via session.list_tools(). The tool description (what it does, what parameters it takes) is auto-generated from type hints and docstrings. Without MCP, tool descriptions must be hard-coded. With MCP, they are dynamically discovered.'},
+  {q:'A company has one big agent with a 4,000-token system prompt covering billing, fraud, HR, technical support, and general queries. At 10,000 calls/day, what is the daily token overhead from the system prompt alone?',
+   opts:['4,000 tokens per day','400,000 tokens per day','40,000,000 (40M) tokens per day — 4,000 tokens × 10,000 calls = 40M tokens of sunk cost','4,000,000 tokens per day'],
+   ans:2,exp:'✅ 4,000 tokens/call × 10,000 calls/day = 40,000,000 tokens/day in system prompt overhead. At typical API pricing (~$3/million input tokens), this is $120/day just from system prompt overhead. Alternative: 5 specialist agents at 300-token system prompts + a lightweight router: 300 tokens × 10,000 = 3M tokens/day. That\'s 13× cost reduction. Plus: focused prompts produce better outputs.'},
+  {q:'Assistant Turns (component #3) in an LLM call are used for:',
+   opts:['Logging previous API calls for debugging','Storing the reward model\'s evaluation of past responses','Few-shot examples showing the desired output format or reasoning style — pre-written pairs of (user input, ideal assistant output) that demonstrate to the model how to respond before the actual query','The conversation history from previous user turns in the current session'],
+   ans:2,exp:'✅ Assistant turns = few-shot examples. Before the actual user query, you inject: "User: [example input]. Assistant: [example ideal output]." The model sees this and understands the expected format, tone, and reasoning style. Distinct from conversation history (component #6 = retrieved context, which is past turns with the actual user). Few-shot examples are typically the same across all users; conversation history is user-specific.'},
+  {q:'Retrieved Context (component #6) is DYNAMICALLY variable — its content changes per query. This is because:',
+   opts:['The retriever randomly selects chunks to introduce variety','Retrieved context is generated by the LLM itself during forward pass','A RAG retriever finds the chunks most semantically or lexically relevant to the SPECIFIC query — different queries retrieve different chunks from the knowledge base, making this component variable per request','Retrieved context only varies when the database is updated'],
+   ans:2,exp:'✅ Each user query is different → each retrieval returns different relevant chunks. "What are the leave policy rules?" retrieves HR policy sections. "How do I reset my password?" retrieves authentication docs. Same knowledge base, completely different retrieved context. This is the fundamental value of RAG: inject ONLY the relevant information for each query, rather than the entire knowledge base.'}
+]},
+/* ===== QUIZ 4 ===== */
+{title:'Chaining · Routing · Parallelization · Gates',qs:[
   {q:'Prompt chaining is best suited for tasks where:',
-   opts:['Multiple independent subtasks can be executed simultaneously','A single LLM call with a long system prompt handles everything','Each step refines, transforms, or builds upon the output of the previous step — the result of call N becomes the input of call N+1','The user query must be classified before processing'],
-   ans:2,exp:'✅ Chaining = sequential refinement. Classic example: Text → [LLM 1: translate] → [gate: is translation valid?] → [LLM 2: summarize] → [LLM 3: format for email]. Each step depends on the previous. Chaining works when you can decompose a task into sequential dependent stages.'},
-  {q:'In a routing pattern, a customer query "I can\'t log in to my account" is routed to the authentication specialist. What happens to the billing specialist?',
-   opts:['The billing specialist processes the query in parallel and results are merged','The billing specialist runs but its output is discarded','The billing specialist is NOT invoked — routing means ONLY ONE branch executes','The billing specialist waits in a queue until the authentication call is complete'],
-   ans:2,exp:'✅ Routing = mutual exclusion. Exactly ONE specialist handles each query based on intent classification. The other specialists do not run. No aggregation needed — the matched specialist\'s output is the final output. This is different from parallelization where ALL specialists run and results are merged.'},
-  {q:'The parallelization pattern is appropriate when:',
-   opts:['Tasks are sequential and each step depends on the previous result','Only one branch should run based on query classification','Multiple subtasks are INDEPENDENT of each other and can be executed simultaneously to reduce total latency','The evaluator must score each generator output before moving to the next'],
-   ans:2,exp:'✅ Parallelization requires INDEPENDENCE. Example: a sales query might need simultaneously: (1) retrieve customer history, (2) query product inventory, (3) check current promotions. None of these depends on the others — all can start simultaneously. An aggregator then combines all three results for the LLM to reason over.'},
-  {q:'Which statement correctly distinguishes Routing from Parallelization?',
-   opts:['Routing executes ALL branches; Parallelization executes ONE','Routing uses LLM calls; Parallelization uses rule-based logic','Routing executes ONE branch based on classification; Parallelization executes ALL branches simultaneously and aggregates results','Routing is for text tasks; Parallelization is for numerical tasks'],
-   ans:2,exp:'✅ Routing: intent classification → select ONE handler → run it → terminal output. Parallelization: ALL handlers run concurrently → each returns partial result → aggregator combines. The difference: routing is exclusive (or), parallelization is inclusive (and). Both are valid Level 2 workflow patterns.'},
-  {q:'Gates (guardrails) can be inserted in which workflow patterns?',
-   opts:['Only in prompt chaining — between sequential calls','Only in routing — before the dispatch decision','Only in the evaluator-optimizer pattern','In ANY workflow pattern — they can be inserted between any two steps or before any LLM call in any pattern'],
-   ans:3,exp:'✅ Gates are pattern-agnostic infrastructure. They can appear: before a LLM call (input validation), between chaining steps, after routing dispatch (verify the router\'s classification), after tool results (PII check), or after generation (hallucination check). They are a cross-cutting concern, not a separate workflow category.'}
+   opts:['Multiple independent subtasks can be executed simultaneously','A single LLM call with a long system prompt handles everything','Each step refines, transforms, or builds upon the output of the previous step — call N\'s output becomes call N+1\'s input','The user query must be classified before processing'],
+   ans:2,exp:'✅ Chaining = sequential, dependent pipeline. Example: Text → [LLM 1: translate] → [gate: valid?] → [LLM 2: summarize] → [LLM 3: format for email]. Each step depends on the previous. Sales analytics chain: raw query → [retrieve from SQL DB] → [analyze: mean, std dev] → [format response]. The output of each stage is richer than the previous — hence "refinement."'},
+  {q:'A customer says "I can\'t log in to my account." In the routing pattern, what happens to the fraud specialist?',
+   opts:['The fraud specialist processes the query in parallel and results are merged','The fraud specialist runs but its output is discarded if lower-confidence than authentication','The fraud specialist is NOT invoked — routing means ONLY ONE branch executes per query','The fraud specialist runs 500ms later as a background check'],
+   ans:2,exp:'✅ Routing = mutual exclusion. Router classifies "can\'t log in" as authentication intent → ONLY the authentication specialist runs. Fraud, billing, and tech support specialists are NOT invoked. No aggregation needed. The authentication specialist\'s output IS the final output. This is the defining feature: one query → one specialist.'},
+  {q:'The parallelization pattern requires that subtasks be:',
+   opts:['Identical in nature so the same LLM processes them consistently','Sequential so each subtask can use the result of the previous','INDEPENDENT of each other — no subtask\'s output is needed as input to another running simultaneously; otherwise the dependency creates a sequential bottleneck','All assigned to different models to maximize hardware utilization'],
+   ans:2,exp:'✅ Independence is the prerequisite. Sales analysis: simultaneously retrieve customer history (no dependency on inventory), query inventory (no dependency on customer history), fetch current promotions (independent). All three start at the same time. An aggregator combines all three results. If retrieving promotions required knowing the customer\'s tier first, that part would need chaining, not parallelization.'},
+  {q:'Which statement is CORRECT about the 4 types of Gates (Guardrails)?',
+   opts:['Ethical gates require an LLM call to evaluate; rule-based gates are only for schema validation','Gates can only be placed before the first LLM call as input validation','Gates are cross-cutting infrastructure: ethical (harmful content), legal (PII/regulatory), hallucination (fact-check), and schema validation (format) — can be inserted between ANY two steps in ANY workflow pattern','Each gate type maps to exactly one workflow pattern'],
+   ans:2,exp:'✅ Gates are pattern-agnostic. They can appear: before routing dispatch, between chaining steps, after tool execution, after parallelization aggregation, or after any generation. Types: Ethical = "does this contain harmful content?" Legal = "does this expose PII or regulatory violations?" Hallucination = "is this claim supported by retrieved documents?" Schema = "is this valid JSON?" Each type is an independent check that can be inserted wherever needed.'},
+  {q:'In the credit card fraud routing example, the router routes to the fraud specialist. The fraud specialist then internally uses chaining (retrieve → analyze → draft). This pattern combination is:',
+   opts:['Invalid — routing and chaining cannot be combined','Valid only in Level 3 autonomous systems','VALID — patterns are Lego blocks; routing dispatches to one specialist, which internally runs a completely independent sub-workflow (in this case a chain). The outer router is unaware of the inner chain.','Valid only if the developer explicitly wires them together in a framework'],
+   ans:2,exp:'✅ Pattern composition is fundamental. A router dispatches to a specialist; that specialist can contain any sub-workflow (chain, parallelization, eval-optimizer, or another router). Nesting is transparent — the outer router gets the final output of the inner workflow. This composability is why the patterns are called "Lego blocks": combine them freely to match the complexity of your problem.'},
+  {q:'A gate check finds that an LLM\'s SQL output contains "DROP TABLE users". What is the correct harness response?',
+   opts:['Pass it to the next step — the database will reject it safely','Log it for review and continue the workflow','BLOCK the output (ethical/legal gate violation), prevent execution, and handle the error: either regenerate with a stronger constraint in the prompt, or return an error to the user','Only block if the user is classified as malicious'],
+   ans:2,exp:'✅ Schema/ethical gates are designed exactly for this: detect dangerous outputs BEFORE they cause harm. "DROP TABLE users" is a destructive SQL command that could destroy the entire users table. The gate detects it (pattern match or LLM classification), blocks the output from reaching the database, and either triggers regeneration with explicit instruction "do not use destructive SQL commands" or returns an error. The gate acts as a safety net between generation and execution.'}
 ]},
-/* QUIZ 4 */
-{title:'Orchestrator-Worker · Evaluator-Optimizer',qs:[
+/* ===== QUIZ 5 ===== */
+{title:'Orchestrator-Worker · Evaluator-Optimizer · Aggregator vs Synthesizer',qs:[
   {q:'The key difference between Routing and Orchestrator-Worker patterns is:',
-   opts:['Routing uses more LLM calls','Orchestrator-Worker is cheaper','In Routing, the handler list is fixed and ONE executes; in Orchestrator-Worker, the orchestrator LLM DYNAMICALLY decomposes the task and spawns workers, with a synthesizer combining results','Routing can handle multi-turn conversations; Orchestrator-Worker cannot'],
-   ans:2,exp:'✅ Routing: fixed handlers pre-defined by developer → route to one. Orchestrator-Worker: orchestrator LLM REASONS about task decomposition → decides which workers to call (can be dynamic) → workers execute → synthesizer combines results with reasoning. More autonomous than routing, more expensive in tokens.'},
+   opts:['Routing uses more LLM calls; Orchestrator-Worker uses fewer','Orchestrator-Worker is always cheaper due to caching','In Routing, the handler list is fixed and ONE handler runs; in Orchestrator-Worker, the orchestrator LLM DYNAMICALLY decomposes the task and can spawn dynamic workers; a synthesizer combines results with reasoning (not just concatenation)','Routing can handle multi-turn conversations; Orchestrator-Worker cannot'],
+   ans:2,exp:'✅ Routing: developer-fixed handler list → classify → route to one. Orchestrator-Worker: orchestrator LLM REASONS about task decomposition → decides which workers to call (potentially dynamically, not from a fixed list) → synthesizer combines results with reasoning about how they connect. More autonomous than routing. More expensive. The handler list can change based on what the orchestrator discovers during execution.'},
   {q:'An Aggregator differs from a Synthesizer in that:',
-   opts:['Aggregators use more tokens; Synthesizers use fewer','Aggregators require human review; Synthesizers are fully automated','An Aggregator simply combines outputs (concatenation, list merge); a Synthesizer REASONS about how pieces connect and produces a coherent integrated output — requiring more LLM capability and tokens','Aggregators work for text; Synthesizers work for structured data'],
-   ans:2,exp:'✅ Aggregator: collect all worker outputs, merge mechanically (concat, sum, union). Low agency, cheap. Synthesizer: collect all worker outputs, reason about relationships, contradictions, complementarity, and produce a unified answer. High agency, expensive. YouTube playlist (aggregation) vs. this lecture (synthesis of patterns into a unified framework).'},
-  {q:'The Evaluator-Optimizer pattern is MOST suitable for:',
-   opts:['Tasks where a single correct answer exists and can be verified mechanically','Tasks with real-time latency requirements (< 100ms response time)','Tasks where quality must meet a standard but the correct output is hard to specify in advance — iterative refinement via feedback improves quality progressively','Tasks requiring access to external databases or APIs'],
-   ans:2,exp:'✅ Evaluator-Optimizer shines when: (1) There\'s no single "correct" answer — quality is on a spectrum. (2) Iterative improvement is feasible. (3) An evaluator can score quality against a rubric. Examples: code quality review, essay writing, test generation, report drafting. Each cycle: generate → score → provide specific feedback → regenerate → repeat.'},
-  {q:'For the Evaluator-Optimizer pattern, which of the following would be a GOOD evaluator prompt?',
-   opts:['Evaluate this code.','Rate this between 1 and 10.','Check if this is good.','Score this code 0-10 on: (1) correctness — does it pass all test cases? (2) readability — are variable names descriptive? (3) efficiency — is time complexity reasonable? Provide specific, actionable feedback for any score below 8.'],
-   ans:3,exp:'✅ Good evaluator prompts are specific and actionable. "Evaluate this" produces vague feedback that the generator cannot act on. The good prompt specifies: exact dimensions to evaluate, scoring scale, and requirement for actionable feedback. Vague evaluation → vague feedback → no improvement. Specific evaluation → specific feedback → meaningful refinement.'},
-  {q:'Autonomous agents (Level 3) are appropriate when:',
-   opts:['Speed is the top priority — autonomous agents are always fastest','The task is simple enough for a single LLM call','The task is open-ended with dynamic requirements, long-horizon steps, and the path to completion cannot be pre-specified — the agent must plan, act, observe, and replan','The budget is limited — autonomous agents are cheapest'],
-   ans:2,exp:'✅ Level 3 is appropriate when: (1) You cannot pre-specify all steps (dynamic task discovery). (2) The task spans many steps over long time horizons. (3) The agent must react to intermediate results. Examples: Claude Code (open-ended software tasks), autonomous research agents. NOT for tasks that can be handled by routing a query to a specialist.'}
+   opts:['Aggregators are faster because they use smaller models','Aggregators require human review; Synthesizers are fully automated','An Aggregator simply combines outputs (concatenation, list merge — like a YouTube compilation); a Synthesizer REASONS about how pieces connect and produces a coherent, integrated output — like this lecture connecting 5 patterns into a framework','Aggregators work for structured data; Synthesizers work for text'],
+   ans:2,exp:'✅ Prof. analogy: YouTube "Best Goals 2024" compilation (aggregation) vs. this lecture (synthesis). The compilation just gathers clips — no reasoning about how goals connect. This lecture connects: thermostat→AI agent→3 levels→5 patterns→Lego metaphor into a coherent framework. Aggregator: cheap, mechanical combination. Synthesizer: expensive, requires LLM reasoning about relationships, contradictions, and integration.'},
+  {q:'For the Evaluator-Optimizer pattern, which feedback is ACTIONABLE?',
+   opts:['Score: 6/10. Could be better.','This code needs improvement in several areas.','The solution fails test_case_3 where input is empty string. Variable name \'x\' is unclear — rename to \'transaction_amount\'. The nested loop on line 45 has O(n²) complexity — consider using a hashmap to reduce to O(n).','Output quality: below threshold. Regenerate.'],
+   ans:2,exp:'✅ Actionable = specific, concrete, implementable. The good feedback specifies EXACTLY: which test fails, which variable to rename and to what, which line has the problem, what the specific fix is. Vague feedback ("could be better," "needs improvement") leaves the generator guessing. Design rule: evaluator prompt quality equals generator prompt quality. Specific rubrics → specific feedback → meaningful improvement.'},
+  {q:'The Evaluator-Optimizer pattern is at the boundary with Level 3 because:',
+   opts:['It uses more tokens than any other Level 2 pattern','It requires external tool calls which make it autonomous','It involves an iterative loop (generate → evaluate → feedback → generate → ...) that superficially resembles Level 3\'s plan-act-observe-replan loop. BUT the workflow is still fixed: always a generator, always an evaluator, always a threshold — the developer pre-specifies the loop structure.','It can only be used with LLM-as-judge, not rule-based evaluators'],
+   ans:2,exp:'✅ The evaluator-optimizer loop LOOKS like Level 3 because it iterates and improves based on feedback — similar to observe→replan. But it\'s Level 2 because: the developer pre-specified (a) there is always a generator, (b) there is always an evaluator, (c) there is always a threshold. In Level 3, the AGENT decides whether to evaluate, what threshold to use, and whether to continue the loop. The loop structure itself is not predetermined.'},
+  {q:'The "stop criteria" for Evaluator-Optimizer must be explicit. Which of the following is an INVALID stop criterion?',
+   opts:['Quality score ≥ 8/10 on the rubric','Maximum of 5 refinement rounds','Human-in-the-loop approval for critical outputs','Run until the output is perfect — no limit'],
+   ans:3,exp:'✅ "Run until perfect" is invalid because: (1) "Perfect" is undefined and may be unachievable. (2) The loop could run indefinitely, consuming unlimited tokens and compute. (3) It creates unpredictable costs and latency. Valid stop criteria: threshold score reached (≥8/10), max rounds exhausted (5 rounds), or human approval. The stop criterion must be deterministic and bounded — this keeps the pattern at Level 2.'},
+  {q:'Which scenario is MOST appropriate for the Evaluator-Optimizer pattern?',
+   opts:['A customer service router that classifies queries by intent','A real-time translation pipeline that must respond in under 100ms','A code review system where code must pass automated tests (rule-based evaluator) AND a readability check (LLM-as-judge) before being merged — iterative feedback improves the code until both checks pass','A simple FAQ chatbot that returns pre-written answers'],
+   ans:2,exp:'✅ Evaluator-Optimizer shines when: (1) quality has multiple dimensions (correctness + readability), (2) iterative improvement is possible, (3) automated criteria can be checked. Code review: rule-based test runner for correctness (fast, deterministic) + LLM-as-judge for readability (flexible). Each round: generate → run tests → LLM checks style → structured feedback → regenerate. Real-time translation at <100ms cannot afford multiple LLM rounds. FAQ chatbot doesn\'t need iteration.'}
 ]},
-/* QUIZ 5 — Pattern Design Guidelines & Anti-patterns */
-{title:'Pattern Design Guidelines · Anti-patterns · Guards',qs:[
-  {q:'In the Routing pattern, the router decides which specialist to invoke. Which of the following is NOT a valid type of router?',
-   opts:['A rule-based classifier (keyword matching, regex)','An LLM call that classifies query intent','A pre-trained text classification model','A parallelization aggregator that runs all specialists and selects the best output'],
-   ans:3,exp:'✅ Valid router types: (1) Rule-based (e.g., if query contains "billing" → billing specialist). (2) ML classifier (trained on labeled intents). (3) LLM call (prompt: "Classify this query into: fraud / billing / technical"). A parallelization aggregator is the OPPOSITE of routing — it runs ALL branches. Routing by definition runs ONLY ONE branch.'},
-  {q:'A customer says: "I find an entry I don\'t recognize on my statement." How does the routing pattern handle this, and what might the fraud specialist do internally?',
-   opts:['The router sends this to ALL specialists simultaneously and aggregates their responses','The router classifies intent as fraud → dispatches to fraud specialist. The fraud specialist may internally use chaining or parallelization to investigate — patterns nest freely.','The router must resolve the query itself before dispatching','The router only works for pre-defined exact-match queries, not natural language'],
-   ans:1,exp:'✅ Routing step: router classifies "unrecognized entry" as fraud intent → dispatches to fraud specialist. The fraud specialist is a separate sub-workflow that may: (1) chain steps (retrieve transaction → compare to merchant database → draft response), (2) parallelize (simultaneously query transaction history + merchant records + fraud pattern DB). Pattern nesting is transparent to the outer router.'},
-  {q:'Guards (Gates) are described as "NOT a separate workflow pattern." What does this mean in practice?',
-   opts:['Guards can only be used at the beginning of a workflow, not in the middle','Guards are only appropriate in the Evaluator-Optimizer pattern where scores need validation','Guards are reusable programmatic checks that can be inserted between ANY two steps in ANY pattern — ethical, legal, hallucination, or schema checks are cross-cutting concerns, not a distinct workflow','Guards are an advanced feature available only in Level 3 autonomous agents'],
-   ans:2,exp:'✅ Guards are harness infrastructure, not a workflow pattern. They can be placed: before routing (filter harmful queries), between chaining steps (validate intermediate output), after tool execution (check for PII), or after generation (schema validation). Four types: ethical (harmful content), legal (PII/regulation), hallucination (fact-check against sources), schema validation (JSON/SQL format). Insert them wherever quality or safety matters.'},
-  {q:'Which of the following statements about the Evaluator-Optimizer pattern is CORRECT?',
-   opts:['The evaluator prompt matters less than the generator prompt since it just assigns a score','A score alone (e.g., "7/10") is sufficient feedback for the generator to improve its output','The evaluator prompt matters AS MUCH as the generator prompt; feedback must be actionable, not just a score; stop criteria must be explicit (threshold, max rounds, or human approval)','The pattern reaches Level 3 when the evaluator uses an LLM instead of rule-based checks'],
-   ans:2,exp:'✅ Three Evaluator-Optimizer design rules: (1) Evaluator prompt quality = generator prompt quality. Vague rubrics produce useless feedback. (2) Feedback must be actionable: "variable names are unclear, rename x → transaction_amount" not just "score: 6". (3) Stop criteria must be explicit — threshold score reached, max rounds hit, or human approved. The pattern is STILL Level 2 even with LLM-as-judge, because the workflow structure (generate → evaluate → repeat) is fixed.'},
-  {q:'A team wants to build a customer service agent and decides to create one massive agent with a 4,000-token system prompt describing how to handle billing, fraud, technical support, account management, and general inquiries. What is wrong with this approach?',
-   opts:['4,000 tokens is below the context limit so there is no issue','The agent will be too accurate since it knows too much','The system prompt is paid on EVERY call as a fixed overhead cost. 4,000 tokens × 10,000 daily calls = 40M tokens wasted on irrelevant specialist context. Better: 5 specialist agents (each ~300 tokens) + a router that pays only for relevant context per call.','One agent is always preferable because it avoids routing latency'],
-   ans:2,exp:'✅ System prompt = sunk cost per call. A 4,000-token generalist system prompt costs 40M tokens per 10,000 calls. With 5 specialist agents at 300 tokens each + a lightweight router: each call pays ~300 tokens of specialist overhead instead of 4,000. That\'s a 13× reduction. At scale this is the difference between feasible and unaffordable. Specialist agents also perform better — focused prompts produce higher-quality responses.'}
-]},
-/* QUIZ 6 — Level 3 Autonomous Agents & Design Principles */
-{title:'Level 3 Autonomous Agents · Foundations',qs:[
+/* ===== QUIZ 6 ===== */
+{title:'Level 3 Agents · Plan-Act-Observe · Lego Blocks · Design Principles',qs:[
   {q:'What fundamentally distinguishes Level 3 Autonomous Agents from Level 2 Workflows?',
-   opts:['Level 3 agents use larger models than Level 2 workflows','Level 3 agents are cheaper because they reuse cached responses','In Level 2, the developer pre-specifies the control flow; in Level 3, the AGENT dynamically plans, acts, observes, and replans — the control flow is not pre-specified','Level 3 agents always involve multiple users interacting simultaneously'],
-   ans:2,exp:'✅ The defining feature of Level 3: control flow is NOT pre-specified by the developer. The agent must: (1) Plan what steps to take. (2) Act by executing tools or sub-agents. (3) Observe the results. (4) Replan based on what was learned. In Level 2, every branch and condition is hard-coded. In Level 3, the agent itself decides the next step based on what it has seen so far.'},
-  {q:'Russell and Norvig defined AI as "the study of intelligent agents." How does this relate to modern LLM-based agentic systems?',
-   opts:['It is unrelated — LLMs are statistical models, not intelligent agents','Modern LLM agents are purely reactive systems with no planning, so they do not qualify as agents','Modern LLM agents return to this original definition: they perceive input (context), reason about goals, select actions (tool calls), and pursue objectives over time — the classic sense-plan-act loop of intelligent agents','Russell & Norvig\'s definition applies only to robotics, not software agents'],
-   ans:2,exp:'✅ The R&N definition: an intelligent agent perceives its environment and takes actions that maximize its chance of achieving its goals. Modern LLM agents: perceive (read context/tool results), reason (chain-of-thought planning), act (tool calls, sub-agent dispatch), and pursue goals (complete the assigned task). This represents a return to the foundational AI research agenda after decades of narrow task-specific AI.'},
+   opts:['Level 3 agents use larger models than Level 2 workflows','Level 3 agents are cheaper because they cache repeated reasoning','In Level 2, the DEVELOPER pre-specifies all control flow; in Level 3, the AGENT dynamically plans, acts, observes, and REPLANS — the control flow is not predetermined; the agent decides its own next steps based on observations','Level 3 agents always involve multiple users interacting simultaneously'],
+   ans:2,exp:'✅ The defining feature: control flow is NOT pre-specified by the developer. Level 3: (1) Plan — LLM invents the steps needed. (2) Act — execute tools or sub-agents. (3) Observe — read results. (4) Replan — update the plan based on what was observed. The plan itself can change mid-execution. In Level 2, every branch and condition is hard-coded by the engineer at build time.'},
+  {q:'Russell & Norvig\'s original definition of AI as "the study of intelligent agents" is particularly relevant to modern LLM agents because:',
+   opts:['It is irrelevant — LLMs are statistical models, not agents','Modern LLM agents are purely reactive with no planning','Modern LLM agents instantiate the original definition: perceive (context + tool results), reason (chain-of-thought planning), act (tool calls, sub-agent dispatch), observe (read results) — the classic sense-plan-act loop of intelligent agents, now implemented with LLMs','The definition only applies to physical robotics, not software'],
+   ans:2,exp:'✅ The classic AI definition: an intelligent agent perceives its environment and takes actions toward goals. LLM agents: perceive (tokens in context, tool results), reason (LLM generates reasoning chain), act (tool calls, spawning sub-agents), observe (results injected into context), pursue goals (complete the assigned task over multiple steps). This represents a return to foundational AI research — after years of narrow task-specific AI, we have general-purpose goal-pursuing agents.'},
+  {q:'The "Lego blocks" metaphor for workflow patterns means:',
+   opts:['Each pattern must be implemented in a specific framework to work correctly','Patterns are rigid and cannot be modified once implemented','All 5 patterns are composable building blocks — a routing pattern can dispatch to a specialist that internally uses chaining; a parallelization branch can contain an evaluator-optimizer loop; patterns nest freely','Patterns must all be used together — you cannot use routing without parallelization'],
+   ans:2,exp:'✅ Lego blocks: snap together freely in any combination. Examples: router → fraud specialist (which internally chains: retrieve → analyze → draft). Orchestrator → workers in parallel (each worker may have an eval-optimizer inside). Chaining with gates at every step. None of the 5 patterns are mutually exclusive. The developer composes them to match the complexity of the problem. This is why starting simple works: add Lego blocks as needed.'},
+  {q:'Prof. returned from a 20-day medical emergency to find that Claude Managed Agents had been released. What does this illustrate about the agentic AI field in 2026?',
+   opts:['Individual health takes precedence over professional development','Academic courses should be paused during medical emergencies','The field moves so fast that significant new capabilities, frameworks, and APIs appear weekly — patterns that seem permanent today may be superseded next month; the "start simple" principle partly hedges against building on abstractions that might disappear','Medical systems are increasingly using agentic AI to monitor patient health'],
+   ans:2,exp:'✅ Prof. used this as a concrete illustration of the pace: 20 days away and a major new agent management API appeared. This means: (1) current patterns exist partly due to today\'s model limitations — stronger models may make some patterns unnecessary. (2) The application layer evolves faster than the model layer. (3) Understanding fundamentals (the 5 patterns, 3 levels) matters more than mastering any specific framework. Build on principles, not framework versions.'},
   {q:'Which statement about training in agentic applications is correct?',
-   opts:['Agentic applications fine-tune the underlying LLM at runtime based on user feedback','Agentic applications use reinforcement learning to update model weights during task execution','Agentic applications are built entirely at the application layer on top of pre-trained, frozen models — no weight updates, no training, no gradient computation occurs at inference time','Each agent call produces training data that is immediately used to update the model'],
-   ans:2,exp:'✅ No training happens in agentic applications. The LLM weights are frozen. Everything is: prompt design, tool selection, workflow orchestration, and output parsing. This is an important architectural point: agentic capability comes from the application layer (how you structure calls, provide context, and chain results) not from modifying the model. Fine-tuning is a separate, offline process.'},
-  {q:'The statement "70-80% of your work can be done by knowing 3 patterns: chaining, routing, and parallelization" implies:',
-   opts:['Orchestrator-Worker and Evaluator-Optimizer patterns are not useful in practice','The remaining 20-30% of cases always require Level 3 autonomous agents','The three simple patterns (chaining, routing, parallelization) cover the vast majority of production use cases; advanced patterns and Level 3 are reserved for genuinely complex requirements that simple patterns cannot address','All production agentic systems use only these three patterns and nothing else'],
-   ans:2,exp:'✅ Practical implication: before reaching for orchestrator-worker or autonomous agents, ask whether chaining, routing, or parallelization solves the problem. They likely do for 70-80% of cases. Advanced patterns add token cost and debugging complexity. Level 3 adds the highest cost and lowest predictability. The "start lowest" principle prevents over-engineering the majority of applications.'},
-  {q:'As language models improve over time, what is expected to happen to some agentic workflow patterns?',
-   opts:['Agentic patterns will become more complex as models improve','More patterns will be invented to handle increasingly complex tasks','Some current patterns will become unnecessary — they exist as workarounds for current model limitations (context length, reliability, reasoning depth). Stronger models will handle tasks directly that today require multi-step scaffolding.','Patterns will remain constant because they are fundamental to computing, not model limitations'],
-   ans:2,exp:'✅ "These patterns exist because of current model limitations" (May 2026). For example: chaining exists partly because models lose coherence over very long tasks — breaking into steps improves reliability. Evaluator-optimizer exists because single-shot generation is imperfect. As models become more reliable, have longer effective context, and reason more robustly, some scaffolding will become unnecessary. The patterns are practical engineering solutions, not eternal architectural laws.'}
+   opts:['Agentic applications fine-tune the LLM based on user feedback at runtime','RL training happens during agentic loops — the reward is task completion success','Agentic applications are 100% at the application layer on pre-trained, FROZEN models — no weight updates, no gradient computation, no RL training at inference time. Everything is prompt engineering, tool integration, and workflow orchestration.','Each agent call produces training data immediately used to update the model via online learning'],
+   ans:2,exp:'✅ "No training happens in agentic applications." The model weights are frozen after pre-training + post-training (SFT + RLHF). Agentic capability = application layer engineering: what context goes in, what tools are available, how outputs are parsed and chained. Fine-tuning is a separate offline process. During inference (agentic operation), zero parameter updates occur. This also means: the same Claude Sonnet 4 that answered a question last week answers the same way this week — weight stability.'},
+  {q:'An agentic system currently uses a multi-step Orchestrator-Worker architecture for a task that could potentially be solved by a single strong LLM call. As models improve, what should happen?',
+   opts:['The architecture should remain unchanged — complexity is always better','More orchestration layers should be added to take advantage of stronger models','The orchestration overhead should be REMOVED — if a stronger LLM can solve the task in one call, the multi-step architecture is now unnecessary scaffolding that adds latency and cost without benefit','The model should be downgraded to justify the multi-step architecture'],
+   ans:2,exp:'✅ Patterns exist as workarounds for current model limitations: context coherence, reliability, reasoning depth. If a single call to a stronger model solves the problem that previously required orchestration, the orchestration is now technical debt. Remove it: simpler = cheaper, faster, less failure surface. "Start at the lowest level" applies retrospectively too — as capabilities improve, re-evaluate whether your architectural complexity is still justified.'}
 ]}
 ];
 var qState={};for(var qi=1;qi<=6;qi++)qState[qi]={answered:0,correct:0,done:[]};

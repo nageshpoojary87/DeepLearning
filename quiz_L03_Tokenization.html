@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DA 225o — Lecture 3: Tokenization & Neural Networks</title>
+<title>DA 225o — Lecture 3: Tokenization, Embeddings & Neural Networks</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0b12;--bg2:#13131d;--card:#17171f;--border:#26263a;--a1:#f06b6b;--a2:#f7c948;--a3:#4ecdc4;--a4:#7c6af7;--a5:#6bd490;--text:#e6e4f0;--muted:#7a7a90}
@@ -11,83 +11,88 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans
 #pbar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--a1),var(--a3));z-index:300;width:0;transition:width .1s}
 nav{position:sticky;top:0;z-index:200;background:rgba(11,11,18,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:.55rem 1.2rem;display:flex;gap:.15rem;overflow-x:auto;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-.ni{font-family:'Space Mono',monospace;font-size:.58rem;color:var(--muted);padding:.3rem .65rem;white-space:nowrap;cursor:pointer;border-radius:6px;transition:all .2s;text-decoration:none;border:1px solid transparent}
+.ni{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.04em;color:var(--muted);padding:.3rem .65rem;white-space:nowrap;cursor:pointer;border-radius:6px;transition:all .2s;text-decoration:none;border:1px solid transparent}
 .ni:hover,.ni.active{color:var(--a1);background:rgba(240,107,107,.1);border-color:rgba(240,107,107,.22)}
-.ni.qlink{color:var(--a4)}.ni.qlink:hover{color:var(--a4);border-color:rgba(124,106,247,.28);background:rgba(124,106,247,.07)}
-#hero{min-height:48vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem 2rem;position:relative;overflow:hidden}
-#hero::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(240,107,107,.1) 0%,transparent 68%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
-.htag{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);border:1px solid var(--a1);padding:.28rem .85rem;border-radius:100px;margin-bottom:1.3rem;display:inline-block}
-.htitle{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,5vw,3.8rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:.9rem}
+.ni.qlink{color:var(--a2)}.ni.qlink:hover{color:var(--a2);border-color:rgba(247,201,72,.28);background:rgba(247,201,72,.07)}
+#hero{min-height:52vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3.5rem 2rem;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(240,107,107,.13) 0%,transparent 68%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.htag{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);border:1px solid var(--a1);padding:.28rem .85rem;border-radius:100px;margin-bottom:1.4rem;display:inline-block}
+.htitle{font-family:'Syne',sans-serif;font-size:clamp(1.9rem,5vw,4rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:1rem}
 .htitle span{color:var(--a1)}.htitle em{font-style:normal;color:var(--a3)}
-.hsub{font-size:.92rem;color:var(--muted);max-width:520px;margin:0 auto 1.4rem}
+.hsub{font-size:.93rem;color:var(--muted);max-width:520px;margin:0 auto 1.5rem}
 .hpills{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}
 .hpill{font-family:'Space Mono',monospace;font-size:.62rem;padding:.25rem .7rem;border-radius:100px;border:1px solid var(--border);color:var(--muted);text-decoration:none;transition:all .22s}
 .hpill:hover{border-color:var(--a1);color:var(--a1)}
 .sec{max-width:920px;margin:0 auto;padding:3.5rem 2rem}
 .slabel{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);margin-bottom:.6rem;display:flex;align-items:center;gap:.55rem}
 .slabel::after{content:'';flex:1;height:1px;background:var(--border);max-width:45px}
-.stitle{font-family:'Syne',sans-serif;font-size:clamp(1.45rem,3vw,2.1rem);font-weight:700;line-height:1.1;margin-bottom:.75rem}
-.sdesc{color:var(--muted);max-width:640px;margin-bottom:1.3rem;font-size:.9rem;line-height:1.65}
+.stitle{font-family:'Syne',sans-serif;font-size:clamp(1.45rem,3vw,2.1rem);font-weight:700;line-height:1.1;margin-bottom:.8rem}
+.sdesc{color:var(--muted);max-width:640px;margin-bottom:1.4rem;font-size:.9rem;line-height:1.65}
 hr.div{border:none;border-top:1px solid var(--border);margin:0 2rem}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 @media(max-width:680px){.g2,.g3{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.3rem;transition:all .28s}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.35rem;transition:all .28s}
 .card:hover{border-color:var(--a1);transform:translateY(-3px)}
 .ct{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:.38rem}.cb{color:var(--muted);font-size:.84rem;line-height:1.55}
-.ci{font-size:1.5rem;margin-bottom:.6rem;display:block}
-.kfact{background:var(--card);border-left:3px solid var(--a1);border-radius:0 10px 10px 0;padding:1rem 1.2rem;margin-bottom:.7rem;font-size:.88rem}
-.kfact strong{color:var(--a1)}
-.tbox{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.55rem;margin-bottom:1.15rem}
-.tbox-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.97rem;margin-bottom:.65rem}
-.tbox p{color:var(--muted);font-size:.87rem;line-height:1.7;margin-bottom:.75rem}
+.ci{font-size:1.5rem;margin-bottom:.55rem;display:block}
+.tbox{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.6rem;margin-bottom:1.2rem}
+.tbox-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+.tbox p{color:var(--muted);font-size:.88rem;line-height:1.7;margin-bottom:.8rem}
 .tbox p:last-child{margin-bottom:0}
 .tbox p strong{color:var(--text)}
-.compare-table{width:100%;border-collapse:collapse;font-size:.83rem;margin:.75rem 0}
-.compare-table th{background:rgba(240,107,107,.1);color:var(--a1);font-family:'Syne',sans-serif;padding:.55rem .85rem;text-align:left;border-bottom:1px solid var(--border)}
-.compare-table td{padding:.5rem .85rem;border-bottom:1px solid rgba(38,38,58,.5);color:var(--muted);vertical-align:top}
-.compare-table tr:hover td{background:rgba(240,107,107,.04);color:var(--text)}
+.example-row{display:flex;gap:.8rem;margin:.9rem 0;flex-wrap:wrap}
+.ex-card{flex:1;min-width:190px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1rem}
+.ex-label{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+.ex-content{font-size:.85rem;line-height:1.55;color:var(--muted)}
+.verdict{display:inline-block;font-family:'Space Mono',monospace;font-size:.62rem;padding:.18rem .55rem;border-radius:5px;margin-top:.4rem;font-weight:700}
+.v-yes{background:rgba(107,212,144,.15);color:var(--a5);border:1px solid rgba(107,212,144,.3)}
+.v-no{background:rgba(240,107,107,.12);color:var(--a1);border:1px solid rgba(240,107,107,.25)}
+.v-maybe{background:rgba(247,201,72,.12);color:var(--a2);border:1px solid rgba(247,201,72,.25)}
 .step-list{counter-reset:step-counter;list-style:none;padding:0}
-.step-list li{counter-increment:step-counter;display:flex;gap:.72rem;align-items:flex-start;margin-bottom:.62rem;font-size:.87rem;color:var(--muted)}
-.step-list li::before{content:counter(step-counter);font-family:'Syne',sans-serif;font-weight:800;font-size:.82rem;color:var(--a1);background:rgba(240,107,107,.12);border:1px solid rgba(240,107,107,.25);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-list li{counter-increment:step-counter;display:flex;gap:.8rem;align-items:flex-start;margin-bottom:.7rem;font-size:.88rem;color:var(--muted)}
+.step-list li::before{content:counter(step-counter);font-family:'Syne',sans-serif;font-weight:800;font-size:.85rem;color:var(--a1);background:rgba(240,107,107,.12);border:1px solid rgba(240,107,107,.25);width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
 .step-list li strong{color:var(--text)}
-.code-box{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;font-family:'Space Mono',monospace;font-size:.76rem;color:var(--a3);margin:.75rem 0;overflow-x:auto;line-height:1.65}
-.highlight{background:rgba(240,107,107,.07);border:1px solid rgba(240,107,107,.2);border-radius:10px;padding:.85rem 1.1rem;margin:.72rem 0;font-size:.86rem;color:var(--text)}
-.misconception{background:rgba(247,201,72,.06);border:1px solid rgba(247,201,72,.2);border-radius:10px;padding:.85rem 1.1rem;margin:.72rem 0;font-size:.85rem}
-.misconception strong{color:var(--a2)}
-.correction{background:rgba(107,212,144,.06);border:1px solid rgba(107,212,144,.2);border-radius:10px;padding:.85rem 1.1rem;margin:.5rem 0;font-size:.85rem}
-.correction strong{color:var(--a5)}
-.quizsec{background:linear-gradient(135deg,rgba(240,107,107,.05) 0%,rgba(78,205,196,.04) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3rem 0}
+.compare-table{width:100%;border-collapse:collapse;font-size:.84rem;margin:.8rem 0}
+.compare-table th{background:rgba(240,107,107,.1);color:var(--a1);font-family:'Syne',sans-serif;padding:.6rem .9rem;text-align:left;border-bottom:1px solid var(--border)}
+.compare-table td{padding:.55rem .9rem;border-bottom:1px solid rgba(38,38,58,.5);color:var(--muted);vertical-align:top}
+.compare-table tr:hover td{background:rgba(240,107,107,.04);color:var(--text)}
+.code-box{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:.9rem 1.2rem;font-family:'Space Mono',monospace;font-size:.76rem;color:var(--a3);margin:.8rem 0;overflow-x:auto;line-height:1.7}
+.misconception{background:rgba(240,107,107,.06);border:1px solid rgba(240,107,107,.2);border-radius:10px;padding:.9rem 1.1rem;margin:.8rem 0;font-size:.86rem}
+.misconception-label{font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;color:var(--a1);margin-bottom:.35rem}
+.correction{background:rgba(107,212,144,.06);border:1px solid rgba(107,212,144,.2);border-radius:10px;padding:.9rem 1.1rem;margin:.5rem 0;font-size:.86rem}
+.correction-label{font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;color:var(--a5);margin-bottom:.35rem}
+.quizsec{background:linear-gradient(135deg,rgba(240,107,107,.06) 0%,rgba(78,205,196,.04) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3rem 0}
 .qinner{max-width:780px;margin:0 auto;padding:0 2rem}
-.qheader{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.5rem}
-.qbadge{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(135deg,var(--a1),var(--a3));color:var(--bg);padding:.28rem .78rem;border-radius:100px;font-weight:700;white-space:nowrap;margin-top:.22rem}
-.qtitle{font-family:'Syne',sans-serif;font-weight:800;font-size:1.12rem;line-height:1.25}
-.qsubtitle{font-size:.76rem;color:var(--muted);margin-top:.16rem}
-.scorebar{display:flex;align-items:center;gap:.8rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.62rem .95rem;margin-bottom:1.25rem;font-family:'Space Mono',monospace;font-size:.67rem}
+.qheader{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.6rem}
+.qbadge{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(135deg,var(--a1),var(--a3));color:var(--bg);padding:.3rem .8rem;border-radius:100px;font-weight:700;white-space:nowrap;margin-top:.25rem}
+.qtitle{font-family:'Syne',sans-serif;font-weight:800;font-size:1.15rem;line-height:1.25}
+.qsubtitle{font-size:.78rem;color:var(--muted);margin-top:.18rem}
+.scorebar{display:flex;align-items:center;gap:.8rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.65rem 1rem;margin-bottom:1.3rem;font-family:'Space Mono',monospace;font-size:.68rem}
 .sblabel{color:var(--muted)}.sbtrack{flex:1;height:4px;background:var(--border);border-radius:100px;overflow:hidden}
 .sbfill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--a1),var(--a3));transition:width .45s;width:0%}
-.sbval{color:var(--a4);font-weight:700;white-space:nowrap}
-.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;margin-bottom:.9rem;transition:border-color .3s}
-.qcard.qcorrect{border-color:var(--a5)}.qcard.qwrong{border-color:var(--a2)}
-.qn{font-family:'Space Mono',monospace;font-size:.57rem;color:var(--muted);margin-bottom:.42rem}
-.qq{font-family:'Syne',sans-serif;font-weight:600;font-size:.92rem;margin-bottom:.9rem;line-height:1.45}
-.qopts{display:flex;flex-direction:column;gap:.4rem}
-.qopt{display:flex;align-items:flex-start;gap:.62rem;padding:.6rem .85rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .18s;background:var(--bg2);user-select:none}
-.qopt:hover:not(.qlocked){border-color:var(--a1);background:rgba(240,107,107,.07)}
+.sbval{color:var(--a2);font-weight:700;white-space:nowrap}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.45rem;margin-bottom:.95rem;transition:border-color .3s}
+.qcard.qcorrect{border-color:var(--a5)}.qcard.qwrong{border-color:var(--a1)}
+.qn{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.08em;color:var(--muted);margin-bottom:.45rem}
+.qq{font-family:'Syne',sans-serif;font-weight:600;font-size:.93rem;margin-bottom:.95rem;line-height:1.45}
+.qopts{display:flex;flex-direction:column;gap:.42rem}
+.qopt{display:flex;align-items:flex-start;gap:.65rem;padding:.62rem .88rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .18s;background:var(--bg2);user-select:none}
+.qopt:hover:not(.qlocked){border-color:var(--a1);background:rgba(240,107,107,.08)}
 .qopt.qok{border-color:var(--a5);background:rgba(107,212,144,.1)}.qopt.qbad{border-color:var(--a1);background:rgba(240,107,107,.08)}
 .qopt.qshow{border-color:var(--a5);background:rgba(107,212,144,.05);opacity:.72}.qopt.qlocked{cursor:default}
-.qkey{font-family:'Space Mono',monospace;font-size:.63rem;width:19px;height:19px;border-radius:4px;background:var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted);margin-top:2px}
+.qkey{font-family:'Space Mono',monospace;font-size:.64rem;width:19px;height:19px;border-radius:4px;background:var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted);margin-top:2px;transition:all .18s}
 .qopt.qok .qkey{background:var(--a5);color:var(--bg)}.qopt.qbad .qkey{background:var(--a1);color:var(--bg)}.qopt.qshow .qkey{background:var(--a5);color:var(--bg)}
-.qopttext{font-size:.84rem;line-height:1.42}
-.qfb{margin-top:.72rem;padding:.62rem .85rem;border-radius:8px;font-size:.8rem;line-height:1.55;display:none}
+.qopttext{font-size:.85rem;line-height:1.42}
+.qfb{margin-top:.75rem;padding:.65rem .88rem;border-radius:8px;font-size:.81rem;line-height:1.55;display:none}
 .qfb.qfbshow{display:block}
 .qfbok{background:rgba(107,212,144,.08);border:1px solid rgba(107,212,144,.25);color:var(--a5)}
 .qfbbad{background:rgba(240,107,107,.06);border:1px solid rgba(240,107,107,.2);color:var(--a1)}
-.qresult{display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.65rem;text-align:center;margin-top:1rem}
+.qresult{display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.7rem;text-align:center;margin-top:1.1rem}
 .qresult.qrshow{display:block;animation:fadeup .4s ease}
 @keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.remoji{font-size:2.3rem;margin-bottom:.5rem}.rscore{font-family:'Syne',sans-serif;font-size:1.85rem;font-weight:800;color:var(--a2);margin-bottom:.25rem}
-.rmsg{color:var(--muted);font-size:.83rem;margin-bottom:.9rem}
-.rretry{font-family:'Space Mono',monospace;font-size:.65rem;padding:.45rem 1.05rem;background:rgba(240,107,107,.09);border:1px solid var(--a1);color:var(--a1);border-radius:8px;cursor:pointer;transition:all .18s}
+.remoji{font-size:2.4rem;margin-bottom:.55rem}.rscore{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;color:var(--a2);margin-bottom:.28rem}
+.rmsg{color:var(--muted);font-size:.84rem;margin-bottom:.95rem}
+.rretry{font-family:'Space Mono',monospace;font-size:.66rem;padding:.48rem 1.1rem;background:rgba(240,107,107,.09);border:1px solid var(--a1);color:var(--a1);border-radius:8px;cursor:pointer;transition:all .18s}
 .rretry:hover{background:var(--a1);color:var(--bg)}
 footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);font-family:'Space Mono',monospace;font-size:.66rem;color:var(--muted);line-height:2}
 </style>
@@ -95,387 +100,619 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 <body>
 <div id="pbar"></div>
 <nav>
-  <a class="ni" href="#s1">CV Tasks &amp; VLMs</a><a class="ni qlink" href="#quiz1">📝 Q1</a>
+  <a class="ni" href="#s1">CV &amp; VLMs</a><a class="ni qlink" href="#quiz1">📝 Q1</a>
   <a class="ni" href="#s2">NLP Spectrum</a><a class="ni qlink" href="#quiz2">📝 Q2</a>
-  <a class="ni" href="#s3">BPE &amp; Embeddings</a><a class="ni qlink" href="#quiz3">📝 Q3</a>
-  <a class="ni" href="#s4">Image &amp; Audio Tokens</a><a class="ni qlink" href="#quiz4">📝 Q4</a>
-  <a class="ni" href="#s5">Audio &amp; Multimodal</a><a class="ni qlink" href="#quiz5">📝 Q5</a>
-  <a class="ni" href="#s6">Neurons &amp; Networks</a><a class="ni qlink" href="#quiz6">📝 Q6</a>
+  <a class="ni" href="#s3">BPE Concepts</a><a class="ni qlink" href="#quiz3">📝 Q3</a>
+  <a class="ni" href="#s4">BPE Walkthrough</a><a class="ni qlink" href="#quiz4">📝 Q4</a>
+  <a class="ni" href="#s5">Image &amp; Audio</a><a class="ni qlink" href="#quiz5">📝 Q5</a>
+  <a class="ni" href="#s6">Neural Networks</a><a class="ni qlink" href="#quiz6">📝 Q6</a>
 </nav>
 
 <section id="hero">
-  <div class="htag">DA 225o · Lecture 3 (Sunday) · Summer 2026</div>
-  <h1 class="htitle"><span>Tokenization</span>,<br>Embeddings &amp; <em>Neural Networks</em></h1>
-  <p class="hsub">Comprehensive tutorial + 30 MCQs on CV tasks, VLMs, the NLP spectrum, BPE tokenization, embeddings, image/audio tokens, multimodal embedding, and neuron mechanics.</p>
+  <div class="htag">DA 225o · Lecture 3 (Sunday) · Tutorial + Quiz</div>
+  <h1 class="htitle"><span>Tokenization</span>, Embeddings<br>&amp; <em>Neural Networks</em></h1>
+  <p class="hsub">Full tutorial covering all Lecture 3 concepts — CV tasks, VLMs, NLP spectrum, BPE algorithm with walkthrough, word embeddings, image/audio tokenization, and neural network fundamentals. Followed by 36 MCQs across 6 quizzes.</p>
   <div class="hpills">
-    <a class="hpill" href="#s1">CV Tasks &amp; VLMs</a>
+    <a class="hpill" href="#s1">CV &amp; VLMs</a>
     <a class="hpill" href="#s2">NLP Spectrum</a>
-    <a class="hpill" href="#s3">BPE &amp; Embeddings</a>
-    <a class="hpill" href="#s4">Image &amp; Audio Tokens</a>
-    <a class="hpill" href="#s5">Audio &amp; Multimodal</a>
+    <a class="hpill" href="#s3">BPE Concepts</a>
+    <a class="hpill" href="#s4">BPE Walkthrough</a>
+    <a class="hpill" href="#s5">Image &amp; Audio Tokens</a>
     <a class="hpill" href="#s6">Neurons &amp; Networks</a>
   </div>
 </section>
 
+<!-- ═══════════ S1: CV & VLMs ═══════════ -->
 <section class="sec" id="s1">
   <div class="slabel">01 · Vision</div>
-  <h2 class="stitle">CV Tasks &amp; <span style="color:var(--a3)">VLMs</span></h2>
-  <p class="sdesc">VLMs collapse all CV tasks into Visual Question Answering (VQA). One model replaces a zoo of specialized models.</p>
+  <h2 class="stitle">Computer Vision Tasks &amp; <span style="color:var(--a3)">VLMs</span></h2>
+  <p class="sdesc">Classical CV required a separate specialized model for each task. VLMs collapse all of them into a single architecture by framing every task as Visual Question Answering.</p>
 
-  <div class="g3">
-    <div class="card"><span class="ci">🖼️</span><div class="ct">Classification</div><div class="cb">Single label from N classes (multi-class) or binary per class (multi-label). Simplest CV task.</div></div>
-    <div class="card"><span class="ci">📦</span><div class="ct">Object Detection</div><div class="cb">Outputs bounding boxes: (center_x, center_y, width, height) per object. Max N × 4 numbers.</div></div>
-    <div class="card"><span class="ci">🎨</span><div class="ct">Segmentation</div><div class="cb">Pixel-level classification. Semantic = same label for all instances. Instance = unique label per instance. Panoptic = both.</div></div>
+  <div class="tbox">
+    <div class="tbox-title">📊 The CV Task Hierarchy: Simple → Complex</div>
+    <p><strong>Image Classification</strong> is the simplest: assign one label from N categories (multi-class) or independently decide yes/no for each category (multi-label). Output is a single class or a set of binary flags.</p>
+    <p><strong>Object Detection</strong> outputs bounding boxes — for every detected object, the model must predict four numbers: (center_x, center_y, width, height). An image with N objects produces N × 4 numbers. Intermediate complexity.</p>
+    <p><strong>Image Segmentation</strong> is the most expensive: every single pixel must be assigned a class label. A 1-megapixel image (1,000 × 1,000) requires <strong>1,000,000 individual pixel classifications</strong>. Three types: Semantic (all persons share the same label), Instance (each person gets a unique label), Panoptic (combines both). Self-driving cars need instance segmentation to distinguish the pedestrian on the left from the one on the right.</p>
   </div>
 
-  <div class="tbox" style="margin-top:1.2rem">
-    <div class="tbox-title">🔭 VLM: One Model to Rule All CV Tasks</div>
-    <p>Vision-Language Models (VLMs) unify all CV tasks as Visual Question Answering — the input is always <strong>image + text question</strong> and the output is always <strong>natural language answer</strong>.</p>
+  <div class="tbox">
+    <div class="tbox-title">🔭 The VLM Paradigm Shift: All CV Tasks → Visual Question Answering</div>
+    <p>A Vision-Language Model (VLM) takes an <strong>image + text question</strong> as input and produces a <strong>natural language answer</strong>. Every classical CV task can be expressed as a VQA pair:</p>
     <table class="compare-table">
-      <thead><tr><th>CV Task</th><th>VQA Framing</th><th>Output Format</th></tr></thead>
+      <thead><tr><th>Classical CV Task</th><th>VQA Reformulation</th><th>Output Format</th></tr></thead>
       <tbody>
         <tr><td>Classification</td><td>"What is the main object in this image?"</td><td>Label string</td></tr>
-        <tr><td>Object Detection</td><td>"List all objects and their locations."</td><td>JSON with bounding boxes</td></tr>
-        <tr><td>Segmentation</td><td>"Which pixels belong to the person?"</td><td>Mask or coordinate list</td></tr>
-        <tr><td>Captioning</td><td>"Describe this image in detail."</td><td>Free-form text</td></tr>
+        <tr><td>Object Detection</td><td>"List all objects and their bounding box locations."</td><td>JSON with coordinates</td></tr>
+        <tr><td>Segmentation</td><td>"Which pixels in this image belong to a person?"</td><td>Mask or coordinate list</td></tr>
+        <tr><td>Captioning</td><td>"Describe this image in one sentence."</td><td>Free-form sentence</td></tr>
       </tbody>
     </table>
-    <p>Claude is a VLM — image in, text out. Gemini is truly multimodal — any modality in and out. Pre-2022: XGBoost for tabular, CNN for images, BERT for text. 2026: one Transformer foundation model handles all.</p>
+    <p>One foundation model replaces an entire zoo of specialists. This is the paradigm shift: <strong>pre-2022</strong> = XGBoost for tabular, CNN for images, BERT/RNN for text. <strong>2026</strong> = one Transformer handles everything.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">🤖 Claude vs. Gemini: What "Multimodal" Actually Means</div>
+    <p><strong>Claude</strong> is a Vision-Language Model: it accepts image (and text) as input but produces <strong>text output only</strong>. It cannot generate images, audio, or other media — only text responses about what it sees.</p>
+    <p><strong>Gemini</strong> is a fully multimodal model: it can accept AND produce text, images, and audio. The distinction matters: VLM = image-in, text-out. Truly multimodal = any modality in, any modality out.</p>
+    <p>Key quote from Prof. Subramani: <em>"The model is not trying to understand anything. It is simply doing input-output pattern matching — a pattern recognition neural network."</em> This does not diminish its capabilities — it just clarifies the mechanism.</p>
+  </div>
+
+  <div class="misconception">
+    <div class="misconception-label">❌ Misconception: VLMs are slower and less accurate than CNNs for standard vision tasks</div>
+    VLM inference is currently slower than a specialized CNN for a single fixed task. However, one VLM replaces maintaining 5–10 specialist models. The operational simplicity and unified API outweigh the inference overhead in most production settings.
+  </div>
+  <div class="correction">
+    <div class="correction-label">✅ Correct Trade-off</div>
+    Speed vs. maintenance: CNNs win on latency for a single known task. VLMs win on generality, reduced engineering overhead, and handling tasks that weren't anticipated at build time. The trade-off is task-specificity vs. versatility.
   </div>
 </section>
 
 <div class="quizsec" id="quiz1">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 1 of 6</div><div><div class="qtitle">CV Tasks · VLMs · Foundation Models</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q1fill"></div></div><span class="sbval" id="q1score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 1 of 6</div><div><div class="qtitle">CV Tasks · VLMs · Foundation Models</div><div class="qsubtitle">6 questions · instant feedback with explanations</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q1fill"></div></div><span class="sbval" id="q1score">0 / 6</span></div>
     <div id="q1qs"></div>
-    <div class="qresult" id="q1res"><div class="remoji" id="q1emoji"></div><div class="rscore" id="q1rtxt"></div><div class="rmsg" id="q1rmsg"></div><button class="rretry" onclick="retryQuiz(1)">↺ Retry</button></div>
+    <div class="qresult" id="q1res"><div class="remoji" id="q1emoji"></div><div class="rscore" id="q1rtxt"></div><div class="rmsg" id="q1rmsg"></div><button class="rretry" onclick="retryQuiz(1)">↺ Retry Quiz 1</button></div>
   </div>
 </div>
 
 <hr class="div">
+<!-- ═══════════ S2: NLP Spectrum ═══════════ -->
 <section class="sec" id="s2">
   <div class="slabel">02 · NLP</div>
-  <h2 class="stitle">NLP Task <span style="color:var(--a2)">Difficulty Spectrum</span></h2>
-  <p class="sdesc">NLP tasks range from easy (spell checking) to very hard (open-domain conversation). All reduce to Question Answering.</p>
+  <h2 class="stitle">NLP Task <span style="color:var(--a2)">Difficulty Spectrum</span> &amp; Foundation Models</h2>
+  <p class="sdesc">NLP tasks span a difficulty spectrum from rule-based spell checking to open-domain conversation. The unifying insight: every NLP task can be reduced to Question Answering.</p>
 
   <div class="tbox">
-    <div class="tbox-title">📊 The Difficulty Spectrum</div>
+    <div class="tbox-title">📈 The NLP Difficulty Spectrum: Easy → Hard</div>
     <table class="compare-table">
-      <thead><tr><th>Difficulty</th><th>Approach</th><th>Example Tasks</th></tr></thead>
+      <thead><tr><th>Difficulty</th><th>Tasks</th><th>Approach</th><th>Example</th></tr></thead>
       <tbody>
-        <tr><td>Easy</td><td>Rule-based</td><td>Spell checking, keyword search / PageRank</td></tr>
-        <tr><td>Easy–Medium</td><td>Classical ML</td><td>Topic modeling, text classification, sentiment, intent detection</td></tr>
-        <tr><td>Medium</td><td>Supervised learning</td><td>NER / information extraction, closed-domain chatbots, summarisation</td></tr>
-        <tr><td>Hard</td><td>LLMs</td><td>QA, machine translation, open-domain conversation (ChatGPT, Claude)</td></tr>
+        <tr><td style="color:var(--a5)">Easy (Rule-Based)</td><td>Spell checking, keyword search</td><td>Dictionary lookup, edit distance</td><td>Autocorrect, Google Search PageRank</td></tr>
+        <tr><td style="color:var(--a3)">Easy-Medium (Classical ML)</td><td>Topic modeling, text classification, intent detection</td><td>Logistic Regression, BERT fine-tune</td><td>Credit card: support vs. returns vs. sales routing</td></tr>
+        <tr><td style="color:var(--a2)">Medium</td><td>Info extraction, text summarization, closed-domain chatbots</td><td>Fine-tuned transformer</td><td>Chipotle ordering bot</td></tr>
+        <tr><td style="color:var(--a1)">Hard</td><td>Question answering, machine translation, open-domain conversation</td><td>Foundation model (LLM)</td><td>ChatGPT, Claude</td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="tbox">
-    <div class="tbox-title">💡 NLU vs NLG — and Why QA Solves Everything</div>
-    <p><strong>NLU (Understanding):</strong> Interpreting and categorising existing text — sentiment analysis, intent detection, NER, content filtering. The model reads and classifies.</p>
-    <p><strong>NLG (Generation):</strong> Producing new text — translation, summarisation, question answering, language modeling. The model writes.</p>
-    <p>Key insight: every NLP task can be framed as a question-answer pair. Sentiment → "Is this positive or negative?" Translation → "What does this say in French?" Summarisation → "What is the core message in ≤ 50 words?" Therefore: <strong>solve QA correctly and you have solved all NLP tasks.</strong></p>
+    <div class="tbox-title">💡 The Universal Reduction: Every NLP Task = Question Answering</div>
+    <p>Prof. Subramani's insight: <strong>"All tasks can be formulated as question answering. If we solve QA correctly, we have solved all NLP problems correctly."</strong></p>
+    <p>Sentiment analysis → "Is this review positive or negative?" | Named Entity Recognition → "What are all the person names in this text?" | Translation → "What does this sentence mean in French?" | Summarization → "What is the main point in 50 words?" Every NLP task is secretly a Q&amp;A pair.</p>
+    <p>This is why solving QA is not just one task — it is solving the entire field. And it is also why the transformer-based LLM (trained to predict the next token, which is a form of QA) generalises so broadly.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">🔄 From Task-Specific Models to Foundation Models</div>
+    <p>The paradigm shift that happened between 2022 and 2026:</p>
+    <table class="compare-table">
+      <thead><tr><th>Aspect</th><th>Old Paradigm (pre-2022)</th><th>New Paradigm (2026)</th></tr></thead>
+      <tbody>
+        <tr><td>Models required</td><td>One specialist per task (XGBoost, CNN, BERT, RNN)</td><td>One Transformer foundation model</td></tr>
+        <tr><td>Task handling</td><td>Retrain from scratch for each new task</td><td>Prompt or fine-tune the same model</td></tr>
+        <tr><td>Input</td><td>Modality-specific preprocessing pipelines</td><td>Unified tokenization across all modalities</td></tr>
+        <tr><td>Maintenance</td><td>5–10 models, separate deployment infrastructure</td><td>One model, one API</td></tr>
+      </tbody>
+    </table>
+    <p>The <strong>unifying need</strong>: to feed text, images, and audio into one model, all modalities must be represented in a <strong>common format</strong>. This leads to the central concept of the lecture: <strong>Tokenization</strong>.</p>
   </div>
 </section>
 
 <div class="quizsec" id="quiz2">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 2 of 6</div><div><div class="qtitle">NLP Spectrum · NLU vs NLG · Task Difficulty</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q2fill"></div></div><span class="sbval" id="q2score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 2 of 6</div><div><div class="qtitle">NLP Spectrum · Task Difficulty · Foundation Models</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q2fill"></div></div><span class="sbval" id="q2score">0 / 6</span></div>
     <div id="q2qs"></div>
-    <div class="qresult" id="q2res"><div class="remoji" id="q2emoji"></div><div class="rscore" id="q2rtxt"></div><div class="rmsg" id="q2rmsg"></div><button class="rretry" onclick="retryQuiz(2)">↺ Retry</button></div>
+    <div class="qresult" id="q2res"><div class="remoji" id="q2emoji"></div><div class="rscore" id="q2rtxt"></div><div class="rmsg" id="q2rmsg"></div><button class="rretry" onclick="retryQuiz(2)">↺ Retry Quiz 2</button></div>
   </div>
 </div>
 
 <hr class="div">
+<!-- ═══════════ S3: BPE Concepts ═══════════ -->
 <section class="sec" id="s3">
-  <div class="slabel">03 · BPE &amp; Embeddings</div>
-  <h2 class="stitle">Byte Pair Encoding &amp; <span style="color:var(--a4)">Word Vectors</span></h2>
-  <p class="sdesc">BPE builds vocabulary by iteratively merging the most frequent character pair. Embeddings convert discrete tokens into dense semantic vectors.</p>
+  <div class="slabel">03 · Tokenization</div>
+  <h2 class="stitle">Why <span style="color:var(--a4)">Subword Tokenization?</span> The BPE Intuition</h2>
+  <p class="sdesc">A token is the smallest unit of input a model processes. For text, the right granularity is subwords — not characters (too fine) and not words (vocabulary explosion). BPE finds the optimal subwords from data.</p>
 
   <div class="tbox">
-    <div class="tbox-title">🔡 BPE Algorithm — Step by Step</div>
-    <ol class="step-list">
-      <li><strong>Start with 256 UTF-8 byte tokens:</strong> Every possible byte character is already a token. No word is ever out-of-vocabulary.</li>
-      <li><strong>Count all adjacent pairs:</strong> Scan the entire training corpus and count every consecutive token pair (bigram).</li>
-      <li><strong>Merge the most frequent pair:</strong> Create a new merged token and add it to the vocabulary.</li>
-      <li><strong>Replace all occurrences:</strong> Update the corpus — every instance of the pair becomes the new token.</li>
-      <li><strong>Repeat until target vocabulary size:</strong> GPT-4 stops at ~200K tokens (256 base + ~200K merges).</li>
-    </ol>
-    <div class="highlight">BPE always merges PAIRS (bigrams) — never trigrams. That is why it is called Byte <em>Pair</em> Encoding.</div>
+    <div class="tbox-title">📦 Token = Smallest Processable Unit (by Modality)</div>
+    <table class="compare-table">
+      <thead><tr><th>Modality</th><th>Token Type</th><th>Vocabulary Needed?</th><th>Method</th></tr></thead>
+      <tbody>
+        <tr><td>Text</td><td>Subwords</td><td>Yes (BPE)</td><td>Learned from corpus</td></tr>
+        <tr><td>Image</td><td>Patches (16×16 px)</td><td>No (RGB values already numerical)</td><td>Fixed grid extraction</td></tr>
+        <tr><td>Audio</td><td>Time-window vectors</td><td>No (physics-based)</td><td>Fourier + Mel scale</td></tr>
+      </tbody>
+    </table>
+    <p>Why is text different? Words and characters are <strong>categorical</strong> — they have no inherent numerical value. Numbers (RGB, audio amplitude) are already mathematical. Text needs a vocabulary to bridge the categorical-to-numerical gap.</p>
   </div>
 
   <div class="tbox">
-    <div class="tbox-title">📐 One-Hot Problem → Word Embeddings</div>
-    <p><strong>One-hot problem:</strong> All words are orthogonal — dot product between any two = 0. "closet" and "cupboard" appear equally unrelated as "closet" and "aeroplane." Word embeddings fix this.</p>
-    <p><strong>Token fertility:</strong> Hindi text requires MORE tokens than equivalent English text — Hindi is underrepresented in GPT vocabulary → more tokens per meaning unit → more expensive to process.</p>
-    <div class="misconception"><strong>Misconception:</strong> "Embeddings are designed — engineers specify that 'closet' and 'cupboard' should be close."</div>
-    <div class="correction"><strong>Reality:</strong> Embedding properties are LEARNED end-to-end during training. Similar words appear in similar contexts → similar vectors emerge naturally. This is not engineered — it is an emergent property.</div>
+    <div class="tbox-title">🧠 How Humans Process Subwords — The "Absentation" Anecdote</div>
+    <p>Prof. Subramani shared a story about his daughter: when he mentioned he had a "presentation" the next morning, she replied: <strong>"Oh why don't you have an absentation?"</strong> She took "absent" (from school roll-call) and applied the "-ation" suffix to invent a new word.</p>
+    <p>This is exactly subword tokenization. When humans see an unfamiliar word like "tokenization," we decompose it into familiar parts: "token" + "ization" — both known subwords. We never treat it as one opaque blob OR letter by letter.</p>
+    <p>BPE replicates this: it discovers, from data, which subword combinations convey meaning compactly. The result: common words become single tokens ("the," "is"), frequent affixes become tokens ("-ing," "-tion"), and rare words are composed from parts.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">⚖️ Why Not Characters? Why Not Words?</div>
+    <div class="example-row">
+      <div class="ex-card">
+        <div class="ex-label">Character-Level</div>
+        <div class="ex-content">"tokenization" → t-o-k-e-n-i-z-a-t-i-o-n (12 tokens). Too granular — each character carries almost no semantic information. Sequences become very long, making attention expensive.</div>
+        <div class="verdict v-no">TOO FINE ✗</div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-label">Subword-Level (BPE)</div>
+        <div class="ex-content">"tokenization" → "token" + "ization" (2 tokens). Each part carries meaning. Unknown words are handled gracefully. Length is balanced.</div>
+        <div class="verdict v-yes">JUST RIGHT ✓</div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-label">Word-Level</div>
+        <div class="ex-content">"tokenization" → "tokenization" (but what if "tokenization" isn't in the vocabulary?). OOV problem: unknown words become [UNK] and all information is lost.</div>
+        <div class="verdict v-no">OOV PROBLEM ✗</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">🛡️ The OOV Guarantee: Why BPE Starts with 256 Characters</div>
+    <p>BPE begins with all 256 possible UTF-8 byte values as the base vocabulary. This guarantees that <strong>every possible text in any language can always be tokenized</strong> — because any byte sequence can be represented as a combination of those 256 base characters.</p>
+    <p>The BPE algorithm then learns to <strong>merge adjacent pairs</strong> (never trigrams — hence BYTE PAIR encoding). Each merge combines the two most frequently co-occurring adjacent tokens into a new token, adding it to the vocabulary. After 50,000 merges: GPT-2's vocabulary of 50,256. After ~200,000 merges: GPT-4's vocabulary.</p>
+    <p>Between 1980 and ~2019, many tokenization schemes competed. BPE won because it: (1) eliminates OOV, (2) balances common words with subwords and morphemes, (3) is deterministic and fast at inference, and (4) handles all languages through the UTF-8 base.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">🌍 Token Fertility — Language Representation Bias</div>
+    <p><strong>Token fertility</strong> measures how many tokens are needed to express the same meaning in different languages. English is overrepresented in training corpora, so English words are efficiently encoded as single tokens. Hindi and Indic languages are underrepresented — the same meaning often requires more tokens.</p>
+    <p><strong>Interview question (real):</strong> A student sends 80 input tokens, the model generates 150 output tokens — yet the API reports 5,000 tokens consumed. Why? Answer: In an agentic loop, the model goes through multiple reasoning iterations where the LLM calls tools, re-reads context, and generates intermediate thinking tokens. Those reasoning tokens are consumed but never shown to the user — they exist as internal dialogue between the model and the harness.</p>
+    <p>Fun fact: GPT models sometimes reason <strong>internally in Chinese</strong> even when the user writes in English, because certain mathematical or logical concepts require fewer Chinese tokens to express, making the reasoning cheaper.</p>
   </div>
 </section>
 
 <div class="quizsec" id="quiz3">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 3 of 6</div><div><div class="qtitle">BPE Tokenization · One-Hot → Embeddings</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q3fill"></div></div><span class="sbval" id="q3score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 3 of 6</div><div><div class="qtitle">BPE Concepts · Subword Tokenization · Token Fertility</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q3fill"></div></div><span class="sbval" id="q3score">0 / 6</span></div>
     <div id="q3qs"></div>
-    <div class="qresult" id="q3res"><div class="remoji" id="q3emoji"></div><div class="rscore" id="q3rtxt"></div><div class="rmsg" id="q3rmsg"></div><button class="rretry" onclick="retryQuiz(3)">↺ Retry</button></div>
+    <div class="qresult" id="q3res"><div class="remoji" id="q3emoji"></div><div class="rscore" id="q3rtxt"></div><div class="rmsg" id="q3rmsg"></div><button class="rretry" onclick="retryQuiz(3)">↺ Retry Quiz 3</button></div>
   </div>
 </div>
 
 <hr class="div">
+<!-- ═══════════ S4: BPE Walkthrough + Embeddings ═══════════ -->
 <section class="sec" id="s4">
-  <div class="slabel">04 · Multimodal Tokens</div>
-  <h2 class="stitle">Image &amp; Audio Tokens &amp; <span style="color:var(--a5)">Common Embedding Space</span></h2>
-  <p class="sdesc">All modalities map to a common embedding space via different tokenization strategies — learned for images, physics-based for audio.</p>
+  <div class="slabel">04 · BPE &amp; Embeddings</div>
+  <h2 class="stitle">BPE Walkthrough &amp; <span style="color:var(--a5)">Word Embeddings</span></h2>
+  <p class="sdesc">A concrete worked example of BPE vocabulary building, followed by how token indices are converted to dense semantic vectors through the embedding matrix.</p>
 
-  <div class="g3">
-    <div class="card"><span class="ci">🖼️</span><div class="ct">Image Tokens</div><div class="cb">Split into 16×16 patches. Flatten + linear projection → embedding vector. No vocabulary needed — RGB is already numerical.</div></div>
-    <div class="card"><span class="ci">🎵</span><div class="ct">Audio Tokens</div><div class="cb">Raw waveform → Fourier transform per time window → Mel scale (log frequency) → 80-dim vector per window. Physics-based, not learned.</div></div>
-    <div class="card"><span class="ci">🧠</span><div class="ct">Common Space</div><div class="cb">Text, image, and audio embeddings all project to the same dimensional space (e.g., 256-dim). Proof is empirical — the model works, so the hypothesis holds.</div></div>
+  <div class="tbox">
+    <div class="tbox-title">🔬 BPE Worked Example: Building a Vocabulary from Scratch</div>
+    <p>Corpus: <strong>"low" ×5, "lower" ×2, "newest" ×6</strong>. Initial vocabulary = 9 characters: {E, L, N, O, R, S, T, W, .}</p>
+    <table class="compare-table">
+      <thead><tr><th>Step</th><th>Most Frequent Pair</th><th>Count</th><th>Merge Rule</th><th>New Token</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>W + E</td><td>8</td><td>W, E → WE</td><td>WE</td></tr>
+        <tr><td>2</td><td>L + O</td><td>7</td><td>L, O → LO</td><td>LO</td></tr>
+        <tr><td>3</td><td>N + E</td><td>6</td><td>N, E → NE</td><td>NE</td></tr>
+        <tr><td>4</td><td>NE + WE</td><td>6</td><td>NE, WE → NEWE</td><td>NEWE</td></tr>
+        <tr><td>5</td><td>NEWE + S</td><td>6</td><td>NEWE, S → NEWES</td><td>NEWES</td></tr>
+        <tr><td>6</td><td>NEWES + T</td><td>6</td><td>NEWES, T → NEWEST</td><td>NEWEST</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Final vocabulary:</strong> 9 original characters + 6 merged tokens = <strong>15 tokens total</strong>. Now encoding "low newest": L-O-W→LO, then apply rules → <code>[LO][W][NEWEST]</code> — just 3 tokens. Compare with character-level: 9 tokens.</p>
   </div>
 
-  <div class="tbox" style="margin-top:1.2rem">
-    <div class="tbox-title">🧩 Two Neuron Jobs</div>
-    <p>Every neuron in a neural network performs exactly two operations:</p>
-    <div class="code-box">z = w₁x₁ + w₂x₂ + ... + wₙxₙ + b   ← linear combination (job 1)
-a = σ(z)                               ← activation function (job 2)</div>
-    <p><strong>Weights perform rotation</strong> in the input space. <strong>Bias performs translation.</strong> Without the activation function, stacking layers is equivalent to a single linear transformation — depth provides no benefit unless nonlinearity is added.</p>
+  <div class="tbox">
+    <div class="tbox-title">🔢 Tiktokenizer: Real Token Indices in GPT-4</div>
+    <p>The <strong>tiktokenizer</strong> tool reveals how real text is tokenized with the O200K vocabulary. For "I love Data Science":</p>
+    <div class="code-box">Token: "I"        → index 40
+Token: " love"    → index 3,047
+Token: " Data"    → index 1,238
+Token: " Science" → index 11,226</div>
+    <p>Notice: spaces are <strong>part of the token</strong> (leading space convention). Index 11,226 means this merge was learned as the (11,226 − 256)th rule — rule #10,970. Early indices = base UTF-8 characters; high indices = late-learned compound tokens.</p>
+    <p>Name bias: "Andrew" → single token (in vocabulary). "Deepak" → split into subwords (NOT in vocabulary as single token). Western names are overrepresented; Indian names require more tokens. <strong>GPT is not a trademark</strong> — it describes the architecture. Claude, Gemini, Grok are all Generative Pre-Trained Transformer models.</p>
   </div>
 
-  <div class="kfact"><strong>Deep learning hypothesis:</strong> A common embedding space exists for text, image, and audio. Proof is empirical — the model works well, so the hypothesis holds. Embedding properties (similar words = close vectors) are LEARNED, not designed.</div>
+  <div class="tbox">
+    <div class="tbox-title">⬜ One-Hot Encoding: The Problem It Solves and the Problem It Creates</div>
+    <p>Token indices (integers like 40, 3047) cannot be directly fed into neural networks as raw numbers — that would incorrectly imply "love" (3047) is 76× larger than "I" (40). Instead, we use <strong>one-hot encoding</strong>:</p>
+    <p>For vocabulary size 200,000: create a 200,000-dimensional vector. All zeros, except position = vocabulary index → set to 1. Token "I" (index 40) → [0, 0, ..., 0, 1, 0, ..., 0] with a single 1 at position 40.</p>
+    <p><strong>The problem:</strong> The dot product between any two one-hot vectors is ALWAYS zero (they are orthogonal). This treats every word as equally unrelated to every other word — "closet" and "cupboard" appear as mathematically identical in distance to "closet" and "aeroplane." This is semantically wrong.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">🎭 The Closet/Cupboard/Toilet Problem</div>
+    <p>Consider three words: "closet," "cupboard," "toilet." In <strong>American English</strong>: closet ≈ cupboard (both = furniture for storage). In <strong>Indian English</strong>: closet ≈ toilet (both = the bathroom). One-hot encoding has no way to represent this context-dependent semantic relationship.</p>
+    <p>The solution is <strong>word embeddings</strong>: a learned matrix W of shape (embedding_dim × vocab_size), e.g., (256 × 200,000). Multiplying W by a one-hot vector extracts the corresponding column — a 256-dimensional dense vector for that token. Operation: E = W × I, where I is (200,000 × 4) for 4 tokens → output E is (256 × 4).</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">👑 Embedding Geometry: King-Queen-Man-Woman</div>
+    <p>After training, word embeddings exhibit a remarkable property: words with similar meanings cluster together in the 256-dimensional embedding space.</p>
+    <div class="code-box">king ────── queen       (same distance = gender difference)
+ │              │
+man ─────── woman
+
+walking ─── walked     (same distance = tense difference)
+ │              │
+swimming ── swam
+
+India ────── Delhi      (same distance = capital relationship)
+ │              │
+France ────  Paris</div>
+    <p><strong>Critical insight from Prof. Subramani:</strong> <em>"We do NOT design the architecture to ensure similar words come close. We train end-to-end, and it so happens that after training, they appear close together. This is a post-facto explanation, not a design constraint."</em> Deep learning deliberately avoids handcrafted feature engineering — these relationships emerge.</p>
+  </div>
 </section>
 
 <div class="quizsec" id="quiz4">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 4 of 6</div><div><div class="qtitle">Image &amp; Audio Tokens · Neurons · Embeddings</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q4fill"></div></div><span class="sbval" id="q4score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 4 of 6</div><div><div class="qtitle">BPE Walkthrough · Vocabulary · Embeddings</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q4fill"></div></div><span class="sbval" id="q4score">0 / 6</span></div>
     <div id="q4qs"></div>
-    <div class="qresult" id="q4res"><div class="remoji" id="q4emoji"></div><div class="rscore" id="q4rtxt"></div><div class="rmsg" id="q4rmsg"></div><button class="rretry" onclick="retryQuiz(4)">↺ Retry</button></div>
+    <div class="qresult" id="q4res"><div class="remoji" id="q4emoji"></div><div class="rscore" id="q4rtxt"></div><div class="rmsg" id="q4rmsg"></div><button class="rretry" onclick="retryQuiz(4)">↺ Retry Quiz 4</button></div>
   </div>
 </div>
 
 <hr class="div">
+<!-- ═══════════ S5: Image & Audio ═══════════ -->
 <section class="sec" id="s5">
-  <div class="slabel">05 · Audio &amp; Multimodal</div>
-  <h2 class="stitle">Audio Tokenization &amp; <span style="color:var(--a3)">Multimodal Embedding</span></h2>
-  <p class="sdesc">Audio tokenization uses physics (Fourier + Mel scale) rather than learned merges. A common embedding space unites all modalities.</p>
+  <div class="slabel">05 · Image &amp; Audio</div>
+  <h2 class="stitle">Image Tokenization, Audio <span style="color:var(--a1)">Tokenization</span> &amp; Multimodal Embeddings</h2>
+  <p class="sdesc">Images and audio don't need a vocabulary — they are already numerical. Their tokenization strategies differ: patchification for images, physics-based Fourier analysis for audio, then a common embedding space for all.</p>
 
   <div class="tbox">
-    <div class="tbox-title">🎵 Audio as a Smoothie — The Fourier Analogy</div>
-    <p>The professor uses a vivid analogy: <strong>audio is like a smoothie.</strong> A smoothie blends fruits together into one undifferentiated liquid. Knowing it tastes fruity doesn't tell you how much mango vs banana went in. The <strong>Fourier transform is the machine that reverse-engineers the smoothie</strong> — given the raw audio waveform (the blended drink), it decomposes it back into the individual frequencies (the fruits) that were mixed together.</p>
-    <p>Technically: a raw audio recording at 16 kHz is just a stream of amplitude samples — 16,000 numbers per second. Applied per short time window, the Fourier transform outputs <strong>how much energy is present at each frequency</strong> in that window.</p>
-    <div class="code-box">Raw waveform (16 kHz) → [Fourier per time window] → frequency energy spectrum
-→ [Mel filterbank, 80 bins] → 80-dim log Mel spectrogram vector per window</div>
-  </div>
-
-  <div class="tbox">
-    <div class="tbox-title">🔊 The Mel Scale — Why Logarithmic?</div>
-    <p>Human hearing is not linear. We can clearly distinguish <strong>10 Hz vs 20 Hz</strong> — those sound very different. But we <strong>cannot distinguish 7,000 Hz from 8,000 Hz</strong> — they sound almost identical despite a 1,000 Hz difference.</p>
-    <p>The Mel scale is a <strong>logarithmic frequency mapping that matches human auditory perception</strong>: many frequency bins at low frequencies (where we are sensitive) and fewer at high frequencies (where we are not). Using 80 Mel bins captures the perceptually relevant information efficiently.</p>
+    <div class="tbox-title">🖼️ Image Tokenization: "An Image is Worth 16×16 Words" (ViT Paper)</div>
+    <p>The Vision Transformer (ViT) paper's title captures the key idea: divide the image into a grid of fixed-size patches and treat each patch as one "word." For a 224×224 image with 16×16 patches: (224 ÷ 16)² = <strong>196 patches = 196 tokens</strong>.</p>
+    <p>Process: flatten each 16×16×3 (RGB) patch into a 768-dimensional vector (16×16×3 = 768 numbers), then pass through a learnable linear projection to the embedding dimension. No vocabulary needed — RGB pixel values are already numbers, so there is no categorical-to-numerical conversion required.</p>
     <table class="compare-table">
-      <thead><tr><th>Property</th><th>Linear Scale</th><th>Mel Scale (Log)</th></tr></thead>
+      <thead><tr><th>Aspect</th><th>Text Tokenization</th><th>Image Tokenization</th></tr></thead>
       <tbody>
-        <tr><td>Frequency resolution at low Hz</td><td>Same as at high Hz</td><td>Many bins — high resolution</td></tr>
-        <tr><td>Frequency resolution at high Hz</td><td>Same as at low Hz</td><td>Fewer bins — low resolution</td></tr>
-        <tr><td>Matches human hearing?</td><td>No</td><td>Yes — designed for perception</td></tr>
-        <tr><td>Standard dimensionality</td><td>Variable</td><td>80 bins per time window</td></tr>
+        <tr><td>Vocabulary needed?</td><td>Yes — BPE</td><td>No — pixels are already numbers</td></tr>
+        <tr><td>One-hot encoding?</td><td>Yes</td><td>No</td></tr>
+        <tr><td>Token unit</td><td>Subword</td><td>16×16 pixel patch</td></tr>
+        <tr><td>Processing options</td><td>Fixed (BPE rules)</td><td>Flexible: raw flatten, convolution, Fourier, wavelet</td></tr>
       </tbody>
     </table>
+    <p>Extensions: <strong>CT scans</strong> → 3D cuboid patches. <strong>Videos</strong> → 2D spatial patches + 1 time dimension = space-time patches. <strong>3D movies</strong> → 4D patches are theoretically possible. The transformer is modality-agnostic — anything that can be sliced into a sequence of fixed vectors works.</p>
   </div>
 
   <div class="tbox">
-    <div class="tbox-title">🌐 Common Embedding Space — "Proof is in the Pudding"</div>
-    <p>The <strong>common embedding space hypothesis</strong> states that text, images, and audio can all be projected into the same high-dimensional vector space, where semantically related content from different modalities ends up close together. A photo of a cat and the word "cat" should have nearby embeddings.</p>
-    <p>This is <strong>not derived from first principles</strong> — it is an empirical finding. "The proof is in the pudding": multimodal models trained this way achieve excellent performance, which validates the hypothesis post-hoc. The embedding dimension (e.g., 256) is a design choice; the meaningful structure is learned.</p>
-    <div class="misconception"><strong>Misconception:</strong> "Static word embeddings solve the polysemy problem — 'bank' always gets the same representation."</div>
-    <div class="correction"><strong>Reality:</strong> Static embeddings give 'bank' one fixed vector regardless of context — river bank vs financial bank are identical. Dynamic embeddings (via the attention mechanism, covered next lecture) compute context-dependent representations. This is the key motivation for Transformers over older word2vec-style embeddings.</div>
+    <div class="tbox-title">🎵 Audio Tokenization: Reverse-Engineering the Smoothie</div>
+    <p>Audio is recorded at 16 kHz (16,000 amplitude values per second) — one single combined signal. Prof. Subramani's analogy: <em>"Audio is like a smoothie. You drink it and it's one signal. But a foodie can taste the ingredients. The Fourier transform is like reverse-engineering the smoothie to find what frequencies went in."</em></p>
+    <ol class="step-list">
+      <li><strong>Split raw audio into short time windows</strong> (overlapping frames)</li>
+      <li><strong>Apply Fourier Transform per window</strong> — decompose the combined signal into its constituent frequencies (which pitches are present, and at what intensity)</li>
+      <li><strong>Map to the Mel scale</strong> — compress the frequency axis to match human auditory perception</li>
+      <li><strong>Compute log Mel Spectrogram</strong> — apply log transformation → 80-dimensional feature vector per time window</li>
+      <li><strong>Sequence of 80-dim vectors</strong> — pass through embedding layer → ready for transformer</li>
+    </ol>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">👂 Why Logarithmic (Mel) Frequencies Match Human Hearing</div>
+    <p>Human ears are NOT linear in frequency perception. We can easily distinguish 10 Hz from 20 Hz (a 2× ratio — low frequencies). But we CANNOT distinguish 7,000 Hz from 8,000 Hz (just a 14% difference — high frequencies). Our perception is logarithmic.</p>
+    <p>The <strong>Mel scale</strong> mirrors this: denser frequency bins at low frequencies (where human discrimination is fine-grained) and fewer bins at high frequencies (where we are coarse). This makes Mel features far more useful than raw FFT bins for speech and music tasks. Whisper (OpenAI) uses exactly this log Mel spectrogram as its audio input.</p>
+    <p><strong>Physics-based vs. learned:</strong> Unlike BPE (learned from corpus statistics), audio tokenization uses the Fourier transform — a mathematical operation from physics. The scheme is universal and predetermined; no training corpus is needed to decide how to tokenize audio.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">🌐 The Common Embedding Space Hypothesis</div>
+    <p>The central hypothesis: text, image, and audio can all be projected into the <strong>same embedding dimension</strong> and the transformer processes them identically after that point.</p>
+    <div class="code-box">TEXT  → BPE → one-hot → [W_text:  256 × 200K] → 256-dim vector
+IMAGE → patches → flatten → [W_img:   256 × 768]  → 256-dim vector
+AUDIO → Mel spec → [W_audio: 256 × 80]   → 256-dim vector
+                                           ↓
+                           SAME embedding dimension = 256
+                           SAME transformer processes everything</div>
+    <p>Each modality has its own embedding weight matrix, but all must produce the same output dimension. These matrices are <strong>learned end-to-end</strong> together with the main task. Pre-trained cross-modal embeddings (CLIP) do this explicitly with contrastive learning between images and text.</p>
+    <p>As Prof. Subramani put it: <em>"The proof is in the pudding — our GPT/Claude model works well, so the hypothesis is true."</em></p>
+  </div>
+
+  <div class="misconception">
+    <div class="misconception-label">❌ Misconception: Static embeddings already capture meaning well enough</div>
+    Static embeddings (like Word2Vec) assign ONE fixed vector per word. The word "station" always gets the same vector — whether it means train station, pizza station, or space station. The meaning cannot adapt to context.
+  </div>
+  <div class="correction">
+    <div class="correction-label">✅ Dynamic Embeddings via Attention</div>
+    The <strong>attention mechanism</strong> (next lecture) modifies each token's embedding based on its surrounding context. "Station" after "train" and "left" gets a very different vector than "station" in "police station." Same word, different context → different representation.
   </div>
 </section>
 
 <div class="quizsec" id="quiz5">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 5 of 6</div><div><div class="qtitle">Audio Tokenization · Mel Scale · Multimodal Embedding</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q5fill"></div></div><span class="sbval" id="q5score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 5 of 6</div><div><div class="qtitle">Image Tokens · Audio (Mel) · Multimodal Embeddings</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q5fill"></div></div><span class="sbval" id="q5score">0 / 6</span></div>
     <div id="q5qs"></div>
-    <div class="qresult" id="q5res"><div class="remoji" id="q5emoji"></div><div class="rscore" id="q5rtxt"></div><div class="rmsg" id="q5rmsg"></div><button class="rretry" onclick="retryQuiz(5)">↺ Retry</button></div>
+    <div class="qresult" id="q5res"><div class="remoji" id="q5emoji"></div><div class="rscore" id="q5rtxt"></div><div class="rmsg" id="q5rmsg"></div><button class="rretry" onclick="retryQuiz(5)">↺ Retry Quiz 5</button></div>
   </div>
 </div>
 
 <hr class="div">
+<!-- ═══════════ S6: Neural Networks ═══════════ -->
 <section class="sec" id="s6">
-  <div class="slabel">06 · Neurons &amp; Networks</div>
-  <h2 class="stitle">Neurons, Layers &amp; <span style="color:var(--a2)">Decision Boundaries</span></h2>
-  <p class="sdesc">A neuron does two jobs. A layer stacks neurons. A network stacks layers. Together they learn to carve any decision boundary — even circular ones.</p>
+  <div class="slabel">06 · Neural Networks</div>
+  <h2 class="stitle">Neurons, Layers &amp; <span style="color:var(--a3)">Decision Boundaries</span></h2>
+  <p class="sdesc">The three abstractions of deep learning: neuron (2 jobs) → layer (collection of neurons) → network (stack of layers). Training finds the weights and biases that produce the correct decision boundary.</p>
 
   <div class="tbox">
-    <div class="tbox-title">🧠 The Neuron — Two Jobs</div>
-    <p>Every neuron in every architecture performs exactly two operations in sequence:</p>
-    <div class="code-box">Job 1 — Linear Combination:  z = Σ(wᵢ · xᵢ) + b
-Job 2 — Activation:          a = σ(z)</div>
-    <p><strong>Weights (w) perform rotation</strong> — they scale and mix the input dimensions. <strong>Bias (b) performs translation</strong> — it shifts the decision boundary away from the origin. Without bias, every decision boundary is forced to pass through the origin, severely limiting expressiveness.</p>
-    <p>Without the activation function σ, any stack of linear layers collapses to a single linear transformation: W₂(W₁x + b₁) + b₂ = (W₂W₁)x + (W₂b₁ + b₂). Nonlinearity is what makes depth meaningful.</p>
+    <div class="tbox-title">⚡ The Neuron's Two Jobs — No Exceptions</div>
+    <p>Every neuron in every neural network performs exactly two operations:</p>
+    <p><strong>Job 1 — Linear Combination:</strong> z = w₁x₁ + w₂x₂ + ... + wₙxₙ + b</p>
+    <p>Weights (W) perform a <strong>rotation</strong> of the coordinate system. Bias (b) performs a <strong>translation</strong>. Together they transform data from one geometric space to another — like adjusting the axes of a coordinate system.</p>
+    <p><strong>Job 2 — Nonlinear Activation:</strong> a = σ(z)</p>
+    <p>The activation function applies a nonlinear transformation. Without it, stacking any number of linear layers would always produce just one linear transformation — no matter how deep the network. The nonlinearity is what gives neural networks their expressive power to learn curved, complex decision boundaries.</p>
   </div>
 
   <div class="tbox">
-    <div class="tbox-title">📐 Dense Layer Parameter Count</div>
-    <p>A <strong>Dense (fully connected) layer</strong> with <strong>n neurons</strong> connected to <strong>m upstream inputs</strong> has:</p>
-    <div class="code-box">Weights: n × m
-Biases:  n × 1
-Total:   n × (m + 1)</div>
-    <p>Example: a Dense layer with 128 neurons connected to 512 upstream inputs has 128 × 512 = 65,536 weights + 128 biases = <strong>65,664 total parameters</strong>.</p>
+    <div class="tbox-title">📊 Activation Functions: When to Use Which</div>
     <table class="compare-table">
-      <thead><tr><th>Layer Type</th><th>Status</th><th>Key Use</th></tr></thead>
+      <thead><tr><th>Activation</th><th>Formula</th><th>Range</th><th>Use Case</th></tr></thead>
       <tbody>
-        <tr><td>Dense (Fully Connected)</td><td>Core, always used</td><td>Final classification head, MLP blocks</td></tr>
-        <tr><td>Convolutional</td><td>Skipped post-2020 in this course</td><td>Image feature extraction (pre-ViT era)</td></tr>
-        <tr><td>Masked Multi-Head Attention</td><td>Core, the heart of Transformers</td><td>Context-aware dynamic representations</td></tr>
+        <tr><td><strong>Linear</strong></td><td>f(z) = z</td><td>(−∞, +∞)</td><td>No transformation — regression output</td></tr>
+        <tr><td><strong>Sigmoid</strong></td><td>f(z) = 1/(1+e⁻ᶻ)</td><td>(0, 1)</td><td>Binary classification output (probability)</td></tr>
+        <tr><td><strong>ReLU</strong></td><td>f(z) = max(0, z)</td><td>[0, +∞)</td><td>Hidden layers — most common, fast</td></tr>
+        <tr><td><strong>Softmax</strong></td><td>f(zₖ) = eᶻᵏ/Σeᶻʲ</td><td>(0,1), sum=1</td><td>Multi-class output (probability distribution)</td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="tbox">
-    <div class="tbox-title">⚡ Activation Functions</div>
+    <div class="tbox-title">🏗️ Three Important Layer Types (2026 View)</div>
+    <p>As of 2026, there are three layer types that matter for modern AI:</p>
     <ol class="step-list">
-      <li><strong>Linear — a = z:</strong> No nonlinearity. Used for regression outputs where any real value is valid. Cannot learn complex patterns on its own.</li>
-      <li><strong>Sigmoid — a = 1/(1+e⁻ᶻ):</strong> Squashes output to (0, 1). Used for binary classification output. Historically common; now mostly replaced by ReLU in hidden layers.</li>
-      <li><strong>ReLU — a = max(0, z):</strong> Most common activation in hidden layers. Simple, fast, avoids vanishing gradients. Used in GPT's MLP blocks.</li>
-      <li><strong>Softmax — a = eᶻⁱ / Σeᶻʲ:</strong> Converts a vector of logits into a probability distribution summing to 1. Used for multi-class classification outputs and attention weight computation.</li>
+      <li><strong>Dense (Fully Connected) Layers</strong> — every neuron connected to every neuron in the upstream layer. Parameters = n × (m + 1) where n = neurons in this layer, m = neurons upstream. For 100 neurons connected to 784: 100 × 785 = <strong>78,500 parameters</strong>.</li>
+      <li><strong>Convolutional Layers</strong> — NOT covered in this course. The reason: post-2020 architectures use attention instead of convolution. Tesla's Full Self-Driving uses <strong>only Vision Transformers</strong> with no convolutions. ANRF (India's research foundation) explicitly excludes pre-2020 architectures from funding. Even Yann LeCun (inventor of CNNs) and Elon Musk debated this on Twitter — Musk's team switched away from CNNs for FSD.</li>
+      <li><strong>Masked Multi-Head Attention</strong> — the workhorse of modern AI. Covered in the next lecture block. Used in every LLM, vision transformer, and audio model.</li>
     </ol>
-    <div class="highlight">💡 TensorFlow Playground insight: to learn a <strong>circular decision boundary</strong>, you need at least <strong>3 neurons in one hidden layer</strong>. With only 2 neurons, the network cannot carve the circular shape regardless of training duration. This demonstrates that network capacity (not just depth) determines what patterns are learnable.</div>
   </div>
 
   <div class="tbox">
-    <div class="tbox-title">🥔 The Deep Learning Philosophy</div>
-    <p>Deep learning's core philosophy can be summarised as <strong>"potato in, gold out."</strong> You feed raw, messy, unprocessed data (the potato) into a deep network and — through end-to-end training — the network learns to extract structured, meaningful representations (the gold) without requiring hand-crafted feature engineering.</p>
-    <p>This contrasts sharply with classical ML: in 2015, you would carefully engineer features (edge detectors, frequency histograms, hand-crafted kernels) and feed those to a classifier. In 2026: feed raw pixels/waveforms/tokens directly. The network learns what features to extract. The embedding structure (similar inputs close together) is an emergent property of this training process — not designed.</p>
+    <div class="tbox-title">🎮 TensorFlow Playground: What Architectures Can Learn</div>
+    <p>Prof. Subramani ran live experiments at <strong>playground.tensorflow.org</strong> with circular decision boundary data (blue vs. orange classes). Results:</p>
+    <table class="compare-table">
+      <thead><tr><th>Configuration</th><th>Hidden Layers × Neurons</th><th>Learns Circular Boundary?</th></tr></thead>
+      <tbody>
+        <tr><td>4+2 neurons, 2 layers</td><td>2 × (4, 2)</td><td style="color:var(--a5)">✓ Yes (hexagon)</td></tr>
+        <tr><td>4 neurons, 1 layer</td><td>1 × 4</td><td style="color:var(--a5)">✓ Yes</td></tr>
+        <tr><td>3 neurons, 1 layer</td><td>1 × 3</td><td style="color:var(--a5)">✓ Yes (minimum that works)</td></tr>
+        <tr><td>2 neurons, 1 layer</td><td>1 × 2</td><td style="color:var(--a1)">✗ No (insufficient capacity)</td></tr>
+        <tr><td>2+2 neurons, 2 layers</td><td>2 × (2, 2)</td><td style="color:var(--a1)">✗ No</td></tr>
+        <tr><td>2+1 neurons, 2 layers</td><td>2 × (2, 1)</td><td style="color:var(--a1)">✗ No</td></tr>
+        <tr><td>1 neuron + x₁², x₂² inputs</td><td>1 × 1 with quadratic features</td><td style="color:var(--a5)">✓ Yes (feature engineering works!)</td></tr>
+      </tbody>
+    </table>
+    <p>Key insight: 1 neuron CAN learn a circular boundary if you feed it <strong>x₁² and x₂²</strong> as inputs — the quadratic features already encode the circular relationship. <strong>Architecture and input features both determine what can be learned</strong>.</p>
+    <p>Prof. Subramani's philosophy: <em>"Potato in, gold out — that is the ultimate philosophy of developing machine learning neural network models."</em> The network's job is to transform any raw data representation into a perfect output.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">📚 Recommended Books (Prof. Subramani's Top 3)</div>
+    <p>If you buy only three books for this course:</p>
+    <ol class="step-list">
+      <li><strong>Build a Large Language Model from Scratch</strong> by Sebastian Raschka — builds every transformer component in PyTorch from zero. Essential companion to this lecture series.</li>
+      <li><strong>AI Engineering</strong> by Chip Huyen — AI ops, MLOps, deployment at scale. The production engineering perspective.</li>
+      <li><strong>Generative AI System Design Interview</strong> by Aminian &amp; Shank — interview prep, case studies, system design patterns for AI products.</li>
+    </ol>
   </div>
 </section>
 
 <div class="quizsec" id="quiz6">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 6 of 6</div><div><div class="qtitle">Neurons · Layer Types · Activation Functions · Decision Boundaries</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q6fill"></div></div><span class="sbval" id="q6score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 6 of 6</div><div><div class="qtitle">Neurons · Activation Functions · Parameter Counting · Decision Boundaries</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q6fill"></div></div><span class="sbval" id="q6score">0 / 6</span></div>
     <div id="q6qs"></div>
-    <div class="qresult" id="q6res"><div class="remoji" id="q6emoji"></div><div class="rscore" id="q6rtxt"></div><div class="rmsg" id="q6rmsg"></div><button class="rretry" onclick="retryQuiz(6)">↺ Retry</button></div>
+    <div class="qresult" id="q6res"><div class="remoji" id="q6emoji"></div><div class="rscore" id="q6rtxt"></div><div class="rmsg" id="q6rmsg"></div><button class="rretry" onclick="retryQuiz(6)">↺ Retry Quiz 6</button></div>
   </div>
 </div>
 
-<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 3 (Sunday) — Tokenization &amp; Neural Networks<br>Prof. Deepak Subramani · QUEST Lab · IISc Bengaluru<br><span style="opacity:.45">30 questions across 6 topic areas · Tutorial + Quiz</span></footer>
+<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 3 — Tokenization, Embeddings &amp; Neural Networks<br>Prof. Deepak Subramani · QUEST Lab · Dept. of Computational and Data Sciences · IISc Bengaluru<br><span style="opacity:.45">36 questions across 6 topic areas · Full tutorial + quiz</span></footer>
 
 <script>
-window.addEventListener('scroll',function(){document.getElementById('pbar').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%';});
+window.addEventListener('scroll',function(){var pct=window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;document.getElementById('pbar').style.width=pct+'%';});
+
 var QUIZZES=[null,
-{title:'CV Tasks · VLMs',qs:[
-  {q:'Image segmentation at the pixel level for a 1-megapixel image involves:',
-   opts:['One classification for the entire image','Up to 1 million individual pixel classifications','One bounding box per object','A single binary mask for the whole scene'],
-   ans:1,exp:'✅ Semantic/instance segmentation classifies EVERY pixel. A 1-megapixel image (1,000 × 1,000) requires 1,000,000 classifications — one per pixel. This is why segmentation is far more expensive than classification or detection.'},
-  {q:'How does a Vision-Language Model (VLM) handle all CV tasks with a single architecture?',
-   opts:['It trains a separate head for each CV task (classification head, detection head, etc.)','It converts all CV tasks into Visual Question Answering — the input is image + text question, output is natural language answer','It uses a different attention mask for each task type','It downsamples all images to the same size and applies classification'],
-   ans:1,exp:'✅ VLMs unify all CV tasks via VQA: "What is in this image?" = classification. "Where are the objects?" = detection. "Which pixels belong to X?" = segmentation. One model, one training recipe, adaptable to any vision task through natural language instructions.'},
-  {q:'Claude accepts image input and produces text output. This makes Claude:',
-   opts:['A full multimodal model like Gemini — generating text, images, and audio','A Vision-Language Model (VLM) — visual input, text output only','A diffusion model — it denoises images into text','A convolutional neural network — it applies spatial filters to images'],
-   ans:1,exp:'✅ Claude is a VLM: it accepts images as input and produces only text. Gemini is truly multimodal — it can generate text, audio, AND images. The distinction matters: VLM is image-in, text-out. Multimodal = any modality in and out.'},
-  {q:'A key insight from the lecture is that computer vision tasks — classification, detection, segmentation — can now all be framed as what single NLP task type?',
-   opts:['Machine Translation','Named Entity Recognition','Visual Question Answering (image + question → text answer)','Text Classification'],
-   ans:2,exp:'✅ VLMs treat all vision tasks as VQA. Classification: "What is the main object?" Detection: "Describe the location of all objects." Segmentation: "List all pixels belonging to each person." This unification is the paradigm shift from specialized CV models to foundation models.'},
-  {q:'In the pre-2022 landscape, processing tabular data, images, and text required:',
-   opts:['One Transformer model that handles all modalities','Separate specialized models — XGBoost for tabular, CNN for images, BERT/RNN for text','One CNN that works across all data types','A single SVM with appropriate kernels'],
-   ans:1,exp:'✅ Pre-2022: each modality needed its own architecture. 2026: one Transformer foundation model handles text, images, audio, code, video. The paradigm shifted from "many specialists" to "one generalist + prompting/fine-tuning."'}
+/* Q1 — CV Tasks & VLMs */
+{title:'CV Tasks · VLMs · Foundation Models',qs:[
+  {q:'A self-driving car needs to distinguish EACH individual pedestrian separately (to track trajectories and predict movement per person). Which CV task is specifically required?',
+   opts:['Semantic segmentation — assign "pedestrian" class to all pedestrian pixels','Instance segmentation — assign a UNIQUE label to EACH pedestrian individually','Object detection — bounding boxes alone are sufficient','Image classification — one label per full camera frame'],
+   ans:1,exp:'✅ Instance segmentation assigns different labels to each distinct object of the same class. Semantic segmentation labels ALL pedestrians the same — you cannot distinguish person A from person B. For trajectory prediction and collision avoidance, the self-driving system must track each person separately, which requires instance (or panoptic) segmentation.'},
+  {q:'A 4K video frame is 3,840 × 2,160 pixels (approximately 8.3 megapixels). Performing instance segmentation on this single frame requires approximately how many individual classifications?',
+   opts:['One classification per object detected (e.g., 20 classifications for 20 objects)','One classification per row (2,160 classifications)','Approximately 8.3 million pixel classifications — one for each pixel','One classification per 16×16 patch (~32,000 classifications)'],
+   ans:2,exp:'✅ Segmentation is pixel-level: EVERY pixel must be assigned a class label. 3,840 × 2,160 = 8,294,400 ≈ 8.3 million individual pixel classifications per frame. For 30fps video this is 248 million classifications per second. This is why segmentation is the most computationally expensive CV task, and why semantic vs. instance distinctions matter for efficiency.'},
+  {q:'Claude accepts an image showing a crowded intersection and the question "Which car is blocking the fire hydrant?" and responds with a natural language description. This makes Claude:',
+   opts:['A fully multimodal model — it both receives and generates multiple modalities','A Vision-Language Model (VLM) — it receives visual and text input and produces text output only','A convolutional neural network — the core image processing is convolution-based','An autonomous agent — it analyzes scenes and makes decisions'],
+   ans:1,exp:'✅ VLM = visual (image) input + text input → text output ONLY. Claude cannot generate images, audio, or video in response — only text. Gemini is the truly multimodal example: it can generate text, images, AND audio. The distinction matters for system design: if your application needs image generation, Claude alone is insufficient.'},
+  {q:'The professor states: "The model is not trying to understand anything — it is simply doing input-output pattern matching." This statement is:',
+   opts:['False — modern LLMs demonstrably understand language semantics at a deep level','True and important — it correctly characterizes the mechanism (statistical pattern matching) without diminishing practical capability','False — VLMs use classical computer vision algorithms that understand scene structure','True but irrelevant — understanding vs. pattern-matching makes no practical difference'],
+   ans:1,exp:'✅ This is the professor\'s key framing: the mechanism is sophisticated statistical pattern matching, not symbolic understanding. Crucially, this does NOT mean the models are ineffective — they can perform tasks that appear to require understanding. But mechanistically, they are transforming input patterns into output patterns learned from training data. This framing matters for correctly predicting failure modes and designing systems.'},
+  {q:'Pre-2022, building a system that handles tabular data, image classification, and text sentiment required:',
+   opts:['One Transformer model fine-tuned for each modality','Three separate specialized models: XGBoost (tabular) + CNN (image) + BERT/RNN (text)','One CNN that handles all three — CNNs can process any input','A single SVM with appropriate kernel functions'],
+   ans:1,exp:'✅ The pre-2022 paradigm: each modality and task needed its own architecture, training data, hyperparameter tuning, and deployment pipeline. Three models = three maintenance burdens. Post-2022: one Transformer foundation model handles all three. The unified tokenization layer (text → subwords, image → patches, tabular → column tokens) makes this possible.'},
+  {q:'A VLM processes the task "classify all objects in this image" via VQA. What makes this unified framing powerful compared to a specialized classification CNN?',
+   opts:['The VQA framing is actually less accurate — CNNs are still superior for standard classification','The VLM can handle NEW tasks (OCR, attribute recognition, spatial relationships) through natural language questions without retraining — the CNN would need a separate training run for each new task','VLMs run faster than CNNs because they skip convolution operations','VQA output is always more structured (JSON) than CNN output (probabilities)'],
+   ans:1,exp:'✅ The VLM\'s power is generalization through natural language. A classification CNN only does classification — that\'s all it was trained for. A VLM can do classification, attribute recognition ("Is this car red?"), spatial relationship ("Is the person to the left of the bicycle?"), OCR, scene understanding, and more — all through different question formulations, without any retraining. This is the paradigm shift: task generality through language.'}
 ]},
-{title:'NLP Spectrum · Task Difficulty',qs:[
-  {q:'Which NLP task is at the EASIEST end of the difficulty spectrum?',
-   opts:['Open-domain conversational agent (ChatGPT)','Machine translation','Spell checking','Question answering'],
-   ans:2,exp:'✅ Spell checking is the easiest NLP task — it can be done with dictionary matching and edit distance (rule-based). No understanding of meaning required. At the hard end: open-domain conversation (ChatGPT/Claude) requires deep language understanding and coherent generation.'},
-  {q:'Text classification/sentiment analysis falls under which NLP category?',
-   opts:['NLG (Natural Language Generation)','NLU (Natural Language Understanding)','Both NLU and NLG equally','Neither — it is a structured prediction task'],
-   ans:1,exp:'✅ NLU (Understanding) = interpreting and categorizing text. Examples: topic modeling, sentiment analysis, NER, intent detection, content filtering. NLG (Generation) = producing new text. Examples: translation, summarization, question answering, language modeling.'},
-  {q:'Why does the professor claim that "solving Question Answering correctly solves all NLP tasks"?',
-   opts:['QA is the only task that requires understanding','Every NLP task can be formulated as a question-answer pair — classification, extraction, translation, summarization all reduce to answering a question','QA is the hardest task so solving it demonstrates maximum capability','QA training data includes all other task types'],
-   ans:1,exp:'✅ Any task = a question with an expected answer format. Sentiment → "Is this positive or negative?" Translation → "What does this say in French?" Summarization → "What is the core message in ≤ 50 words?" NER → "What are all person names mentioned?" QA is the universal formulation.'},
-  {q:'Intent detection for a customer support chatbot (routing "I want a refund" to the refunds team) is classified as:',
-   opts:['Very hard — requires deep understanding of customer psychology','Hard — comparable to machine translation','Easy-Medium — text classification using classical ML or a simple model','Easy — rule-based keyword matching always works'],
-   ans:2,exp:'✅ Intent detection is text classification with a small, predefined label set (order tracking / refunds / fraud / ...). This is an Easy-Medium task solvable with classical ML (Logistic Regression, BERT fine-tuned for classification). It does NOT require a full generative LLM.'},
-  {q:'Machine translation sits at which difficulty level on the NLP spectrum?',
-   opts:['Easy — dictionaries provide word-for-word translation','Easy-Medium — simple sequence mapping','Hard — requires understanding meaning to produce grammatically correct, contextually appropriate output in another language','Medium — similar difficulty to keyword search'],
-   ans:2,exp:'✅ Machine translation is Hard. You must understand the source meaning (not just words), apply grammatical rules of the target language, preserve nuance, handle idioms and cultural references, and produce fluent output. Early MT systems (word substitution) produced famously poor results for these reasons.'}
+/* Q2 — NLP Spectrum */
+{title:'NLP Spectrum · Task Difficulty · Foundation Models',qs:[
+  {q:'A telecom company wants to route customer support calls: customers say "I want to extend my data plan" → route to sales; "My bill seems wrong" → route to billing. Where does this task fall on the NLP difficulty spectrum?',
+   opts:['Hard — requires deep language understanding comparable to machine translation','Easy-Medium — intent detection/text classification using classical ML (a simple fine-tuned model or even keyword matching)','Easy — pure rule-based; no ML needed','Medium — comparable to closed-domain chatbot complexity'],
+   ans:1,exp:'✅ Intent detection with a fixed, small set of categories (sales, billing, tech support, etc.) is a text classification problem — Easy-Medium. A fine-tuned BERT or even a logistic regression on TF-IDF features handles this well. You do NOT need a full LLM for routing to predefined categories. Using ChatGPT for this would be expensive overkill.'},
+  {q:'Machine translation (e.g., English to Kannada for rural government services) sits at what difficulty level, and why?',
+   opts:['Easy — word-by-word dictionary substitution works fine','Easy-Medium — sentence length is usually short so complexity is manageable','Hard — requires understanding source meaning, applying target language grammar, handling idioms, cultural context, and generating fluent output','Medium — similar to text summarization difficulty'],
+   ans:2,exp:'✅ Translation is Hard. Consider "It\'s raining cats and dogs" — word-for-word substitution produces nonsense. You must: (1) understand the source meaning (it\'s raining heavily), (2) find the correct Kannada idiom for heavy rain, (3) construct grammatically correct Kannada, (4) preserve tone and formality. Each step requires deep linguistic knowledge — this is why early MT systems failed badly and why good translation requires foundation models.'},
+  {q:'Prof. Subramani claims "solving Question Answering correctly solves ALL NLP problems." A student challenges: "But text summarization is not a QA problem." The professor\'s best counter-argument is:',
+   opts:['Text summarization IS a QA problem: "What is the main content of this document in 100 words?"','The student is correct — summarization, translation, and generation are fundamentally distinct from QA','Summarization reduces to QA only in English, not in multilingual settings','QA solving makes summarization easier but doesn\'t fully solve it'],
+   ans:0,exp:'✅ Every NLP task can be expressed as a question-answer pair: Summarization → "What is the core message of this document in 3 bullet points?" Translation → "What does this sentence mean in French?" Sentiment → "Is this review positive, negative, or neutral?" NER → "List all organization names mentioned." QA is not just one task — it is a universal interface for all tasks. Solving QA = having a model that follows arbitrary natural language instructions.'},
+  {q:'A product manager proposes: "We should use GPT-4 for our employee leave request chatbot — employees type their leave request and the bot processes it." A senior engineer says this is overkill. Who is right?',
+   opts:['Product manager — GPT-4 handles edge cases better','Senior engineer — "How do I apply for leave?" is a CLOSED-DOMAIN query answerable from a fixed FAQ; a simple retrieval system (BM25 + templates) is sufficient and 100× cheaper','Both are right — accuracy vs. cost tradeoff','Neither — all chatbots require foundation models in 2026'],
+   ans:1,exp:'✅ The senior engineer is correct. This is the key lesson from the NLP difficulty spectrum: match tool complexity to task complexity. Leave request queries are: (1) limited domain (one company\'s HR policies), (2) mostly repeated questions, (3) answerable from a fixed document. A BM25 search over an HR FAQ + template responses handles 95% of queries. Using GPT-4 costs 100-1000× more for minimal quality gain. Always ask: can a simpler solution solve this adequately?'},
+  {q:'The "old paradigm" required a separate specialist model for each NLP task. What single change enabled the "new paradigm" of one foundation model handling all tasks?',
+   opts:['Larger training datasets — bigger data alone enabled generalization','Attention mechanisms plus self-supervised pre-training on internet-scale text, producing models that learn general language representations transferable to any task','Cloud computing — cheap GPUs made it economical to run multiple specialist models simultaneously','RLHF — human feedback training made models versatile'],
+   ans:1,exp:'✅ The paradigm shift required TWO enablers working together: (1) The Transformer architecture with self-attention — which can model arbitrary long-range dependencies in text, (2) Self-supervised pre-training on internet-scale data — which exposes the model to virtually every language pattern, domain, and task implicitly. Together, they create a model with general language understanding that can be directed to any specific task through prompting or minimal fine-tuning.'},
+  {q:'A student observes that the "closed-domain chatbot" for Chipotle ordering sits at the MEDIUM difficulty level — not Easy. What makes it harder than simple intent detection?',
+   opts:['Chipotle menus are more complex than standard text classification datasets','It requires multi-turn dialogue management, tracking order state (what has been ordered, customizations, quantities), handling ambiguity ("make it spicy" = which level?), and maintaining context across the conversation','Voice ordering requires additional speech recognition components','Chipotle uses a proprietary language model that is technically complex'],
+   ans:1,exp:'✅ The difficulty is the multi-turn, stateful nature. Single-turn intent detection = one query → one classification. A restaurant chatbot must: maintain order state ("I want a burrito" → later "add guacamole" → the guac goes ON the burrito), handle ambiguity ("extra spicy" = salsa level? protein preparation?), manage confirmations, corrections, and payment. This is an entire dialogue management problem, not just classification. State management across turns is what pushes it to Medium difficulty.'}
 ]},
-{title:'BPE Tokenization · Embeddings',qs:[
-  {q:'What is the starting vocabulary for Byte Pair Encoding (BPE)?',
-   opts:['All words in the training corpus','The 1,000 most common English words','All 256 UTF-8 byte/character tokens','The 26 letters of the alphabet'],
-   ans:2,exp:'✅ BPE starts with 256 individual byte tokens representing all UTF-8 characters. This guarantees NO out-of-vocabulary (OOV) problem — any text in any language can always be tokenized (though rare characters may require many tokens). GPT-4\'s vocabulary: 256 base + ~200K merges = ~200K total tokens.'},
-  {q:'BPE merges which unit of tokens at each step?',
-   opts:['Trigrams — the three most frequent consecutive tokens','Unigrams — the single most frequent token','Bigrams (pairs) — the two-token adjacent sequence with highest frequency in the corpus','Words — the most frequent complete word'],
-   ans:2,exp:'✅ BPE = Byte PAIR Encoding. It always merges pairs (bigrams). At each step: count all adjacent token pairs in the corpus → find the most frequent pair → create a new merged token → replace all occurrences → repeat. Never trigrams.'},
-  {q:'The main advantage of subword tokenization over word-level tokenization is:',
-   opts:['Subword tokens are easier for humans to read','Subword tokenization eliminates the OOV (Out-of-Vocabulary) problem — any word can be composed from subwords + individual characters','Subword tokenization requires less memory','Subword tokens are always shorter than word tokens'],
-   ans:1,exp:'✅ Word-level: if "tokenization" is not in vocabulary → OOV error. Subword: "token" + "ization" are in vocabulary → tokenized successfully. Since individual characters are always in vocabulary (UTF-8 base), no word is ever truly out-of-vocabulary.'},
-  {q:'Why is one-hot encoding of words considered a poor representation for ML models?',
-   opts:['One-hot vectors are too large for modern hardware','One-hot encoding treats all words as equally unrelated — the dot product between any two one-hot vectors is zero, ignoring semantic relationships','One-hot encoding cannot represent more than 1000 words','One-hot encoding requires supervised labels'],
-   ans:1,exp:'✅ One-hot places every word at equal geometric distance from every other word. "closet" and "cupboard" are as "different" as "closet" and "aeroplane." This is factually wrong. Word embeddings learn dense vectors where similar words cluster together in embedding space.'},
-  {q:'Token fertility describes the observation that:',
-   opts:['Larger vocabularies produce more tokens per sentence','Hindi text requires more tokens than English text with equivalent meaning — reflecting Hindi\'s underrepresentation in GPT vocabulary','BPE fertility increases with corpus size','Subword tokens are more fertile than character tokens'],
-   ans:1,exp:'✅ Token fertility = tokens needed per unit of meaning. English (overrepresented in training data) has low fertility — common English words are single tokens. Hindi (underrepresented) has high fertility — same meaning requires more, shorter subword tokens. More tokens = more compute + higher cost.'}
+/* Q3 — BPE Concepts */
+{title:'BPE Concepts · Subword Tokenization · Token Fertility',qs:[
+  {q:'Prof. Subramani\'s daughter said "Why don\'t you have an absentation?" (combining "absent" from school roll-call with the "-ation" suffix). What principle does this anecdote demonstrate about language processing?',
+   opts:['Children make random errors with suffixes until age 12','Humans process language at the subword level — recognizing familiar morphemes (absent, -ation) and combining them generatively, just as BPE tokenizes into meaningful subword units','Children learn complete words, not subwords, and apply them incorrectly','The anecdote demonstrates overfitting to school vocabulary'],
+   ans:1,exp:'✅ This is exactly subword-level language processing. The daughter didn\'t treat "absent" and "presentation" as atomic blobs. She decomposed "presentation" into "present" + "-ation" and substituted "absent" (a known morpheme) to create "absentation." BPE replicates this: instead of treating words as atomic (word-level) or individual letters (char-level), it identifies meaningful subword units. The analogy makes BPE intuitive: we process language this way naturally.'},
+  {q:'Why does BPE start with 256 base characters rather than starting with common words or morphemes?',
+   opts:['256 is the number of English letters plus punctuation — just enough for English text','256 UTF-8 byte values represent ALL possible bytes in any text file, guaranteeing that ANY text in ANY language can ALWAYS be tokenized — the OOV (out-of-vocabulary) problem is completely eliminated','Starting with 256 speeds up the merge algorithm by 10×','256 is the standard vocabulary size for classical NLP models'],
+   ans:1,exp:'✅ 256 UTF-8 bytes = complete coverage of every possible byte sequence. Any text — Arabic, Tamil, Python code, emoji, mathematical symbols — is a sequence of bytes. Since every possible byte value is in the vocabulary, tokenization can NEVER fail with "unknown character." Word-level tokenization fails on new words. Character-level fails on unknown characters from different encodings. BPE\'s 256-byte start is the architectural guarantee of zero OOV.'},
+  {q:'BPE is called "Byte PAIR Encoding" because:',
+   opts:['It processes bytes in pairs (two bytes at a time) for efficiency','It always merges exactly TWO adjacent tokens (a bigram) at each step — never single tokens, never three-token sequences','It was developed by two researchers working in pairs','It pairs bytes with their frequency counts in the vocabulary'],
+   ans:1,exp:'✅ PAIR is the key word. At every merge step, BPE finds the single most frequent ADJACENT PAIR of tokens and merges them into one. Always exactly two → one. Never "merge three tokens," never "split one token." This constraint (bigram merging only) is what makes BPE deterministic, efficient, and reversible. Any alternative (trigram merging, variable-length merging) would create ambiguous encodings.'},
+  {q:'A Hindi text with the same semantic content as an English text requires 3× more tokens in GPT. What is the practical implication for a startup building a Hindi-language product?',
+   opts:['The Hindi product will be 3× faster because smaller models can be used','API costs will be approximately 3× higher for Hindi queries vs. English queries of the same content; Indian users effectively subsidize English users through higher token counts','The quality of Hindi responses will be 3× better due to richer tokenization','There is no practical difference — costs are based on characters, not tokens'],
+   ans:1,exp:'✅ Token-based billing means higher fertility = higher cost. If an API charges $0.01 per 1,000 tokens, 100 Hindi tokens ($0.001) expresses the same content as 33 English tokens ($0.00033). At scale, this 3× difference is significant. This asymmetry has driven investment in dedicated Indic language models (Saravam, Bharat GPT, Kannada GPT) that train on Indic-heavy corpora to achieve better coverage and lower fertility for Indian languages.'},
+  {q:'A developer asks Claude a question with 80 input tokens and receives a 150-output-token answer. However, the API bill shows 5,000 tokens consumed. The MOST LIKELY explanation is:',
+   opts:['The API has a minimum billing of 5,000 tokens per request','The developer\'s API key is being used by multiple processes simultaneously','The request was processed in an agentic loop: the model called internal tools, generated intermediate reasoning tokens, and performed multiple LLM-to-tool interactions before producing the final 150-token answer — those intermediate tokens are consumed but not shown','There was a billing error and the developer should contact support'],
+   ans:2,exp:'✅ In agentic systems, the LLM may perform multiple turns of internal reasoning before producing its final answer. Each tool call, result processing, and re-thinking step consumes tokens. The user sees only the final 150-token output, but the behind-the-scenes dialogue (tool invocations, reasoning chains, retries) contributed the remaining ~4,770 tokens. This is why agentic AI costs scale differently than simple single-turn queries.'},
+  {q:'Character-level tokenization has what fundamental weakness that subword tokenization solves?',
+   opts:['Character-level tokenization is slower to compute than subword tokenization','Characters carry almost no semantic information individually — "h", "o", "t" don\'t signal "temperature" until assembled. Sequences become very long, making attention O(n²) extremely expensive, and training is harder with such sparse, low-information tokens','Character-level tokenization cannot handle punctuation or numbers','Character-level tokenization requires a larger vocabulary than subword tokenization'],
+   ans:1,exp:'✅ The information density problem. The character "t" could be the start of "the," "train," "temperature," "токен" — no information about meaning. Subword token "train" immediately conveys motion, vehicles, learning. Crucially, longer sequences = quadratic attention cost: a 12-character word = 12 tokens at character level, vs. 2-3 tokens at subword level. Quadratic cost means character-level sequences are 16-36× more expensive to process with attention than subword sequences for the same text.'}
 ]},
-{title:'Image & Audio Tokens · Neurons',qs:[
-  {q:'In a Vision Transformer (ViT), how is an image converted into tokens?',
-   opts:['Each pixel becomes one token','The image is flattened into one very long vector','The image is divided into fixed-size patches (e.g., 16×16 pixels); each patch is flattened and linearly projected into an embedding vector','The image is converted to grayscale and each row becomes one token'],
-   ans:2,exp:'✅ ViT patchification: split into non-overlapping 16×16 patches → flatten each patch (16×16×3 = 768 values for RGB) → linear projection → embedding vector + positional embedding → sequence of patch tokens. No vocabulary needed — RGB values are already numerical.'},
-  {q:'Why does audio tokenization use the Mel scale (logarithmic frequency)?',
-   opts:['The Mel scale compresses audio to fewer bits','Human ears are more sensitive to differences in low frequencies than high frequencies — the log scale mirrors human auditory perception','The Mel scale is faster to compute than linear frequency','Mel scale tokenization requires no preprocessing'],
-   ans:1,exp:'✅ Humans can distinguish 10 Hz from 20 Hz easily, but cannot distinguish 7,000 Hz from 8,000 Hz. The Mel scale places more frequency bins at low frequencies (where human discrimination is fine) and fewer at high frequencies (where it is coarse) — matching how humans actually hear.'},
-  {q:'Audio tokenization is described as "physics-based." This means:',
-   opts:['Audio tokens are randomly generated','The tokenization scheme (Fourier transform → Mel spectrogram) is derived from physical acoustics principles, not learned from data like BPE','Audio models are trained on physics simulations','Audio tokens require a physics engine to decode'],
-   ans:1,exp:'✅ Unlike BPE (learned from data via frequency counting), audio tokenization uses the Fourier transform (a mathematical physics operation) to decompose the sound signal into frequencies, then maps to the Mel scale (based on human auditory physics). The scheme is predetermined, not data-driven.'},
-  {q:'A neuron in a neural network performs two operations. What are they?',
-   opts:['Convolution followed by pooling','Forward pass followed by backward pass','Linear combination of inputs (z = Σwᵢxᵢ + b) followed by a nonlinear activation function (a = σ(z))','Tokenization followed by embedding'],
-   ans:2,exp:'✅ Every neuron: (1) Computes a weighted sum of all its inputs plus a bias: z = w₁x₁ + w₂x₂ + ... + wₙxₙ + b. (2) Passes z through a nonlinear activation function: a = σ(z) where σ can be ReLU, sigmoid, softmax, etc. Both steps are required — only (1) would make the network linear regardless of depth.'},
-  {q:'The embedding properties (similar words having close vectors) in a trained model are:',
-   opts:['Explicitly designed — engineers manually set which words should be similar','A post-facto emergent property — learned end-to-end during training; similarity is not a design constraint but arises naturally','Randomly assigned — similarity in embedding space is coincidental','Copied from pre-built linguistic knowledge bases like WordNet'],
-   ans:1,exp:'✅ Deep learning philosophy: we do NOT design the architecture to force similar words together. We train end-to-end (predict next token) and — it so happens — similar words land close in embedding space because similar words appear in similar contexts. The structure is real but emerges from training, not from engineering intent.'}
+/* Q4 — BPE Walkthrough & Embeddings */
+{title:'BPE Walkthrough · Vocabulary Building · Word Embeddings',qs:[
+  {q:'In the worked BPE example (corpus: "low"×5, "lower"×2, "newest"×6), why was "W+E" merged FIRST rather than "L+O" or any other pair?',
+   opts:['W comes before L alphabetically, so alphabetically-first pairs are prioritized','W+E appears 8 times (5 in "low" + 2 in "lower" + 1 in "newest" = 8), making it the MOST FREQUENT adjacent pair in the corpus','BPE always starts with vowels to preserve phonemic structure','W+E was merged first because the corpus started with the word "low"'],
+   ans:1,exp:'✅ BPE is frequency-greedy: find the pair with the highest count in the current corpus state, merge it. W+E appears in: "low" (5 occurrences: l-o-W-E), "lower" (2 occurrences: l-o-W-E-r), "newest" (1 occurrence: n-E-W-E-s-t → the W-E pair at positions 2-3) = 8 total. L+O appears only in "low" (5) + "lower" (2) = 7 times. So W+E wins the first merge by one count.'},
+  {q:'After 6 BPE merge steps on the corpus ("low"×5, "lower"×2, "newest"×6), how does the algorithm tokenize the new unseen text "low newest"?',
+   opts:['"low" + "newest" → 2 tokens (directly in the vocabulary)','l + o + w + n + e + w + e + s + t → 9 tokens (fall back to characters)','[LO] + [W] + [NEWEST] → 3 tokens (applying the learned merge rules in order)','[LOW] + [NEWEST] → 2 tokens (LOW would be merged as a 3-way merge)'],
+   ans:2,exp:'✅ Apply merge rules in order learned: (1) W+E→WE: "low" = l-o-WE. (2) L+O→LO: l-o-WE = LO-WE. No WE remains in "newest" yet... actually "n-e-w-e-s-t": apply W+E→WE: n-e-WE-s-t. Apply L+O (no L+O in "newest"). Apply N+E→NE: NE-WE-s-t. Apply NE+WE→NEWE. Apply NEWE+S→NEWES. Apply NEWES+T→NEWEST. "low" = [LO][W]. Result: [LO][W][NEWEST] = 3 tokens. Note: "LOW" is NOT a single token because W+E was merged before L+O+W could be combined as a 3-way merge.'},
+  {q:'For the sentence "I love Data Science" tokenized as [I, " love", " Data", " Science"] with GPT-4 O200K vocabulary, the token " Science" has index 11,226. What does this index tell us?',
+   opts:['The word "Science" is the 11,226th most common English word','The index is arbitrary and carries no information about frequency or learning order','Index 11,226 means " Science" was added as the (11,226 − 256) = 10,970th learned merge rule, implying it appears frequently enough to be learned early in vocabulary construction','The index shows that 11,225 tokens appear before "Science" in alphabetical order'],
+   ans:2,exp:'✅ BPE vocabulary structure: indices 0-255 = base UTF-8 bytes. Indices 256+ = learned merge rules in the ORDER they were learned. Lower index = earlier merge = more frequent pair. " Science" at 10,970 was learned before " technology" (presumably a higher index) but after more common combinations. This ordering is meaningful: it reflects frequency in the training corpus. The space before "Science" is part of the token — BPE uses leading-space convention to mark word boundaries.'},
+  {q:'The dot product between any two distinct one-hot vectors from a vocabulary of 200,000 words is always exactly 0. What is the consequence for a model that uses one-hot encodings as final word representations?',
+   opts:['Models compute attention using dot products — if all dot products are 0, the model cannot compute any attention at all','The model cannot distinguish between similar words (closet≈cupboard) and dissimilar words (closet vs. aeroplane) — every word appears equidistant from every other word, destroying semantic information','One-hot vectors are too large for modern GPUs — 200,000-dimensional vectors cause memory overflow','The gradient cannot flow through one-hot vectors, making backpropagation impossible'],
+   ans:1,exp:'✅ Orthogonality means ALL words are exactly equidistant from each other in one-hot space. The geometric "distance" between "closet" and "cupboard" is identical to the distance between "closet" and "aeroplane." The model has no way to know which words are semantically related. This is why one-hot encoding is only the FIRST step — it converts tokens to indices. The subsequent embedding matrix W learns to map these orthogonal vectors to a 256-dimensional space where related words cluster together.'},
+  {q:'In Indian English, "closet" and "toilet" are synonyms. In American English, "closet" and "cupboard" are synonyms. How does a word embedding matrix handle this ambiguity?',
+   opts:['It cannot — word embeddings have one fixed vector per word regardless of regional variation','The model trains separate embedding matrices for Indian English and American English','A single word embedding vector is a compromise — it is pulled toward all contexts in which the word appears in training data. In practice, embedding distances reflect the predominant usage in the training corpus (usually American English, given data imbalance)','The ambiguity is resolved by the vocabulary index — different meanings get different indices'],
+   ans:2,exp:'✅ A static word embedding assigns ONE vector per word. That vector is trained on all occurrences in the corpus and ends up as a weighted average of all the word\'s usage contexts. If the corpus is 90% American English, "closet" will be closer to "wardrobe/cupboard" than to "toilet." Indian meanings are underrepresented. This is why dynamic embeddings (via attention) are critical — the context window can override the static embedding to pick the appropriate meaning for the specific sentence.'},
+  {q:'Prof. Subramani explains that the king-queen-man-woman embedding parallelism is a "post-facto explanation, not a design constraint." What does this mean?',
+   opts:['The relationship was intentionally encoded by the embedding designers as a design goal','The relationship was not designed — it emerged naturally from end-to-end training on real text. Researchers discovered the pattern AFTER training and then explained it; deep learning avoids handcrafted feature engineering','Post-facto means the relationship only appeared after fine-tuning, not pre-training','The relationship is approximate and not actually meaningful mathematically'],
+   ans:1,exp:'✅ Deep learning\'s key philosophical departure from classical ML: NO handcrafted features. The designer did NOT write "ensure king-queen distance equals man-woman distance." They trained on a text prediction objective, and the model discovered that representing gendered relationships as parallel geometric displacements minimizes prediction loss. The observation came AFTER training. This is what "end-to-end learning" means: you specify the task (predict next word), not the representation (how to organize semantic space).'}
 ]},
-{title:'Audio Tokenization · Mel Scale · Multimodal Embedding',qs:[
-  {q:'The professor uses the "smoothie" analogy for audio. In this analogy, what does the Fourier transform represent?',
-   opts:['The blender that mixes individual frequency components into a raw waveform','The machine that reverse-engineers the smoothie — decomposing the raw mixed waveform back into its constituent frequencies, just as you might figure out which fruits were blended','A filter that removes high-frequency noise from the audio signal','The process of converting audio to MIDI notation'],
-   ans:1,exp:'✅ The analogy: raw audio = a smoothie (all frequencies blended together into one waveform). The Fourier transform = the reverse-engineering machine that asks "what individual frequency components (fruits) produced this mixed signal (smoothie)?" Given a time window of audio, it outputs the energy at each frequency — undoing the blending.'},
-  {q:'Why does the Mel scale use logarithmic frequency spacing rather than linear spacing?',
-   opts:['Logarithmic spacing is computationally cheaper to compute','Human hearing is logarithmic — we can distinguish 10 Hz from 20 Hz (a 10 Hz difference) far more easily than 7,000 Hz from 8,000 Hz (also 10 Hz difference). Log spacing puts more bins where we are sensitive and fewer where we are not.','Logarithmic spacing reduces the number of Mel bins needed from 800 to 80','Linear spacing would cause aliasing artifacts in the spectrogram'],
-   ans:1,exp:'✅ Perceptual matching: the Mel scale mirrors human auditory discrimination. Low frequencies — very sensitive (10 Hz vs 20 Hz sounds very different). High frequencies — insensitive (7000 Hz vs 8000 Hz sounds almost identical). Logarithmic spacing allocates more Mel bins at low frequencies (high resolution where it matters) and fewer at high frequencies (low resolution where it does not matter). The standard is 80 Mel bins.'},
-  {q:'Standard audio tokenization records at 16 kHz and produces 80-dimensional log Mel spectrogram vectors. The 80 comes from:',
-   opts:['The 80 most common phonemes in English speech','80 Mel filterbank bins — a fixed number of logarithmically spaced frequency bands that capture the perceptually relevant frequency range','80 ms time windows used during the Fourier transform','The 80 most frequent frequency values in typical human speech'],
-   ans:1,exp:'✅ The 80-dimensional vector per time window represents 80 Mel filterbank bins. Each bin captures the total energy in a logarithmically-spaced frequency band. The 80 bins span the perceptually important frequency range (roughly 0–8,000 Hz for speech) with higher density at low frequencies. This 80-dim vector is the audio "token" — the fixed-size representation passed to the neural network.'},
-  {q:'What is the key limitation of STATIC word embeddings (e.g., word2vec) that makes them unsuitable for words with multiple meanings?',
-   opts:['Static embeddings cannot represent words longer than 12 characters','Static embeddings assign ONE fixed vector to each word regardless of context — "bank" in "river bank" and "bank" in "central bank" get the same embedding, making it impossible to distinguish meanings','Static embeddings require a vocabulary of at least 100,000 words to work properly','Static embeddings can only represent nouns and verbs, not adjectives or prepositions'],
-   ans:1,exp:'✅ Polysemy (multiple meanings) is the core problem. In word2vec: "station" always produces the same 256-dim vector regardless of whether it means a train station, a TV station, or a police station. These are very different concepts but share one representation. Dynamic embeddings — computed by the Transformer\'s attention mechanism — produce different vectors for the same word in different contexts. This is the key advantage of Transformers over static embeddings.'},
-  {q:'The common embedding space hypothesis claims text, image, and audio all project to the same vector space. What constitutes "proof" of this hypothesis according to the lecture?',
-   opts:['A mathematical theorem proving that modalities must share a common representation','Pre-registered experiments with Bayesian hypothesis testing showing p < 0.001','Empirical evidence — multimodal models trained with this assumption achieve strong performance across tasks, validating the hypothesis post-hoc. "The proof is in the pudding."','The fact that all modalities are ultimately digital data stored as binary numbers'],
-   ans:2,exp:'✅ This is a key epistemological point: in deep learning, many architectural choices lack formal proofs. The common embedding space is a hypothesis that cannot be mathematically proven from first principles — it is validated empirically. If training a model under this assumption produces excellent results (strong cross-modal retrieval, accurate visual question answering, etc.), the hypothesis is considered confirmed. "The proof is in the pudding" = performance is the evidence.'}
+/* Q5 — Image & Audio */
+{title:'Image Tokens · Audio (Mel) · Multimodal Embeddings',qs:[
+  {q:'A 224×224 image is tokenized using 16×16 patches. How many tokens does this produce, and why is this dramatically better than pixel-level tokenization?',
+   opts:['50,176 tokens — same as pixel-level (patches don\'t reduce token count)','196 tokens — (224÷16)² = 14² = 196, reducing sequence length by 256× compared to raw pixel tokenization (50,176 tokens). Quadratic attention cost drops from 50,176² ≈ 2.5 billion to 196² ≈ 38,000 — a 65,000× reduction in attention operations','1,764 tokens — (224÷4)² for 4×4 micro-patches','784 tokens — (224÷8)² for 8×8 patches'],
+   ans:1,exp:'✅ 224÷16=14 patches per dimension, so 14×14=196 tokens. The attention mechanism is O(n²): 50,176 pixel tokens → 50,176² = 2.52 billion attention operations per image. With 16×16 patchification: 196² = 38,416 operations — 65,000× reduction. This makes the Vision Transformer computationally feasible. The choice of 16×16 patch size is a hyperparameter tradeoff: finer patches = more tokens (higher resolution but more compute); coarser patches = fewer tokens but risk missing fine details.'},
+  {q:'Why does image tokenization NOT require a vocabulary or one-hot encoding step, while text tokenization does?',
+   opts:['Image vocabularies exist but are much smaller than text vocabularies (256 colors)','RGB pixel values are already NUMERICAL (integers 0-255 per channel). Text tokens are CATEGORICAL (words/subwords have no inherent mathematical value). Categorical data must be numerized (vocabulary → one-hot → embedding); numerical data can go directly to a linear projection','Image tokenization uses a separate dictionary maintained outside the model','Vision transformers pre-process images into text before tokenization'],
+   ans:1,exp:'✅ The fundamental distinction is categorical vs. numerical. "cat" (a word) has no natural number representation — you need vocabulary + index + one-hot to convert it to a vector. Pixel (R=255, G=128, B=64) is already a 3-dimensional numerical vector. Flatten 16×16 RGB patch: 768 numbers. Apply a linear weight matrix: embedding vector. No vocabulary needed, no one-hot encoding — just one learnable dense layer from raw numbers to embedding space.'},
+  {q:'The professor uses a "smoothie" analogy for the Fourier Transform. What exactly does this analogy explain?',
+   opts:['Smoothies are sweet like audio signals are pleasant to hear','Audio signals are a MIXTURE of many simultaneous frequencies (like blended fruits), and the Fourier Transform DECOMPOSES the mixture back into its components (which frequencies are present, and at what intensity) — like a skilled chef tasting a smoothie and identifying each ingredient','The Fourier transform blends multiple audio channels into one mono signal','Fourier analysis makes audio processing smooth and artifact-free'],
+   ans:1,exp:'✅ A smoothie combines many fruits into one indistinguishable blend. Audio is similar: a chord on a guitar is the simultaneous superposition of multiple frequency components that your ears receive as one combined waveform. The Fourier Transform mathematically decomposes this mixture back into its ingredients: "there is energy at 440 Hz, 880 Hz, 1320 Hz..." — exactly like a foodie identifying "mango, strawberry, banana" in the blend. The result is the frequency spectrum: which frequencies and at what amplitudes.'},
+  {q:'Human ears can distinguish 10 Hz from 20 Hz but CANNOT distinguish 7,000 Hz from 8,000 Hz. What does this mean for the Mel scale design?',
+   opts:['The Mel scale uses more frequency bins at HIGH frequencies (where humans struggle) to compensate for poor discrimination','The Mel scale uses MORE frequency bins at LOW frequencies (where human discrimination is fine-grained) and FEWER bins at HIGH frequencies (where perception is coarse). This matches how we actually hear — useful detail is concentrated where we have good discrimination','The Mel scale evenly distributes bins across the full frequency range','The Mel scale compresses low frequencies and expands high frequencies'],
+   ans:1,exp:'✅ The Mel scale is logarithmic — it mirrors human perception. 10 vs. 20 Hz: we can hear the difference clearly (100% frequency ratio). 7,000 vs. 8,000 Hz: too close for human ears (14% difference). So the Mel scale has dense bins at low frequencies (meaningful to humans) and sparse bins at high frequencies (where we can\'t hear differences anyway). Using raw FFT bins at linear spacing would waste compute on high-frequency resolution no human can perceive — the Mel scale is a principled information compression matched to human hearing.'},
+  {q:'In the common embedding space hypothesis, a multimodal model has three distinct embedding matrices: W_text (256×200K), W_img (256×768), W_audio (256×80). What do all three matrices have in common, and why is this essential?',
+   opts:['All three have the same number of total parameters','All three produce 256-dimensional output vectors — the SAME embedding dimension. This is essential because the transformer receives a sequence of fixed-size vectors: it cannot process different-length vectors for different modalities. The uniform 256-dim output enables a single transformer to process mixed sequences of text, image patch, and audio tokens interchangeably','All three use the same weight values (they are tied weights)','All three have the same input dimension (they take the same token type as input)'],
+   ans:1,exp:'✅ The transformer requires: sequence of fixed-dimensional vectors. Different modalities have different input shapes (vocabulary indices, RGB patches, Mel spectra). The embedding matrices are the "translators" that convert these diverse inputs into a common language (256-dim vectors) the transformer can process uniformly. Once embedded, the transformer cannot tell if a given vector came from a text token or an image patch — it processes them all as 256-dimensional objects.'},
+  {q:'Static word embeddings assign one fixed vector to each word, regardless of context. What specific problem does the sentence "He deposited money at the bank" vs. "He fished at the river bank" reveal?',
+   opts:['The word "bank" appears twice and will be double-counted in static embedding models','Static embeddings assign the SAME vector to both occurrences of "bank" — they cannot distinguish the financial institution meaning from the geographical feature meaning. The model\'s representation for "bank" is a confused average of all its meanings from training','Static embeddings are too slow to handle polysemous words efficiently','The sentence length difference causes static embedding errors'],
+   ans:1,exp:'✅ Polysemy: one word, multiple meanings. "bank" has at least 10 distinct meanings (financial institution, riverbank, cloud bank, blood bank, memory bank...). A static embedding for "bank" is the centroid of all these usages in the training corpus — an average vector that doesn\'t clearly represent any specific meaning. The attention mechanism solves this: when processing "bank" in context with "deposited money," the model gives high attention weights to financial context words, producing a context-aware representation that shifts toward the financial meaning.'}
 ]},
-{title:'Neurons · Layer Types · Activation Functions',qs:[
-  {q:'A Dense layer has 64 neurons, each connected to 128 upstream inputs. How many total trainable parameters does this layer have?',
-   opts:['64 × 128 = 8,192 (weights only)','64 × 128 + 128 = 8,320 (weights + upstream biases)','64 × 128 + 64 = 8,256 (weights + biases for this layer)','64 + 128 = 192 (one parameter per neuron plus one per input)'],
-   ans:2,exp:'✅ Parameter count formula for a Dense layer with n neurons and m upstream inputs: n × m weights + n biases = n(m+1) total. Here: 64 × 128 + 64 = 8,192 + 64 = 8,256. Each of the 64 neurons has 128 weights (one per upstream input) plus 1 bias. Biases belong to THIS layer\'s neurons, not to the upstream layer.'},
-  {q:'Why is bias geometrically described as "translation" while weights are described as "rotation"?',
-   opts:['Bias is a matrix operation; weights are a scalar operation','Weights scale and mix the input dimensions — rotating the representation in feature space. Bias shifts the entire activation threshold away from the origin — translating the decision boundary. Without bias, every decision hyperplane must pass through the origin.','Bias is applied after the activation function; weights are applied before','Rotation and translation are just metaphors with no mathematical meaning in this context'],
-   ans:1,exp:'✅ Geometric interpretation: the weight matrix W acts like a rotation (and scaling) in the input feature space — it changes the orientation of the separating hyperplane. The bias b acts like a translation — it shifts the origin of the decision boundary so that it does not have to pass through the coordinate origin. Without bias, the model cannot represent decision boundaries that don\'t cross the origin, severely limiting what patterns are learnable.'},
-  {q:'In TensorFlow Playground, you are trying to classify points that form two concentric circles (inner circle = class A, outer ring = class B). What is the MINIMUM network configuration that can learn this circular decision boundary?',
-   opts:['1 neuron in 1 hidden layer','2 neurons in 1 hidden layer','3 neurons in 1 hidden layer — 2 neurons cannot carve the circular boundary but 3 can','You need at least 2 hidden layers regardless of neuron count'],
-   ans:2,exp:'✅ A circular decision boundary requires at least 3 neurons in one hidden layer. With 2 neurons, the network\'s expressiveness is insufficient to carve the necessary nonlinear boundary — it converges to a straight line or simple curve that cannot separate concentric circles. With 3 neurons + ReLU activations, the network can combine the three activated regions to approximate a circular boundary. This demonstrates that neuron count (capacity) matters, not just depth.'},
-  {q:'Which activation function should be used in the OUTPUT layer of a neural network that classifies images into 10 mutually exclusive categories?',
-   opts:['ReLU — because it is the most common activation function','Sigmoid — it outputs values between 0 and 1 for each class','Softmax — it converts a vector of 10 logits into a probability distribution summing to 1, so each output is the probability of that class','Linear — it preserves the raw logit values needed for classification'],
-   ans:2,exp:'✅ Multi-class classification output: Softmax. It takes the 10 raw output scores (logits), exponentiates each, and normalises so they sum to 1. This gives a valid probability distribution: P(class_0) + P(class_1) + ... + P(class_9) = 1.0. ReLU is used in hidden layers but produces non-normalised values unsuitable as class probabilities. Sigmoid would be used for BINARY classification (one output neuron) or multi-LABEL classification (multiple independent binary outputs).'},
-  {q:'The "potato in, gold out" philosophy of deep learning contrasts most directly with which previous AI approach?',
-   opts:['Reinforcement learning — because RL uses rewards instead of labels','Hand-crafted feature engineering — where experts spent months designing domain-specific features (edge detectors, frequency histograms, SIFT keypoints) before training. Deep learning replaces this with end-to-end training on raw data, letting the network learn which features to extract.','Ensemble methods — because ensembles combine multiple models','Transfer learning — because pre-trained models already have the "gold"'],
-   ans:1,exp:'✅ Pre-deep-learning paradigm: raw data → [human expert designs features: Canny edges, HOG descriptors, SIFT keypoints, MFCC for audio] → [classical classifier: SVM, logistic regression]. This took months and required deep domain expertise per modality. Deep learning: raw pixels/waveforms/tokens → [end-to-end training] → useful representations emerge automatically. "Potato in, gold out" = raw, unprocessed input in; structured, meaningful embedding out. The feature extraction is learned, not engineered.'}
+/* Q6 — Neural Networks */
+{title:'Neurons · Activation Functions · Parameter Counting · Decision Boundaries',qs:[
+  {q:'A neural network layer without an activation function (using linear activation only) is equivalent to a single linear transformation, no matter how many layers are stacked. What does this imply about the necessity of nonlinear activations?',
+   opts:['Nonlinear activations only help in very deep networks (>100 layers) — shallow networks work without them','Without nonlinear activations, stacking layers adds NO expressive power — the entire deep network computes the same function as a single matrix multiplication. Nonlinear activations (ReLU, sigmoid, GELU) are what give deep networks the ability to learn curved, non-linear decision boundaries','Nonlinear activations are needed only for the output layer — hidden layers can use linear activations','Nonlinear activations speed up computation but do not affect what the network can learn'],
+   ans:1,exp:'✅ This is the universality argument. Linear transformation of a linear transformation = another linear transformation. W₃(W₂(W₁x + b₁) + b₂) + b₃ = Wx + b for some combined W and b. No matter how many linear layers you stack, the function remains linear — you can represent it with a single layer. The nonlinear activation breaks this collapse: σ(Wx + b) cannot be simplified to a single linear map. This is why every hidden layer must have a nonlinear activation.'},
+  {q:'A dense layer has 50 neurons, connected to the previous layer which has 100 neurons. How many trainable parameters does this layer have?',
+   opts:['50 (one bias per neuron — weights are shared)','100 (one weight per incoming connection, averaged across neurons)','5,000 (50 × 100 weights only, no biases counted)','5,050 (50 × 100 = 5,000 weights + 50 biases = 5,050 total)'],
+   ans:3,exp:'✅ Parameters = n × m + n = n(m + 1), where n = this layer\'s neurons = 50, m = upstream neurons = 100. Every neuron has one weight per upstream connection (50 × 100 = 5,000) plus one bias (50). Total = 5,050. This formula means: as you go from 784 inputs (MNIST) to 100 neurons in the first hidden layer, you get 784 × 100 + 100 = 78,500 parameters — one dense layer. When people say "GPT-3 has 175 billion parameters," they mean 175 billion weights and biases distributed across all layers.'},
+  {q:'Why does Prof. Subramani skip convolutional layers in this course, even though they dominated computer vision for 10 years?',
+   opts:['Convolutional layers are too mathematically complex to cover in a 15-week course','Post-2020 architectures use ATTENTION instead of convolution: Tesla FSD switched from CNNs to Vision Transformers; ANRF (India\'s research foundation) excludes pre-2020 architectures from funding. The field has moved on, and learning convolutions would be studying a declining paradigm','Convolutional layers are covered in a separate Coursera prerequisite course','Convolutional layers only apply to image data and this course focuses on language models'],
+   ans:1,exp:'✅ The curriculum choice reflects industry reality, not difficulty. Tesla\'s Full Self-Driving team abandoned CNNs in favor of Vision Transformers because attention handles long-range spatial relationships better. ANRF explicitly incentivizes post-2020 architectures. Even Yann LeCun (who invented CNNs for deep learning) has debated the shift. The course teaches Dense layers + Masked Multi-Head Attention — the two building blocks of every frontier model in 2026.'},
+  {q:'In the TensorFlow Playground circular boundary experiment, why does 1 neuron with x₁² and x₂² as input features SUCCEED where 2 neurons with only x₁ and x₂ inputs FAIL?',
+   opts:['1 neuron is computationally simpler and converges faster than 2 neurons','1 neuron with x₁² and x₂² inputs has the boundary equation (w₁x₁² + w₂x₂² + b = 0), which is the equation of an ellipse/circle. This is EXACTLY the right shape for the circular data. 2 neurons with linear inputs can only combine linear boundaries — they cannot form a closed curve regardless of training duration','2 neurons use twice as much memory, causing the experiment to fail due to resource constraints','1 neuron converges to the global minimum; 2 neurons get stuck in local minima'],
+   ans:1,exp:'✅ Feature engineering provides the right inductive bias. A circular boundary in x₁,x₂ space corresponds to a LINEAR boundary in x₁²,x₂² space — it\'s just a hyperplane (w₁x₁² + w₂x₂² + b = 0). By providing x₁² and x₂² as features, you\'ve already "unrolled" the circle into a linearly separable problem. Any single neuron with a linear activation can then solve it. This is the classical feature engineering vs. deep learning tradeoff: smart features allow simpler networks.'},
+  {q:'Prof. Subramani\'s philosophy "Potato in, gold out" describes the ultimate goal of neural network design. What does this mean practically?',
+   opts:['Neural networks should be able to process any input type (represented by "potato") and produce structured JSON output (represented by "gold")','The network should be able to take raw, unprocessed data (potatoes = the messy real-world input) and through layer-by-layer transformation, produce a perfectly useful, refined output (gold = ideal representation for the downstream task). The network learns its own transformations without human-designed feature extraction','Networks must be initialized with random weights (potatoes) and trained until weights become optimal (gold)','The metaphor means networks should be robust to noise in input data'],
+   ans:1,exp:'✅ "Potato in, gold out" is the representation learning philosophy. Before deep learning: you needed domain experts to manually craft features (count corners, measure line lengths, detect loops for digit recognition). This was the "potato → manually carved artisanal potato sculpture → gold" pipeline. Deep learning says: give it the raw potato (unprocessed pixel values, raw audio, raw text), and the network learns its OWN chain of transformations to produce the useful representation. End-to-end learning from raw data to final output.'},
+  {q:'Which activation function should be used at the OUTPUT LAYER for multi-class digit recognition (10 classes: digits 0–9), and why?',
+   opts:['ReLU — it is the most common activation in modern networks','Sigmoid — produces values in (0,1) suitable for classification','Softmax — outputs a probability DISTRIBUTION over all 10 classes (probabilities sum to 1), making it ideal for selecting among mutually exclusive categories','Linear — no output transformation is needed since cross-entropy handles normalization internally'],
+   ans:2,exp:'✅ Multi-class classification requires: (1) output values in (0,1) for each class, (2) values sum to exactly 1 (probabilities of mutually exclusive outcomes). Softmax delivers both: f(zₖ) = eᶻᵏ / Σeᶻʲ. The output for a digit "7" image might be [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.91, 0.01, 0.01] — highest probability at index 7. Sigmoid gives independent (0,1) values but doesn\'t normalize to sum=1. ReLU is for hidden layers. Linear is for regression (unbounded output).'}
 ]}
 ];
-var qState={};for(var qi=1;qi<=6;qi++)qState[qi]={answered:0,correct:0,done:[]};
-function buildQuiz(n){var quiz=QUIZZES[n];var c=document.getElementById('q'+n+'qs');if(!c)return;c.innerHTML='';qState[n]={answered:0,correct:0,done:[]};updateBar(n);quiz.qs.forEach(function(q,i){var card=document.createElement('div');card.className='qcard';card.id='qcard'+n+'_'+i;var keys=['A','B','C','D'];var opts=q.opts.map(function(o,oi){return '<div class="qopt" onclick="pickOpt('+n+','+i+','+oi+')">'+'<span class="qkey">'+keys[oi]+'</span><span class="qopttext">'+o+'</span></div>';}).join('');card.innerHTML='<div class="qn">Q'+(i+1)+' of '+quiz.qs.length+'</div><div class="qq">'+q.q+'</div><div class="qopts">'+opts+'</div><div class="qfb" id="qfb'+n+'_'+i+'"></div>';c.appendChild(card);});var res=document.getElementById('q'+n+'res');if(res)res.classList.remove('qrshow');}
-function pickOpt(n,qi,oi){var state=qState[n];if(state.done.indexOf(qi)!==-1)return;state.done.push(qi);var q=QUIZZES[n].qs[qi];var isOk=oi===q.ans;var card=document.getElementById('qcard'+n+'_'+qi);var fb=document.getElementById('qfb'+n+'_'+qi);var opts=card.querySelectorAll('.qopt');opts.forEach(function(o){o.classList.add('qlocked');});opts[oi].classList.add(isOk?'qok':'qbad');if(!isOk)opts[q.ans].classList.add('qshow');fb.textContent=q.exp;fb.className='qfb qfbshow '+(isOk?'qfbok':'qfbbad');card.classList.add(isOk?'qcorrect':'qwrong');state.answered++;if(isOk)state.correct++;updateBar(n);if(state.answered===QUIZZES[n].qs.length)setTimeout(function(){showResult(n);},600);}
-function updateBar(n){var s=qState[n];var t=QUIZZES[n].qs.length;var f=document.getElementById('q'+n+'fill');var sc=document.getElementById('q'+n+'score');if(f)f.style.width=(s.answered/t*100)+'%';if(sc)sc.textContent=s.correct+' / '+t;}
-function showResult(n){var s=qState[n];var t=QUIZZES[n].qs.length;var p=Math.round(s.correct/t*100);var panel=document.getElementById('q'+n+'res');if(!panel)return;var em=['😅','😬','🤔','👍','🎯','🏆'];var ms=['Re-read the tutorial and try again!','Getting there!','Solid effort!','Good work!','Excellent!','Perfect score!'];var tier=Math.min(Math.floor(s.correct/t*5),5);document.getElementById('q'+n+'emoji').textContent=em[tier];document.getElementById('q'+n+'rtxt').textContent=s.correct+' / '+t+' ('+p+'%)';document.getElementById('q'+n+'rmsg').textContent=ms[tier];panel.classList.add('qrshow');panel.scrollIntoView({behavior:'smooth',block:'center'});}
+
+var qState={};
+for(var qi=1;qi<=6;qi++) qState[qi]={answered:0,correct:0,done:[]};
+
+function buildQuiz(n){
+  var quiz=QUIZZES[n];var c=document.getElementById('q'+n+'qs');if(!c)return;
+  c.innerHTML='';qState[n]={answered:0,correct:0,done:[]};updateBar(n);
+  quiz.qs.forEach(function(q,i){
+    var card=document.createElement('div');card.className='qcard';card.id='qcard'+n+'_'+i;
+    var keys=['A','B','C','D'];
+    var opts=q.opts.map(function(o,oi){
+      return '<div class="qopt" onclick="pickOpt('+n+','+i+','+oi+')">'
+        +'<span class="qkey">'+keys[oi]+'</span><span class="qopttext">'+o+'</span></div>';
+    }).join('');
+    card.innerHTML='<div class="qn">Q'+(i+1)+' of '+quiz.qs.length+'</div>'
+      +'<div class="qq">'+q.q+'</div>'
+      +'<div class="qopts">'+opts+'</div>'
+      +'<div class="qfb" id="qfb'+n+'_'+i+'"></div>';
+    c.appendChild(card);
+  });
+  var res=document.getElementById('q'+n+'res');if(res)res.classList.remove('qrshow');
+}
+function pickOpt(n,qi,oi){
+  var state=qState[n];if(state.done.indexOf(qi)!==-1)return;state.done.push(qi);
+  var q=QUIZZES[n].qs[qi];var isOk=oi===q.ans;
+  var card=document.getElementById('qcard'+n+'_'+qi);
+  var fb=document.getElementById('qfb'+n+'_'+qi);
+  var opts=card.querySelectorAll('.qopt');
+  opts.forEach(function(o){o.classList.add('qlocked');});
+  opts[oi].classList.add(isOk?'qok':'qbad');
+  if(!isOk)opts[q.ans].classList.add('qshow');
+  fb.textContent=q.exp;fb.className='qfb qfbshow '+(isOk?'qfbok':'qfbbad');
+  card.classList.add(isOk?'qcorrect':'qwrong');
+  state.answered++;if(isOk)state.correct++;updateBar(n);
+  if(state.answered===QUIZZES[n].qs.length)setTimeout(function(){showResult(n);},600);
+}
+function updateBar(n){
+  var s=qState[n];var t=QUIZZES[n].qs.length;
+  var f=document.getElementById('q'+n+'fill');var sc=document.getElementById('q'+n+'score');
+  if(f)f.style.width=(s.answered/t*100)+'%';
+  if(sc)sc.textContent=s.correct+' / '+t;
+}
+function showResult(n){
+  var s=qState[n];var t=QUIZZES[n].qs.length;var p=Math.round(s.correct/t*100);
+  var panel=document.getElementById('q'+n+'res');if(!panel)return;
+  var em=['😅','😬','🤔','👍','🎯','🏆'];
+  var ms=['Review the tutorial above and try again!','Getting there — re-read the explanations.','Solid effort! A couple of tricky ones.','Good work — strong understanding.','Excellent — very few slip-ups!','Perfect score! Outstanding.'];
+  var tier=Math.min(Math.floor(s.correct/t*5),5);
+  document.getElementById('q'+n+'emoji').textContent=em[tier];
+  document.getElementById('q'+n+'rtxt').textContent=s.correct+' / '+t+' correct ('+p+'%)';
+  document.getElementById('q'+n+'rmsg').textContent=ms[tier];
+  panel.classList.add('qrshow');panel.scrollIntoView({behavior:'smooth',block:'center'});
+}
 function retryQuiz(n){buildQuiz(n);document.getElementById('q'+n+'qs').scrollIntoView({behavior:'smooth',block:'start'});}
 document.addEventListener('DOMContentLoaded',function(){for(var n=1;n<=6;n++)buildQuiz(n);});
 (function(){for(var n=1;n<=6;n++)buildQuiz(n);})();

@@ -2,545 +2,590 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DA 225o — Lecture 7: Full Transformer & Training</title>
+<title>DA 225o — Lecture 7: Full Transformer, Training &amp; Inference</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0b12;--bg2:#13131d;--card:#17171f;--border:#26263a;--a1:#4ecdc4;--a2:#f06b6b;--a3:#7c6af7;--a4:#f7c948;--a5:#6bd490;--text:#e6e4f0;--muted:#7a7a90}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.65;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden}
 #pbar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--a1),var(--a3));z-index:300;width:0;transition:width .1s}
-nav{position:sticky;top:0;z-index:200;background:rgba(11,11,18,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:.6rem 1.5rem;display:flex;gap:.2rem;overflow-x:auto;scrollbar-width:none}
+nav{position:sticky;top:0;z-index:200;background:rgba(11,11,18,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:.55rem 1.2rem;display:flex;gap:.15rem;overflow-x:auto;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-.ni{font-family:'Space Mono',monospace;font-size:.62rem;color:var(--muted);padding:.35rem .8rem;white-space:nowrap;cursor:pointer;border-radius:6px;transition:all .2s;text-decoration:none;border:1px solid transparent}
-.ni:hover,.ni.active{color:var(--a1);background:rgba(78,205,196,.1);border-color:rgba(78,205,196,.25)}
-.ni.qlink{color:var(--a4)}.ni.qlink:hover{color:var(--a4);border-color:rgba(247,201,72,.3);background:rgba(247,201,72,.08)}
-#hero{min-height:55vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem;position:relative;overflow:hidden}
-#hero::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(78,205,196,.1) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
-.htag{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);border:1px solid var(--a1);padding:.3rem .9rem;border-radius:100px;margin-bottom:1.5rem;display:inline-block}
-.htitle{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:1rem}
+.ni{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.04em;color:var(--muted);padding:.3rem .65rem;white-space:nowrap;cursor:pointer;border-radius:6px;transition:all .2s;text-decoration:none;border:1px solid transparent}
+.ni:hover,.ni.active{color:var(--a1);background:rgba(78,205,196,.1);border-color:rgba(78,205,196,.22)}
+.ni.qlink{color:var(--a4)}.ni.qlink:hover{color:var(--a4);border-color:rgba(247,201,72,.28);background:rgba(247,201,72,.07)}
+#hero{min-height:52vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3.5rem 2rem;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(78,205,196,.12) 0%,transparent 68%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.htag{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);border:1px solid var(--a1);padding:.28rem .85rem;border-radius:100px;margin-bottom:1.4rem;display:inline-block}
+.htitle{font-family:'Syne',sans-serif;font-size:clamp(1.9rem,5vw,4rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:1rem}
 .htitle span{color:var(--a1)}.htitle em{font-style:normal;color:var(--a4)}
-.hsub{font-size:.95rem;color:var(--muted);max-width:520px;margin:0 auto 1.8rem}
-.hpills{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:1.4rem}
-.hpill{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:.28rem .75rem;border-radius:100px;background:rgba(78,205,196,.08);border:1px solid rgba(78,205,196,.22);color:var(--a1)}
-.hpill.p2{background:rgba(124,106,247,.08);border-color:rgba(124,106,247,.22);color:var(--a3)}
-.hpill.p3{background:rgba(247,201,72,.08);border-color:rgba(247,201,72,.22);color:var(--a4)}
-.hpill.p4{background:rgba(107,212,144,.08);border-color:rgba(107,212,144,.22);color:var(--a5)}
-.hpill.p5{background:rgba(240,107,107,.08);border-color:rgba(240,107,107,.22);color:var(--a2)}
-.sec{max-width:900px;margin:0 auto;padding:4rem 2rem}
-.slabel{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);margin-bottom:.7rem;display:flex;align-items:center;gap:.6rem}
-.slabel::after{content:'';flex:1;height:1px;background:var(--border);max-width:50px}
-.stitle{font-family:'Syne',sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;line-height:1.1;margin-bottom:.9rem}
-.sdesc{color:var(--muted);max-width:620px;margin-bottom:1.5rem;font-size:.9rem}
+.hsub{font-size:.93rem;color:var(--muted);max-width:540px;margin:0 auto 1.5rem}
+.hpills{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}
+.hpill{font-family:'Space Mono',monospace;font-size:.62rem;padding:.25rem .7rem;border-radius:100px;border:1px solid var(--border);color:var(--muted)}
+.hpill.p1{border-color:rgba(78,205,196,.4);color:var(--a1);background:rgba(78,205,196,.07)}
+.hpill.p2{border-color:rgba(124,106,247,.4);color:var(--a3);background:rgba(124,106,247,.07)}
+.hpill.p3{border-color:rgba(247,201,72,.4);color:var(--a4);background:rgba(247,201,72,.07)}
+.hpill.p4{border-color:rgba(107,212,144,.4);color:var(--a5);background:rgba(107,212,144,.07)}
+.hpill.p5{border-color:rgba(240,107,107,.4);color:var(--a2);background:rgba(240,107,107,.07)}
+.sec{max-width:920px;margin:0 auto;padding:3.5rem 2rem}
+.slabel{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);margin-bottom:.6rem;display:flex;align-items:center;gap:.55rem}
+.slabel::after{content:'';flex:1;height:1px;background:var(--border);max-width:45px}
+.stitle{font-family:'Syne',sans-serif;font-size:clamp(1.45rem,3vw,2.1rem);font-weight:700;line-height:1.1;margin-bottom:.8rem}
+.sdesc{color:var(--muted);max-width:640px;margin-bottom:1.4rem;font-size:.9rem;line-height:1.65}
 hr.div{border:none;border-top:1px solid var(--border);margin:0 2rem}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 @media(max-width:680px){.g2,.g3{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;transition:all .3s}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.35rem;transition:all .28s}
 .card:hover{border-color:var(--a1);transform:translateY(-3px)}
-.ct{font-family:'Syne',sans-serif;font-weight:700;font-size:.92rem;margin-bottom:.4rem}.cb{color:var(--muted);font-size:.85rem}
-.ci{font-size:1.5rem;margin-bottom:.6rem;display:block}
-.kfact{background:var(--card);border-left:3px solid var(--a1);border-radius:0 10px 10px 0;padding:1rem 1.2rem;margin-bottom:.7rem;font-size:.88rem}
-.kfact strong{color:var(--a1)}
-.formula{background:rgba(78,205,196,.07);border:1px solid rgba(78,205,196,.2);border-radius:10px;padding:.9rem 1.2rem;font-family:'Space Mono',monospace;font-size:.82rem;color:var(--a3);margin:.8rem 0;text-align:center}
-/* Tutorial box */
-.tbox{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.6rem;margin-bottom:1rem}
-.tbox-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:.7rem;color:var(--a1)}
-/* Comparison table */
+.ct{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:.38rem}.cb{color:var(--muted);font-size:.84rem;line-height:1.55}
+.tbox{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.6rem;margin-bottom:1.2rem}
+.tbox-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+.tbox p{color:var(--muted);font-size:.88rem;line-height:1.7;margin-bottom:.8rem}
+.tbox p:last-child{margin-bottom:0}
+.tbox p strong{color:var(--text)}
+.step-list{counter-reset:step-counter;list-style:none;padding:0;margin:.7rem 0}
+.step-list li{counter-increment:step-counter;display:flex;gap:.8rem;align-items:flex-start;margin-bottom:.6rem;font-size:.87rem;color:var(--muted)}
+.step-list li::before{content:counter(step-counter);font-family:'Syne',sans-serif;font-weight:800;font-size:.82rem;color:var(--a1);background:rgba(78,205,196,.12);border:1px solid rgba(78,205,196,.25);width:25px;height:25px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-list li strong{color:var(--text)}
 .compare-table{width:100%;border-collapse:collapse;font-size:.84rem;margin:.8rem 0}
-.compare-table th{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:.5rem .8rem;border-bottom:1px solid var(--border);text-align:left}
-.compare-table td{padding:.55rem .8rem;border-bottom:1px solid rgba(38,38,58,.6);vertical-align:top}
-.compare-table tr:last-child td{border-bottom:none}
-.compare-table td:first-child{color:var(--a1);font-weight:600;font-size:.82rem;white-space:nowrap}
-/* Step list */
-.step-list{list-style:none;margin:.8rem 0}
-.step-list li{display:flex;gap:.75rem;align-items:flex-start;padding:.5rem 0;border-bottom:1px solid rgba(38,38,58,.5);font-size:.87rem}
-.step-list li:last-child{border-bottom:none}
-.step-num{font-family:'Space Mono',monospace;font-size:.65rem;font-weight:700;background:linear-gradient(135deg,var(--a1),var(--a3));color:var(--bg);width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
-/* Code box */
-.code-box{background:rgba(11,11,18,.8);border:1px solid var(--border);border-radius:8px;padding:.8rem 1rem;font-family:'Space Mono',monospace;font-size:.76rem;color:var(--a3);margin:.7rem 0;overflow-x:auto}
-/* Highlight / misconception */
-.highlight{color:var(--a4);font-weight:600}
-.misconception{background:rgba(240,107,107,.07);border:1px solid rgba(240,107,107,.2);border-radius:8px;padding:.7rem 1rem;margin:.6rem 0;font-size:.84rem;color:var(--a2)}
-.misconception::before{content:'Common misconception: ';font-weight:700}
-.correction{background:rgba(107,212,144,.06);border:1px solid rgba(107,212,144,.2);border-radius:8px;padding:.7rem 1rem;margin:.6rem 0;font-size:.84rem;color:var(--a5)}
-.correction::before{content:'Correction: ';font-weight:700}
-/* Quiz */
-.quizsec{background:linear-gradient(135deg,rgba(78,205,196,.06) 0%,rgba(124,106,247,.04) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3.5rem 0}
-.qinner{max-width:760px;margin:0 auto;padding:0 2rem}
-.qheader{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.8rem}
-.qbadge{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;background:linear-gradient(135deg,var(--a1),var(--a3));color:var(--bg);padding:.32rem .85rem;border-radius:100px;font-weight:700;white-space:nowrap;margin-top:.3rem}
-.qtitle{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem}.qsubtitle{font-size:.8rem;color:var(--muted);margin-top:.2rem}
-.scorebar{display:flex;align-items:center;gap:.9rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.7rem 1rem;margin-bottom:1.5rem;font-family:'Space Mono',monospace;font-size:.7rem}
-.sblabel{color:var(--muted)}.sbtrack{flex:1;height:5px;background:var(--border);border-radius:100px;overflow:hidden}
-.sbfill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--a1),var(--a3));transition:width .5s;width:0%}
+.compare-table th{background:rgba(78,205,196,.1);color:var(--a1);font-family:'Syne',sans-serif;padding:.6rem .9rem;text-align:left;border-bottom:1px solid var(--border)}
+.compare-table td{padding:.55rem .9rem;border-bottom:1px solid rgba(38,38,58,.5);color:var(--muted);vertical-align:top}
+.compare-table tr:hover td{background:rgba(78,205,196,.04);color:var(--text)}
+.compare-table td:first-child{color:var(--a1);font-family:'Space Mono',monospace;font-size:.8rem}
+.formula-box{background:rgba(78,205,196,.07);border:1px solid rgba(78,205,196,.2);border-radius:10px;padding:.9rem 1.2rem;font-family:'Space Mono',monospace;font-size:.82rem;color:var(--a3);margin:.8rem 0;text-align:center}
+.misconception{background:rgba(240,107,107,.06);border:1px solid rgba(240,107,107,.2);border-radius:10px;padding:.9rem 1.1rem;margin:.8rem 0;font-size:.86rem}
+.misconception-label{font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;color:var(--a2);margin-bottom:.35rem}
+.correction{background:rgba(107,212,144,.06);border:1px solid rgba(107,212,144,.2);border-radius:10px;padding:.9rem 1.1rem;margin:.5rem 0;font-size:.86rem}
+.correction-label{font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;color:var(--a5);margin-bottom:.35rem}
+.highlight{background:rgba(247,201,72,.07);border:1px solid rgba(247,201,72,.22);border-radius:10px;padding:.75rem 1rem;font-size:.86rem;color:var(--a4);margin:.7rem 0}
+.kfact{background:var(--card);border-left:3px solid var(--a1);border-radius:0 10px 10px 0;padding:.9rem 1.2rem;margin-bottom:.7rem;font-size:.87rem}
+.kfact strong{color:var(--a1)}
+.quizsec{background:linear-gradient(135deg,rgba(78,205,196,.06) 0%,rgba(124,106,247,.04) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3rem 0}
+.qinner{max-width:780px;margin:0 auto;padding:0 2rem}
+.qheader{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.6rem}
+.qbadge{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(135deg,var(--a1),var(--a3));color:var(--bg);padding:.3rem .8rem;border-radius:100px;font-weight:700;white-space:nowrap;margin-top:.25rem}
+.qtitle{font-family:'Syne',sans-serif;font-weight:800;font-size:1.15rem;line-height:1.25}
+.qsubtitle{font-size:.78rem;color:var(--muted);margin-top:.18rem}
+.scorebar{display:flex;align-items:center;gap:.8rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.65rem 1rem;margin-bottom:1.3rem;font-family:'Space Mono',monospace;font-size:.68rem}
+.sblabel{color:var(--muted)}.sbtrack{flex:1;height:4px;background:var(--border);border-radius:100px;overflow:hidden}
+.sbfill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--a1),var(--a3));transition:width .45s;width:0%}
 .sbval{color:var(--a4);font-weight:700;white-space:nowrap}
-.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1rem;transition:border-color .3s}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.45rem;margin-bottom:.95rem;transition:border-color .3s}
 .qcard.qcorrect{border-color:var(--a5)}.qcard.qwrong{border-color:var(--a2)}
-.qn{font-family:'Space Mono',monospace;font-size:.6rem;color:var(--muted);margin-bottom:.5rem}
-.qq{font-family:'Syne',sans-serif;font-weight:600;font-size:.94rem;margin-bottom:1rem;line-height:1.4}
-.qopts{display:flex;flex-direction:column;gap:.45rem}
-.qopt{display:flex;align-items:flex-start;gap:.7rem;padding:.65rem .9rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .2s;background:var(--bg2);user-select:none}
+.qn{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.08em;color:var(--muted);margin-bottom:.45rem}
+.qq{font-family:'Syne',sans-serif;font-weight:600;font-size:.93rem;margin-bottom:.95rem;line-height:1.45}
+.qopts{display:flex;flex-direction:column;gap:.42rem}
+.qopt{display:flex;align-items:flex-start;gap:.65rem;padding:.62rem .88rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .18s;background:var(--bg2);user-select:none}
 .qopt:hover:not(.qlocked){border-color:var(--a1);background:rgba(78,205,196,.08)}
-.qopt.qok{border-color:var(--a5);background:rgba(107,212,144,.11)}.qopt.qbad{border-color:var(--a2);background:rgba(240,107,107,.09)}
-.qopt.qshow{border-color:var(--a5);background:rgba(107,212,144,.06);opacity:.75}.qopt.qlocked{cursor:default}
-.qkey{font-family:'Space Mono',monospace;font-size:.66rem;width:20px;height:20px;border-radius:5px;background:var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted);margin-top:1px}
+.qopt.qok{border-color:var(--a5);background:rgba(107,212,144,.1)}.qopt.qbad{border-color:var(--a2);background:rgba(240,107,107,.08)}
+.qopt.qshow{border-color:var(--a5);background:rgba(107,212,144,.05);opacity:.72}.qopt.qlocked{cursor:default}
+.qkey{font-family:'Space Mono',monospace;font-size:.64rem;width:19px;height:19px;border-radius:4px;background:var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted);margin-top:2px}
 .qopt.qok .qkey{background:var(--a5);color:var(--bg)}.qopt.qbad .qkey{background:var(--a2);color:var(--bg)}.qopt.qshow .qkey{background:var(--a5);color:var(--bg)}
-.qopttext{font-size:.86rem;line-height:1.4}
-.qfb{margin-top:.8rem;padding:.7rem .9rem;border-radius:8px;font-size:.82rem;line-height:1.5;display:none}
+.qopttext{font-size:.85rem;line-height:1.42}
+.qfb{margin-top:.75rem;padding:.65rem .88rem;border-radius:8px;font-size:.81rem;line-height:1.55;display:none}
 .qfb.qfbshow{display:block}
-.qfbok{background:rgba(107,212,144,.09);border:1px solid rgba(107,212,144,.28);color:var(--a5)}
-.qfbbad{background:rgba(240,107,107,.07);border:1px solid rgba(240,107,107,.22);color:var(--a2)}
-.qresult{display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.8rem;text-align:center;margin-top:1.2rem}
+.qfbok{background:rgba(107,212,144,.08);border:1px solid rgba(107,212,144,.25);color:var(--a5)}
+.qfbbad{background:rgba(240,107,107,.06);border:1px solid rgba(240,107,107,.2);color:var(--a2)}
+.qresult{display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.7rem;text-align:center;margin-top:1.1rem}
 .qresult.qrshow{display:block;animation:fadeup .4s ease}
-@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-.remoji{font-size:2.5rem;margin-bottom:.6rem}.rscore{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--a4);margin-bottom:.3rem}
-.rmsg{color:var(--muted);font-size:.86rem;margin-bottom:1rem}
-.rretry{font-family:'Space Mono',monospace;font-size:.68rem;padding:.5rem 1.2rem;background:rgba(78,205,196,.1);border:1px solid var(--a1);color:var(--a1);border-radius:8px;cursor:pointer;transition:all .2s}
+@keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.remoji{font-size:2.4rem;margin-bottom:.55rem}.rscore{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;color:var(--a4);margin-bottom:.28rem}
+.rmsg{color:var(--muted);font-size:.84rem;margin-bottom:.95rem}
+.rretry{font-family:'Space Mono',monospace;font-size:.66rem;padding:.48rem 1.1rem;background:rgba(78,205,196,.09);border:1px solid var(--a1);color:var(--a1);border-radius:8px;cursor:pointer;transition:all .18s}
 .rretry:hover{background:var(--a1);color:var(--bg)}
-footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);font-family:'Space Mono',monospace;font-size:.68rem;color:var(--muted);line-height:2}
+footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);font-family:'Space Mono',monospace;font-size:.66rem;color:var(--muted);line-height:2}
 </style>
 </head>
 <body>
 <div id="pbar"></div>
 <nav>
   <a class="ni" href="#s1">Full Pipeline</a>
-  <a class="ni qlink" href="#quiz1">Quiz 1</a>
+  <a class="ni qlink" href="#quiz1">📝 Q1</a>
   <a class="ni" href="#s2">LayerNorm &amp; Skip</a>
-  <a class="ni qlink" href="#quiz2">Quiz 2</a>
-  <a class="ni" href="#s3">Decoding</a>
-  <a class="ni qlink" href="#quiz3">Quiz 3</a>
-  <a class="ni" href="#s4">Pre/Post Training</a>
-  <a class="ni qlink" href="#quiz4">Quiz 4</a>
-  <a class="ni" href="#s5">Inference Scaling</a>
-  <a class="ni qlink" href="#quiz5">Quiz 5</a>
-  <a class="ni" href="#s6">RLHF &amp; Context</a>
-  <a class="ni qlink" href="#quiz6">Quiz 6</a>
+  <a class="ni qlink" href="#quiz2">📝 Q2</a>
+  <a class="ni" href="#s3">Activations &amp; Decoding</a>
+  <a class="ni qlink" href="#quiz3">📝 Q3</a>
+  <a class="ni" href="#s4">Temperature &amp; Sampling</a>
+  <a class="ni qlink" href="#quiz4">📝 Q4</a>
+  <a class="ni" href="#s5">Pre-Training &amp; SFT</a>
+  <a class="ni qlink" href="#quiz5">📝 Q5</a>
+  <a class="ni" href="#s6">Inference Scaling &amp; RLHF</a>
+  <a class="ni qlink" href="#quiz6">📝 Q6</a>
 </nav>
+
 <section id="hero">
-  <div class="htag">DA 225o · Lecture 7 (Saturday) · Summer 2026</div>
+  <div class="htag">DA 225o · Lecture 7 (Saturday) · May 23, 2026</div>
   <h1 class="htitle"><span>Full Transformer</span><br>Training &amp; <em>Inference</em></h1>
-  <p class="hsub">30 questions across 6 quizzes — the complete pipeline, normalization, sampling, pre-training, inference-time scaling, RLHF, and context engineering.</p>
+  <p class="hsub">36 questions across 6 quizzes — the complete 14-step pipeline, skip connections, LayerNorm (including the intern accident), activation evolution, temperature from WWII radar, pre-training data moat, and RLHF.</p>
   <div class="hpills">
-    <span class="hpill">Full Pipeline</span>
-    <span class="hpill p2">LayerNorm &amp; Skip</span>
-    <span class="hpill p3">Top-K / Top-P</span>
-    <span class="hpill p4">Pre-Training</span>
-    <span class="hpill p5">Inference Scaling</span>
-    <span class="hpill p2">RLHF / RLVR</span>
-    <span class="hpill p3">Context Engineering</span>
+    <span class="hpill p1">14-Step Pipeline</span>
+    <span class="hpill p2">Skip Connections</span>
+    <span class="hpill p3">LayerNorm</span>
+    <span class="hpill p1">SwiGLU / GELU</span>
+    <span class="hpill p4">Temperature &amp; Platt</span>
+    <span class="hpill p5">Pre-Training</span>
+    <span class="hpill p2">RLHF Pipeline</span>
+    <span class="hpill p3">Inference Scaling</span>
   </div>
 </section>
 
-<!-- ── SECTION 1: Full Pipeline ── -->
+<!-- ========== SECTION 1 ========== -->
 <section class="sec" id="s1">
-  <div class="slabel">01 · Full Pipeline</div>
-  <h2 class="stitle">End-to-End <span style="color:var(--a3)">Transformer</span> Architecture</h2>
-  <p class="sdesc">The full pipeline: Tokens → Embed + PosEnc → N×(MMHA + Skip + LN + FFN + Skip + LN) → LM Head → Softmax → Sample.</p>
-  <div class="kfact"><strong>GPT-2 dimensions:</strong> Vocab=50,257 | D_model=768 | Heads=12 | Head dim=64 | FFN hidden=3,072 (4×D) | Blocks=12 | Max seq len=512 | Params≈117M.</div>
-  <div class="kfact"><strong>FFN hidden dimension:</strong> The feed-forward network inside each transformer block has a hidden dimension of 4×D_model. For GPT-2: 4×768 = 3,072.</div>
-  <div class="kfact"><strong>Modern vs original positional encoding:</strong> Original (Vaswani 2017) = fixed sinusoidal. Modern practice = learned embedding layer of shape (MaxSeqLen × D_model) — trained end-to-end like any other embedding.</div>
+  <div class="slabel">01 · Full Architecture Pipeline</div>
+  <h2 class="stitle">Be Able to Draw This <span style="color:var(--a1)">at 3 AM</span></h2>
+  <p class="sdesc">Prof.'s learning objective for Lecture 7: "Be able to draw the full transformer architecture from memory — even if someone wakes you from deep sleep at 3 AM." Here is every step.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">The 14-Step GPT Pipeline</div>
+    <ol class="step-list">
+      <li><strong>Tokenize:</strong> Input text → token IDs (integers) via BPE tokenizer</li>
+      <li><strong>Token Embedding:</strong> Each token ID → D_model-dimensional vector via learned embedding matrix (shape: vocab × D_model)</li>
+      <li><strong>Positional Encoding:</strong> Add position vectors (same shape D_model) — learned or sinusoidal — to each token embedding</li>
+      <li><strong>Pre-LayerNorm:</strong> Normalize the input to each sub-block across the embedding dimension (modern pre-norm style)</li>
+      <li><strong>Masked Multi-Head Self-Attention:</strong> QKV attention with causal mask — 12 heads, each 64-dim in GPT-2</li>
+      <li><strong>Skip Connection (1):</strong> Add the sub-block input back to the attention output: out = in + attention(in)</li>
+      <li><strong>Pre-LayerNorm (2):</strong> Normalize before the FFN sub-block</li>
+      <li><strong>Feed-Forward Network:</strong> Linear(768→3072) + GeLU activation + Linear(3072→768)</li>
+      <li><strong>Skip Connection (2):</strong> out = in + FFN(in)</li>
+      <li><strong>Repeat steps 4–9</strong> for each of N=12 transformer blocks</li>
+      <li><strong>Final LayerNorm:</strong> Applied once after all N blocks</li>
+      <li><strong>LM Head:</strong> Linear projection D_model(768) → vocab_size(50257) → raw logits</li>
+      <li><strong>Temperature + Top-K/Top-P:</strong> Scale logits by 1/T, filter to top tokens</li>
+      <li><strong>Softmax → Sample → Next Token:</strong> Convert to probabilities, sample one token, append to sequence, repeat</li>
+    </ol>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">GPT-2 (Small) Dimensions Table</div>
+    <table class="compare-table">
+      <thead><tr><th>Component</th><th>Value</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Vocabulary size</td><td>50,257</td><td>BPE tokenizer; LM head output dimension</td></tr>
+        <tr><td>D_model</td><td>768</td><td>Token embedding dim = positional encoding dim</td></tr>
+        <tr><td>Attention heads</td><td>12</td><td>Per block; each head gets 768÷12=64 dims</td></tr>
+        <tr><td>Head dimension (d_k)</td><td>64</td><td>√64=8, the scaling factor in attention formula</td></tr>
+        <tr><td>FFN hidden dim</td><td>3,072</td><td>4×D_model — standard across GPT family</td></tr>
+        <tr><td>Transformer blocks</td><td>12</td><td>Stacked sequentially</td></tr>
+        <tr><td>Max sequence length</td><td>512</td><td>Context window for GPT-2</td></tr>
+        <tr><td>Total parameters</td><td>~117M</td><td>GPT-2 small; GPT-3 has 175B</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="kfact"><strong>Positional encoding — two flavors:</strong> Original Vaswani et al. (2017): fixed sinusoidal functions of position. Modern practice (GPT-2, GPT-3, Claude): a learned embedding matrix of shape (MaxSeqLen × D_model), trained end-to-end just like the token embedding. Both have shape D_model so they can be added element-wise.</div>
+  <div class="kfact"><strong>Why the LAST token?</strong> Due to causal masking, the last token in the sequence has attended to all previous tokens through every layer. Its hidden state is a compressed summary of the full context — extracted by the LM head to predict token T+1.</div>
 </section>
 
 <div class="quizsec" id="quiz1">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">Quiz 1</div><div><div class="qtitle">Full Pipeline · GPT-2 Architecture Details</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q1fill"></div></div><span class="sbval" id="q1score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 1</div><div><div class="qtitle">Full Pipeline · GPT-2 Dimensions · Architecture</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q1fill"></div></div><span class="sbval" id="q1score">0 / 6</span></div>
     <div id="q1qs"></div>
-    <div class="qresult" id="q1res"><div class="remoji" id="q1emoji"></div><div class="rscore" id="q1rtxt"></div><div class="rmsg" id="q1rmsg"></div><button class="rretry" onclick="retryQuiz(1)">Retry</button></div>
+    <div class="qresult" id="q1res"><div class="remoji" id="q1emoji"></div><div class="rscore" id="q1rtxt"></div><div class="rmsg" id="q1rmsg"></div><button class="rretry" onclick="retryQuiz(1)">↺ Retry</button></div>
   </div>
 </div>
 
+<!-- ========== SECTION 2 ========== -->
 <hr class="div">
-<!-- ── SECTION 2: LayerNorm & Skip ── -->
 <section class="sec" id="s2">
-  <div class="slabel">02 · Normalization &amp; Skip</div>
-  <h2 class="stitle">Layer Norm &amp; <span style="color:var(--a4)">Skip Connections</span></h2>
-  <p class="sdesc">Skip connections solve vanishing gradients. LayerNorm stabilizes activations per token across the embedding dimension.</p>
-  <div class="g2">
-    <div class="card"><div class="ct" style="color:var(--a5)">Skip Connection</div><div class="cb">out = in + f(in). The layer learns the residual difference from identity, not the full mapping. Gradient flows uninterrupted through the skip path — enables training 96+ layer networks.</div></div>
-    <div class="card"><div class="ct" style="color:var(--a1)">Layer Norm vs Batch Norm</div><div class="cb">LayerNorm: normalize across embedding dim per token (axis=-1). BatchNorm: normalize across batch dim (axis=0). LayerNorm does NOT depend on batch size — critical for variable-length sequences.</div></div>
+  <div class="slabel">02 · Skip Connections &amp; Layer Normalization</div>
+  <h2 class="stitle">out = in + f(in): <span style="color:var(--a4)">The Residual Formula</span></h2>
+  <p class="sdesc">Two structural innovations that make very deep networks trainable: skip connections (residual connections) and layer normalization. Both are applied twice per transformer block.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">Skip Connections: Two Critical Impacts</div>
+    <p><strong>Formula:</strong> out = in + f(in). The sub-layer f learns the <em>residual</em> (what to ADD to the identity), not the full mapping from scratch. This has two critical, different impacts on training:</p>
+    <table class="compare-table">
+      <thead><tr><th>Pass</th><th>Effect</th><th>Explanation</th></tr></thead>
+      <tbody>
+        <tr><td>Forward pass</td><td>Representation becomes denser</td><td>f(in) adds only the residual change — each layer contributes an incremental refinement rather than a full re-encoding. Layers are easier to train when they learn small corrections to a good initial guess.</td></tr>
+        <tr><td>Backward pass</td><td>Gradients flow uninterrupted</td><td>During backprop, the skip path carries gradient = 1 (no transformation, no shrinkage through activation functions). Total gradient = 1 + gradient through f. Solving the vanishing gradient problem that prevented training of 20+ layer networks before ResNet (2015).</td></tr>
+      </tbody>
+    </table>
   </div>
-  <div class="formula">LayerNorm: x&#x0302;&#x1D62; = (x&#x1D62; &minus; &mu;) / &radic;(&sigma;&sup2; + &epsilon;) &middot; &gamma; + &beta; &nbsp;&nbsp; (&gamma;, &beta; learned)</div>
-  <div class="kfact"><strong>Activation evolution in FFN blocks:</strong> ReLU (early transformers) &rarr; GELU (GPT-2, GPT-3) &rarr; SwiGLU (LLaMA, Mistral, Gemma) &mdash; current state of the art for open-weight models.</div>
+
+  <div class="tbox">
+    <div class="tbox-title">Layer Normalization: The Intern Accident Story</div>
+    <p><strong>Why normalize?</strong> Activation functions like ReLU and GeLU are not upper-bounded. In a deep stack of transformer blocks, activations can grow exponentially (exploding) or shrink to near-zero. Both destroy training. Layer normalization forces each activation vector to have mean 0 and variance 1 before being passed forward.</p>
+    <p><strong>The rumored origin (shared by Prof.):</strong> Layer normalization may have been discovered accidentally by an intern on Vaswani's team. The intern set the normalization <strong>axis=-1</strong> (across the embedding/feature dimension) instead of axis=0 (across the batch). When the supervisor returned from a coffee break, the model was training beautifully. The theoretical justification came <em>after</em> the empirical discovery. This is a common pattern in deep learning.</p>
+    <table class="compare-table">
+      <thead><tr><th>Aspect</th><th>Layer Normalization (LN)</th><th>Batch Normalization (BN)</th></tr></thead>
+      <tbody>
+        <tr><td>Normalization axis</td><td>Across features (axis=-1, embedding dim)</td><td>Across batch (axis=0)</td></tr>
+        <tr><td>Computed per</td><td>Each token independently</td><td>Each feature across all batch samples</td></tr>
+        <tr><td>Depends on batch size?</td><td>No — works for batch=1</td><td>Yes — needs large batches for stable statistics</td></tr>
+        <tr><td>Used in</td><td>Transformers (modern standard)</td><td>CNNs (ResNet, VGG)</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Pre-norm vs Post-norm:</strong> Original Vaswani paper (2017) applied LayerNorm <em>after</em> attention and FFN (post-norm). Modern practice applies LayerNorm <em>before</em> each sub-block (pre-norm). Pre-norm leads to more stable training in deep networks. Both are architectural choices, not training procedures.</p>
+  </div>
+
+  <div class="misconception">
+    <div class="misconception-label">Misconception</div>
+    Skip connections are optional additions to make training faster. Without them, deep networks would still converge, just more slowly.
+  </div>
+  <div class="correction">
+    <div class="correction-label">Correct</div>
+    Without skip connections, networks deeper than ~20 layers face catastrophic vanishing gradients — gradients in early layers are so small the layers receive effectively NO learning signal. The model cannot converge at all, not just slowly. Skip connections fundamentally <em>enable</em> very deep training, not just accelerate it.
+  </div>
 </section>
 
 <div class="quizsec" id="quiz2">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">Quiz 2</div><div><div class="qtitle">Skip Connections · LayerNorm · Activations</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q2fill"></div></div><span class="sbval" id="q2score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 2</div><div><div class="qtitle">Skip Connections · Layer Normalization · Pre/Post Norm</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q2fill"></div></div><span class="sbval" id="q2score">0 / 6</span></div>
     <div id="q2qs"></div>
-    <div class="qresult" id="q2res"><div class="remoji" id="q2emoji"></div><div class="rscore" id="q2rtxt"></div><div class="rmsg" id="q2rmsg"></div><button class="rretry" onclick="retryQuiz(2)">Retry</button></div>
+    <div class="qresult" id="q2res"><div class="remoji" id="q2emoji"></div><div class="rscore" id="q2rtxt"></div><div class="rmsg" id="q2rmsg"></div><button class="rretry" onclick="retryQuiz(2)">↺ Retry</button></div>
   </div>
 </div>
 
+<!-- ========== SECTION 3 ========== -->
 <hr class="div">
-<!-- ── SECTION 3: Decoding ── -->
 <section class="sec" id="s3">
-  <div class="slabel">03 · Decoding</div>
-  <h2 class="stitle">LM Head · Temperature · <span style="color:var(--a2)">Top-K / Top-P</span></h2>
-  <p class="sdesc">The decoding pipeline: hidden state &rarr; logits &rarr; temperature scaling &rarr; Top-K/P filtering &rarr; softmax &rarr; sample.</p>
-  <div class="kfact"><strong>Temperature T:</strong> T&lt;1 &rarr; sharper (more deterministic). T&gt;1 &rarr; flatter (more random). T&rarr;0 &rarr; greedy argmax. T&rarr;&infin; &rarr; uniform distribution. Applied BEFORE softmax by dividing logits by T.</div>
-  <div class="kfact"><strong>Top-K:</strong> Keep only the K highest-probability tokens. Set all others to &minus;&infin;. Re-apply softmax on K remaining. Fast &mdash; just find top K.</div>
-  <div class="kfact"><strong>Top-P (Nucleus):</strong> Include tokens until cumulative probability reaches P (e.g., 0.85). Dynamic K &mdash; smaller when model is confident, larger when uncertain. More adaptive than Top-K.</div>
-  <div class="kfact"><strong>Why not always greedy (Top-K=1)?</strong> Deterministic output = no diversity. Diversity is required for Best-of-N sampling (generate N responses, pick best) and other inference-time scaling techniques.</div>
+  <div class="slabel">03 · Activation Evolution &amp; Decoding Pipeline</div>
+  <h2 class="stitle">ReLU → GELU → <span style="color:var(--a3)">SwiGLU</span> &amp; the LM Head</h2>
+  <p class="sdesc">Activation functions inside transformer FFN blocks have evolved significantly. The decoding pipeline converts hidden states to sampled tokens.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">Activation Function Evolution in Transformers</div>
+    <table class="compare-table">
+      <thead><tr><th>Activation</th><th>Formula</th><th>Used In</th><th>Key Property</th></tr></thead>
+      <tbody>
+        <tr><td>ReLU</td><td>max(0, x)</td><td>Early transformers (~2020)</td><td>Simple; hard zero cutoff; dead neurons for x&lt;0</td></tr>
+        <tr><td>GELU</td><td>x·Φ(x) — Gaussian CDF</td><td>GPT-2, GPT-3, BERT (2019–2022)</td><td>Smooth ReLU; non-zero gradient for x&lt;0; better flow</td></tr>
+        <tr><td>SiLU/Swish</td><td>x·σ(x)</td><td>Sarvam, EfficientNet (2021+)</td><td>Self-gated; smooth; slightly outperforms GELU</td></tr>
+        <tr><td>SwiGLU</td><td>Swish(xW₁) ⊗ (xW₂)</td><td>LLaMA, Mistral, Gemma, PaLM (2023+)</td><td>Current SOTA; gated linear unit; needs 3 weight matrices</td></tr>
+      </tbody>
+    </table>
+    <p><strong>SwiGLU's extra weight matrix:</strong> The standard FFN with ReLU or GELU uses 2 weight matrices (expand to 4×D, then contract back). SwiGLU's gating mechanism requires <strong>3 weight matrices</strong> (W₁ for the Swish branch, W₂ for the linear branch, W₃ to contract). This is why SwiGLU FFNs are computationally more expensive but empirically better.</p>
+    <p><strong>Prof.'s practical advice:</strong> "For learning purposes, use ReLU or GELU. When a new activation comes along, only that component needs changing — the rest of the architecture stays the same."</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">The Decoding Pipeline: Logits → Token</div>
+    <p>After all N transformer blocks, the last token's hidden state (shape: 1 × 768 for GPT-2) goes through:</p>
+    <ol class="step-list">
+      <li><strong>LM Head (Un-embedding matrix):</strong> Linear projection 768 → 50,257. Produces raw logits — unbounded values from −∞ to +∞, one per vocabulary token.</li>
+      <li><strong>Temperature scaling:</strong> Divide each logit by temperature T (applied before softmax). Sharpens or flattens the distribution.</li>
+      <li><strong>Top-K or Top-P filtering:</strong> Set all logits outside the top-K or cumulative-P threshold to −∞.</li>
+      <li><strong>Softmax:</strong> Convert filtered logits to a valid probability distribution (non-negative, sums to 1).</li>
+      <li><strong>Sample:</strong> Draw one token from this distribution. Append to sequence and repeat.</li>
+    </ol>
+    <p><strong>Weight tying:</strong> In GPT-2, the LM head (un-embedding matrix, shape vocab×D_model) <em>shares weights</em> with the token embedding matrix (also vocab×D_model) — they are the same matrix, transposed. This reduces parameter count and improves generalization. Not all models use weight tying; modern very large models often do not.</p>
+  </div>
 </section>
 
 <div class="quizsec" id="quiz3">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">Quiz 3</div><div><div class="qtitle">LM Head · Temperature · Top-K / Top-P Sampling</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q3fill"></div></div><span class="sbval" id="q3score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 3</div><div><div class="qtitle">Activation Evolution · LM Head · Weight Tying</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q3fill"></div></div><span class="sbval" id="q3score">0 / 6</span></div>
     <div id="q3qs"></div>
-    <div class="qresult" id="q3res"><div class="remoji" id="q3emoji"></div><div class="rscore" id="q3rtxt"></div><div class="rmsg" id="q3rmsg"></div><button class="rretry" onclick="retryQuiz(3)">Retry</button></div>
+    <div class="qresult" id="q3res"><div class="remoji" id="q3emoji"></div><div class="rscore" id="q3rtxt"></div><div class="rmsg" id="q3rmsg"></div><button class="rretry" onclick="retryQuiz(3)">↺ Retry</button></div>
   </div>
 </div>
 
+<!-- ========== SECTION 4 ========== -->
 <hr class="div">
-<!-- ── SECTION 4: Pre/Post Training ── -->
 <section class="sec" id="s4">
-  <div class="slabel">04 · Training</div>
-  <h2 class="stitle">Pre-Training, RLHF &amp; <span style="color:var(--a5)">Inference Scaling</span></h2>
-  <p class="sdesc">Pre-training = self-supervised. Post-training = SFT (expensive) or RLHF (cheaper). Inference-time scaling = think harder per query.</p>
-  <div class="g2">
-    <div class="card"><div class="ct" style="color:var(--a1)">SFT</div><div class="cb">Supervised Fine-Tuning. Requires human-written (instruction, response) pairs. Expensive. Teaches specific tasks and behaviors.</div></div>
-    <div class="card"><div class="ct" style="color:var(--a3)">RLHF</div><div class="cb">Reinforcement Learning from Human Feedback. Cheaper — human compares two outputs instead of writing one. Trains a reward model, then uses RL (PPO/GRPO) to update LLM.</div></div>
+  <div class="slabel">04 · Temperature &amp; Sampling</div>
+  <h2 class="stitle">Temperature from <span style="color:var(--a2)">WWII Radar</span> to GPT</h2>
+  <p class="sdesc">Temperature scaling predates deep learning by 50–60 years. Its modern application to LLM decoding is one of the most practically important concepts in this course.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">Historical Origin: Platt Scaling &amp; WWII Radar</div>
+    <p>Temperature in the context of probability calibration was developed through <strong>Platt scaling</strong>, a technique for calibrating posterior probability distributions. The concept dates to work done approximately 50–60 years ago — partly rooted in signal processing and radar calibration problems from <strong>World War II</strong>, where engineers needed to distinguish true targets from noise in probabilistic output distributions.</p>
+    <p>The term "temperature" itself comes from statistical physics / thermodynamics (Boltzmann distribution), where temperature controls the spread of an energy distribution. Applied to logits: divide by T before softmax. This is an <strong>algorithmic (inference) hyperparameter</strong> — it can be changed at inference time without any retraining.</p>
+    <div class="formula-box">P(token i) = exp(logit_i / T) / Σⱼ exp(logit_j / T)</div>
   </div>
-  <div class="kfact" style="margin-top:1.2rem"><strong>4 inference-time scaling methods:</strong> (1) Chain-of-Thought — generate reasoning tokens before answer. (2) Best-of-N — generate N diverse answers, pick highest reward. (3) Tree Search / Beam Search — explore multiple solution paths. (4) Process Reward Model (PRM) — score each reasoning step, not just final answer.</div>
+
+  <div class="tbox">
+    <div class="tbox-title">Temperature Effects: T &lt; 1, T = 1, T &gt; 1</div>
+    <table class="compare-table">
+      <thead><tr><th>Temperature</th><th>Effect on Distribution</th><th>Best For</th></tr></thead>
+      <tbody>
+        <tr><td>T → 0</td><td>Argmax (greedy) — all probability on single token</td><td>Most deterministic; no diversity</td></tr>
+        <tr><td>T = 0.3</td><td>Very sharp — top token dominates, others near zero</td><td>Factual Q&amp;A, precise code generation</td></tr>
+        <tr><td>T = 1.0</td><td>Calibrated softmax — as the model learned</td><td>Balanced generation (default)</td></tr>
+        <tr><td>T = 1.5</td><td>Flatter — more tokens get meaningful probability</td><td>Creative writing, brainstorming</td></tr>
+        <tr><td>T → ∞</td><td>Uniform — every token equally probable</td><td>Pure random noise</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">Top-K vs Top-P (Nucleus) Sampling</div>
+    <p><strong>Top-K:</strong> Sort all 50,257 vocabulary tokens by logit value. Keep only the top K. Set the rest to −∞. Re-apply softmax on K remaining. Sample. Fixed vocabulary size per step — K=40 always keeps exactly 40 tokens regardless of how confident or uncertain the model is.</p>
+    <p><strong>Top-P (Nucleus) Sampling:</strong> Sort tokens by probability (descending). Include tokens until their cumulative probability reaches P (e.g., 0.85). The number of tokens kept is <em>dynamic</em>:</p>
+    <table class="compare-table">
+      <thead><tr><th>Model Confidence</th><th>What Happens with Top-P=0.85</th></tr></thead>
+      <tbody>
+        <tr><td>Very confident (1 token at 90% prob)</td><td>Just 1–2 tokens needed to reach 0.85 cumulative → small, focused vocabulary</td></tr>
+        <tr><td>Uncertain (50 tokens each at ~2% prob)</td><td>Need ~43 tokens to reach 0.85 cumulative → large, diverse vocabulary</td></tr>
+      </tbody>
+    </table>
+    <p>This adaptive behavior is why <strong>Top-P is generally preferred over Top-K</strong> for generation tasks — it automatically matches the vocabulary size to the model's certainty.</p>
+  </div>
+
+  <div class="misconception">
+    <div class="misconception-label">Misconception</div>
+    Temperature is applied after softmax — you apply softmax first to get probabilities, then redistribute them with temperature.
+  </div>
+  <div class="correction">
+    <div class="correction-label">Correct</div>
+    Temperature is applied to the raw <strong>logits before softmax</strong>: P(i) = softmax(logits/T). If you applied it after softmax you'd get a different, incorrect distribution. The formula shows temperature dividing the pre-softmax logits. This is the correct order in the decoding pipeline.
+  </div>
 </section>
 
 <div class="quizsec" id="quiz4">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">Quiz 4</div><div><div class="qtitle">Pre-Training · RLHF · Inference-Time Scaling</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q4fill"></div></div><span class="sbval" id="q4score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 4</div><div><div class="qtitle">Temperature · Top-K · Top-P · Decoding Strategies</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q4fill"></div></div><span class="sbval" id="q4score">0 / 6</span></div>
     <div id="q4qs"></div>
-    <div class="qresult" id="q4res"><div class="remoji" id="q4emoji"></div><div class="rscore" id="q4rtxt"></div><div class="rmsg" id="q4rmsg"></div><button class="rretry" onclick="retryQuiz(4)">Retry</button></div>
+    <div class="qresult" id="q4res"><div class="remoji" id="q4emoji"></div><div class="rscore" id="q4rtxt"></div><div class="rmsg" id="q4rmsg"></div><button class="rretry" onclick="retryQuiz(4)">↺ Retry</button></div>
   </div>
 </div>
 
+<!-- ========== SECTION 5 ========== -->
 <hr class="div">
-<!-- ── SECTION 5: Inference-Time Compute Scaling ── -->
 <section class="sec" id="s5">
-  <div class="slabel">05 · Inference-Time Compute</div>
-  <h2 class="stitle">4 Methods of <span style="color:var(--a2)">Inference-Time Scaling</span></h2>
-  <p class="sdesc">Instead of baking intelligence entirely into weights at training time, spend more compute per query at inference time. Four distinct strategies.</p>
+  <div class="slabel">05 · Pre-Training &amp; SFT</div>
+  <h2 class="stitle">Pre-Training: Self-Supervised at <span style="color:var(--a5)">Scale</span></h2>
+  <p class="sdesc">Pre-training = learning weights via next-token prediction on a huge corpus. The data mix is the competitive moat. HPC skills are non-negotiable. SFT adapts the base model to specific tasks.</p>
 
   <div class="tbox">
-    <div class="tbox-title">The Central Question: Train-Time vs Inference-Time Compute</div>
-    <p style="font-size:.87rem;color:var(--muted);margin-bottom:.8rem">Chinchilla scaling law: performance scales roughly n<sup>0.4</sup>&ndash;n<sup>0.5</sup> with parameters and data &mdash; but inference cost is <span class="highlight">fixed</span> once the model is trained. Inference-time scaling spends compute <em>per query</em> rather than baking it into weights.</p>
-    <div class="misconception">Bigger model = always better. More training compute = always the right lever.</div>
-    <div class="correction">For hard queries, spending inference compute (CoT, Best-of-N, Tree Search) can outperform a model 10&times; larger running greedily.</div>
-  </div>
-
-  <div class="g2" style="margin-top:1rem">
-    <div class="card">
-      <div class="ct" style="color:var(--a1)">Method 1 — Chain-of-Thought (CoT)</div>
-      <div class="cb">Model generates hidden "thinking tokens" (scratchpad) before the final answer. Dramatic gains on math, coding, multi-step reasoning. <span class="highlight">Wasteful</span> for simple factual queries &mdash; companies charge per token.</div>
-    </div>
-    <div class="card">
-      <div class="ct" style="color:var(--a3)">Method 2 — Best-of-N</div>
-      <div class="cb">Generate N diverse responses (requires temperature &gt; 0 or Top-K &gt; 1). Score each with a reward model or deterministic verifier (e.g., run code). Return the best. Quality &asymp; <span class="highlight">log N</span>; cost &asymp; linear N.</div>
-    </div>
-    <div class="card">
-      <div class="ct" style="color:var(--a4)">Method 3 — Tree Search / Beam Search</div>
-      <div class="cb">Keep top-K partial solutions at each step; prune low-scoring branches. MCTS used in AlphaCode. Rumored in frontier labs. Guided by a PRM for step-level scoring.</div>
-    </div>
-    <div class="card">
-      <div class="ct" style="color:var(--a5)">Method 4 — Process Reward Model (PRM)</div>
-      <div class="cb">Score <em>each reasoning step</em>, not just the final answer. Dense signal. Expensive to train (domain-specific, step-labeled data). Enables early error detection in tree search.</div>
-    </div>
-  </div>
-
-  <div class="tbox" style="margin-top:1.2rem">
-    <div class="tbox-title">ORM vs PRM Comparison</div>
+    <div class="tbox-title">Pre-Training: Definition &amp; Data Mix</div>
+    <p><strong>Pre-training</strong> = learning the weights and biases of a transformer via <em>next-token prediction</em> on a large text corpus. Self-supervised: no human labels needed. Loss = cross-entropy between predicted probability distribution and actual next token.</p>
+    <p>The GPT-3 pre-training data mix (one of the few partially disclosed):
     <table class="compare-table">
-      <thead><tr><th>Property</th><th>ORM (Outcome Reward Model)</th><th>PRM (Process Reward Model)</th></tr></thead>
+      <thead><tr><th>Data Source</th><th>Tokens</th><th>Share</th></tr></thead>
       <tbody>
-        <tr><td>What is scored</td><td>Final answer only (binary correct/incorrect)</td><td>Each reasoning step along the chain</td></tr>
-        <tr><td>Signal density</td><td>Sparse &mdash; one reward at the end</td><td>Dense &mdash; reward at every step</td></tr>
-        <tr><td>Training cost</td><td>Cheaper &mdash; only need final answer labels</td><td>Expensive &mdash; need step-level human annotations</td></tr>
-        <tr><td>Primary use</td><td>Best-of-N scoring</td><td>Tree search guidance; catching early errors</td></tr>
-        <tr><td>Domain specificity</td><td>General purpose</td><td>Highly domain-specific</td></tr>
+        <tr><td>Common Crawl (filtered)</td><td>410 billion</td><td>~60% — filtered web text</td></tr>
+        <tr><td>WebText2</td><td>~19 billion</td><td>Reddit outbound links</td></tr>
+        <tr><td>Books 1 &amp; 2</td><td>~67 billion</td><td>Fiction and non-fiction</td></tr>
+        <tr><td>Wikipedia</td><td>~3 billion</td><td>Encyclopedic knowledge</td></tr>
       </tbody>
     </table>
+    <p><strong>After 2020: no frontier lab discloses their data mix.</strong> The mix — what proportion of web vs. books vs. code vs. math vs. science — is the primary competitive moat. All frontier labs (OpenAI, Anthropic, Google, Meta) likely share similar sources but differentiate on mix. Speculation: a single 3rd-party data provider may serve multiple labs (evidenced by identical responses to esoteric queries across models).</p>
+    <p><strong>Curriculum learning:</strong> Don't just train randomly. Start by predicting 1 token at a time. Later, generate 100, then 1,000 tokens and optimize joint loss across the entire generated sequence. Progressively harder — mimics how humans learn.</p>
   </div>
 
-  <div class="kfact" style="margin-top:.8rem"><strong>Diversity is mandatory for Best-of-N:</strong> Top-K=1 (greedy) gives zero diversity &mdash; all N responses are identical. You must use temperature &gt; 0 AND Top-K &gt; 1 or Top-P &lt; 1 to generate meaningfully different responses.</div>
+  <div class="tbox">
+    <div class="tbox-title">"Transformer Knowledge is NOT Sufficient" — HPC Skills Required</div>
+    <p>Prof. explicitly stated: knowing the transformer architecture is <strong>not sufficient</strong> to do pre-training. You need <strong>High Performance Computing (HPC)</strong> skills:</p>
+    <table class="compare-table">
+      <thead><tr><th>Skill</th><th>Why Required</th></tr></thead>
+      <tbody>
+        <tr><td>CUDA programming</td><td>Custom GPU kernels; flash attention implementations; memory management at GPU scale</td></tr>
+        <tr><td>InfiniBand / Mellanox networking</td><td>High-bandwidth interconnect between 100s of GPUs in a cluster</td></tr>
+        <tr><td>SLURM cluster management</td><td>Scheduling jobs across thousands of GPU nodes; checkpoint management</td></tr>
+        <tr><td>Distributed training (model/data/pipeline parallelism)</td><td>GPT-3 (175B params) doesn't fit in one GPU — requires 10s to 100s of GPUs per training run</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Frontier labs pay enormous salaries</strong> (reportedly $500M+ packages at some companies) — for HPC skills and experience running multi-thousand GPU pre-training runs, not for knowing how attention works.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">Post-Training: SFT and When Fine-Tuning is Actually Needed</div>
+    <p><strong>Supervised Fine-Tuning (SFT)</strong> starts from the pre-trained base model and updates weights on curated task-specific (instruction, response) pairs. Types: full fine-tuning (all params), LoRA (low-rank decomposition, ~1-10% of params), QLoRA (LoRA + quantized base).</p>
+    <p><strong>Context engineering vs. fine-tuning:</strong> Prof. emphasized — frontier models are sufficient for 99.99% of tasks when the input context is well-engineered. Fine-tune ONLY for: niche domains not covered by frontier models, defense applications requiring data provenance, sovereign AI (data sovereignty), or specialized robotics (VLA models). For everything else: context engineering.</p>
+  </div>
 </section>
 
 <div class="quizsec" id="quiz5">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">Quiz 5</div><div><div class="qtitle">Inference-Time Compute Scaling &mdash; 4 Methods</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q5fill"></div></div><span class="sbval" id="q5score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 5</div><div><div class="qtitle">Pre-Training · Data Mix · HPC Skills · SFT</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q5fill"></div></div><span class="sbval" id="q5score">0 / 6</span></div>
     <div id="q5qs"></div>
-    <div class="qresult" id="q5res"><div class="remoji" id="q5emoji"></div><div class="rscore" id="q5rtxt"></div><div class="rmsg" id="q5rmsg"></div><button class="rretry" onclick="retryQuiz(5)">Retry</button></div>
+    <div class="qresult" id="q5res"><div class="remoji" id="q5emoji"></div><div class="rscore" id="q5rtxt"></div><div class="rmsg" id="q5rmsg"></div><button class="rretry" onclick="retryQuiz(5)">↺ Retry</button></div>
   </div>
 </div>
 
+<!-- ========== SECTION 6 ========== -->
 <hr class="div">
-<!-- ── SECTION 6: RLHF, RLVR, RLAIF & Context Engineering ── -->
 <section class="sec" id="s6">
-  <div class="slabel">06 · RL &amp; Context Engineering</div>
-  <h2 class="stitle">RLHF, RLVR, RLAIF &amp; <span style="color:var(--a3)">Context Engineering</span></h2>
-  <p class="sdesc">How reinforcement learning aligns LLMs with human preferences &mdash; and why context engineering is the modern deployment standard.</p>
+  <div class="slabel">06 · Inference Scaling &amp; RLHF</div>
+  <h2 class="stitle">Think Harder, Not Bigger: <span style="color:var(--a2)">Inference-Time Scaling</span></h2>
+  <p class="sdesc">Instead of baking intelligence into weights at training time, you can spend more compute per query at inference time. Four distinct strategies — plus the 6-step RLHF pipeline that aligns trained models with human preferences.</p>
 
   <div class="tbox">
-    <div class="tbox-title">The RLHF Pipeline &mdash; 6 Steps</div>
-    <ul class="step-list">
-      <li><span class="step-num">1</span>Collect a small Supervised Fine-Tuning (SFT) dataset of high-quality (prompt, response) pairs. Fine-tune the base LLM on it.</li>
-      <li><span class="step-num">2</span>Use the SFT model to generate multiple candidate outputs for each prompt.</li>
-      <li><span class="step-num">3</span>Human annotators rank or compare the outputs &mdash; binary "good / not good" is sufficient. No full response writing needed.</li>
-      <li><span class="step-num">4</span>Train a <strong>Reward Model</strong> on these human preference pairs. The reward model learns to predict which output a human prefers.</li>
-      <li><span class="step-num">5</span>The reward model replaces the human &mdash; it can score millions of outputs per second.</li>
-      <li><span class="step-num">6</span>Use PPO or GRPO to update the LLM so it generates outputs that score higher on the reward model.</li>
-    </ul>
-  </div>
-
-  <div class="tbox" style="margin-top:1rem">
-    <div class="tbox-title">SFT vs RLHF Cost Tradeoff</div>
+    <div class="tbox-title">4 Methods of Inference-Time Compute Scaling</div>
     <table class="compare-table">
-      <thead><tr><th>Dimension</th><th>SFT</th><th>RLHF</th></tr></thead>
+      <thead><tr><th>Method</th><th>Mechanism</th><th>Quality Gain</th><th>Compute Cost</th></tr></thead>
       <tbody>
-        <tr><td>Human input required</td><td>Write full high-quality responses</td><td>Just compare / rate two outputs</td></tr>
-        <tr><td>Relative cost</td><td>Expensive (expert writing time)</td><td>Cheaper at scale (binary judgment)</td></tr>
-        <tr><td>Data volume</td><td>Thousands of (prompt, response) pairs</td><td>Millions of preference comparisons</td></tr>
-        <tr><td>Quality ceiling</td><td>Bounded by human writer quality</td><td>Can exceed human writer via optimization</td></tr>
-        <tr><td>Used for</td><td>Initial instruction-following capability</td><td>Alignment, helpfulness, safety tuning</td></tr>
+        <tr><td>Chain-of-Thought (CoT)</td><td>Generate hidden "thinking tokens" before final answer; model decomposes hard problems step by step</td><td>Large for math/code/logic; zero for simple facts</td><td>Proportional to reasoning depth; wasteful on easy queries</td></tr>
+        <tr><td>Best-of-N</td><td>Generate N diverse responses; score with reward model or verifier; return best</td><td>~log(N) — logarithmic diminishing returns</td><td>Linear ~N×</td></tr>
+        <tr><td>Tree Search / Beam Search</td><td>Maintain top-K partial solutions at each step; prune bad branches using step-level scores</td><td>High for structured reasoning</td><td>Exponential in depth if unconstrained; pruning manages it</td></tr>
+        <tr><td>Process Reward Model (PRM)</td><td>Score each reasoning STEP (not just final answer); provide dense feedback for tree search</td><td>Best for multi-step math/code</td><td>Expensive to train; domain-specific step-level labels needed</td></tr>
       </tbody>
     </table>
+    <p><strong>Key business insight:</strong> "Companies charge per token. Lazy users who leave reasoning/thinking ON for simple queries pay more. Intelligent users — who know when CoT is wasteful — spend less." Quality gain from Best-of-N scales as log(N): going from 1 to 10 candidates gives a large gain; going from 100 to 1000 gives a much smaller one.</p>
   </div>
 
-  <div class="g2" style="margin-top:1rem">
-    <div class="card">
-      <div class="ct" style="color:var(--a1)">RLHF vs RLVR vs RLAIF</div>
-      <div class="cb">
-        <strong style="color:var(--a1)">RLHF</strong> &mdash; human rates outputs.<br>
-        <strong style="color:var(--a3)">RLVR</strong> &mdash; deterministic verifier (run code, check math). Cheapest &amp; most reliable when ground truth is knowable. Used by DeepSeek R1.<br>
-        <strong style="color:var(--a4)">RLAIF</strong> &mdash; another AI model provides feedback. Scales without human annotation.
-      </div>
-    </div>
-    <div class="card">
-      <div class="ct" style="color:var(--a3)">RL Concepts Mapped to LLMs</div>
-      <div class="cb">
-        Agent = LLM<br>
-        Environment = prompt + context<br>
-        State = current token sequence<br>
-        Action = next generated token / text<br>
-        Reward = reward model score<br>
-        PPO = Proximal Policy Optimization (OpenAI)<br>
-        GRPO = Grouped Reward Policy Optimization (DeepSeek)
-      </div>
-    </div>
+  <div class="tbox">
+    <div class="tbox-title">The RLHF 6-Step Pipeline</div>
+    <p>Why RLHF instead of just more SFT? SFT requires human experts to write full correct responses — expensive and slow. RLHF only needs binary comparisons ("which output is better?") — much cheaper at scale.</p>
+    <ol class="step-list">
+      <li><strong>Collect SFT dataset:</strong> Small set of high-quality (prompt, response) pairs. Fine-tune the base LLM on it — creates the initial "helpful" model.</li>
+      <li><strong>Generate candidates:</strong> Use the SFT model to generate multiple responses for diverse prompts.</li>
+      <li><strong>Human ranking:</strong> Human annotators rank or compare outputs — "good / not good" or "A better than B." No full response writing required.</li>
+      <li><strong>Train reward model:</strong> Train a separate model (typically BERT-like classifier) to predict which response humans prefer. This is a predictive AI system inside a generative AI system.</li>
+      <li><strong>Reward model replaces human:</strong> The reward model can now score millions of LLM outputs per second — infinitely faster and cheaper than human annotation.</li>
+      <li><strong>RL optimization:</strong> Use PPO (OpenAI) or GRPO (DeepSeek) to update the LLM weights so it generates outputs that score higher on the reward model. Repeat until convergence.</li>
+    </ol>
   </div>
 
-  <div class="tbox" style="margin-top:1.2rem">
-    <div class="tbox-title">Context Engineering &mdash; The Modern Standard</div>
-    <p style="font-size:.87rem;color:var(--muted);margin-bottom:.8rem">The model checkpoint is <span class="highlight">fixed</span>. The only variable you control is what goes into the input context. This is sufficient for 99.99% of production tasks.</p>
-    <div class="kfact" style="margin-bottom:.6rem"><strong>When to fine-tune:</strong> Niche domains with no public data | Defense / sovereign AI | Specialized robotics (VLA models) | Tasks where context length alone cannot fit all necessary knowledge.</div>
-    <div class="misconception">Prompt engineering is sufficient for complex reasoning tasks.</div>
-    <div class="correction">For reasoning models, context engineering (structured context, tool outputs, retrieved documents, agent memory) is the modern standard. Prompt engineering as a discipline is being superseded.</div>
-    <p style="font-size:.83rem;color:var(--muted);margin-top:.8rem"><strong style="color:var(--a4)">VLA models</strong> (Vision-Language-Action) extend LLMs to robotics and self-driving: the action layer = tool calling for the physical world.</p>
-  </div>
+  <div class="kfact"><strong>PPO vs GRPO:</strong> PPO (Proximal Policy Optimization) — OpenAI, used in InstructGPT/ChatGPT; clips policy updates to stay close to old policy; requires a separate critic/value model. GRPO (Grouped Reward Policy Optimization) — DeepSeek R1; groups multiple responses, uses group mean reward as baseline; eliminates the need for a critic model. GRPO is cheaper to run and showed frontier-level reasoning in DeepSeek R1.</div>
+  <div class="kfact"><strong>RLVR:</strong> When the task has a verifiable ground truth (code that runs / math answer that's checkable), use a deterministic verifier instead of a trained reward model. No bias, no false positives. Cheapest and most reliable form of reward signal — used in DeepSeek R1's pure RL training.</div>
 </section>
 
 <div class="quizsec" id="quiz6">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">Quiz 6</div><div><div class="qtitle">RLHF · RLVR · RLAIF · Context Engineering</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q6fill"></div></div><span class="sbval" id="q6score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 6</div><div><div class="qtitle">Inference-Time Scaling · RLHF · RLVR · Context Engineering</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q6fill"></div></div><span class="sbval" id="q6score">0 / 6</span></div>
     <div id="q6qs"></div>
-    <div class="qresult" id="q6res"><div class="remoji" id="q6emoji"></div><div class="rscore" id="q6rtxt"></div><div class="rmsg" id="q6rmsg"></div><button class="rretry" onclick="retryQuiz(6)">Retry</button></div>
+    <div class="qresult" id="q6res"><div class="remoji" id="q6emoji"></div><div class="rscore" id="q6rtxt"></div><div class="rmsg" id="q6rmsg"></div><button class="rretry" onclick="retryQuiz(6)">↺ Retry</button></div>
   </div>
 </div>
 
-<footer>DA 225o &middot; Deep Learning &middot; Summer 2026 &middot; Lecture 7 (Saturday)<br>Prof. Deepak Subramani &middot; IISc Bengaluru</footer>
+<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 7 (Saturday) · May 23<br>Prof. Deepak Subramani · IISc Bengaluru · 6 Quizzes · 36 Questions</footer>
 
 <script>
 window.addEventListener('scroll',function(){document.getElementById('pbar').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%'});
 var QUIZZES=[null,
-/* ── Quiz 1: Full Pipeline ── */
-{title:'Full Pipeline · Architecture',qs:[
-  {q:'In the full GPT-2 pipeline, what is the CORRECT sequence of operations after obtaining token embeddings?',
-   opts:['Token embed → LM Head → Softmax → Attention','Token embed + Positional encoding → N transformer blocks → Final LayerNorm → LM Head → Temperature/Top-K/P → Softmax → Sample','Token embed → Softmax → N transformer blocks → Sample','Token embed → Top-K filtering → Transformer blocks → LM Head'],
-   ans:1,exp:'✅ Full pipeline: (1) Tokenize input. (2) Token Embedding lookup. (3) Add Positional Encoding. (4) Feed through N Transformer blocks (each: MMHA + skip + LN + FFN + skip + LN). (5) Final LayerNorm. (6) LM Head (linear D_model → vocab). (7) Apply Temperature. (8) Top-K/P filter. (9) Softmax → probabilities. (10) Sample → next token.'},
-  {q:'In GPT-2 with D_model=768 and 12 attention heads, the Feed-Forward Network (FFN) hidden dimension is:',
-   opts:['768 (same as D_model)','1,536 (2 × D_model)','3,072 (4 × D_model)','12,288 (16 × D_model)'],
-   ans:2,exp:'✅ The FFN hidden dimension in transformer blocks is 4 × D_model. For GPT-2: 4 × 768 = 3,072. The FFN expands the representation to a higher-dimensional space (3,072) and then projects back to D_model (768). This expansion-contraction pattern gives the FFN significant representational capacity.'},
-  {q:'Modern GPT models use which type of positional encoding?',
-   opts:['Fixed sinusoidal functions (original Vaswani paper, 2017)','Random noise vectors assigned at initialization','Learned positional embeddings — a trained matrix of shape (MaxSeqLen × D_model)','Convolutional relative position encodings'],
-   ans:2,exp:'✅ Original 2017 paper: fixed sinusoidal encoding. Modern practice: learned positional embeddings — identical to token embedding tables but indexed by position rather than token ID. Trained end-to-end with the rest of the model. Both are valid; learned embeddings are now the standard.'},
-  {q:'The Language Model (LM) Head in a GPT model is:',
-   opts:['A separate attention block that processes only the last token','A linear projection layer mapping D_model → vocab_size, producing raw logits for each vocabulary token','A recurrent layer that processes tokens sequentially','The embedding matrix applied in reverse'],
-   ans:1,exp:'✅ The LM Head = a single linear layer: D_model → vocab_size. For GPT-2: 768 → 50,257. It takes the last token\'s D_model-dimensional hidden state and maps it to a score (logit) for each of the 50,257 vocabulary tokens. These raw, unbounded logits then go through temperature scaling, Top-K/P filtering, and softmax.'},
-  {q:'Which component is applied INSIDE each transformer block TWICE (once after attention, once after FFN)?',
-   opts:['Token embedding lookup','Temperature scaling','Skip connection + Layer Normalization (each as a paired sub-block)','Top-P nucleus sampling'],
-   ans:2,exp:'✅ Each transformer block has TWO sub-blocks: (A) Masked Multi-Head Attention + Skip Connection + LayerNorm. (B) Feed-Forward Network + Skip Connection + LayerNorm. Both skip connections prevent vanishing gradients. Both LayerNorms stabilize activations. This pattern repeats N times (N=12 for GPT-2).'}
+/* ===== QUIZ 1 ===== */
+{title:'Full Pipeline · GPT-2 Dimensions',qs:[
+  {q:'In the full GPT-2 pipeline, what is the correct high-level sequence after token embeddings?',
+   opts:['Embeddings → LM Head → Softmax → Attention blocks','Embeddings + Positional Encoding → N transformer blocks → LM Head → Temperature/Top-K/P → Softmax → Sample','Embeddings → Softmax → N transformer blocks → Sample','Embeddings → Temperature → N transformer blocks → LM Head'],
+   ans:1,exp:'✅ Full 14-step pipeline: (1) tokenize, (2) token embedding, (3) add positional encoding, (4-9) N blocks of [pre-LN → MMHA → skip → pre-LN → FFN → skip], (10) final LayerNorm, (11) LM Head (768→50257), (12) temperature scaling, (13) Top-K/P filter, (14) softmax → sample → next token → repeat.'},
+  {q:'In GPT-2 with D_model=768 and 12 heads, the FFN hidden dimension is:',
+   opts:['768 (same as D_model)','1536 (2×D_model)','3072 (4×D_model)','6144 (8×D_model)'],
+   ans:2,exp:'✅ The FFN inside each transformer block expands to 4×D_model. For GPT-2: 4×768 = 3,072. The pattern is: Linear(768→3072) + GeLU + Linear(3072→768). This expansion-contraction gives the FFN high representational capacity without changing the output shape for the next block.'},
+  {q:'How many transformer blocks does GPT-2 (small) have, and what is the total approximate parameter count?',
+   opts:['6 blocks, ~60M parameters','12 blocks, ~117M parameters','24 blocks, ~345M parameters','48 blocks, ~1.5B parameters'],
+   ans:1,exp:'✅ GPT-2 (small): 12 transformer blocks, ~117M total parameters. For reference: GPT-2 medium=345M, GPT-2 large=762M, GPT-2 XL=1.5B. GPT-3 has 175B parameters across 96 blocks. GPT-2 (small) is the canonical teaching example for this course.'},
+  {q:'The LM Head (Language Model Head) in GPT-2 takes the last token\'s hidden state and:',
+   opts:['Compresses it to a 64-dimensional vector for efficient storage','Projects it linearly from D_model=768 to vocab_size=50257, producing one raw logit per vocabulary token','Applies softmax to produce a probability distribution over the vocabulary','Runs it through another transformer block before output'],
+   ans:1,exp:'✅ LM Head = a single linear layer (dense, no activation): 768 → 50,257. Produces 50,257 raw, unbounded logits. These are NOT probabilities yet — they go through temperature scaling, Top-K/P filtering, and finally softmax. The LM Head is also called the "un-embedding matrix" or "de-tokenizer matrix."'},
+  {q:'In GPT-2, the positional encoding and token embedding have identical dimensions (768) because:',
+   opts:['Both are defined in the same lookup table','They are added element-wise: input_i = TokenEmbed(xᵢ) + PosEncode(i) — addition requires identical tensor dimensions','The positional encoding is concatenated with token embedding, and each contributes half (384+384=768)','The vocabulary size and maximum sequence length happen to be equal'],
+   ans:1,exp:'✅ The operation is element-wise addition: input to transformer = TokenEmbedding(xᵢ) + PositionalEncoding(i). For addition, both tensors must have the same shape: both D_model = 768. If they were different dimensions, addition would be undefined. This is a hard constraint that determines why PE must match D_model exactly.'},
+  {q:'Prof. set the learning objective for Lecture 7 as: "Be able to draw the full transformer architecture from memory..." Under what condition?',
+   opts:['After reviewing your notes for at least 30 minutes','Even if someone wakes you from deep sleep at 3 AM','Only after completing the GPT-2 assignment','After 5 practice repetitions with a timer'],
+   ans:1,exp:'✅ Prof. Subramani\'s exact framing: "Be able to draw the full transformer architecture from memory — even if someone wakes you from deep sleep at 3 AM." This sets the depth of mastery expected. Not "understand the concepts" but deep enough procedural memory that you can reproduce the full 14-step pipeline without looking anything up.'}
 ]},
-/* ── Quiz 2: Skip Connections & LayerNorm ── */
-{title:'Skip Connections · LayerNorm · Activations',qs:[
-  {q:'A skip connection (residual connection) is implemented as:',
-   opts:['out = f(in) × in (element-wise multiplication)','out = in + f(in) — the layer output is added to the original input','out = max(in, f(in)) — the maximum of original and transformed','out = f(in) / ‖in‖ — normalized by input magnitude'],
-   ans:1,exp:'✅ Skip connection: out = in + f(in). The sub-layer f learns the RESIDUAL (what to add to the identity), not the full mapping. During backpropagation, gradients flow directly through the "in" path unchanged — unaffected by any vanishing in f. This enables training of 100+ layer networks.'},
-  {q:'Why is Layer Normalization preferred over Batch Normalization in Transformer models?',
-   opts:['LayerNorm is faster to compute than BatchNorm','LayerNorm normalizes across the EMBEDDING dimension (per token), not across the batch — so it works correctly even for batch size=1 and variable-length sequences','LayerNorm requires fewer learnable parameters than BatchNorm','LayerNorm was invented first, so models defaulted to it'],
-   ans:1,exp:'✅ BatchNorm normalizes across the batch dimension (requires large batches for stable statistics — problematic for NLP with variable-length sequences and small batches). LayerNorm normalizes across the embedding/feature dimension for EACH token independently — no dependency on batch size or sequence length.'},
-  {q:'The activation function used in modern LLMs like LLaMA, Mistral, and Gemma is:',
-   opts:['ReLU (Rectified Linear Unit)','Sigmoid','GELU (Gaussian Error Linear Unit)','SwiGLU (Swish-Gated Linear Unit)'],
-   ans:3,exp:'✅ Evolution: ReLU (simple, early transformers) → GELU (GPT-2, GPT-3 — smooth ReLU approximation) → SwiGLU (LLaMA 1/2/3, Mistral, Gemma, PaLM — current state-of-the-art). SwiGLU uses gating: SwiGLU(x) = Swish(xW₁) ⊗ (xW₂), requiring 3 weight matrices vs 2 for GELU.'},
-  {q:'GELU differs from ReLU primarily in that:',
-   opts:['GELU is always larger than ReLU for positive inputs','GELU has zero gradient for all negative inputs (like ReLU)','GELU smoothly approximates ReLU — it has non-zero gradients for negative inputs and no hard zero cutoff at z=0','GELU can only be used in the final output layer'],
-   ans:2,exp:'✅ ReLU: f(z) = max(0, z) — hard zero for z<0 (dead neurons). GELU: f(z) = z × Φ(z) — smooth probability-weighted identity. Non-zero gradient for negative z. Better gradient flow, especially for deep networks. Used in GPT-2, GPT-3, BERT. SwiGLU further adds a gating mechanism.'},
-  {q:'The key benefit of skip connections on the BACKWARD PASS (training) is:',
-   opts:['They reduce the number of parameters','Gradients can flow directly through the skip path without being diminished by activation functions in f — solving the vanishing gradient problem for deep networks','They double the learning rate automatically','They reduce memory usage during backpropagation'],
-   ans:1,exp:'✅ In deep networks without skip connections: gradients multiply through many activation function derivatives (each ≤ 1), shrinking exponentially with depth → vanishing gradient → early layers barely update → training fails. With skip connections: gradient path = 1 (skip, no multiplication) + gradient through f. The skip guarantees gradient ≥ 1 path.'}
+/* ===== QUIZ 2 ===== */
+{title:'Skip Connections · Layer Normalization · Pre/Post Norm',qs:[
+  {q:'A skip (residual) connection is defined by: out = in + f(in). What does the sub-layer f actually learn?',
+   opts:['The full mapping from input to desired output','The residual — the delta/difference between desired output and input. Much easier to learn small corrections than full re-encodings.','A compression of the input to lower dimension','The optimal attention weights for the next block'],
+   ans:1,exp:'✅ out = in + f(in) → f(in) = out - in. The layer learns the RESIDUAL — what needs to be added to the identity to produce the desired output. If the optimal transformation is close to identity (common in deep networks), f learns to produce near-zero. This is much easier than learning the full mapping from scratch, which is why skip connections dramatically stabilize deep training.'},
+  {q:'Layer normalization normalizes across which dimension, and what is the key implication?',
+   opts:['Across the batch dimension (axis=0) — requires large batches for stable statistics, like batch norm','Across the embedding/feature dimension (axis=-1) per token — works for any batch size including batch=1, critical for variable-length NLP sequences','Across the sequence length dimension — each position is independently normalized','Across attention heads — normalizes each head\'s output before concatenation'],
+   ans:1,exp:'✅ LayerNorm: for each token independently, compute mean and variance across its D_model=768 features, then normalize. This is axis=-1. Result: each token\'s feature vector has mean=0, variance=1. No dependency on batch size or other tokens. Contrast with BatchNorm (axis=0): statistics across all batch samples — fails for batch size=1 and variable-length sequences.'},
+  {q:'The "intern accident" story about layer normalization illustrates:',
+   opts:['That layer normalization was invented by an intern who was fired for the mistake','That the deep learning field often discovers effective techniques empirically — the intern accidentally set axis=-1 instead of axis=0, and the model trained better; the theoretical explanation came later','That interns should not be trusted with critical hyperparameters like normalization axis','That layer norm was proven mathematically to be optimal before implementation'],
+   ans:1,exp:'✅ Prof. shared that LayerNorm may have been discovered when an intern on Vaswani\'s team accidentally set the normalization axis=-1 (features, per token) instead of axis=0 (batch). When the supervisor returned from coffee, the model was training successfully. The theoretical explanation (why normalizing per token\'s features is better for sequences) came AFTER the empirical discovery. Deep learning is highly empirical.'},
+  {q:'Pre-norm and post-norm refer to the placement of Layer Normalization in a transformer block. Modern practice uses:',
+   opts:['Post-norm — apply LayerNorm AFTER attention and FFN; this was also the original Vaswani 2017 paper approach','Pre-norm — apply LayerNorm BEFORE each sub-block (attention and FFN); leads to more stable training in deep networks','Alternating — pre-norm for even-numbered blocks, post-norm for odd-numbered blocks','No normalization in any specific position — inserted randomly'],
+   ans:0,exp:'✅ Original Vaswani paper (2017): post-norm — LayerNorm applied AFTER attention and FFN with the skip connection. Modern practice: pre-norm — LayerNorm BEFORE each sub-block. Pre-norm provides more stable gradient flow in very deep networks. Both are valid architectural choices, not training procedures. GPT-2 and most modern LLMs use pre-norm.'},
+  {q:'Without skip connections, training networks deeper than approximately 20 layers is problematic because:',
+   opts:['GPU memory is insufficient to store gradients for 20+ layers','Gradients multiply through activation function derivatives (each ≤1) and shrink exponentially with depth — early layers receive vanishingly small gradients and fail to learn','The attention mechanism breaks down with more than 20 attention heads','The vocabulary size cannot be represented in fewer than 20 layers'],
+   ans:1,exp:'✅ During backpropagation: gradient at layer k = gradient at layer k+1 × derivative of activation at k. For ReLU-like activations, derivative ≤ 1. Multiplying ≤1 values 20+ times: 0.9²⁰ ≈ 0.12, 0.5²⁰ ≈ 0.000001. Deep layers have gradients near zero → zero learning signal. Skip connections provide a gradient highway: gradient = 1 (skip path) + gradient through f. The skip guarantees at minimum gradient=1 even as f vanishes.'},
+  {q:'The key difference between Layer Normalization and Batch Normalization in terms of what is computed:',
+   opts:['LayerNorm uses the L2 norm; BatchNorm uses the L1 norm','LayerNorm uses learned γ, β parameters; BatchNorm does not','LayerNorm computes mean/variance across FEATURES per sample; BatchNorm computes mean/variance across SAMPLES per feature — orthogonal normalization axes','LayerNorm divides by standard deviation; BatchNorm divides by variance'],
+   ans:2,exp:'✅ LayerNorm: for each data point (each token), compute stats (μ, σ) across its feature dimensions (768 features). Normalizes the embedding vector of one token. BatchNorm: for each feature (e.g., feature #42), compute stats across all B samples in the batch. Normalizes one coordinate across the batch. Orthogonal axes: LN = within a sample, BN = across samples. LN is sample-independent; BN is sample-dependent.'}
 ]},
-/* ── Quiz 3: Decoding & Sampling ── */
-{title:'LM Head · Temperature · Sampling',qs:[
-  {q:'Temperature is applied at which step of the decoding pipeline?',
-   opts:['Before the LM Head linear layer','After softmax — to redistribute probabilities','To the RAW LOGITS (before softmax) by dividing them by T','Only during training; it has no effect at inference'],
-   ans:2,exp:'✅ P(token i) = softmax(logits / T). Temperature T is applied to RAW LOGITS before softmax: divide each logit by T, then apply softmax. Dividing by T<1 amplifies differences between logits (sharpens). Dividing by T>1 compresses differences (flattens). After softmax, the probability distribution is reshaped accordingly.'},
-  {q:'A temperature of T=0.3 produces a probability distribution that is:',
-   opts:['More uniform (flatter) — more creative outputs','Sharper (more peaked) — more deterministic, closer to greedy decoding','Identical to T=1 — temperature below 1 has no effect','Random — no relationship to the model\'s learned probabilities'],
-   ans:1,exp:'✅ T=0.3 < 1: logits/0.3 amplifies them (multiplies by 3.33×). Larger logits get even larger differences → after softmax, the highest-probability token gets an even higher share. The distribution sharpens. T→0 approaches argmax (greedy). T=0.3 is typical for factual QA or code generation where determinism is desired.'},
-  {q:'Top-P (nucleus) sampling differs from Top-K sampling in that:',
-   opts:['Top-P always selects fewer tokens than Top-K','Top-P uses a fixed number of tokens; Top-K uses a dynamic number','Top-P includes tokens until cumulative probability reaches P — the number of tokens is DYNAMIC per step; Top-K always keeps exactly K tokens','Top-P is applied before temperature; Top-K is applied after'],
-   ans:2,exp:'✅ Top-K = fixed size. Always keep exactly K tokens regardless of probability distribution shape. Top-P = adaptive. Keep enough tokens to reach cumulative probability P (e.g., 0.85). When model is confident: 2-3 tokens may already reach 0.85. When uncertain: might need 50+ tokens. Top-P adapts to model confidence.'},
-  {q:'The Best-of-N sampling inference-time scaling technique requires:',
-   opts:['Retraining the model N times with different seeds','Temperature=0 to generate N identical outputs for averaging','Temperature or Top-K/P > 1 to generate N DIVERSE responses, which are then scored by a reward model and the best is returned','N separate fine-tuning runs on domain-specific data'],
-   ans:2,exp:'✅ Best-of-N: (1) Set temperature > 0 or Top-K > 1 to enable sampling diversity. (2) Generate N different responses. (3) Score each with a reward model (or deterministic verifier like code execution). (4) Return the highest-scoring response. Quality improves logarithmically with N, but compute cost scales linearly.'},
-  {q:'Process Reward Models (PRMs) differ from Outcome Reward Models (ORMs) in that:',
-   opts:['PRMs are faster to train than ORMs','PRMs score each REASONING STEP along the chain of thought; ORMs only score the final answer','PRMs are used during training; ORMs are used at inference','PRMs require the final answer to be verifiable; ORMs do not'],
-   ans:1,exp:'✅ ORM: binary reward on final answer (correct/incorrect). Dense signal only at the end. PRM: reward at each step of the chain of thought. Dense feedback throughout reasoning. PRMs catch errors early and guide search better. However: PRMs are expensive to train (domain-specific, human-annotated step-by-step), while ORMs are cheaper.'}
+/* ===== QUIZ 3 ===== */
+{title:'Activation Evolution · LM Head · Weight Tying',qs:[
+  {q:'Which activation function replaced GELU in modern LLMs like LLaMA, Mistral, and Gemma?',
+   opts:['ReLU — returned to basics after GELU overfit','SiLU alone — the swish function without gating','SwiGLU — Swish-Gated Linear Unit, requiring 3 weight matrices vs 2 for GELU/ReLU FFNs','Sigmoid — revived from pre-transformer era'],
+   ans:2,exp:'✅ Activation evolution: ReLU (early transformers) → GELU (GPT-2/GPT-3, 2019-2022) → SwiGLU (LLaMA 1/2/3, Mistral, Gemma, PaLM, 2023+). SwiGLU = Swish(xW₁) ⊗ (xW₂), where ⊗ is element-wise multiplication. The gating mechanism requires 3 weight matrices (vs 2 for standard GELU/ReLU FFN). Empirically better for large-scale models; current state-of-the-art for open-weight models.'},
+  {q:'GELU differs from ReLU in which key way?',
+   opts:['GELU outputs negative values for positive inputs; ReLU does not','GELU has non-zero gradients for NEGATIVE inputs and a smooth (non-hard) transition at zero, unlike ReLU\'s sharp zero cutoff','GELU requires a learned threshold parameter; ReLU does not','GELU doubles the computation cost compared to ReLU'],
+   ans:1,exp:'✅ ReLU: f(x) = max(0,x) — exactly 0 for all x<0 (hard cutoff, gradient=0). Can create "dead neurons" (permanently stuck at zero). GELU: f(x) = x·Φ(x) — follows the Gaussian CDF. For negative x, GELU returns a small negative value (not exactly 0), providing non-zero gradients. The smooth transition at x=0 eliminates the kink. Better gradient flow throughout training.'},
+  {q:'Weight tying in GPT-2 means that:',
+   opts:['All 12 transformer blocks share the same weight matrices','The token embedding matrix and the LM head (un-embedding) matrix share the same weights (transposed), reducing parameter count','The key and value matrices in all attention heads are tied together','The positional encoding and token embedding tables are merged into one'],
+   ans:1,exp:'✅ Weight tying: the token embedding table (vocab→D_model, shape 50257×768) and the LM head un-embedding matrix (D_model→vocab, shape 768×50257) are the SAME matrix, transposed. Motivation: (1) reduces parameter count — saves ~39M params in GPT-2 small. (2) Encourages coherence between how tokens are embedded (encoding) and how they are predicted (decoding). Not all models use weight tying; many modern large models do not.'},
+  {q:'The output of the LM Head (before temperature and softmax) consists of:',
+   opts:['A probability distribution over the vocabulary (values between 0 and 1, summing to 1)','Normalized attention weights from the last transformer block','Raw, unbounded logit scores (from -∞ to +∞) — one per vocabulary token','A D_model-dimensional context vector ready for the next autoregressive step'],
+   ans:2,exp:'✅ The LM Head is a linear layer with no activation function. Output: 50,257 raw logit values — unbounded (can be any real number, positive or negative). These are NOT probabilities. They must pass through temperature scaling and softmax to become a valid probability distribution. Calling them "probabilities" before softmax is incorrect — they are unnormalized scores.'},
+  {q:'In the ReLU → GELU → SwiGLU evolution, what is the key computational cost of SwiGLU compared to GELU/ReLU FFNs?',
+   opts:['SwiGLU requires 2× as many attention heads','SwiGLU requires 3 weight matrices per FFN block instead of 2 — the gating mechanism adds an extra matrix','SwiGLU doubles the FFN hidden dimension to 8×D_model','SwiGLU cannot be computed in parallel, requiring sequential matrix multiplications'],
+   ans:1,exp:'✅ Standard FFN (ReLU/GELU): two dense layers (W_up: D→4D, W_down: 4D→D) = 2 weight matrices. SwiGLU FFN: W_gate (for Swish branch), W_up (for linear branch), W_down (for contraction) = 3 weight matrices. The gating mechanism: Swish(xW_gate) ⊗ (xW_up), then × W_down. More parameters, more compute — but empirically superior generation quality, which is why LLaMA adopted it.'},
+  {q:'After the FFN and skip connections in each transformer block, what is the shape of the tensor that flows to the next block?',
+   opts:['T×(4×D_model) — the expanded FFN dimension','1×D_model — only the last token survives per block','T×D_model — the same shape as the input (attention and FFN are shape-preserving)','T×vocab_size — partial logits computed at each block'],
+   ans:2,exp:'✅ Attention is shape-preserving (T×D_model → T×D_model). FFN is shape-preserving (T×D_model → T×D_model, even though it internally expands to T×(4×D_model)). Skip connections add tensors of the same shape. LayerNorm preserves shape. Every component in a transformer block preserves T×D_model. The output of block 1 = input to block 2 = same shape.'}
 ]},
-/* ── Quiz 4: Pre-Training & RLHF ── */
-{title:'Pre-Training · RLHF · Inference Scaling',qs:[
-  {q:'The pre-training loss function for LLMs is:',
-   opts:['Mean Squared Error between predicted embedding and target embedding','Cross-entropy between the predicted probability distribution over vocabulary and the actual next token','Contrastive loss between positive and negative token pairs','RLHF reward signal applied directly to the loss'],
-   ans:1,exp:'✅ Pre-training = next token prediction. At each position, the model predicts a distribution over all vocabulary tokens. Cross-entropy measures divergence between this predicted distribution and the one-hot ground truth (the actual next token). Minimizing cross-entropy = maximizing the log-probability of the correct next token.'},
-  {q:'The "data mix" in pre-training refers to:',
-   opts:['The number of languages included in the training corpus','The proportions and sources of text data used — Common Crawl %, Wikipedia %, books %, code %, etc. — considered the primary competitive moat of frontier labs','The mixing of pre-training and fine-tuning objectives','The ratio of training tokens to validation tokens'],
-   ans:1,exp:'✅ All frontier labs use largely overlapping data sources. The moat is NOT what data you have but HOW you mix it — what proportions of web text vs. books vs. code vs. math vs. scientific papers, and in what order (curriculum). Post-2020: no frontier lab reveals their data mix. It is the primary differentiator.'},
-  {q:'In RLHF, why is a REWARD MODEL trained instead of directly using human ratings at each RL step?',
-   opts:['Human ratings are too expensive and slow to collect at the scale and speed required by RL training — reward models scale by replacing humans with a fast, cheap model trained on human preferences','Humans are unable to distinguish between good and bad LLM outputs','Reward models are more accurate than human judges','Legal requirements prohibit using human data in RL algorithms'],
-   ans:0,exp:'✅ RL requires thousands of reward signals per training step. Having a human rate every output would be impossibly slow and expensive. Solution: collect a smaller dataset of human preferences → train a reward model (a classifier) → use the reward model to score outputs automatically at RL training speed. The reward model is a proxy for human judgment.'},
-  {q:'RLVR (Reinforcement Learning with Verifiable Rewards) differs from RLHF because:',
-   opts:['RLVR uses human feedback but with a smaller dataset','RLVR uses a deterministic verification system (e.g., run code and check if it passes tests, check math answer correctness) instead of a learned reward model','RLVR trains only the final output layer, not all weights','RLVR is more expensive than RLHF'],
-   ans:1,exp:'✅ RLHF reward = learned model (trained on human preferences, can be wrong). RLVR reward = deterministic verifier (ground truth is knowable — execute code and check output, verify math answer, check logical proof). RLVR is the cheapest and most reliable form of reward signal when the task has a verifiable ground truth. DeepSeek R1 used RLVR.'},
-  {q:'Chain-of-Thought (CoT) inference-time scaling works by:',
-   opts:['Training the model on more data at test time','Having the model generate internal "thinking tokens" (scratchpad) that are hidden from the user but allow multi-step reasoning before producing the final answer','Running the same query through multiple models and averaging their outputs','Increasing the learning rate during inference'],
-   ans:1,exp:'✅ CoT: model generates reasoning tokens (hidden from user: "Let me think step by step... Roger has 5 balls... 2 cans × 3 = 6... total = 11...") before the final answer. These scratchpad tokens allow decomposing hard problems into smaller steps — dramatically improving performance on math, logic, coding. The "thinking" is internal; user sees only the final answer.'}
+/* ===== QUIZ 4 ===== */
+{title:'Temperature · Top-K · Top-P · Decoding Strategies',qs:[
+  {q:'The concept of temperature for probability calibration was applied to LLM decoding from which much older field?',
+   opts:['Quantum computing — temperature controls qubit decoherence rates','Platt scaling in signal processing / radar calibration (dating to WWII era, ~50-60 years ago), where it was used to calibrate posterior probability distributions','Meteorological forecasting — temperature-probability relationship in weather models','Auction theory — Boltzmann temperature in game-theoretic equilibria'],
+   ans:1,exp:'✅ Prof. explicitly noted: temperature for probability calibration comes from Platt scaling, a technique with roots in signal processing and radar calibration work dating approximately 50-60 years ago — partly from WWII radar systems that needed to distinguish real targets from noise in probability outputs. The physics term "temperature" comes from thermodynamics (Boltzmann distribution). Applied to logits: divide by T before softmax.'},
+  {q:'Temperature T is applied to logits at which step in the decoding pipeline?',
+   opts:['After softmax — to stretch the probability distribution','Before the LM Head — to modify the hidden state','To the RAW LOGITS before softmax — P(i) = exp(logit_i / T) / Σⱼ exp(logit_j / T)','Only during training, not inference'],
+   ans:2,exp:'✅ Temperature: divide raw logits by T BEFORE softmax. P(i) = softmax(logits/T). If T<1: logits/T are larger → differences amplified → sharper distribution. If T>1: logits/T are smaller → differences compressed → flatter. This is an INFERENCE hyperparameter — can be changed without retraining. Applying it after softmax would give a mathematically different and incorrect result.'},
+  {q:'For code generation where deterministic correctness matters, which temperature setting is most appropriate?',
+   opts:['T = 2.0 — high temperature for diverse, creative code','T = 1.5 — slightly elevated for varied solutions','T = 0.2 to 0.4 — low temperature for sharp, deterministic predictions close to the model\'s highest-confidence output','T = 1.0 always — temperature should never be changed'],
+   ans:2,exp:'✅ Low temperature (T=0.2–0.4) for code: (1) sharpens distribution → model commits to its most confident token choices → deterministic, precise syntax. (2) Reduces "creative" but incorrect tokens. (3) More consistent, reproducible outputs. High temperature is for creative tasks (T=1.2–1.5). The most deterministic choice is T→0 (greedy argmax), but some diversity (T=0.2–0.4) is useful for Best-of-N code sampling.'},
+  {q:'Top-P (nucleus) sampling with P=0.85 is set to 0.85. If the model assigns 90% probability to one token, how many tokens are included?',
+   opts:['85 tokens — always includes exactly P% of vocabulary','All 50,257 tokens — Top-P never excludes tokens','Just 1-2 tokens — cumulative probability reaches 0.85 with the first token alone at 90%','40 tokens — Top-P defaults to Top-K=40 when confident'],
+   ans:2,exp:'✅ Top-P: include tokens in descending probability order until cumulative sum reaches P=0.85. If the first token has probability 0.90, cumulative probability after just that one token = 0.90 > 0.85. We stop — only 1 token is included (the highly probable one). Dynamic behavior: confident model → few tokens; uncertain model → many tokens. This is exactly why Top-P adapts better than fixed Top-K.'},
+  {q:'Why is greedy decoding (temperature=0, Top-K=1) problematic for Best-of-N sampling?',
+   opts:['Greedy decoding is too slow for N=100 or more samples','Greedy decoding always produces the SAME deterministic output — all N responses are identical, giving zero diversity and reducing Best-of-N to Best-of-1','Greedy decoding cannot be used with reward models','Greedy decoding cannot process sequences longer than 512 tokens'],
+   ans:1,exp:'✅ Greedy decoding: at each step, always pick the highest-probability token. Given identical input, the model always makes identical greedy choices → identical output every time. Best-of-N requires N DIFFERENT responses to have a chance of finding one that\'s better than the others. Zero diversity means zero benefit from N>1. Diversity requires temperature>0 AND Top-K>1 (or Top-P<1).'},
+  {q:'What happens to the probability distribution as T → ∞ (temperature approaches infinity)?',
+   opts:['Only the single highest-logit token survives (argmax)','Distribution approaches UNIFORM — all vocabulary tokens become equally probable, regardless of logit values','Distribution becomes identical to T=1 — no further change above T=10','All negative logits become zero; positive logits become 1'],
+   ans:1,exp:'✅ P(i) = softmax(logits/T). As T→∞: logits/T → 0 for all tokens. Softmax of a zero vector = uniform distribution (every token has probability 1/vocab_size). The original logit differences are completely erased. T→∞ is pure noise. T→0 is argmax (greedy). T=1 is calibrated. The range [0, ∞) controls determinism (argmax) to randomness (uniform).'}
 ]},
-/* ── Quiz 5: Inference-Time Compute Scaling ── */
-{title:'Inference-Time Compute Scaling',qs:[
-  {q:'Why does Chain-of-Thought (CoT) inference become WASTEFUL for simple factual queries like "What is the capital of France?"?',
-   opts:['CoT cannot be used for factual questions because it was only designed for math problems','CoT generates extra hidden reasoning tokens before the answer — on simple queries, these tokens add latency and cost (charged per token) with no accuracy benefit','CoT requires a separate reward model that is unavailable for factual questions','CoT decreases accuracy for factual questions by introducing hallucinations in the reasoning steps'],
-   ans:1,exp:'✅ CoT adds scratchpad thinking tokens BEFORE the final answer. For hard multi-step problems (math, coding, logic) these tokens are valuable. For simple factual lookups ("capital of France = Paris"), the model already knows the answer in one step — generating thinking tokens is pure overhead. Commercial APIs charge per token, so lazy users who leave thinking ON for simple queries pay more with no gain.'},
-  {q:'In Best-of-N sampling, quality improvement scales approximately as:',
-   opts:['Linearly with N — doubling N doubles quality','Quadratically with N — 4× N gives 16× quality','Logarithmically with N — each quality increment requires exponentially more samples','Exponentially with N — quality saturates only when N approaches vocabulary size'],
-   ans:2,exp:'✅ Best-of-N quality gain is roughly proportional to log(N). The first few candidates provide large gains (finding one good answer from {bad, bad, good} is cheap). Subsequent gains require exponentially more samples — going from 90% to 95% quality might require 100× more samples than going from 50% to 80%. Compute cost scales linearly; quality gain scales logarithmically.'},
-  {q:'Tree Search (including MCTS) applied to LLM inference-time scaling uses a Process Reward Model (PRM) to:',
-   opts:['Replace the LLM entirely — the PRM generates tokens on its own','Score the FINAL answer of each tree path, equivalent to Best-of-N over tree paths','Score each INTERMEDIATE reasoning step, allowing the search to prune bad branches early before reaching a dead end','Speed up tokenization by reducing the vocabulary at each tree node'],
-   ans:2,exp:'✅ Tree Search expands multiple partial solutions at each step, keeping the top-K. A PRM scores each step — if a branch gets a low score at step 3 of 10, it is pruned, saving compute on the remaining 7 steps. Without step-level scoring (i.e., using an ORM), you would have to complete every path to the end before evaluating — defeating the purpose of tree search. MCTS (used in AlphaCode) is a specific tree search algorithm.'},
-  {q:'A developer wants to implement Best-of-N sampling for a code generation task. They set temperature=0 (greedy). What happens?',
-   opts:['Best-of-N works perfectly with temperature=0 — the model deterministically generates the single best answer','All N generated responses will be IDENTICAL — greedy decoding has no randomness, so diversity is zero and Best-of-N degenerates to Best-of-1','Temperature=0 increases diversity by always picking the least likely token','The reward model cannot score deterministic outputs, causing the system to crash'],
-   ans:1,exp:'✅ Greedy decoding (temperature=0 or Top-K=1) is deterministic — the model always picks the highest-probability token at each step. Given the same prompt, every run produces the exact same sequence. For Best-of-N, you need N DIFFERENT responses to have a chance of finding a better answer. Diversity requires temperature > 0 AND Top-K > 1 (or Top-P < 1).'},
-  {q:'Which of the following is the CHEAPEST and MOST RELIABLE form of reward signal in reinforcement learning for LLMs, when available?',
-   opts:['RLHF with expert human raters reviewing every output','RLAIF using a large frontier model (like GPT-4) to score all responses','RLVR using a deterministic verifier — run code against test cases, check math answer against known solution','Training a separate neural reward model on 1 million human preference comparisons'],
-   ans:2,exp:'✅ RLVR (Reinforcement Learning with Verifiable Rewards) uses ground truth that is knowable with certainty: does the code pass the test suite? Is the math answer numerically correct? This deterministic verifier is: (1) Cheapest — no humans, no learned model needed. (2) Most reliable — no false positives/negatives from a fallible model. (3) Infinitely scalable — can score billions of outputs. DeepSeek R1 achieved frontier performance using primarily RLVR.'}
+/* ===== QUIZ 5 ===== */
+{title:'Pre-Training · Data Mix · HPC Skills · SFT',qs:[
+  {q:'Pre-training a language model is described as "self-supervised" because:',
+   opts:['The model supervises its own architecture selection','No human labels are needed — the "label" for each position is the actual next token in the corpus, which already exists in the data itself','The model trains itself without any optimizer (self-optimization)','Pre-training uses reinforcement signals from the model\'s own outputs'],
+   ans:1,exp:'✅ Self-supervised: the label for position t ("what is the correct next token?") is simply token t+1 — already present in the text. No human needs to annotate anything. Any raw text corpus automatically generates billions of (input sequence, target next token) training pairs. This is why pre-training scales to trillions of tokens without human labeling cost.'},
+  {q:'The "data mix" in pre-training (e.g., 60% Common Crawl, some % Wikipedia, books, code) is described as:',
+   opts:['A technical detail — all frontier labs use the same proportions based on published research','The primary competitive moat of frontier labs — after 2020, no lab reveals their mix; it\'s how they differentiate from each other despite using similar data sources','An automated decision made by the pre-training framework','A regulatory requirement for AI transparency'],
+   ans:1,exp:'✅ Prof. explicitly: "After 2020, no frontier lab reveals their data mix. Not even DeepSeek or Qwen." All major labs (OpenAI, Anthropic, Google, Meta) likely use overlapping data sources (Common Crawl, Wikipedia, books, code). The differentiation is in the MIX: what proportions, what filtering, what sequence order, what curriculum. Deciding the data mix is reportedly the most debated discussion in pre-training teams — they spend months on it.'},
+  {q:'Prof. stated: "Knowing transformer architecture is NOT sufficient for pre-training." What additional skills are required?',
+   opts:['Advanced mathematics — Lie algebra and differential geometry for optimization landscapes','High Performance Computing (HPC): CUDA programming, InfiniBand networking, SLURM cluster management, distributed training across 100s of GPUs','Cloud computing certifications (AWS, GCP) and DevOps skills','Frontend skills for visualizing model activations during training'],
+   ans:1,exp:'✅ Pre-training needs HPC skills: CUDA (custom GPU kernels, flash attention, memory management), InfiniBand/Mellanox (multi-GPU high-bandwidth interconnect), SLURM (job scheduling on multi-thousand GPU clusters), and distributed training (model/data/pipeline parallelism — GPT-3 at 175B doesn\'t fit in one GPU). Frontier labs pay enormous packages for HPC engineers who can run these runs, not just for people who understand attention.'},
+  {q:'Curriculum learning in pre-training refers to:',
+   opts:['Training on different datasets sequentially — first Wikipedia, then books, then web text','Starting by predicting 1 token at a time, then progressively predicting more tokens (2, 3, ..., 100, 1000) and optimizing joint loss over longer generated sequences — increasing difficulty over time','Selecting training examples from "easy" to "hard" based on perplexity scores','Teaching the model grammar rules before semantic understanding'],
+   ans:1,exp:'✅ Curriculum learning: start simple, increase difficulty. In LLM pre-training: early epochs predict 1 next token → later epochs generate 100 or 1000 tokens and optimize cross-entropy over the entire generated sequence jointly. This progressive difficulty schedule mimics how humans learn and has been shown to improve final model quality. It\'s one of the many training details that constitute the "secret sauce."'},
+  {q:'LoRA (Low-Rank Adaptation) fine-tuning updates which parameters?',
+   opts:['Only the embedding and LM head matrices — skipping all attention and FFN layers','All model parameters simultaneously, just at a lower learning rate','Small rank-decomposed matrices ADDED to attention layers — approximately 1-10% of total parameter count, keeping base model weights frozen','Only the LayerNorm scaling (γ, β) parameters in each block'],
+   ans:2,exp:'✅ LoRA: instead of updating all 117M+ base model weights, add small matrices A (d×r) and B (r×d) where r<<d (rank r is small, e.g., 4, 8, 16). Only A and B are trained; the original weight W stays frozen. The effective update is: W_effective = W + A×B. Approximate ratio: updating ~1-10% of params. Enables fine-tuning on consumer GPUs (16GB VRAM) instead of requiring multi-GPU clusters.'},
+  {q:'According to Prof., when should you actually fine-tune a model rather than use context engineering?',
+   opts:['Whenever you need more than 3 documents in the context — fine-tuning is always better for knowledge-intensive tasks','For any domain-specific application — general models are never specialized enough','For niche domains with no public training data, defense/sovereign AI requiring data provenance, or specialized robotics/VLA models — context engineering handles 99.99% of other tasks','Whenever the model makes any error — fine-tuning fixes all failures'],
+   ans:2,exp:'✅ Prof. explicitly: "Frontier models are enough to develop the application layer through context engineering for 99.99% of tasks." Fine-tune ONLY when: (1) Niche domain not covered by any frontier model. (2) Defense/sovereign AI requiring verifiable data provenance. (3) VLA (Vision-Language-Action) models for robotics where you need physical world interaction. For customer support, coding assistants, summarization, data extraction — context engineering (system prompt + examples + retrieved docs) is sufficient.'}
 ]},
-/* ── Quiz 6: RLHF, RLVR, RLAIF & Context Engineering ── */
-{title:'RLHF · RLVR · Context Engineering',qs:[
-  {q:'In the RLHF pipeline, which role does the REWARD MODEL specifically serve after training?',
-   opts:['It directly generates better responses, replacing the original LLM','It acts as a fast, cheap proxy for human judgment — scoring LLM outputs at RL training speed without requiring a human for each output','It serves as a second LLM that fact-checks the first LLM\'s outputs','It is used only during inference, not during the RL training loop'],
-   ans:1,exp:'✅ The reward model\'s purpose is to REPLACE the human annotator at RL training speed. Step 1-3: collect human preferences on a smaller dataset. Step 4: train a reward model to predict these preferences. Step 5+: during RL, the LLM generates outputs, the reward model scores them instantly (milliseconds vs. minutes for human), and PPO/GRPO updates the LLM weights. The reward model is a learned surrogate for human judgment.'},
-  {q:'PPO (Proximal Policy Optimization) and GRPO (Grouped Reward Policy Optimization) are both RL algorithms for LLM fine-tuning. GRPO was introduced by:',
-   opts:['OpenAI for GPT-4 training','DeepSeek — used in DeepSeek R1 training with pure RL and no SFT warmup','Anthropic for Claude training','Google DeepMind for Gemini training'],
-   ans:1,exp:'✅ PPO was developed by OpenAI and is used broadly (including for ChatGPT/InstructGPT). GRPO (Grouped Reward Policy Optimization) was introduced by DeepSeek and used in DeepSeek R1. GRPO generates a group of responses for each prompt and uses the group\'s average reward as a baseline, reducing variance without needing a separate value model. DeepSeek R1 demonstrated that pure RL with GRPO (minimal SFT) can produce frontier-level reasoning.'},
-  {q:'Why is "context engineering" considered more important than "prompt engineering" for modern reasoning models?',
-   opts:['Context engineering is just a rebrand of prompt engineering — there is no meaningful difference','Prompt engineering involves carefully crafting natural language instructions; context engineering involves structuring the entire input context (system prompts, retrieved documents, tool outputs, agent memory, structured data) — essential because reasoning models process all context holistically','Context engineering only applies to RAG pipelines, not to standard chat models','Prompt engineering was deprecated by OpenAI in 2024 and no longer works'],
-   ans:1,exp:'✅ For early LLMs, careful wording of the prompt was critical. Modern reasoning models are robust to prompt phrasing but highly sensitive to what INFORMATION is in the context. Context engineering = designing the full input: system prompt, conversation history, retrieved documents, tool call results, structured schemas, agent scratchpad. The model checkpoint is fixed; the only lever is the context. This is sufficient for 99.99% of production tasks.'},
-  {q:'RLAIF (Reinforcement Learning from AI Feedback) addresses which limitation of RLHF?',
-   opts:['RLHF requires GPU clusters; RLAIF runs on CPUs only','RLHF is limited by the SCALE of human annotation — humans are slow and expensive; RLAIF uses a powerful AI model (e.g., Claude, GPT-4) to provide feedback at massive scale without human bottlenecks','RLHF produces models that are too helpful; RLAIF adds refusal training','RLHF only works for English; RLAIF extends to multilingual feedback'],
-   ans:1,exp:'✅ RLHF bottleneck: human annotators are expensive, slow (~minutes per comparison), and cannot scale to billions of comparisons. RLAIF solution: use a frontier AI model as the annotator. The AI model can score millions of outputs per day at near-zero marginal cost. Limitation: RLAIF can inherit the judging model\'s biases and blind spots. Constitutional AI (Anthropic) is a prominent RLAIF approach where Claude critiques and revises its own outputs.'},
-  {q:'For which of the following use cases should you FINE-TUNE a model rather than rely on context engineering?',
-   opts:['Building a customer support chatbot for an e-commerce company using a large general-purpose LLM','Creating a coding assistant that uses retrieved documentation as context','Training an action policy for a specialized surgical robot (VLA model) that must predict precise motor actions from visual observations in a niche medical domain with no public training data','Summarizing internal company documents by placing them in the context window'],
-   ans:2,exp:'✅ The rule: fine-tune ONLY when context engineering cannot solve the problem. The surgical robot case requires: (1) A Vision-Language-Action (VLA) architecture that maps visual observations → motor actions — this cannot be done via context alone. (2) Niche domain with no public data — a general model has no priors for this. (3) Real-time physical world interaction. All other options (customer support, coding, summarization) are solved by injecting relevant information into context of a general-purpose model.'}
+/* ===== QUIZ 6 ===== */
+{title:'Inference Scaling · RLHF · RLVR · Context Engineering',qs:[
+  {q:'Chain-of-Thought (CoT) inference-time scaling is described as "wasteful" for simple factual queries because:',
+   opts:['CoT cannot be used for factual questions — it was designed exclusively for math','The model generates extra hidden "thinking tokens" before the answer — on simple queries these tokens cost compute and money (charged per token) while providing zero accuracy improvement','CoT requires a separate reasoning model unavailable for factual tasks','CoT decreases accuracy on factual tasks by introducing hallucinations in the scratchpad'],
+   ans:1,exp:'✅ CoT generates reasoning tokens (scratchpad) before the final answer. For "What is the capital of France?" the model already knows "Paris" without needing to think. Generating 200 scratchpad tokens is pure overhead — paid per token at API pricing. Prof.\'s insight: "Intelligent users who know when CoT is wasteful spend less. Lazy users who leave thinking ON for every query pay more." Turn off CoT for simple lookups, factual Q&A, short generation.'},
+  {q:'Best-of-N sampling\'s quality gain scales approximately as log(N). What does this mean practically?',
+   opts:['Quality doubles every time N doubles — highly efficient scaling','Each additional quality increment requires EXPONENTIALLY more samples — the gain from N=1→10 is much larger than from N=100→1000','Quality saturates instantly at N=2 — having more than 2 candidates provides no benefit','Quality is proportional to N — 10× more samples means 10× better quality'],
+   ans:1,exp:'✅ Logarithmic scaling: large gains early, diminishing gains later. Going from 1 candidate to 10 might improve quality by 20%. Going from 100 to 1000 might improve by only 5% more. Compute cost is linear (10× more samples = 10× more compute). The quality/compute curve bends unfavorably. For practical applications: Best-of-N is most cost-effective at small N (5-20); large N becomes expensive with minimal returns.'},
+  {q:'In the RLHF pipeline, what specific problem does the reward model solve?',
+   opts:['It generates training data for the SFT step','It verifies that generated code compiles and runs correctly','It replaces human annotators at scale — humans are too slow and expensive to score every LLM output during RL training; the reward model scores outputs at millisecond speed after being trained on human preferences','It reduces vocabulary size to speed up generation'],
+   ans:2,exp:'✅ RLHF timeline: (1) collect human preferences on ~10K-100K response pairs (feasible, expensive). (2) Train reward model on these preferences. (3) During RL: LLM generates millions of responses per training step — physically impossible to have humans rate each one. The reward model (a smaller BERT-like classifier) scores each response in milliseconds. It\'s a learned surrogate for human judgment at machine speed and scale.'},
+  {q:'GRPO (used by DeepSeek R1) differs from PPO in which key way?',
+   opts:['GRPO uses on-policy sampling; PPO uses off-policy sampling','GRPO was designed by OpenAI; PPO by DeepSeek','GRPO eliminates the need for a separate critic/value model by using group-level mean rewards as a baseline, while PPO requires a value function','GRPO can only be used with verifiable rewards; PPO works with any reward'],
+   ans:2,exp:'✅ PPO (OpenAI): requires a separate VALUE MODEL (critic) trained alongside the policy (actor) to estimate expected future rewards — two models to maintain. GRPO (DeepSeek): for each prompt, generate a group of N responses, use the group\'s average reward as the baseline. No separate value model needed. Reduces memory and compute. DeepSeek R1 used GRPO with pure RL (minimal SFT warmup) and achieved frontier-level reasoning performance.'},
+  {q:'RLVR (Reinforcement Learning with Verifiable Rewards) is considered "cheapest and most reliable" because:',
+   opts:['It uses a smaller, cheaper reward model than standard RLHF','The verification is deterministic — execute code and check output, verify math answer against known solution — no learned model can be wrong; ground truth is certain','It requires no training at all — rewards are computed directly from the vocabulary','It only works for simple tasks, making it computationally trivial'],
+   ans:1,exp:'✅ RLVR uses ground truth that is computable with certainty: does the generated code pass all test cases? Is the math answer numerically equal to the known solution? This deterministic verifier: (1) Is never wrong (unlike a learned reward model that can be fooled). (2) Costs nothing to run (just execute code or check equality). (3) Scales infinitely. (4) Provides zero false positives. DeepSeek R1 trained primarily with RLVR on math and code tasks.'},
+  {q:'The evolution "Prompt Engineering → Context Engineering → Harness Engineering" reflects:',
+   opts:['Three different programming languages for LLM deployment','Increasing maturity in how practitioners build LLM applications — early focus on word choice (prompt), shifting to information architecture (context), then to system design (harness/agent frameworks)','Three stages of fine-tuning — SFT, then RLHF, then RLVR','The three layers of the MCP protocol stack'],
+   ans:1,exp:'✅ Prompt engineering (era ~2022): careful word choice and formatting to elicit good responses from fragile early models. Context engineering (era ~2023-2024): what INFORMATION is in the context matters more than phrasing — retrieved documents, structured data, agent memory, tool outputs. Harness engineering (era ~2024-present): designing the agent loop, tool orchestration, multi-agent coordination — the system around the LLM. "Prompt engineering as a field does not exist anymore." (Prof.)'}
 ]}
 ];
-var qState={};
-for(var qi=1;qi<=6;qi++)qState[qi]={answered:0,correct:0,done:[]};
-function buildQuiz(n){
-  var quiz=QUIZZES[n];
-  var c=document.getElementById('q'+n+'qs');
-  if(!c)return;
-  c.innerHTML='';
-  qState[n]={answered:0,correct:0,done:[]};
-  updateBar(n);
-  quiz.qs.forEach(function(q,i){
-    var card=document.createElement('div');
-    card.className='qcard';
-    card.id='qcard'+n+'_'+i;
-    var keys=['A','B','C','D'];
-    var opts=q.opts.map(function(o,oi){
-      return '<div class="qopt" onclick="pickOpt('+n+','+i+','+oi+')">'+
-             '<span class="qkey">'+keys[oi]+'</span>'+
-             '<span class="qopttext">'+o+'</span></div>';
-    }).join('');
-    card.innerHTML='<div class="qn">Q'+(i+1)+' of '+quiz.qs.length+'</div>'+
-                   '<div class="qq">'+q.q+'</div>'+
-                   '<div class="qopts">'+opts+'</div>'+
-                   '<div class="qfb" id="qfb'+n+'_'+i+'"></div>';
-    c.appendChild(card);
-  });
-  var res=document.getElementById('q'+n+'res');
-  if(res)res.classList.remove('qrshow');
-}
-function pickOpt(n,qi,oi){
-  var state=qState[n];
-  if(state.done.indexOf(qi)!==-1)return;
-  state.done.push(qi);
-  var q=QUIZZES[n].qs[qi];
-  var isOk=oi===q.ans;
-  var card=document.getElementById('qcard'+n+'_'+qi);
-  var fb=document.getElementById('qfb'+n+'_'+qi);
-  var opts=card.querySelectorAll('.qopt');
-  opts.forEach(function(o){o.classList.add('qlocked');});
-  opts[oi].classList.add(isOk?'qok':'qbad');
-  if(!isOk)opts[q.ans].classList.add('qshow');
-  fb.textContent=q.exp;
-  fb.className='qfb qfbshow '+(isOk?'qfbok':'qfbbad');
-  card.classList.add(isOk?'qcorrect':'qwrong');
-  state.answered++;
-  if(isOk)state.correct++;
-  updateBar(n);
-  if(state.answered===QUIZZES[n].qs.length)setTimeout(function(){showResult(n);},600);
-}
-function updateBar(n){
-  var s=qState[n];
-  var t=QUIZZES[n].qs.length;
-  var f=document.getElementById('q'+n+'fill');
-  var sc=document.getElementById('q'+n+'score');
-  if(f)f.style.width=(s.answered/t*100)+'%';
-  if(sc)sc.textContent=s.correct+' / '+t;
-}
-function showResult(n){
-  var s=qState[n];
-  var t=QUIZZES[n].qs.length;
-  var p=Math.round(s.correct/t*100);
-  var panel=document.getElementById('q'+n+'res');
-  if(!panel)return;
-  var em=['😅','😬','🤔','👍','🎯','🏆'];
-  var ms=['Review and try again!','Getting there!','Solid effort!','Good work!','Excellent!','Perfect score!'];
-  var tier=Math.min(Math.floor(s.correct/t*5),5);
-  document.getElementById('q'+n+'emoji').textContent=em[tier];
-  document.getElementById('q'+n+'rtxt').textContent=s.correct+' / '+t+' ('+p+'%)';
-  document.getElementById('q'+n+'rmsg').textContent=ms[tier];
-  panel.classList.add('qrshow');
-  panel.scrollIntoView({behavior:'smooth',block:'center'});
-}
-function retryQuiz(n){
-  buildQuiz(n);
-  document.getElementById('q'+n+'qs').scrollIntoView({behavior:'smooth',block:'start'});
-}
-document.addEventListener('DOMContentLoaded',function(){
-  for(var n=1;n<=6;n++)buildQuiz(n);
-});
+var qState={};for(var qi=1;qi<=6;qi++)qState[qi]={answered:0,correct:0,done:[]};
+function buildQuiz(n){var quiz=QUIZZES[n];var c=document.getElementById('q'+n+'qs');if(!c)return;c.innerHTML='';qState[n]={answered:0,correct:0,done:[]};updateBar(n);quiz.qs.forEach(function(q,i){var card=document.createElement('div');card.className='qcard';card.id='qcard'+n+'_'+i;var keys=['A','B','C','D'];var opts=q.opts.map(function(o,oi){return '<div class="qopt" onclick="pickOpt('+n+','+i+','+oi+')">'+'<span class="qkey">'+keys[oi]+'</span><span class="qopttext">'+o+'</span></div>';}).join('');card.innerHTML='<div class="qn">Q'+(i+1)+' of '+quiz.qs.length+'</div><div class="qq">'+q.q+'</div><div class="qopts">'+opts+'</div><div class="qfb" id="qfb'+n+'_'+i+'"></div>';c.appendChild(card);});var res=document.getElementById('q'+n+'res');if(res)res.classList.remove('qrshow');}
+function pickOpt(n,qi,oi){var state=qState[n];if(state.done.indexOf(qi)!==-1)return;state.done.push(qi);var q=QUIZZES[n].qs[qi];var isOk=oi===q.ans;var card=document.getElementById('qcard'+n+'_'+qi);var fb=document.getElementById('qfb'+n+'_'+qi);var opts=card.querySelectorAll('.qopt');opts.forEach(function(o){o.classList.add('qlocked');});opts[oi].classList.add(isOk?'qok':'qbad');if(!isOk)opts[q.ans].classList.add('qshow');fb.textContent=q.exp;fb.className='qfb qfbshow '+(isOk?'qfbok':'qfbbad');card.classList.add(isOk?'qcorrect':'qwrong');state.answered++;if(isOk)state.correct++;updateBar(n);if(state.answered===QUIZZES[n].qs.length)setTimeout(function(){showResult(n);},600);}
+function updateBar(n){var s=qState[n];var t=QUIZZES[n].qs.length;var f=document.getElementById('q'+n+'fill');var sc=document.getElementById('q'+n+'score');if(f)f.style.width=(s.answered/t*100)+'%';if(sc)sc.textContent=s.correct+' / '+t;}
+function showResult(n){var s=qState[n];var t=QUIZZES[n].qs.length;var p=Math.round(s.correct/t*100);var panel=document.getElementById('q'+n+'res');if(!panel)return;var em=['😅','😬','🤔','👍','🎯','🏆'];var ms=['Review and try again!','Getting there!','Solid effort!','Good work!','Excellent!','Perfect score!'];var tier=Math.min(Math.floor(s.correct/t*5),5);document.getElementById('q'+n+'emoji').textContent=em[tier];document.getElementById('q'+n+'rtxt').textContent=s.correct+' / '+t+' ('+p+'%)';document.getElementById('q'+n+'rmsg').textContent=ms[tier];panel.classList.add('qrshow');panel.scrollIntoView({behavior:'smooth',block:'center'});}
+function retryQuiz(n){buildQuiz(n);document.getElementById('q'+n+'qs').scrollIntoView({behavior:'smooth',block:'start'});}
+document.addEventListener('DOMContentLoaded',function(){for(var n=1;n<=6;n++)buildQuiz(n);});
 (function(){for(var n=1;n<=6;n++)buildQuiz(n);})();
 </script>
 </body>

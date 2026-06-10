@@ -2,152 +2,185 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DA 225o — Lecture 6: Transformer Architecture</title>
+<title>DA 225o — Lecture 6: Transformer Architecture (GPT)</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0b12;--bg2:#13131d;--card:#17171f;--border:#26263a;--a1:#7c6af7;--a2:#f06b6b;--a3:#4ecdc4;--a4:#f7c948;--a5:#6bd490;--text:#e6e4f0;--muted:#7a7a90}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.65;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden}
 #pbar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--a1),var(--a3));z-index:300;width:0;transition:width .1s}
-nav{position:sticky;top:0;z-index:200;background:rgba(11,11,18,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:.6rem 1.5rem;display:flex;gap:.2rem;overflow-x:auto;scrollbar-width:none}
+nav{position:sticky;top:0;z-index:200;background:rgba(11,11,18,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:.55rem 1.2rem;display:flex;gap:.15rem;overflow-x:auto;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-.ni{font-family:'Space Mono',monospace;font-size:.62rem;color:var(--muted);padding:.35rem .8rem;white-space:nowrap;cursor:pointer;border-radius:6px;transition:all .2s;text-decoration:none;border:1px solid transparent}
-.ni:hover,.ni.active{color:var(--a1);background:rgba(124,106,247,.1);border-color:rgba(124,106,247,.25)}
-.ni.qlink{color:var(--a4)}.ni.qlink:hover{color:var(--a4);border-color:rgba(247,201,72,.3);background:rgba(247,201,72,.08)}
-#hero{min-height:55vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem;position:relative;overflow:hidden}
-#hero::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(124,106,247,.12) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
-.htag{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);border:1px solid var(--a1);padding:.3rem .9rem;border-radius:100px;margin-bottom:1.5rem;display:inline-block}
-.htitle{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:1rem}
+.ni{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.04em;color:var(--muted);padding:.3rem .65rem;white-space:nowrap;cursor:pointer;border-radius:6px;transition:all .2s;text-decoration:none;border:1px solid transparent}
+.ni:hover,.ni.active{color:var(--a1);background:rgba(124,106,247,.1);border-color:rgba(124,106,247,.22)}
+.ni.qlink{color:var(--a4)}.ni.qlink:hover{color:var(--a4);border-color:rgba(247,201,72,.28);background:rgba(247,201,72,.07)}
+#hero{min-height:52vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3.5rem 2rem;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(124,106,247,.13) 0%,transparent 68%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.htag{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);border:1px solid var(--a1);padding:.28rem .85rem;border-radius:100px;margin-bottom:1.4rem;display:inline-block}
+.htitle{font-family:'Syne',sans-serif;font-size:clamp(1.9rem,5vw,4rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:1rem}
 .htitle span{color:var(--a1)}.htitle em{font-style:normal;color:var(--a3)}
-.hsub{font-size:.95rem;color:var(--muted);max-width:560px;margin:0 auto 2rem}
-.hpills{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:2rem}
-.hpill{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.1em;padding:.28rem .8rem;border-radius:100px;border:1px solid var(--border);color:var(--muted);white-space:nowrap}
+.hsub{font-size:.93rem;color:var(--muted);max-width:540px;margin:0 auto 1.5rem}
+.hpills{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}
+.hpill{font-family:'Space Mono',monospace;font-size:.62rem;padding:.25rem .7rem;border-radius:100px;border:1px solid var(--border);color:var(--muted)}
 .hpill.p1{border-color:rgba(124,106,247,.4);color:var(--a1);background:rgba(124,106,247,.07)}
 .hpill.p2{border-color:rgba(78,205,196,.4);color:var(--a3);background:rgba(78,205,196,.07)}
 .hpill.p3{border-color:rgba(247,201,72,.4);color:var(--a4);background:rgba(247,201,72,.07)}
 .hpill.p4{border-color:rgba(107,212,144,.4);color:var(--a5);background:rgba(107,212,144,.07)}
 .hpill.p5{border-color:rgba(240,107,107,.4);color:var(--a2);background:rgba(240,107,107,.07)}
-.sec{max-width:900px;margin:0 auto;padding:4rem 2rem}
-.slabel{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);margin-bottom:.7rem;display:flex;align-items:center;gap:.6rem}
-.slabel::after{content:'';flex:1;height:1px;background:var(--border);max-width:50px}
-.stitle{font-family:'Syne',sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;line-height:1.1;margin-bottom:.9rem}
-.sdesc{color:var(--muted);max-width:650px;margin-bottom:1.5rem;font-size:.9rem}
+.sec{max-width:920px;margin:0 auto;padding:3.5rem 2rem}
+.slabel{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);margin-bottom:.6rem;display:flex;align-items:center;gap:.55rem}
+.slabel::after{content:'';flex:1;height:1px;background:var(--border);max-width:45px}
+.stitle{font-family:'Syne',sans-serif;font-size:clamp(1.45rem,3vw,2.1rem);font-weight:700;line-height:1.1;margin-bottom:.8rem}
+.sdesc{color:var(--muted);max-width:640px;margin-bottom:1.4rem;font-size:.9rem;line-height:1.65}
 hr.div{border:none;border-top:1px solid var(--border);margin:0 2rem}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 @media(max-width:680px){.g2,.g3{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;transition:all .3s}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.35rem;transition:all .28s}
 .card:hover{border-color:var(--a1);transform:translateY(-3px)}
-.ct{font-family:'Syne',sans-serif;font-weight:700;font-size:.92rem;margin-bottom:.4rem}.cb{color:var(--muted);font-size:.85rem}
-.ci{font-size:1.5rem;margin-bottom:.6rem;display:block}
-.kfact{background:var(--card);border-left:3px solid var(--a1);border-radius:0 10px 10px 0;padding:1rem 1.2rem;margin-bottom:.7rem;font-size:.88rem}
-.kfact strong{color:var(--a1)}
-.formula{background:rgba(124,106,247,.07);border:1px solid rgba(124,106,247,.2);border-radius:10px;padding:.9rem 1.2rem;font-family:'Space Mono',monospace;font-size:.82rem;color:var(--a3);margin:.8rem 0;text-align:center}
-/* tbox */
-.tbox{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.6rem;margin:.9rem 0}
-.tbox-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;color:var(--a1);margin-bottom:.7rem;letter-spacing:.02em}
-/* compare-table */
+.ct{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:.38rem}.cb{color:var(--muted);font-size:.84rem;line-height:1.55}
+.ci{font-size:1.4rem;margin-bottom:.5rem;display:block}
+.tbox{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.6rem;margin-bottom:1.2rem}
+.tbox-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+.tbox p{color:var(--muted);font-size:.88rem;line-height:1.7;margin-bottom:.8rem}
+.tbox p:last-child{margin-bottom:0}
+.tbox p strong{color:var(--text)}
+.example-row{display:flex;gap:.8rem;margin:.9rem 0;flex-wrap:wrap}
+.ex-card{flex:1;min-width:180px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1rem}
+.ex-label{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+.ex-content{font-size:.84rem;line-height:1.55}
+.formula-box{background:rgba(124,106,247,.07);border:1px solid rgba(124,106,247,.2);border-radius:10px;padding:.9rem 1.2rem;font-family:'Space Mono',monospace;font-size:.82rem;color:var(--a3);margin:.8rem 0;text-align:center}
+.step-list{counter-reset:step-counter;list-style:none;padding:0;margin:.7rem 0}
+.step-list li{counter-increment:step-counter;display:flex;gap:.8rem;align-items:flex-start;margin-bottom:.7rem;font-size:.88rem;color:var(--muted)}
+.step-list li::before{content:counter(step-counter);font-family:'Syne',sans-serif;font-weight:800;font-size:.82rem;color:var(--a1);background:rgba(124,106,247,.12);border:1px solid rgba(124,106,247,.25);width:25px;height:25px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-list li strong{color:var(--text)}
 .compare-table{width:100%;border-collapse:collapse;font-size:.84rem;margin:.8rem 0}
-.compare-table th{text-align:left;padding:.5rem .8rem;font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border)}
-.compare-table td{padding:.55rem .8rem;border-bottom:1px solid rgba(38,38,58,.6);vertical-align:top}
-.compare-table tr:last-child td{border-bottom:none}
-.compare-table td:first-child{color:var(--a3);font-family:'Space Mono',monospace;font-size:.78rem;white-space:nowrap}
-/* step-list */
-.step-list{list-style:none;counter-reset:step;margin:.8rem 0}
-.step-list li{counter-increment:step;display:flex;align-items:flex-start;gap:.75rem;padding:.6rem 0;border-bottom:1px solid rgba(38,38,58,.5);font-size:.87rem}
-.step-list li:last-child{border-bottom:none}
-.step-list li::before{content:counter(step);font-family:'Space Mono',monospace;font-size:.62rem;min-width:22px;height:22px;border-radius:50%;background:rgba(124,106,247,.15);border:1px solid rgba(124,106,247,.35);color:var(--a1);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
-/* code-box */
-.code-box{background:#0d0d16;border:1px solid var(--border);border-radius:8px;padding:.8rem 1.1rem;font-family:'Space Mono',monospace;font-size:.76rem;color:var(--a4);margin:.8rem 0;overflow-x:auto;line-height:1.7}
-/* highlight / misconception / correction */
-.highlight{background:rgba(247,201,72,.08);border:1px solid rgba(247,201,72,.25);border-radius:8px;padding:.55rem 1rem;font-size:.85rem;color:var(--a4);margin:.6rem 0}
-.misconception{background:rgba(240,107,107,.07);border:1px solid rgba(240,107,107,.22);border-radius:8px;padding:.55rem 1rem;font-size:.85rem;color:var(--a2);margin:.5rem 0}
-.misconception::before{content:'✗ MISCONCEPTION: ';font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.08em}
-.correction{background:rgba(107,212,144,.07);border:1px solid rgba(107,212,144,.22);border-radius:8px;padding:.55rem 1rem;font-size:.85rem;color:var(--a5);margin:.5rem 0}
-.correction::before{content:'✓ CORRECT: ';font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.08em}
-/* quiz */
-.quizsec{background:linear-gradient(135deg,rgba(124,106,247,.06) 0%,rgba(78,205,196,.04) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3.5rem 0}
-.qinner{max-width:760px;margin:0 auto;padding:0 2rem}
-.qheader{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.8rem}
-.qbadge{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;background:linear-gradient(135deg,var(--a1),var(--a3));color:var(--bg);padding:.32rem .85rem;border-radius:100px;font-weight:700;white-space:nowrap;margin-top:.3rem}
-.qtitle{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem}.qsubtitle{font-size:.8rem;color:var(--muted);margin-top:.2rem}
-.scorebar{display:flex;align-items:center;gap:.9rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.7rem 1rem;margin-bottom:1.5rem;font-family:'Space Mono',monospace;font-size:.7rem}
-.sblabel{color:var(--muted)}.sbtrack{flex:1;height:5px;background:var(--border);border-radius:100px;overflow:hidden}
-.sbfill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--a1),var(--a3));transition:width .5s;width:0%}
+.compare-table th{background:rgba(124,106,247,.1);color:var(--a1);font-family:'Syne',sans-serif;padding:.6rem .9rem;text-align:left;border-bottom:1px solid var(--border)}
+.compare-table td{padding:.55rem .9rem;border-bottom:1px solid rgba(38,38,58,.5);color:var(--muted);vertical-align:top}
+.compare-table tr:hover td{background:rgba(124,106,247,.04);color:var(--text)}
+.compare-table td:first-child{color:var(--a3);font-family:'Space Mono',monospace;font-size:.8rem}
+.misconception{background:rgba(240,107,107,.06);border:1px solid rgba(240,107,107,.2);border-radius:10px;padding:.9rem 1.1rem;margin:.8rem 0;font-size:.86rem}
+.misconception-label{font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;color:var(--a2);margin-bottom:.35rem}
+.correction{background:rgba(107,212,144,.06);border:1px solid rgba(107,212,144,.2);border-radius:10px;padding:.9rem 1.1rem;margin:.5rem 0;font-size:.86rem}
+.correction-label{font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;color:var(--a5);margin-bottom:.35rem}
+.highlight{background:rgba(247,201,72,.07);border:1px solid rgba(247,201,72,.22);border-radius:10px;padding:.75rem 1rem;font-size:.86rem;color:var(--a4);margin:.7rem 0}
+.kfact{background:var(--card);border-left:3px solid var(--a1);border-radius:0 10px 10px 0;padding:.9rem 1.2rem;margin-bottom:.7rem;font-size:.87rem}
+.kfact strong{color:var(--a1)}
+.quizsec{background:linear-gradient(135deg,rgba(124,106,247,.06) 0%,rgba(78,205,196,.04) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3rem 0}
+.qinner{max-width:780px;margin:0 auto;padding:0 2rem}
+.qheader{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.6rem}
+.qbadge{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(135deg,var(--a1),var(--a3));color:var(--bg);padding:.3rem .8rem;border-radius:100px;font-weight:700;white-space:nowrap;margin-top:.25rem}
+.qtitle{font-family:'Syne',sans-serif;font-weight:800;font-size:1.15rem;line-height:1.25}
+.qsubtitle{font-size:.78rem;color:var(--muted);margin-top:.18rem}
+.scorebar{display:flex;align-items:center;gap:.8rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.65rem 1rem;margin-bottom:1.3rem;font-family:'Space Mono',monospace;font-size:.68rem}
+.sblabel{color:var(--muted)}.sbtrack{flex:1;height:4px;background:var(--border);border-radius:100px;overflow:hidden}
+.sbfill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--a1),var(--a3));transition:width .45s;width:0%}
 .sbval{color:var(--a4);font-weight:700;white-space:nowrap}
-.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1rem;transition:border-color .3s}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.45rem;margin-bottom:.95rem;transition:border-color .3s}
 .qcard.qcorrect{border-color:var(--a5)}.qcard.qwrong{border-color:var(--a2)}
-.qn{font-family:'Space Mono',monospace;font-size:.6rem;color:var(--muted);margin-bottom:.5rem}
-.qq{font-family:'Syne',sans-serif;font-weight:600;font-size:.94rem;margin-bottom:1rem;line-height:1.4}
-.qopts{display:flex;flex-direction:column;gap:.45rem}
-.qopt{display:flex;align-items:flex-start;gap:.7rem;padding:.65rem .9rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .2s;background:var(--bg2);user-select:none}
+.qn{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.08em;color:var(--muted);margin-bottom:.45rem}
+.qq{font-family:'Syne',sans-serif;font-weight:600;font-size:.93rem;margin-bottom:.95rem;line-height:1.45}
+.qopts{display:flex;flex-direction:column;gap:.42rem}
+.qopt{display:flex;align-items:flex-start;gap:.65rem;padding:.62rem .88rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .18s;background:var(--bg2);user-select:none}
 .qopt:hover:not(.qlocked){border-color:var(--a1);background:rgba(124,106,247,.08)}
-.qopt.qok{border-color:var(--a5);background:rgba(107,212,144,.11)}.qopt.qbad{border-color:var(--a2);background:rgba(240,107,107,.09)}
-.qopt.qshow{border-color:var(--a5);background:rgba(107,212,144,.06);opacity:.75}.qopt.qlocked{cursor:default}
-.qkey{font-family:'Space Mono',monospace;font-size:.66rem;width:20px;height:20px;border-radius:5px;background:var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted);margin-top:1px}
+.qopt.qok{border-color:var(--a5);background:rgba(107,212,144,.1)}.qopt.qbad{border-color:var(--a2);background:rgba(240,107,107,.08)}
+.qopt.qshow{border-color:var(--a5);background:rgba(107,212,144,.05);opacity:.72}.qopt.qlocked{cursor:default}
+.qkey{font-family:'Space Mono',monospace;font-size:.64rem;width:19px;height:19px;border-radius:4px;background:var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted);margin-top:2px;transition:all .18s}
 .qopt.qok .qkey{background:var(--a5);color:var(--bg)}.qopt.qbad .qkey{background:var(--a2);color:var(--bg)}.qopt.qshow .qkey{background:var(--a5);color:var(--bg)}
-.qopttext{font-size:.86rem;line-height:1.4}
-.qfb{margin-top:.8rem;padding:.7rem .9rem;border-radius:8px;font-size:.82rem;line-height:1.5;display:none}
+.qopttext{font-size:.85rem;line-height:1.42}
+.qfb{margin-top:.75rem;padding:.65rem .88rem;border-radius:8px;font-size:.81rem;line-height:1.55;display:none}
 .qfb.qfbshow{display:block}
-.qfbok{background:rgba(107,212,144,.09);border:1px solid rgba(107,212,144,.28);color:var(--a5)}
-.qfbbad{background:rgba(240,107,107,.07);border:1px solid rgba(240,107,107,.22);color:var(--a2)}
-.qresult{display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.8rem;text-align:center;margin-top:1.2rem}
+.qfbok{background:rgba(107,212,144,.08);border:1px solid rgba(107,212,144,.25);color:var(--a5)}
+.qfbbad{background:rgba(240,107,107,.06);border:1px solid rgba(240,107,107,.2);color:var(--a2)}
+.qresult{display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.7rem;text-align:center;margin-top:1.1rem}
 .qresult.qrshow{display:block;animation:fadeup .4s ease}
-@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-.remoji{font-size:2.5rem;margin-bottom:.6rem}.rscore{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--a4);margin-bottom:.3rem}
-.rmsg{color:var(--muted);font-size:.86rem;margin-bottom:1rem}
-.rretry{font-family:'Space Mono',monospace;font-size:.68rem;padding:.5rem 1.2rem;background:rgba(124,106,247,.1);border:1px solid var(--a1);color:var(--a1);border-radius:8px;cursor:pointer;transition:all .2s}
+@keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.remoji{font-size:2.4rem;margin-bottom:.55rem}.rscore{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;color:var(--a4);margin-bottom:.28rem}
+.rmsg{color:var(--muted);font-size:.84rem;margin-bottom:.95rem}
+.rretry{font-family:'Space Mono',monospace;font-size:.66rem;padding:.48rem 1.1rem;background:rgba(124,106,247,.09);border:1px solid var(--a1);color:var(--a1);border-radius:8px;cursor:pointer;transition:all .18s}
 .rretry:hover{background:var(--a1);color:var(--bg)}
-footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);font-family:'Space Mono',monospace;font-size:.68rem;color:var(--muted);line-height:2}
+footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);font-family:'Space Mono',monospace;font-size:.66rem;color:var(--muted);line-height:2}
 </style>
 </head>
 <body>
 <div id="pbar"></div>
 <nav>
-  <a class="ni" href="#s1">Self-Attention</a>
-  <a class="ni qlink" href="#quiz1">📝 Quiz 1</a>
-  <a class="ni" href="#s2">QKV Mechanism</a>
-  <a class="ni qlink" href="#quiz2">📝 Quiz 2</a>
-  <a class="ni" href="#s3">Causal Masking</a>
-  <a class="ni qlink" href="#quiz3">📝 Quiz 3</a>
-  <a class="ni" href="#s4">Multi-Head &amp; Pos.</a>
-  <a class="ni qlink" href="#quiz4">📝 Quiz 4</a>
-  <a class="ni" href="#s5">Attention Dims</a>
-  <a class="ni qlink" href="#quiz5">📝 Quiz 5</a>
-  <a class="ni" href="#s6">Decoder Block</a>
-  <a class="ni qlink" href="#quiz6">📝 Quiz 6</a>
+  <a class="ni" href="#s1">LM &amp; GPT</a>
+  <a class="ni qlink" href="#quiz1">📝 Q1</a>
+  <a class="ni" href="#s2">Attention Intuition</a>
+  <a class="ni qlink" href="#quiz2">📝 Q2</a>
+  <a class="ni" href="#s3">Level-Zero Attention</a>
+  <a class="ni qlink" href="#quiz3">📝 Q3</a>
+  <a class="ni" href="#s4">QKV Mechanism</a>
+  <a class="ni qlink" href="#quiz4">📝 Q4</a>
+  <a class="ni" href="#s5">Causal Masking</a>
+  <a class="ni qlink" href="#quiz5">📝 Q5</a>
+  <a class="ni" href="#s6">Multi-Head &amp; PE</a>
+  <a class="ni qlink" href="#quiz6">📝 Q6</a>
 </nav>
 
 <section id="hero">
-  <div class="htag">DA 225o · Lecture 6 (Thursday) · Summer 2026</div>
+  <div class="htag">DA 225o · Lecture 6 (Thursday) · May 21, 2026</div>
   <h1 class="htitle">The <span>Transformer</span><br><em>Architecture</em> (GPT)</h1>
-  <p class="hsub">30 questions across 6 quizzes — self-attention, QKV, attention formula, causal masking, multi-head attention, positional encoding, dimensions, and the full decoder pipeline.</p>
+  <p class="hsub">36 questions across 6 quizzes — language models, self-attention, level-zero walkthrough, QKV mechanism, causal masking, multi-head attention, and positional encoding.</p>
   <div class="hpills">
-    <span class="hpill p1">Self-Attention</span>
-    <span class="hpill p2">QKV Mechanism</span>
+    <span class="hpill p1">Language Models</span>
+    <span class="hpill p2">Self-Attention</span>
+    <span class="hpill p3">QKV Mechanism</span>
     <span class="hpill p5">Causal Masking</span>
-    <span class="hpill p3">Multi-Head Attention</span>
-    <span class="hpill p4">Attention Dimensions</span>
-    <span class="hpill p1">Decoder Pipeline</span>
-    <span class="hpill p3">GPT-2 Architecture</span>
-    <span class="hpill p4">Autoregressive Generation</span>
+    <span class="hpill p4">Multi-Head Attention</span>
+    <span class="hpill p1">Positional Encoding</span>
+    <span class="hpill p2">GPT-2 Architecture</span>
+    <span class="hpill p3">Emergent Abilities</span>
   </div>
 </section>
 
 <!-- ========== SECTION 1 ========== -->
 <section class="sec" id="s1">
-  <div class="slabel">01 · Self-Attention</div>
-  <h2 class="stitle">From <span style="color:var(--a2)">Context-Agnostic</span> to Context-Aware</h2>
-  <p class="sdesc">The word "station" can mean train station, police station, or space station. Only context disambiguates. Self-attention is the mechanism that resolves this.</p>
-  <div class="kfact"><strong>Problem:</strong> Every token starts with ONE fixed embedding from the vocabulary — "station" always gets the same vector regardless of whether it follows "train" or "space." These embeddings are context-agnostic.</div>
-  <div class="kfact"><strong>Solution:</strong> Self-attention computes pairwise relevance scores between every token pair → uses scores as weights → produces a context-aware weighted combination of all token vectors.</div>
-  <div class="kfact"><strong>Level-zero attention (simplified):</strong> score(i,j) = xᵢ · xⱼ (dot product). Output for token i = Σⱼ score(i,j) × xⱼ. No learnable parameters — just dot products and sums.</div>
-  <div class="kfact"><strong>Computational cost:</strong> n tokens → n² attention scores. Complexity is O(n²). This drives the entire field of Inference Engineering (KV caching, prefilling, efficient decoding).</div>
+  <div class="slabel">01 · Language Models &amp; GPT Overview</div>
+  <h2 class="stitle">What is a <span style="color:var(--a1)">Language Model</span>?</h2>
+  <p class="sdesc">Before attending to any details of the transformer, you must understand what problem it is solving. A language model is precisely defined — and the connection to classification is non-obvious but essential.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">Definition & the "Train Station" Example</div>
+    <p>A <strong>language model</strong> is any model that can predict the probability of the next token in a sequence of text that has been converted to embeddings. If it can predict and generate from a language vocabulary, it is a language model. Period.</p>
+    <p>Prof. Subramani showed a GPT block diagram with the input "the train left the" flowing through transformer blocks. At the output, a bar chart appears over the entire vocabulary — and the bar for <strong>"station"</strong> is tallest. That's it. GPT is doing one thing: picking the most probable next word.</p>
+    <p><strong>Autoregressive generation:</strong> Step 1: "the train left the" → predict "station." Step 2: "the train left the station" → predict "on." Step 3: continue until a stop token. Each step is a fresh prediction over the full vocabulary.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">Next-Token Prediction = Multi-Class Classification</div>
+    <p>In Lecture 5 you studied MNIST: 784 input pixels → 10 output classes. GPT is the same idea scaled up: every position in the sequence is a <strong>multi-class classification problem</strong> over the entire vocabulary — approximately <strong>50,000–200,000 classes</strong> instead of 10.</p>
+    <p>The output layer produces a probability distribution over the full vocabulary at every position. The class with the highest probability is the predicted next token. Cross-entropy loss is computed against the ground-truth next token. Everything from Lecture 5 — batches, epochs, SGD, cross-entropy — applies directly.</p>
+    <table class="compare-table">
+      <thead><tr><th>Task</th><th>Classes</th><th>Input</th><th>Loss</th></tr></thead>
+      <tbody>
+        <tr><td>MNIST digit classification</td><td>10</td><td>784 pixels</td><td>Cross-entropy</td></tr>
+        <tr><td>GPT next-token prediction</td><td>~50,000+</td><td>Sequence of token embeddings</td><td>Cross-entropy</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">Large Language Models &amp; Emergent Abilities</div>
+    <p>A <strong>large language model (LLM)</strong> is a language model with billions of parameters trained on trillions of tokens. All the learnable parameters (weights and biases) live in <strong>dense layers</strong> — there is no special "knowledge store" beyond these matrices.</p>
+    <p>When models grow large enough, they exhibit <strong>emergent abilities</strong> — capabilities never explicitly trained for that appear unpredictably at scale: multi-step arithmetic, code generation, analogical reasoning, chain-of-thought. These abilities are <em>post-facto discoveries</em>, not designed-in features. Researchers find them by probing models with new tasks.</p>
+    <p>A fully-trained LLM is essentially a <strong>"sophisticated lookup table in high-dimensional space."</strong> The transformer architecture makes this high-dimensional search tractable — and that is the entire engineering challenge.</p>
+  </div>
+
+  <div class="misconception">
+    <div class="misconception-label">Misconception</div>
+    The input layer of a neural network updates its weights during backpropagation, just like all other layers.
+  </div>
+  <div class="correction">
+    <div class="correction-label">Correct</div>
+    The <strong>input layer is a pass-through layer</strong> — it simply takes the data and forwards it. There are no weights associated with the input layer. When Prof. was asked this in class, he stated it clearly: no weights, no update, pass-through only.
+  </div>
 </section>
 
 <div class="quizsec" id="quiz1">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 1</div><div><div class="qtitle">Language Models · Self-Attention Intuition</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q1fill"></div></div><span class="sbval" id="q1score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 1</div><div><div class="qtitle">Language Models · GPT Overview · Emergent Abilities</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q1fill"></div></div><span class="sbval" id="q1score">0 / 6</span></div>
     <div id="q1qs"></div>
     <div class="qresult" id="q1res"><div class="remoji" id="q1emoji"></div><div class="rscore" id="q1rtxt"></div><div class="rmsg" id="q1rmsg"></div><button class="rretry" onclick="retryQuiz(1)">↺ Retry</button></div>
   </div>
@@ -156,32 +189,49 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 <!-- ========== SECTION 2 ========== -->
 <hr class="div">
 <section class="sec" id="s2">
-  <div class="slabel">02 · QKV</div>
-  <h2 class="stitle">Query–Key–Value <span style="color:var(--a3)">Mechanism</span></h2>
-  <p class="sdesc">Inspired by search engines. Adds learnable parameters to the simplified attention mechanism.</p>
-  <div class="formula">Attention(Q, K, V) = softmax( QKᵀ / √d_k ) · V</div>
+  <div class="slabel">02 · Self-Attention Intuition</div>
+  <h2 class="stitle">From <span style="color:var(--a2)">Context-Agnostic</span> to Context-Aware</h2>
+  <p class="sdesc">The motivation for self-attention: every token starts with one fixed embedding from the vocabulary, regardless of context. Self-attention changes that.</p>
 
   <div class="tbox">
-    <div class="tbox-title">QKV Search-Engine Analogy</div>
-    <table class="compare-table">
-      <thead><tr><th>Role</th><th>Search Engine</th><th>Attention Mechanism</th><th>Matrix</th></tr></thead>
-      <tbody>
-        <tr><td>Q — Query</td><td>User search string</td><td>"What am I looking for?"</td><td>W_Q · X</td></tr>
-        <tr><td>K — Key</td><td>Document tags / metadata</td><td>"What do I contain?"</td><td>W_K · X</td></tr>
-        <tr><td>V — Value</td><td>Document content</td><td>"What do I provide when retrieved?"</td><td>W_V · X</td></tr>
-      </tbody>
-    </table>
+    <div class="tbox-title">The Disambiguation Problem: "Station"</div>
+    <p>The word <strong>"station"</strong> has multiple meanings: train station, pizza station, police station, space station. Every meaning is equally valid in isolation. When you look up "station" in the embedding matrix, you get exactly ONE vector — the same vector, always, regardless of what comes before or after it.</p>
+    <p>This is the <strong>context-agnostic</strong> problem. The embedding matrix cannot know that "train left the station" means train station, not police station, because the embedding was fixed before seeing any sentence. <strong>Only the surrounding words can disambiguate.</strong></p>
+    <p>Self-attention solves this: it lets each token look at all other tokens in the sentence and modulate its own representation based on what it sees. After self-attention, "station" in "train left the station" gets a different vector than "station" in "space station launched."</p>
   </div>
 
-  <div class="kfact"><strong>Three learned projection matrices:</strong> Q = W_Q · X (what am I looking for?), K = W_K · X (what do I contain?), V = W_V · X (what do I communicate?). The same W_Q operates on ALL tokens — shared weights.</div>
-  <div class="kfact"><strong>Scaling by √d:</strong> Dividing by the square root of dimension d prevents dot products from becoming too large (which would cause softmax gradients to vanish). d=64 → scale by 8. This is a heuristic from the original 2017 paper.</div>
-  <div class="kfact"><strong>In simplified (level-zero) attention:</strong> W_Q = W_K = W_V = Identity matrix. The QKV mechanism generalizes this by making these matrices learnable.</div>
+  <div class="tbox">
+    <div class="tbox-title">The Eating/Apple/Green Example</div>
+    <p>Consider: <strong>"She is eating a green apple."</strong> Prof. Subramani used this to show that attention scores are not uniform — different token pairs have different strengths of relationship.</p>
+    <div class="example-row">
+      <div class="ex-card">
+        <div class="ex-label">eating ↔ apple</div>
+        <div class="ex-content">HIGH attention. Strong semantic link — "eating" selects the object being consumed; "apple" is that object. The model must understand this connection to generate sensible continuations.</div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-label">green ↔ apple</div>
+        <div class="ex-content">HIGH attention. "Green" is a direct modifier of "apple." To interpret what "green" means here (color of fruit, not jealousy), the model needs the apple context.</div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-label">eating ↔ green</div>
+        <div class="ex-content">LOW attention. Weak direct relationship. Eating does not typically relate to the color green independently — the connection is indirect, mediated through "apple."</div>
+      </div>
+    </div>
+    <p>This is the <strong>goal of self-attention</strong>: compute a relevance score for every pair of tokens, then use those scores to produce a new, context-aware representation for each token.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">What Self-Attention Does (Mechanically)</div>
+    <p><strong>Input:</strong> T tokens, each with a fixed D-dimensional embedding from the vocabulary lookup table. These embeddings are context-agnostic — "bank" always gets vector v_bank regardless of surrounding words.</p>
+    <p><strong>Output:</strong> T new vectors, same D-dimensional shape, but now each token's representation is a weighted blend of all other tokens — shaped by the semantic relationships in the specific sentence being processed.</p>
+    <p><strong>Key insight from Prof.:</strong> Even after learning, the embedding matrix itself stays fixed (context-agnostic). Self-attention does not change the embeddings — it produces new, derived representations for each forward pass. The same "bank" embedding enters; a different context-specific vector exits, depending on what surrounds it.</p>
+  </div>
 </section>
 
 <div class="quizsec" id="quiz2">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 2</div><div><div class="qtitle">QKV Mechanism · Attention Formula</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q2fill"></div></div><span class="sbval" id="q2score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 2</div><div><div class="qtitle">Self-Attention Intuition · Context &amp; Meaning</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q2fill"></div></div><span class="sbval" id="q2score">0 / 6</span></div>
     <div id="q2qs"></div>
     <div class="qresult" id="q2res"><div class="remoji" id="q2emoji"></div><div class="rscore" id="q2rtxt"></div><div class="rmsg" id="q2rmsg"></div><button class="rretry" onclick="retryQuiz(2)">↺ Retry</button></div>
   </div>
@@ -190,19 +240,58 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 <!-- ========== SECTION 3 ========== -->
 <hr class="div">
 <section class="sec" id="s3">
-  <div class="slabel">03 · Causal Masking</div>
-  <h2 class="stitle"><span style="color:var(--a4)">Causal</span> (Masked) Self-Attention</h2>
-  <p class="sdesc">During generation, token i cannot attend to tokens j &gt; i — future tokens don't exist yet. The causal mask enforces this.</p>
-  <div class="kfact"><strong>The problem:</strong> Without masking, computing QKᵀ for all token pairs lets token at position 3 "see" tokens at position 4, 5, 6... This is information leakage from the future — impossible during actual generation.</div>
-  <div class="kfact"><strong>The solution:</strong> Set QKᵀ[i,j] = -∞ whenever j &gt; i. After softmax, e^(−∞) = 0, so future tokens contribute nothing. The result is a lower-triangular attention matrix.</div>
-  <div class="misconception">Causal attention is sometimes written as "casual attention" in exams. These are completely different words.</div>
-  <div class="correction">CAUSAL (from causality) — each token only depends on tokens that causally preceded it. This is the correct term for masked decoder attention in GPT, Claude, etc.</div>
+  <div class="slabel">03 · Level-Zero Self-Attention</div>
+  <h2 class="stitle">The Simplified Walkthrough: <span style="color:var(--a3)">"The Train Left the Station on Time"</span></h2>
+  <p class="sdesc">Prof. built up to the full QKV formula by first showing a simplified version with no learnable parameters. Understanding why it falls short is essential to understanding why QKV exists.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">7-Token Walkthrough, Step by Step</div>
+    <p>Input sentence: <strong>"The train left the station on time"</strong> — 7 tokens.</p>
+    <ol class="step-list">
+      <li><strong>Token embeddings:</strong> Each of the 7 words maps to a D-dimensional vector via the embedding matrix. These are context-agnostic — "station" gets the same vector regardless of surrounding words.</li>
+      <li><strong>Compute dot products:</strong> For each word, compute its dot product with every other word. For "station": station·the, station·train, station·left, station·the, station·station, station·on, station·time — 7 scores just for "station."</li>
+      <li><strong>Repeat for all words:</strong> Do the same for every word → a 7×7 matrix of scores. Entry (i,j) = how much token i should attend to token j. Total: 7×7 = <strong>49 scores</strong>.</li>
+      <li><strong>Normalize:</strong> Apply softmax to each row so the 7 scores for each word form a valid probability distribution (non-negative, sum to 1).</li>
+      <li><strong>Weighted sum:</strong> For each word, compute a weighted sum of ALL 7 token vectors using its row of normalized scores as weights. "station" after this step has a new vector — a blend of all 7 tokens weighted by their relevance.</li>
+    </ol>
+    <p><strong>Critical:</strong> The output for each token is a <em>vector</em> of the same dimension D as the input — not a scalar. It is a weighted sum of D-dimensional vectors, so the result is also D-dimensional.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">O(n²) Complexity and Why It Matters</div>
+    <p>For n tokens, self-attention computes <strong>n × n = n² scores</strong>. For 7 tokens: 49. For 512 tokens: 262,144. For 128K tokens (modern long-context LLMs): over 16 billion scores — per attention block, per layer. This quadratic scaling is <strong>the primary engineering challenge</strong> driving the entire field of inference optimization: KV caching, flash attention, prefill/decode separation, speculative decoding.</p>
+    <table class="compare-table">
+      <thead><tr><th>Sequence Length</th><th>Attention Scores (n²)</th><th>Context</th></tr></thead>
+      <tbody>
+        <tr><td>7 tokens</td><td>49</td><td>Example sentence</td></tr>
+        <tr><td>512 tokens</td><td>262,144</td><td>BERT-style short context</td></tr>
+        <tr><td>4,096 tokens</td><td>~16.8 million</td><td>Early GPT-3 context</td></tr>
+        <tr><td>128,000 tokens</td><td>~16.4 billion</td><td>Modern long-context LLMs</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">The Fatal Flaw: No Learnable Parameters</div>
+    <p>In the simplified level-zero version, there are <strong>no weight matrices at all</strong>. The scores are just raw dot products of the original embedding vectors: score(i,j) = xᵢ · xⱼ. There is nothing the model can tune. No parameters to update with gradient descent.</p>
+    <p>The entire premise of deep learning is that the model <em>learns</em> from data by adjusting parameters. A system with no parameters cannot learn anything. The level-zero attention is a useful mathematical concept, but it cannot improve through training.</p>
+    <p><strong>This is exactly why the QKV mechanism was invented:</strong> add three learned dense layers (W_Q, W_K, W_V) that transform the input embeddings before computing dot products. These weight matrices are what the model actually learns during training.</p>
+  </div>
+
+  <div class="misconception">
+    <div class="misconception-label">Misconception</div>
+    The output of self-attention for each token is a scalar (a single number).
+  </div>
+  <div class="correction">
+    <div class="correction-label">Correct</div>
+    The output is a <strong>vector of the same dimension as the input embedding</strong>. The weighted sum is a sum of D-dimensional vectors, weighted by scalars. The result is a D-dimensional vector — preserving shape throughout.
+  </div>
 </section>
 
 <div class="quizsec" id="quiz3">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 3</div><div><div class="qtitle">Causal Masking · Encoder vs Decoder</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q3fill"></div></div><span class="sbval" id="q3score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 3</div><div><div class="qtitle">Level-Zero Attention · Walkthrough &amp; Limitations</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q3fill"></div></div><span class="sbval" id="q3score">0 / 6</span></div>
     <div id="q3qs"></div>
     <div class="qresult" id="q3res"><div class="remoji" id="q3emoji"></div><div class="rscore" id="q3rtxt"></div><div class="rmsg" id="q3rmsg"></div><button class="rretry" onclick="retryQuiz(3)">↺ Retry</button></div>
   </div>
@@ -211,20 +300,44 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 <!-- ========== SECTION 4 ========== -->
 <hr class="div">
 <section class="sec" id="s4">
-  <div class="slabel">04 · Multi-Head &amp; Positional</div>
-  <h2 class="stitle">Multi-Head Attention &amp; <span style="color:var(--a5)">Positional Encoding</span></h2>
-  <p class="sdesc">Multiple heads learn different linguistic relationships simultaneously. Positional encoding adds sequence order information.</p>
-  <div class="g2">
-    <div class="card"><div class="ct" style="color:var(--a1)">Multi-Head Attention</div><div class="cb">Split embedding dim across h heads. GPT-2: D=768, h=12, each head gets 64 dims. Each head runs QKV independently. Outputs concatenated → dense layer.</div></div>
-    <div class="card"><div class="ct" style="color:var(--a3)">Positional Encoding</div><div class="cb">Attention has NO notion of word order — "cat chased dog" ≡ "dog chased cat" without it. Add position vectors (same dim as embedding) before the first transformer block.</div></div>
+  <div class="slabel">04 · QKV Mechanism</div>
+  <h2 class="stitle">Query–Key–Value: <span style="color:var(--a4)">Adding Learnability</span></h2>
+  <p class="sdesc">The paper "Attention is All You Need" came from Google (Vaswani et al., 2017). The search-engine analogy for Q, K, V is fitting — and not coincidental.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">The Search-Engine Analogy</div>
+    <p>Google engineers designed the QKV mechanism, so naturally it mirrors a search engine. When you search Google, you type a <strong>Query</strong>. Google has billions of pages, each tagged with <strong>Keys</strong> (metadata, keywords). The actual content of those pages is the <strong>Value</strong>. Your query is matched against the keys to find relevant pages, and then the values (content) are retrieved.</p>
+    <table class="compare-table">
+      <thead><tr><th>Role</th><th>Search Engine</th><th>Self-Attention</th><th>Matrix</th></tr></thead>
+      <tbody>
+        <tr><td>Q — Query</td><td>User search string ("what I want")</td><td>What this token is looking for</td><td>W_Q · X</td></tr>
+        <tr><td>K — Key</td><td>Document tags / metadata</td><td>What each token "advertises" it contains</td><td>W_K · X</td></tr>
+        <tr><td>V — Value</td><td>Actual page content</td><td>What each token provides when selected</td><td>W_V · X</td></tr>
+      </tbody>
+    </table>
+    <p>Attention computes Q·K to find matches, then does a <strong>soft weighted retrieval</strong> of the values. The key difference from a search engine: every query retrieves a <em>weighted blend</em> of all values, not just the top-1 match. This differentiability is what allows gradient-based training.</p>
   </div>
-  <div class="kfact" style="margin-top:1.2rem"><strong>Why the last token?</strong> Due to causal attention, the last token in the sequence has attended to ALL previous tokens through every layer. Its hidden state is a rich summary of the entire context — extracted by the LM head to predict the next token.</div>
+
+  <div class="tbox">
+    <div class="tbox-title">Three Learned Projections from the Same Input</div>
+    <p>All three matrices Q, K, V are computed from the <strong>same input X</strong> — just with different learned weight matrices:</p>
+    <div class="formula-box">Q = W_Q · X &nbsp;&nbsp; K = W_K · X &nbsp;&nbsp; V = W_V · X</div>
+    <p>The same W_Q applies to <em>all tokens in the sequence</em> (shared weights). Same for W_K and W_V. These weight matrices — W_Q, W_K, W_V — are dense layers with learnable parameters. They are what gets updated during backpropagation. This is the critical difference from level-zero attention, where W_Q = W_K = W_V = I (identity matrix) with no parameters to update.</p>
+    <p>The <strong>full attention formula</strong> is:</p>
+    <div class="formula-box">Attention(Q, K, V) = softmax( Q·Kᵀ / √d_k ) · V</div>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">The √d Scaling Heuristic</div>
+    <p>After computing Q·Kᵀ, you divide by <strong>√d_k</strong> before applying softmax. Why? With large d_k, dot products between random vectors grow proportionally to √d. Without scaling, the dot products can become very large → softmax receives extreme inputs → output approaches a one-hot distribution → near-zero gradients → training stalls.</p>
+    <p>In the original paper, d_k = 64, so the scaling factor is <strong>√64 = 8</strong>. Prof. explicitly noted: <em>"This is a heuristic — another value would also work."</em> It was empirically chosen to keep dot-product variance at approximately 1 regardless of embedding dimension. Modern models use different values and sometimes alternative normalization schemes.</p>
+  </div>
 </section>
 
 <div class="quizsec" id="quiz4">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 4</div><div><div class="qtitle">Multi-Head Attention · Positional Encoding</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q4fill"></div></div><span class="sbval" id="q4score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 4</div><div><div class="qtitle">QKV Mechanism · Attention Formula &amp; Dimensions</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q4fill"></div></div><span class="sbval" id="q4score">0 / 6</span></div>
     <div id="q4qs"></div>
     <div class="qresult" id="q4res"><div class="remoji" id="q4emoji"></div><div class="rscore" id="q4rtxt"></div><div class="rmsg" id="q4rmsg"></div><button class="rretry" onclick="retryQuiz(4)">↺ Retry</button></div>
   </div>
@@ -233,37 +346,59 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 <!-- ========== SECTION 5 ========== -->
 <hr class="div">
 <section class="sec" id="s5">
-  <div class="slabel">05 · Attention Dimensions</div>
-  <h2 class="stitle">Full Attention Formula &amp; <span style="color:var(--a2)">Dimensions</span></h2>
-  <p class="sdesc">Understanding the shape of every matrix in the attention formula is essential for debugging and implementation. No surprises on the exam.</p>
-
-  <div class="formula">Attention(Q, K, V) = softmax( QKᵀ / √d_k ) · V</div>
+  <div class="slabel">05 · Causal Masking</div>
+  <h2 class="stitle"><span style="color:var(--a2)">Causal</span> (Masked) Self-Attention</h2>
+  <p class="sdesc">Computing Q·Kᵀ for all token pairs lets token i see tokens j &gt; i — information from the future. During generation, those future tokens don't exist. The causal mask enforces the arrow of time.</p>
 
   <div class="tbox">
-    <div class="tbox-title">Matrix Dimensions at a Glance (T tokens, d-dim embeddings)</div>
+    <div class="tbox-title">The Future-Leakage Problem</div>
+    <p>Imagine training on the sentence "The robot must obey orders." When computing attention for <strong>"robot"</strong> (position 2), the unconstrained Q·Kᵀ matrix includes scores for "must" (pos 3), "obey" (pos 4), "orders" (pos 5). During training, the model can trivially exploit this: to predict "must," it just looks at "must" directly. The model memorizes rather than learns.</p>
+    <p>Worse, at inference time those future tokens <em>don't exist yet</em> — token 3 is what we're trying to predict; we can't condition on it. So using future tokens during training would cause the model to perform perfectly on training data but fail completely at generation time.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">The −∞ Trick and the Lower-Triangular Matrix</div>
+    <p>Solution: after computing Q·Kᵀ (the n×n score matrix), <strong>set all entries above the main diagonal to −∞</strong> before applying softmax:</p>
+    <div class="formula-box">mask(Q·Kᵀ)[i,j] = Q_i·K_j if j ≤ i, else −∞</div>
+    <p>When softmax processes −∞: e^(−∞) = 0. So future tokens contribute <strong>exactly zero</strong> to the attention-weighted sum. The result is a <strong>lower-triangular attention matrix</strong> — each token only attends to itself and earlier positions.</p>
     <table class="compare-table">
-      <thead><tr><th>Matrix</th><th>Shape</th><th>What it represents</th></tr></thead>
+      <thead><tr><th>Token</th><th>Can attend to</th><th>Masked out</th></tr></thead>
       <tbody>
-        <tr><td>Q, K, V</td><td>T × d</td><td>One row per token, d-dimensional</td></tr>
-        <tr><td>QKᵀ</td><td>T × T</td><td>Attention score for every (query, key) pair</td></tr>
-        <tr><td>softmax(QKᵀ/√d)</td><td>T × T</td><td>Attention weights — each row sums to 1</td></tr>
-        <tr><td>Output = (·) · V</td><td>T × d</td><td>Same shape as input — one context vector per token</td></tr>
+        <tr><td>"The" (pos 1)</td><td>pos 1 only</td><td>pos 2–5</td></tr>
+        <tr><td>"robot" (pos 2)</td><td>pos 1–2</td><td>pos 3–5</td></tr>
+        <tr><td>"must" (pos 3)</td><td>pos 1–3</td><td>pos 4–5</td></tr>
+        <tr><td>"obey" (pos 4)</td><td>pos 1–4</td><td>pos 5</td></tr>
+        <tr><td>"orders" (pos 5)</td><td>pos 1–5</td><td>nothing</td></tr>
       </tbody>
     </table>
   </div>
 
-  <div class="misconception">The result of attention is a scalar (a single number per token).</div>
-  <div class="correction">The result of attention is a VECTOR of dimension d — the same dimensionality as the input embedding. It is a weighted sum of VALUE vectors, not a scalar dot product.</div>
+  <div class="tbox">
+    <div class="tbox-title">Encoder vs Decoder · BERT vs GPT</div>
+    <p>The masking choice defines two fundamentally different transformer architectures:</p>
+    <table class="compare-table">
+      <thead><tr><th>Architecture</th><th>Mask</th><th>Attention</th><th>Use Case</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Decoder (GPT-style)</td><td>Causal mask (lower triangular)</td><td>Unidirectional — left context only</td><td>Text generation</td><td>GPT-2, Claude, Gemini</td></tr>
+        <tr><td>Encoder (BERT-style)</td><td>No mask</td><td>Bidirectional — full context</td><td>Classification, NLU</td><td>BERT, RoBERTa</td></tr>
+      </tbody>
+    </table>
+  </div>
 
-  <div class="kfact"><strong>Why √d is a heuristic:</strong> The original 2017 paper used d_k = 64, so √d_k = 8. Dividing by 8 keeps dot-product variance ≈ 1 regardless of dimension. The choice of d=64 was empirical — modern models vary this and often use other normalization schemes.</div>
-  <div class="kfact"><strong>Learnable parameters:</strong> W_Q, W_K, W_V are dense (weight + bias) matrices. In simplified level-zero attention, all three equal the identity matrix I — so no parameters are learned, just raw dot products.</div>
-  <div class="highlight">Key insight: Q·K^T produces a T×T score matrix (every token "asking" about every other token). The output is T×d — same spatial footprint as the input. Attention is a shape-preserving operation.</div>
+  <div class="misconception">
+    <div class="misconception-label">Exam Alert — Prof.'s Warning</div>
+    This attention is "casual" because it is informal or lightweight. In previous exam years students wrote "casual attention" in their answers.
+  </div>
+  <div class="correction">
+    <div class="correction-label">Correct</div>
+    The correct term is <strong>CAUSAL attention</strong> — from <em>causality</em>. It enforces the causal arrow of time: token i can only be influenced by tokens that causally preceded it (positions 1 through i). "Casual" means relaxed or informal. These are completely different words. Write CAUSAL.
+  </div>
 </section>
 
 <div class="quizsec" id="quiz5">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 5</div><div><div class="qtitle">Full Attention Formula &amp; Dimensions</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q5fill"></div></div><span class="sbval" id="q5score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 5</div><div><div class="qtitle">Causal Masking · Encoder vs Decoder</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q5fill"></div></div><span class="sbval" id="q5score">0 / 6</span></div>
     <div id="q5qs"></div>
     <div class="qresult" id="q5res"><div class="remoji" id="q5emoji"></div><div class="rscore" id="q5rtxt"></div><div class="rmsg" id="q5rmsg"></div><button class="rretry" onclick="retryQuiz(5)">↺ Retry</button></div>
   </div>
@@ -272,175 +407,189 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
 <!-- ========== SECTION 6 ========== -->
 <hr class="div">
 <section class="sec" id="s6">
-  <div class="slabel">06 · Decoder Block</div>
-  <h2 class="stitle">One Full <span style="color:var(--a1)">Transformer Decoder</span> Block</h2>
-  <p class="sdesc">How tokens flow from raw integers through embeddings, attention, and feed-forward layers to produce a probability distribution over the next token.</p>
+  <div class="slabel">06 · Multi-Head Attention &amp; Positional Encoding</div>
+  <h2 class="stitle"><span style="color:var(--a5)">Multi-Head Attention</span> &amp; Position</h2>
+  <p class="sdesc">Instead of one attention computation on the full embedding, GPT splits the embedding dimension across multiple heads — each specializing in different types of linguistic relationships.</p>
 
   <div class="tbox">
-    <div class="tbox-title">Full GPT-2 Decoder Pipeline</div>
-    <ol class="step-list">
-      <li>Input tokens (integers) → token embedding lookup → vectors of shape T × D_model</li>
-      <li>Add positional encoding (same shape T × D_model) → combined representation</li>
-      <li>Masked Multi-Head Attention: split into 12 heads × 64 dims; each head runs QKV + causal mask; outputs concatenated</li>
-      <li>Dense (FFN) layer: project to hidden dim 3072, apply activation, project back to 768</li>
-      <li>Repeat steps 3–4 for each of the 12 transformer blocks</li>
-      <li>Take hidden state of the LAST token → LM head (linear + softmax over vocab size 50257)</li>
-      <li>Sample next token → append to sequence → repeat (autoregressive generation)</li>
-    </ol>
-  </div>
-
-  <div class="tbox">
-    <div class="tbox-title">GPT-2 (Small) Key Dimensions</div>
+    <div class="tbox-title">Fluffy: The Three-Headed Dog Analogy</div>
+    <p>Prof. Subramani referenced <strong>Fluffy</strong> — the giant three-headed dog guarding the trap door in Harry Potter. Each head looks in a completely different direction simultaneously. Multi-head attention works the same way: instead of one head attending to everything at once, you split the embedding into h heads that attend <strong>independently in parallel</strong>, each looking at a different "direction" in the representational space.</p>
+    <p>In GPT-2: D_model = 768, h = 12 heads. Each head gets 768 ÷ 12 = <strong>64 dimensions</strong>:</p>
     <table class="compare-table">
-      <thead><tr><th>Hyperparameter</th><th>GPT-2 Value</th><th>Notes</th></tr></thead>
+      <thead><tr><th>Head</th><th>Dimensions</th><th>What it might learn (hypothesis)</th></tr></thead>
       <tbody>
-        <tr><td>D_model</td><td>768</td><td>Token embedding dimension; same as positional encoding dim</td></tr>
-        <tr><td>Num heads</td><td>12</td><td>Each head operates on 768/12 = 64 dims</td></tr>
-        <tr><td>Head dim (d_k)</td><td>64</td><td>√d_k = 8 (the scaling factor)</td></tr>
-        <tr><td>FFN hidden dim</td><td>3072</td><td>4 × D_model — typical ratio across GPT family</td></tr>
-        <tr><td>Num blocks</td><td>12</td><td>Stacked decoder blocks</td></tr>
-        <tr><td>Vocab size</td><td>50257</td><td>BPE tokenizer; LM head output size</td></tr>
+        <tr><td>Head 1</td><td>dims 1–64</td><td>Subject-verb agreement</td></tr>
+        <tr><td>Head 2</td><td>dims 65–128</td><td>Pronoun co-reference</td></tr>
+        <tr><td>Head 3</td><td>dims 129–192</td><td>Semantic similarity</td></tr>
+        <tr><td>…</td><td>…</td><td>…</td></tr>
+        <tr><td>Head 12</td><td>dims 705–768</td><td>Long-range dependencies</td></tr>
       </tbody>
     </table>
+    <p><strong>Prof.'s caveat:</strong> "Deep learning is highly empirical. 'If it works, it works.' We <em>hypothesize</em> that heads specialize — but we cannot formally prove it. We discover these properties by probing the model after training." Each head has its own W_Q, W_K, W_V matrices (size 64×64). After all heads run independently, their outputs (each 64-dim) are concatenated back to 768-dim, then passed through an output projection dense layer.</p>
   </div>
 
-  <div class="kfact"><strong>Positional encoding — two flavors:</strong> Original 2017 paper (Vaswani et al.): sinusoidal functions of position. Modern practice (GPT-2, GPT-3, Claude): learned embedding. Both have shape D_model — same dimension as word embeddings so they can be added directly.</div>
-  <div class="kfact"><strong>What "GPT" stands for:</strong> Generative Pre-trained Transformer. GPT is not a trademark for one model — it describes a class of decoder-only transformer models. GPT-2, GPT-3, GPT-4, Claude, Gemini, LLaMA are all GPTs by this definition.</div>
-  <div class="kfact"><strong>Deferred to Saturday's lecture:</strong> skip connections, layer normalization, activation functions (GeLU), and the LM head / decoding strategies were NOT covered on Thursday. Expect them in Lecture 7.</div>
-  <div class="misconception">Attention is called "casual" because it is informal or lightweight.</div>
-  <div class="correction">Attention in GPT is called CAUSAL — from causality. It enforces the causal arrow of time: position i can only be influenced by positions before i. Writing "casual attention" on an exam is a common mistake Prof. specifically warned about.</div>
+  <div class="tbox">
+    <div class="tbox-title">Why Positional Encoding is Necessary</div>
+    <p>Self-attention operates on all token pairs simultaneously. It has <strong>no built-in notion of word order</strong>. Consider: "The dog chased the cat" vs. "The cat chased the dog." Without positional information, self-attention produces <em>identical</em> attention scores for both sentences — swapping "dog" and "cat" does not change any dot product between embeddings.</p>
+    <p>The fix: before the first transformer block, add a <strong>positional encoding</strong> vector to each token's embedding. This vector has the same dimension D_model (768) as the word embedding — so they can be added element-wise.</p>
+    <table class="compare-table">
+      <thead><tr><th>Flavor</th><th>Method</th><th>Used in</th></tr></thead>
+      <tbody>
+        <tr><td>Sinusoidal</td><td>Fixed sine/cosine functions of position index</td><td>Original 2017 paper (Vaswani et al.)</td></tr>
+        <tr><td>Learned</td><td>Dense layer that learns position-specific vectors</td><td>GPT-2, GPT-3, modern practice</td></tr>
+      </tbody>
+    </table>
+    <p>Result: the input to the first transformer block = <strong>WordEmbedding(xᵢ) + PositionalEncoding(i)</strong>. Each position gets a unique signal, enabling the model to distinguish token order.</p>
+  </div>
 
-  <div class="code-box">
-# Autoregressive generation (pseudocode)
-tokens = tokenize("The quick brown")
-while not done:
-    logits = transformer_forward(tokens)   # shape: T × vocab_size
-    next_token = sample(logits[-1])        # take LAST token's logits
-    tokens = tokens + [next_token]         # append and repeat
-</div>
+  <div class="tbox">
+    <div class="tbox-title">Why the Last Token's Hidden State Goes to the LM Head</div>
+    <p>In a decoder with causal masking, token at position n can attend to positions 1 through n. After N transformer blocks, the hidden state of the <strong>last token</strong> has effectively "seen" the entire sequence — every preceding token has been able to influence it through multi-layer attention. It is a compressed summary of all preceding context.</p>
+    <p>This final hidden state (shape: 1 × D_model) is extracted and passed to the <strong>Language Model Head</strong> — a linear layer projecting from D_model to vocab_size (50257 for GPT-2). The result, after softmax, is the probability distribution over the next token. This is what you minimize cross-entropy against during training.</p>
+  </div>
+
+  <div class="highlight">GPT = Generative Pre-trained Transformer. GPT is NOT a trademark for one model. Claude (Anthropic), Gemini (Google), LLaMA (Meta), Mistral — all are GPTs by architectural definition: decoder-only transformers pre-trained autoregressively.</div>
 </section>
 
 <div class="quizsec" id="quiz6">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">📝 Quiz 6</div><div><div class="qtitle">Full Transformer Decoder Block</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q6fill"></div></div><span class="sbval" id="q6score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 6</div><div><div class="qtitle">Multi-Head Attention · Positional Encoding · GPT Pipeline</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q6fill"></div></div><span class="sbval" id="q6score">0 / 6</span></div>
     <div id="q6qs"></div>
     <div class="qresult" id="q6res"><div class="remoji" id="q6emoji"></div><div class="rscore" id="q6rtxt"></div><div class="rmsg" id="q6rmsg"></div><button class="rretry" onclick="retryQuiz(6)">↺ Retry</button></div>
   </div>
 </div>
 
-<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 6 (Thursday)<br>Prof. Deepak Subramani · IISc Bengaluru · 6 Quizzes · 30 Questions</footer>
+<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 6 (Thursday) · May 21<br>Prof. Deepak Subramani · IISc Bengaluru · 6 Quizzes · 36 Questions</footer>
 
 <script>
 window.addEventListener('scroll',function(){document.getElementById('pbar').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%'});
 var QUIZZES=[null,
 /* ===== QUIZ 1 ===== */
-{title:'Language Models · Self-Attention',qs:[
-  {q:'A language model is defined as any model that can:',
-   opts:['Process images and output text descriptions','Predict the probability of the next token in a sequence converted to embeddings','Translate between programming languages','Store and retrieve facts from the internet'],
-   ans:1,exp:'✅ A language model = any model that takes a sequence of token embeddings and predicts the next token\'s probability distribution. It captures the latent statistical structure of language. If it generates from a language vocabulary → language model. From images → image model. From audio → audio model.'},
-  {q:'Self-attention converts token embeddings from:',
-   opts:['Discrete tokens to continuous values','High-dimensional to low-dimensional representations','Context-agnostic (one fixed vector per token) to context-aware (representation shaped by surrounding tokens)','English to another language'],
-   ans:2,exp:'✅ Before self-attention: "bank" always has the same embedding vector regardless of whether it follows "river" or "money." After self-attention: "bank" in "river bank" attends more to "river" and gets a river-related representation; in "bank account" it attends to "money/account" terms.'},
-  {q:'In the simplified (level-zero) self-attention, how is the relevance score between token i and token j computed?',
-   opts:['Euclidean distance between their embeddings','Dot product xᵢ · xⱼ of their embedding vectors','Cosine similarity scaled by vocabulary size','A learned function parameterized by a dense layer'],
-   ans:1,exp:'✅ Level-zero attention uses the raw dot product: score(i,j) = xᵢ · xⱼ. High dot product = high alignment = high attention. The problem with level-zero: no learnable parameters. The QKV mechanism adds W_Q, W_K, W_V weight matrices to introduce learnability.'},
-  {q:'Why is the computational complexity of self-attention O(n²) where n is sequence length?',
-   opts:['Because each token\'s embedding has n dimensions','Because there are n attention heads in each block','Because every token must compute a relevance score with every other token → n×n total scores','Because the vocabulary size grows with sequence length'],
-   ans:2,exp:'✅ For a sequence of n tokens, self-attention computes score(i,j) for every (i,j) pair. That\'s n×n = n² scores. For n=512 tokens: 262,144 scores. For n=128K tokens (modern LLMs): 16.4 billion scores per attention block. This O(n²) scaling is the primary challenge for long-context models.'},
-  {q:'The output of the simplified self-attention for token i is:',
-   opts:['A scalar value representing token importance','A probability distribution over the vocabulary','A weighted sum of ALL token vectors, where weights are the normalized relevance scores — same dimensionality as the input embeddings','The average of all token embeddings in the sequence'],
-   ans:2,exp:'✅ Output_i = Σⱼ score(i,j) × xⱼ. This is a VECTOR (not scalar) sum of all token vectors weighted by their relevance scores. The output dimension = input embedding dimension. "station" gets a new vector that is a weighted blend of all tokens\' contributions — those that are semantically related contribute more.'}
+{title:'Language Models · GPT Overview · Emergent Abilities',qs:[
+  {q:'A language model is precisely defined as:',
+   opts:['Any neural network that processes text input and produces text output','Any model that can predict the probability of the next token in a sequence of text converted to embeddings','A lookup table that stores all possible sentence completions','A transformer model with at least one billion parameters'],
+   ans:1,exp:'✅ Definition: a language model = any model that takes a sequence of token embeddings and predicts the next token\'s probability distribution over the vocabulary. If it can predict and generate from a language vocabulary, it is a language model. The key word is "predict probability" — not just generate, not just compress. This captures statistical structure of language.'},
+  {q:'Prof. showed GPT predicting the next word after "the train left the." Which word had the highest probability bar in the output distribution?',
+   opts:['"platform" — most common train-related word','\"station\" — the most contextually appropriate continuation','\"tracks\" — the most physically accurate answer','\"rail\" — the technical term preferred'],
+   ans:1,exp:'✅ The lecture block diagram showed GPT\'s output distribution with "station" having the tallest bar. This illustrates autoregressive generation: input "the train left the" → output probability distribution over vocabulary → highest bar at "station" → append "station" → input "the train left the station" → predict next → repeat.'},
+  {q:'The connection between next-token prediction and classification is that:',
+   opts:['They are unrelated — language modelling is unsupervised, classification is supervised','Predicting the next token IS a multi-class classification problem — about 50,000+ classes (vocabulary) instead of 10 (MNIST digits), using cross-entropy loss against the ground-truth next token','Language modelling uses regression loss, not classification loss','The transformer architecture is specifically designed for classification, not generation'],
+   ans:1,exp:'✅ MNIST: 784 inputs → 10 output classes → pick highest probability class. GPT: T token embeddings → 50,000+ output classes (vocab size) → pick highest probability next token. Both use softmax output and cross-entropy loss. GPT is just classification at a much larger scale. Every training step, every token position is a separate classification problem.'},
+  {q:'A "large language model" (LLM) is distinguished from a language model by:',
+   opts:['Using a different architecture — LLMs use recurrence; language models use attention','Having billions of parameters trained on trillions of tokens — scale is the defining feature','Being trained with reinforcement learning rather than supervised learning','Being capable only of classification, not generation'],
+   ans:1,exp:'✅ LLM = language model at scale: billions of parameters, trillions of training tokens. The architecture (transformer) may be the same as a smaller language model. The critical property: at sufficient scale, LLMs exhibit emergent abilities — tasks they were never explicitly trained for. All learnable parameters live in dense layers (weight matrices and biases).'},
+  {q:'Emergent abilities in LLMs are best described as:',
+   opts:['Capabilities explicitly programmed by engineers for each specific task','Capabilities that appear unpredictably when models reach sufficient scale — never explicitly trained for, discovered by probing after the fact','Properties that emerge from fine-tuning on task-specific datasets','The ability of LLMs to generate text — this is the emergent ability'],
+   ans:1,exp:'✅ Emergent abilities are non-obvious capabilities that appear when model scale crosses certain thresholds — examples include multi-step arithmetic, analogy completion, code generation with no code-specific training, and chain-of-thought reasoning. These were not designed in. Researchers discover them by testing scaled models on benchmarks they were never trained on. They are post-facto observations, not engineered features.'},
+  {q:'The input layer of a neural network (the layer that receives raw input data):',
+   opts:['Updates its weights during backpropagation like all other layers','Has the largest weight matrix in the network since it handles the full input dimension','Has NO weights — it is a pass-through layer that takes data and forwards it','Uses a special activation function (linear) instead of ReLU or GeLU'],
+   ans:0,exp:'✅ The input layer is a pass-through: it takes the input and forwards it to the first hidden layer. There are no weights associated with it. Prof. was asked this directly at the start of Lecture 6 and stated clearly: no weights, no update, pass-through only. The first learnable transformation happens at the first hidden (dense) layer.'}
 ]},
 /* ===== QUIZ 2 ===== */
-{title:'QKV Mechanism · Attention Formula',qs:[
-  {q:'The QKV mechanism was inspired by which real-world system?',
-   opts:['Human memory — working memory stores Q, long-term stores K, episodic memory provides V','Database transactions — Q=query, K=key (index), V=stored value','Search engines — Q=user query, K=document tags/labels, V=document content','Computer vision — Q=pixels, K=filters, V=feature maps'],
-   ans:2,exp:'✅ Search engine analogy: Q = user search query ("what I\'m looking for"). K = tags/metadata of each document ("what I contain"). V = the actual document content ("what I provide when retrieved"). Q·K measures relevance; the result selects from V. Vaswani et al. adapted this soft-retrieval pattern for sequence modelling.'},
-  {q:'In QKV attention, what are Q, K, and V computed from?',
-   opts:['Three separate input sequences from different training batches','Separate learned projections of the SAME input embedding X — one projection each for Q, K, and V','Fixed sinusoidal functions of the token position','Random projections updated only during fine-tuning'],
-   ans:1,exp:'✅ Q = W_Q · X, K = W_K · X, V = W_V · X. All three matrices are different learned projections of the SAME input X. The same W_Q matrix operates on all tokens in the sequence (shared weights). This means: the same "query function," "key function," and "value function" apply to every token.'},
-  {q:'Why is the attention score divided by √d (the square root of the head dimension)?',
-   opts:['To normalize the score into a probability between 0 and 1','To prevent dot products from becoming too large, which would push softmax into a flat saturation region with near-zero gradients','To convert dot products into Euclidean distances','To match the scale of the value vectors V'],
-   ans:1,exp:'✅ With large d, Q·K dot products can become very large → softmax receives extreme values → output is nearly one-hot (95% on one token, 0% on others) → near-zero gradients → learning slows. Dividing by √d keeps dot product variance roughly constant at 1, keeping softmax in a well-behaved gradient region.'},
-  {q:'In the full attention formula Attention(Q,K,V) = softmax(QKᵀ/√d) · V, what is the role of the final multiplication by V?',
-   opts:['V normalizes the output to sum to 1','V provides the actual content to be aggregated — softmax weights determine HOW MUCH of each token\'s content to include','V adds positional information to the attention scores','V converts attention scores from floats to integers'],
-   ans:1,exp:'✅ Q·K/√d → relevance scores (which tokens are important for each query). Softmax → normalized attention weights (add to 1). × V → weighted sum of VALUE vectors. V is the "substance" — what each token actually contributes. Without V, you\'d have weights but no content to weight.'},
-  {q:'In the simplified (level-zero) self-attention, the weight matrices W_Q, W_K, W_V are effectively:',
-   opts:['Random matrices updated only at test time','The identity matrix I — no learned transformation, just raw dot products of original embeddings','Zero matrices — no transformation at all','The transpose of the embedding matrix'],
-   ans:1,exp:'✅ Level-zero attention: Q=X, K=X, V=X (no transformation). This corresponds to W_Q=W_K=W_V=I (identity). The QKV mechanism generalizes this: W_Q, W_K, W_V are learned dense layers that project X into separate query/key/value subspaces — adding the learnable parameters essential for deep learning.'}
+{title:'Self-Attention Intuition · Context & Meaning',qs:[
+  {q:'In the sentence "She is eating a green apple," which token pair has LOW attention according to Prof. Subramani\'s example?',
+   opts:['"eating" ↔ "apple" — weak semantic link because apples are not food','\"eating\" ↔ \"green\" — indirect relationship; the connection is mediated through "apple"','"green" ↔ "apple" — colors and objects never attend strongly','\"she\" ↔ \"eating\" — subject-verb pairs always have low attention'],
+   ans:1,exp:'✅ "eating" ↔ "apple" is HIGH (strong semantic link — eating selects its object). "green" ↔ "apple" is HIGH (direct modifier relationship — green describes apple). "eating" ↔ "green" is LOW — there is no strong direct relationship between the action of eating and the color green; the connection is indirect, through the shared object "apple." This is the key insight: attention scores reflect direct semantic relationships.'},
+  {q:'The word "station" has multiple meanings: train station, pizza station, police station, space station. What does this illustrate about token embeddings from a vocabulary lookup table?',
+   opts:['Token embeddings are very large, encoding all possible meanings simultaneously','Token embeddings are context-agnostic — "station" always maps to the same vector regardless of surrounding words; only the surrounding context can disambiguate','The embedding table must have separate entries for each sense of an ambiguous word','Ambiguous words cannot be handled by transformer models and are split during tokenization'],
+   ans:1,exp:'✅ The vocabulary embedding table gives each word type ONE vector — fixed, learned from average usage. "station" gets the same vector whether it follows "train" or "space." The embedding cannot know which meaning is intended from the word alone. Self-attention resolves this: by attending to surrounding words ("train," "left"), the context-aware representation of "station" gets shifted toward train-station semantics.'},
+  {q:'Self-attention converts token representations from context-agnostic to context-aware. What does "context-agnostic" mean specifically?',
+   opts:['"Bank" in "river bank" and "bank account" get different embeddings from the lookup table','Every token type has exactly ONE fixed vector in the vocabulary, regardless of what words surround it in a particular sentence','The model ignores context and only processes tokens individually','Context-agnostic means the model cannot process sequences longer than its vocabulary'],
+   ans:1,exp:'✅ Context-agnostic = one fixed vector per word type in the lookup table. "bank" as a financial institution and "bank" as a river bank are the same entry in the vocabulary — same index, same vector. The embedding was learned from aggregate statistics across all usages and cannot distinguish them by itself. Context-awareness must be computed dynamically for each specific sentence.'},
+  {q:'After self-attention processes the sentence "The train left the station on time," the word "station" has:',
+   opts:['The same vector it started with — self-attention only produces attention weights, not new embeddings','A new vector that is a weighted blend of all 7 token vectors, shaped by the attention scores specific to this sentence','A shorter vector (lower dimension) because attention compresses information','A random vector — the attention mechanism introduces stochasticity'],
+   ans:1,exp:'✅ After self-attention: output for "station" = Σⱼ α_{station,j} × x_j — a weighted sum of all 7 token vectors where α_{station,j} are the softmax-normalized attention scores. This is a new vector (same dimension D) that reflects which tokens "station" attended to strongly. In "the train left the station," it attends heavily to "train" and "left," producing a train-station-semantics representation.'},
+  {q:'Why does self-attention compute scores for EVERY pair of tokens, not just adjacent tokens?',
+   opts:['To reduce memory usage by processing all pairs in one matrix multiplication','Adjacent-only attention is already implemented in CNNs; transformers needed a different approach','Long-range dependencies matter — "the bank that the man who wore the hat visited" requires connecting "bank" to "visited" across many intervening tokens','Computing all pairs allows the model to skip positional encoding'],
+   ans:2,exp:'✅ Natural language has long-range dependencies that span many tokens. "The bank that the man who wore the hat visited" — the subject "bank" and predicate "visited" are 8 tokens apart. "The contract signed in 2019 which the company disputed expires" — subject and verb are far apart. Limiting attention to local windows misses these dependencies. Full pairwise attention is the design choice that handles arbitrarily long-range structure (at the cost of O(n²) complexity).'},
+  {q:'The goal of self-attention is described as converting context-agnostic embeddings into context-aware representations. Which statement correctly describes the mechanism?',
+   opts:['Self-attention modifies the weights of the embedding lookup table based on context','Self-attention produces a NEW derived vector for each token in each forward pass — a weighted blend of all other token representations, weighted by pairwise relevance scores','Self-attention selects the single most relevant other token and copies its embedding','Self-attention outputs a probability distribution over the vocabulary for each token'],
+   ans:1,exp:'✅ Self-attention does NOT modify the embedding table itself (those weights are updated by backprop, not by attention). For each forward pass on a specific sentence, it produces a new derived vector for each token: output_i = Σⱼ score(i,j) × x_j. The same "bank" embedding enters; different context-specific vectors exit depending on surrounding words. The embedding table stays fixed; the derived representations change per-sentence.'}
 ]},
 /* ===== QUIZ 3 ===== */
-{title:'Causal Masking · Encoder vs Decoder',qs:[
-  {q:'Why is causal masking necessary in GPT-style language models?',
-   opts:['To reduce the computational cost from O(n²) to O(n)','To prevent token i from attending to future tokens j > i — information that does not exist at generation time','To prevent overfitting during training','To reduce vocabulary size during generation'],
-   ans:1,exp:'✅ During autoregressive generation, token 3 is generated BEFORE token 4 exists. If attention allowed position 3 to use position 4\'s information during training, the model would leak ground-truth future labels into the current prediction — trivially solving training but failing at inference time when future tokens are absent.'},
-  {q:'How is causal masking implemented technically?',
-   opts:['The model processes tokens one at a time, stopping after each to apply the mask','Upper-right triangle of the QKᵀ score matrix is set to -∞ before softmax — exp(-∞)=0, so future tokens get zero attention weight','All token embeddings beyond position i are zeroed out before attention computation','A separate gating network decides which tokens to mask at each step'],
-   ans:1,exp:'✅ After computing QKᵀ (the n×n score matrix): set scores[i,j] = -∞ for all j > i. After softmax: exp(-∞) = 0, so future tokens contribute exactly 0 to any current token\'s output. The resulting attention matrix is lower-triangular — each token only "sees" itself and earlier tokens.'},
-  {q:'A Transformer ENCODER block (like BERT) differs from a Decoder block (like GPT) primarily in that:',
-   opts:['Encoders use convolutional layers; decoders use attention','Encoders apply causal masking; decoders do not','Encoders have NO causal mask — each token can attend to ALL tokens (bidirectional attention); decoders have causal masking (unidirectional)','Encoders process images; decoders process text'],
-   ans:2,exp:'✅ Encoder (BERT): NO mask → every token attends to every other token → bidirectional context → powerful for classification and understanding. Decoder (GPT, Claude): causal mask → each token only attends to past tokens → enables autoregressive generation → tokens generated left-to-right.'},
-  {q:'The term for masked self-attention in decoder blocks is "causal" attention. Why "causal"?',
-   opts:['Because it causes the model to hallucinate less','Because it refers to the grammatical case of the subject in a sentence','Because it enforces temporal causality — each position only depends on previous positions, never future ones','Because it was invented by researchers at Causality Lab'],
-   ans:2,exp:'✅ "Causal" = relating to cause and effect in time. Position 3 can only be influenced by (attend to) positions 1 and 2 — causes that came before it. It cannot be influenced by position 4, which "hasn\'t happened yet" in the generation sequence. This causality preserves the left-to-right generative process.'},
-  {q:'For a sequence of 5 tokens with causal attention, token at position 3 can attend to which positions?',
-   opts:['Only position 3 itself','Positions 1, 2, and 3 (all tokens at or before current position)','Positions 3, 4, and 5 (current and future positions)','All 5 positions — causal attention still uses full attention'],
-   ans:1,exp:'✅ Causal (lower-triangular) mask: position i can attend to positions 1 through i. Position 3 attends to positions 1, 2, 3. Positions 4 and 5 are masked out (-∞ score → 0 weight after softmax). The attention weight matrix row for position 3 has non-zero weights only in the first 3 columns.'}
+{title:'Level-Zero Attention · Walkthrough & Limitations',qs:[
+  {q:'In the 7-token sentence "The train left the station on time," how many total attention scores does level-zero self-attention compute?',
+   opts:['7 (one per token)','14 (two scores per token — left context and right context)','42 (7 × 6, excluding self-attention)','49 (7 × 7 — every token scores every other token including itself)'],
+   ans:3,exp:'✅ Self-attention computes score(i,j) for ALL pairs — including each token attending to itself. For 7 tokens: 7 query tokens × 7 key tokens = 49 scores. These fill a 7×7 attention score matrix. For n tokens: n² scores always, hence O(n²) complexity. 49 seems small, but for 128K tokens this is 16.4 billion scores — per attention block.'},
+  {q:'In level-zero attention, how is the relevance score score(i, j) between token i and token j computed?',
+   opts:['Euclidean distance: ||xᵢ − xⱼ||²','Dot product of their embedding vectors: xᵢ · xⱼ','A learned function parameterized by a dense layer','Cosine similarity scaled by the vocabulary size'],
+   ans:1,exp:'✅ Level-zero attention: score(i,j) = xᵢ · xⱼ — the raw dot product of the two input embedding vectors. No transformation, no weight matrices. High dot product = the two embedding vectors point in similar directions = high semantic alignment = high attention. This is the simplest possible relevance measure between two vectors in the embedding space.'},
+  {q:'After computing the 7×7 score matrix in level-zero attention, what operation is applied to each ROW before computing the weighted sum?',
+   opts:['ReLU — zero out negative scores','Layer normalization — mean-center and unit-normalize each row','Softmax — convert each row of 7 raw scores into a probability distribution (non-negative, summing to 1)','Argmax — pick the highest score and set it to 1, all others to 0'],
+   ans:2,exp:'✅ Softmax applied row-wise: for each query token i, the 7 raw scores [score(i,1), ..., score(i,7)] are converted to weights [α_{i,1}, ..., α_{i,7}] where every α ≥ 0 and Σ_j α_{i,j} = 1. These weights are a probability distribution: "how much does position i attend to each of the 7 key positions?" The weights are then used for the weighted sum of value vectors.'},
+  {q:'The output for token i after level-zero self-attention is computed as:',
+   opts:['A scalar representing the token\'s importance score in the sequence','The single token vector with the highest attention weight (winner-take-all)','A weighted sum of all token vectors: output_i = Σⱼ α_{i,j} × x_j — a vector of the same dimension as the input embeddings','The concatenation of all token vectors weighted by their scores — much larger than input dimension'],
+   ans:2,exp:'✅ output_i = Σⱼ α_{i,j} × x_j. Each α_{i,j} is a scalar weight; each x_j is a D-dimensional vector. The sum of (scalar × D-vector) = D-dimensional vector. The output dimension is identical to the input embedding dimension. Attention is shape-preserving: T tokens of dimension D go in, T tokens of dimension D come out. This is a fundamental property.'},
+  {q:'What is the critical flaw of level-zero self-attention that makes it insufficient for a trainable deep learning model?',
+   opts:['It computes too many scores — O(n²) is computationally infeasible for any sequence length','It requires positional encoding which was not yet invented in 2017','It has NO learnable parameters — just raw dot products and sums with nothing for gradient descent to update','It produces outputs of a different dimension than inputs, breaking the transformer pipeline'],
+   ans:2,exp:'✅ Level-zero attention: score(i,j) = xᵢ · xⱼ. No W_Q, no W_K, no W_V — just the raw embeddings. Nothing to update during backpropagation. Deep learning requires parameters that can be adjusted to minimize loss. Without parameters, training is impossible. This motivates QKV: introduce three learned dense layers (W_Q, W_K, W_V) that transform the inputs before computing scores, giving the model something to learn.'},
+  {q:'In level-zero attention, what are the implied values of W_Q, W_K, and W_V?',
+   opts:['Zero matrices — no transformation, output is always zero','Random matrices initialized from a normal distribution','Identity matrices I — Q=X, K=X, V=X (no transformation of inputs before scoring)','Transpose of the embedding matrix'],
+   ans:2,exp:'✅ Level-zero: Q=X, K=X, V=X — the inputs are used directly without any transformation. This corresponds to W_Q = W_K = W_V = I (identity matrix). In the full QKV mechanism, these three matrices are learned — they project X into separate query, key, and value subspaces that can be tuned to compute more meaningful relevance scores than raw embedding dot products.'}
 ]},
 /* ===== QUIZ 4 ===== */
-{title:'Multi-Head Attention · Positional Encoding',qs:[
-  {q:'In GPT-2 with D_model=768 and 12 attention heads, each head operates on embeddings of dimension:',
-   opts:['768 (full embedding for each head)','12 (one dimension per head)','64 (768 ÷ 12)','6 (768 ÷ 12 ÷ 2)'],
-   ans:2,exp:'✅ Multi-head attention splits the embedding dimension across heads. 768 ÷ 12 = 64 dimensions per head. Head 1 gets dimensions 1-64, head 2 gets 65-128, ..., head 12 gets 705-768. Each head runs full QKV attention independently in its 64-dimensional subspace.'},
-  {q:'What is the benefit of having MULTIPLE attention heads rather than one head on the full embedding?',
-   opts:['Multiple heads reduce the total parameter count significantly','Multiple heads allow the model to simultaneously attend to different types of relationships (syntax, semantics, co-reference) in different subspaces — and heads compute in parallel on GPUs','Multiple heads eliminate the need for positional encoding','Multiple heads reduce the O(n²) complexity to O(n log n)'],
-   ans:1,exp:'✅ Hypothesis: each head specializes in different linguistic patterns — one may track subject-verb agreement, another co-reference, another semantic similarity. Heads compute independently (GPU-friendly parallelism). Combined effect: richer, more nuanced contextual representations than any single head could learn.'},
-  {q:'Why does the Transformer need positional encoding?',
-   opts:['To reduce the size of the embedding matrix','The attention mechanism is permutation-invariant — "the cat chased the dog" and "the dog chased the cat" produce identical attention scores without positional information','To add semantic information that the embedding matrix lacks','To prevent gradient vanishing in deep stacks'],
-   ans:1,exp:'✅ Self-attention operates on all token pairs simultaneously — it has no built-in notion of sequence order. Without positional encoding, swapping any two tokens produces identical output. Positional encoding (added to the token embedding before the first block) provides each position with a unique signal, enabling the model to distinguish token order.'},
-  {q:'Positional encodings must have the same dimension as the token embeddings. Why?',
-   opts:['Regulatory standards require matching dimensions','They must be added element-wise to the token embeddings — addition requires identical tensor dimensions','They replace token embeddings during training','They are concatenated with token embeddings, doubling the effective dimension'],
-   ans:1,exp:'✅ Input to the transformer = TokenEmbedding(xᵢ) + PositionalEncoding(i). Element-wise addition requires the two tensors to have identical shapes. Both must be D_model-dimensional vectors. If they were different dimensions, addition would be undefined.'},
-  {q:'In a GPT model with causal attention, which token\'s hidden state is passed to the language model head to predict the NEXT token?',
-   opts:['The first token in the sequence — it has the widest receptive field','The middle token — it has the most balanced context','The last token in the sequence — it has attended to all preceding tokens and encodes the full contextual summary','A special [PREDICT] token appended at the end'],
-   ans:2,exp:'✅ Due to causal attention: the last token at position n has attended to positions 1 through n — it has incorporated information from every preceding token through all transformer blocks. Its hidden state is a compressed summary of the entire input sequence. This representation is extracted by the LM head to predict token n+1.'}
+{title:'QKV Mechanism · Attention Formula & Dimensions',qs:[
+  {q:'The "Attention is All You Need" paper was authored at Google in 2017. Why is the search-engine analogy for QKV particularly fitting?',
+   opts:['Google invented transformers after studying search-engine failure modes','The paper\'s title references search engine queries','Search engines solve the same soft-retrieval problem: Q·K matching to select from V — the team naturally modeled attention on the system they knew best','The paper was published the same year Google launched Google Search'],
+   ans:2,exp:'✅ Search engines compute query-document relevance (Q·K) and retrieve document content (V). The attention mechanism does the same: compute query-key relevance, then retrieve a weighted blend of values. Vaswani et al. were Google researchers who adapted this soft-retrieval pattern for sequence-to-sequence modelling. The analogy is structural, not coincidental.'},
+  {q:'In QKV attention, Q, K, and V are all computed from:',
+   opts:['Three separate input sequences from different training examples','The SAME input sequence X, each through a different learned projection matrix (W_Q, W_K, W_V)','Fixed sinusoidal functions of the token positions','Random matrices that are re-initialized each forward pass'],
+   ans:1,exp:'✅ Q = W_Q · X, K = W_K · X, V = W_V · X. All three use the same input X — the token embeddings at this layer. They differ only in which weight matrix projects them. The SAME W_Q applies to all tokens in the sequence (shared weights across positions). These three weight matrices are the learnable parameters of the attention block.'},
+  {q:'What is the role of W_V (the value projection matrix) in QKV attention?',
+   opts:['V controls which tokens get masked — it produces the causal mask','V normalizes the attention weights so they sum to 1','V projects the input into a "value subspace" — determining what content each token provides when selected by attention; Q·K decides relevance, V provides the substance','V is applied after the softmax and controls the scale of the output'],
+   ans:2,exp:'✅ Q·K gives relevance scores: "how much should token i attend to token j?" After softmax, these are attention weights. The final output is: Σⱼ α_{i,j} × V_j — a weighted sum of the VALUE representations. V = W_V · X is the "content" that gets aggregated. Without V, you would have weights but no substance to weight. The QKV separation lets the model learn different projections for scoring (Q and K) vs. content provision (V).'},
+  {q:'If the input sequence has T=10 tokens each with d=64 dimensional embeddings, what is the shape of the Q·Kᵀ matrix?',
+   opts:['64×64 (embedding-dimension correlation matrix)','10×64 (same as Q)','10×10 (one score for every query-key pair)','64×10 (transposed attention matrix)'],
+   ans:2,exp:'✅ Q has shape T×d = 10×64. Kᵀ has shape d×T = 64×10. Matrix product Q·Kᵀ is (10×64)·(64×10) = 10×10. Each entry (i,j) of this T×T matrix is the raw attention score between query i and key j — representing "how much token i wants to attend to token j." After scaling by √d and applying softmax row-wise, each row sums to 1.'},
+  {q:'The scaling factor √d_k in the attention formula is:',
+   opts:['A mathematically optimal normalizer proven to maximize information transmission','A learned parameter that is updated during backpropagation alongside W_Q, W_K, W_V','A heuristic to prevent dot products from becoming so large that softmax gradients vanish — original paper used d_k=64 so √d_k=8; another value would also work','The square root of the vocabulary size, used to normalize across word frequencies'],
+   ans:2,exp:'✅ With large d_k, Q·K dot products grow proportionally to √d_k. Large dot products → softmax outputs near-one-hot distributions (one token gets ~100% weight, others ~0%) → near-zero gradients → training stalls. Dividing by √d_k keeps variance approximately 1 regardless of dimension. The value d_k=64 was chosen empirically for the original 2017 model. Prof. explicitly stated this is a heuristic — "another value would also work."'},
+  {q:'After applying softmax(Q·Kᵀ/√d) and multiplying by V, what is the shape of the final attention output?',
+   opts:['T×T (same as the score matrix)','1×d (a single summary vector for the sequence)','T×d (same as the input — one context vector per token, same embedding dimension)','T×vocab_size (logits for next-token prediction)'],
+   ans:2,exp:'✅ softmax(Q·Kᵀ/√d) is T×T. V is T×d. Matrix product (T×T)·(T×d) = T×d. The output has the same shape as the input: T tokens each with d-dimensional representations. Attention is shape-preserving — it transforms what each token knows about itself (from fixed embedding to context-aware representation), but does not change the count of tokens or embedding dimension.'}
 ]},
 /* ===== QUIZ 5 ===== */
-{title:'Full Attention Formula & Dimensions',qs:[
-  {q:'In the attention formula Attention(Q,K,V) = softmax(QKᵀ/√d_k)·V, if the input sequence has T tokens each with d-dimensional embeddings, what is the shape of the intermediate matrix QKᵀ?',
-   opts:['T × d (one row per token, d values each)','d × d (embedding-space correlation matrix)','T × T (one score for every query–key pair)','T × 1 (one scalar score per token)'],
-   ans:2,exp:'✅ Q has shape T×d and K has shape T×d. The transpose Kᵀ has shape d×T. Matrix product Q·Kᵀ is (T×d)·(d×T) = T×T. This T×T matrix holds the raw attention score between every (query position, key position) pair — before scaling and softmax.'},
-  {q:'What is the shape of the FINAL output of the attention operation (after multiplying the T×T softmax weights by V)?',
-   opts:['T × T (same as the score matrix)','1 × d (a single summary vector)','T × d (same shape as the input — one context vector per token)','T × vocab_size (logits for next token prediction)'],
-   ans:2,exp:'✅ The softmax matrix is T×T and V has shape T×d. Multiplying (T×T)·(T×d) gives T×d — the same shape as the original input embeddings. Attention is shape-preserving: it transforms each token\'s representation but does not change the count of tokens or embedding dimension.'},
-  {q:'The scaling factor √d_k in the attention formula is best described as:',
-   opts:['A mathematically proven optimal normalizer derived from information theory','A heuristic to keep dot-product magnitudes in a range where softmax has healthy gradients — the original paper used d_k=64 so √d_k=8','A learned parameter updated during backpropagation','A constant equal to the vocabulary size divided by sequence length'],
-   ans:1,exp:'✅ Vaswani et al. (2017) noted that large d_k causes dot products to grow large in magnitude, pushing softmax into saturation. Dividing by √d_k (a heuristic, not a proven optimum) keeps variance at ≈1. The paper used d_k=64 → √d_k=8. Modern models vary this; some use alternative normalizations.'},
-  {q:'What does the softmax operation do to each ROW of the scaled attention score matrix QKᵀ/√d_k?',
-   opts:['Clips values between -1 and 1 using a tanh function','Converts the row\'s scores into non-negative values that sum to 1 — giving a probability distribution over keys for that query','Normalizes the row to have zero mean and unit variance (like layer norm)','Applies ReLU and then divides by the row maximum'],
-   ans:1,exp:'✅ Softmax applied row-wise: for query i, softmax converts the T raw scores [s_{i,1}, …, s_{i,T}] into weights [w_{i,1}, …, w_{i,T}] where each w≥0 and Σw=1. This gives a probability distribution: "how much does position i attend to each of the T key positions?" The weights are then used to take a weighted average of the V rows.'},
-  {q:'In level-zero (simplified) attention where W_Q = W_K = W_V = Identity, which of the following statements is TRUE?',
-   opts:['The output of attention is a uniform average of all token embeddings regardless of content','The attention scores are raw dot products of the original token embeddings — no learnable transformation is applied before scoring','The attention output is always equal to the input (identity operation)','The model cannot process sequences longer than its vocabulary size'],
-   ans:1,exp:'✅ With W_Q=W_K=W_V=I: Q=X, K=X, V=X. Scores = X·Xᵀ/√d — raw dot products of original embeddings. Tokens with high embedding similarity will attend strongly to each other. The output is still a non-trivial weighted sum of X (not the identity function), but no W matrices are learned — hence "no learnable parameters" in level-zero attention.'}
+{title:'Causal Masking · Encoder vs Decoder',qs:[
+  {q:'Why is causal masking necessary in GPT-style language models?',
+   opts:['To reduce O(n²) attention complexity to O(n log n)','To prevent token i from attending to future tokens j > i — those tokens do not exist during generation, and using them during training would cause the model to cheat by reading the answer','To prevent overfitting by randomly dropping attention connections','To ensure all attention weights are non-negative after softmax'],
+   ans:1,exp:'✅ During training, if token i can attend to token i+1 (the next token it\'s supposed to predict), the model trivially learns to copy the answer rather than learning genuine language structure. At generation time, future tokens don\'t exist — so this "cheating" strategy fails completely at inference. Causal masking prevents this training data leakage: token i can only attend to positions 1 through i.'},
+  {q:'How is causal masking implemented technically in the attention computation?',
+   opts:['A separate gating network decides dynamically which tokens to mask at each step','Token embeddings beyond position i are zeroed out before computing Q, K, and V','After computing Q·Kᵀ, all entries (i,j) where j > i are set to −∞ before softmax — since exp(−∞)=0, future tokens get exactly zero attention weight','The weight matrices W_Q, W_K, W_V are constrained to be lower-triangular'],
+   ans:2,exp:'✅ The mask is applied to the score matrix AFTER computing Q·Kᵀ. For all positions (i,j) where j > i (upper-right triangle), set score = −∞. Softmax: exp(−∞) = 0 → zero weight for all future positions. The resulting attention weight matrix is lower-triangular: row i has non-zero weights only in columns 1 through i. This is computationally efficient — no separate masking network, just a matrix modification before softmax.'},
+  {q:'For the 5-token sequence "A robot must obey orders," when computing the context-aware representation for "robot" (position 2), which tokens can it attend to?',
+   opts:['"A" and "must" only — one token before and one token after','Only "robot" itself — self-attention means attending to itself only','"A" (pos 1) and "robot" (pos 2) — all tokens at or before current position','All 5 tokens — causal masking only applies at inference, not in the attention operation'],
+   ans:2,exp:'✅ Causal mask: position i attends to positions 1 through i. "robot" is at position 2 → attends to positions 1 ("A") and 2 ("robot"). Positions 3 ("must"), 4 ("obey"), 5 ("orders") are masked (−∞ → 0 weight). This is enforced during BOTH training and inference — the masking is always part of the attention computation.'},
+  {q:'The lower-triangular structure of the causal attention weight matrix means:',
+   opts:['The matrix can only be computed for sequences with an even number of tokens','The first token attends to all others; the last token attends to none','Each token i attends to tokens 1 through i: diagonal entries and below are non-zero; entries above the diagonal are exactly zero after masking','The matrix is symmetric — what token i attends to is the same as what token j attends from i'],
+   ans:2,exp:'✅ Lower-triangular matrix: entry (i,j) is non-zero only if j ≤ i. Row 1 (first token): only column 1 is non-zero. Row 2: columns 1 and 2. Row n (last token): all n columns — the last token attends to the entire sequence. This is why the last token\'s hidden state is the richest: it incorporates context from all positions through many layers of attention.'},
+  {q:'The correct term for masked self-attention in GPT-style models is "CAUSAL attention." Students sometimes write "casual attention." What is wrong with "casual"?',
+   opts:['"Casual attention" is an acceptable alternative spelling used in some research papers','They are completely different words — CAUSAL (from causality: enforcing the causal arrow of time) vs. casual (meaning informal or relaxed); only CAUSAL is technically correct','The difference is only cosmetic — professors award full marks for "casual attention"','Casual attention refers to the original unmasked version; both terms are used'],
+   ans:1,exp:'✅ "CAUSAL" derives from causality: the mechanism enforces that each token can only be influenced by events that causally preceded it (earlier positions). "Casual" means informal, relaxed, or off-hand — a completely different word with no connection to the technical concept. Prof. explicitly warned about this error because students in previous exam years wrote "casual attention" and lost marks. The correct term is always CAUSAL.'},
+  {q:'A BERT-style encoder block differs from a GPT-style decoder block primarily in that:',
+   opts:['Encoders use RNN layers; decoders use attention layers','Encoders apply causal masking; decoders use full bidirectional attention','Encoders have NO causal mask — each token attends to all tokens (bidirectional), enabling richer representations for understanding tasks; decoders have causal masking (unidirectional), enabling autoregressive generation','Encoders cannot process sequences; they only work on individual tokens'],
+   ans:2,exp:'✅ BERT (encoder): no mask → every token attends to every other token in both directions → full bidirectional context → powerful for understanding and classification tasks. GPT (decoder): causal mask → each token attends only to past tokens → enables autoregressive generation left-to-right. The trade-off: bidirectional attention gives better understanding per token; causal attention enables generation. These are the two fundamental transformer variants.'}
 ]},
 /* ===== QUIZ 6 ===== */
-{title:'Full Transformer Decoder Block',qs:[
-  {q:'In the GPT-2 decoder pipeline, what is added to the token embeddings BEFORE the first transformer block?',
-   opts:['A learned classification head that maps to the next token','Positional encodings of the same dimension D_model — providing the model with sequence order information','Causal masks that zero out future token embeddings','Layer normalization to standardize the embedding values'],
-   ans:1,exp:'✅ After looking up token embeddings (shape T×D_model), positional encodings (also T×D_model) are added element-wise. This sum is the first input to the transformer stack. Without positional encodings, the model could not distinguish "cat chased dog" from "dog chased cat" since attention has no inherent notion of order.'},
-  {q:'In GPT-2, the feed-forward (FFN) sublayer inside each block first expands to 3072 dimensions then projects back to 768. Why the expansion?',
-   opts:['3072 is the vocabulary size divided by a constant','The expansion to 4×D_model allows each token\'s representation to be processed through a higher-capacity nonlinear transformation, then compressed back — increasing model expressiveness without changing the output shape','The expansion is necessary to match the shape of the positional encoding matrix','3072 = 768 × 4 is chosen so that matrix multiplications align with GPU memory pages'],
-   ans:1,exp:'✅ The FFN expands to 4×D_model (768×4=3072) to create a high-dimensional "scratchpad" where richer transformations can occur, then projects back to D_model. This pattern (expand then compress) is a universal design across GPT-2, GPT-3, and most transformer variants. It substantially increases the number of learnable parameters without changing the tensor shape that flows to the next block.'},
-  {q:'GPT = Generative Pre-trained Transformer. Given this, which statement is MOST accurate?',
-   opts:['GPT is a trademark owned by OpenAI — only OpenAI models are GPTs','GPT refers to a class of decoder-only transformer models; Claude, Gemini, and LLaMA are all GPTs under this architectural definition','GPT models require pretraining on code, not natural language','GPT models use bidirectional attention, unlike BERT which uses causal attention'],
-   ans:1,exp:'✅ "GPT" describes the architectural pattern: decoder-only transformer pre-trained autoregressively on text. This class includes GPT-2, GPT-3, GPT-4 (OpenAI), Claude (Anthropic), Gemini (Google), LLaMA (Meta), and most modern large language models. The term is not a trademark for a specific product family. (BERT uses bidirectional attention — it is an encoder, not a GPT.)'},
-  {q:'During autoregressive generation, after the transformer produces a probability distribution over the vocabulary, what happens next?',
-   opts:['All tokens with probability below 0.5 are discarded and the sequence is finalized','A new token is sampled from the distribution, appended to the input sequence, and the transformer is run again on the extended sequence','The model outputs the entire continuation at once using beam search','The output distribution is averaged with the input embeddings to produce the next token directly'],
-   ans:1,exp:'✅ Autoregressive generation: (1) run transformer on current token sequence → logits for position T+1, (2) apply softmax → probability distribution over 50257 vocab tokens, (3) sample one token, (4) append to sequence, (5) repeat. The model is re-run on an increasingly long sequence each step. This is why generation is called "autoregressive" — each output becomes part of the next input.'},
-  {q:'Which components of the transformer block were explicitly noted as "deferred to Saturday\'s lecture" (NOT covered in the Thursday lecture)?',
-   opts:['Self-attention and the QKV mechanism','Positional encoding and the embedding lookup','Skip connections (residual), layer normalization, activation functions (GeLU), and the LM head / decoding strategies','Causal masking and multi-head attention']
-   ,ans:2,exp:'✅ Thursday\'s lecture covered: tokenization, embeddings, self-attention (level-zero and QKV), causal masking, multi-head attention, positional encoding, and the high-level decoder pipeline. Explicitly deferred to Saturday: skip/residual connections, layer normalization, nonlinear activation functions (GeLU in GPT-2), and the LM head / decoding details.'}
+{title:'Multi-Head Attention · Positional Encoding · GPT Pipeline',qs:[
+  {q:'Prof. used the analogy of Fluffy (the three-headed dog from Harry Potter) to describe multi-head attention. What does the analogy capture?',
+   opts:['Multi-head attention is dangerous and should be approached carefully','Each attention head, like each of Fluffy\'s heads, looks in a completely different direction simultaneously — attending to different types of relationships in parallel','Fluffy represents the three weight matrices W_Q, W_K, W_V — each head has exactly three','Multi-head attention requires exactly three heads, just as Fluffy has three heads'],
+   ans:1,exp:'✅ Fluffy\'s three heads look in completely different directions simultaneously. Multi-head attention works analogously: instead of one attention head processing the full embedding, h heads each process 1/h of the embedding independently and in parallel — potentially specializing in different linguistic relationships (syntax, semantics, coreference). The outputs are concatenated, combining all the different "directions" they were looking in.'},
+  {q:'In GPT-2 (D_model=768, 12 attention heads), each head operates on embeddings of dimension:',
+   opts:['768 (full embedding, replicated for each head)','12 (one dimension per head)','64 (768 ÷ 12)','96 (768 ÷ 8, using 8 instead of 12 heads)'],
+   ans:2,exp:'✅ Multi-head attention splits the embedding dimension across heads. 768 ÷ 12 = 64 dimensions per head. Head 1: dims 1–64. Head 2: dims 65–128. Head 12: dims 705–768. Each head has its own W_Q (64×64), W_K (64×64), W_V (64×64) matrices and runs full QKV attention independently in its 64-dimensional subspace. After all heads compute their outputs (each 64-dim), they are concatenated back to 768-dim.'},
+  {q:'One claimed benefit of multi-head attention is that different heads "specialize" in different linguistic properties. How certain is this claim?',
+   opts:['It is a mathematically proven theorem — heads must specialize due to the orthogonality of their subspaces','It is a reasonable empirical hypothesis supported by probing experiments — but cannot be formally proven; deep learning is highly empirical','It is false — all heads converge to computing the same attention pattern during training','It applies only to encoder models like BERT, not decoder models like GPT'],
+   ans:1,exp:'✅ Prof. explicitly qualified this: "Deep learning is highly empirical: if it works, it works. We hypothesize that heads specialize — one may track subject-verb agreement, another co-reference — but we cannot formally prove it." Probing experiments suggest specialization, but it is post-hoc observation, not a design guarantee. The benefit we CAN state definitively: heads compute in parallel (GPU-efficient) and cover different embedding subspaces.'},
+  {q:'Why does the transformer architecture require positional encoding?',
+   opts:['Positional encoding replaces the embedding matrix for sequences longer than 512 tokens','Self-attention is permutation-invariant — without positional information, "the cat chased the dog" and "the dog chased the cat" produce identical attention scores; positional encoding adds sequence order information','Positional encoding is needed only for encoder models; GPT-style decoders don\'t use it','Positional encoding prevents gradient vanishing in deep stacks of transformer blocks'],
+   ans:1,exp:'✅ Self-attention computes score(i,j) based on token content (embeddings), not token positions. Swapping "cat" and "dog" changes their positions but not their embeddings, so all pairwise dot products remain identical — the model cannot distinguish the two sentences. Positional encoding adds a position-dependent signal to each token\'s embedding before the first transformer block, giving the model the ability to track order.'},
+  {q:'Positional encodings must have the same dimension (D_model) as token embeddings because:',
+   opts:['GPU memory alignment requires all matrices in a transformer block to have identical dimensions','Larger positional encodings would overpower the semantic information in word embeddings','They are added element-wise to the token embeddings (TokenEmbedding + PositionalEncoding) — addition requires identical tensor shapes','Smaller positional encodings would be discarded by the layer normalization operation'],
+   ans:2,exp:'✅ The operation is: input_to_transformer_block_i = WordEmbedding(xᵢ) + PositionalEncoding(i). Element-wise addition requires both tensors to have exactly the same shape. If word embeddings are T×768 and positional encodings are T×768, the sum is T×768 — valid. If they were different dimensions, addition would be undefined. This is a necessary dimension-matching constraint.'},
+  {q:'Due to causal attention, which token\'s hidden state is passed to the Language Model Head to predict the NEXT token, and why?',
+   opts:['The first token — it has the widest "receptive field" across the sequence','A randomly sampled token — LLMs use stochastic token selection for diversity','The last token in the sequence — it has attended to all preceding tokens through all layers and its hidden state encodes the full contextual summary of the input','The token with the highest attention weight in the final layer'],
+   ans:2,exp:'✅ Due to causal masking: the last token (position T) can attend to positions 1 through T — the entire input sequence. After N transformer blocks of repeated context aggregation, this token\'s hidden state is a rich compressed summary of everything that preceded it. The LM head extracts this single vector (1 × D_model = 1 × 768 for GPT-2) and projects it through a linear layer to vocab_size (50257), then softmax — giving the distribution over the next token.'}
 ]}
 ];
 var qState={};for(var qi=1;qi<=6;qi++)qState[qi]={answered:0,correct:0,done:[]};

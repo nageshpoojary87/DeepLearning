@@ -2,126 +2,125 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DA 225o — Lecture 8: RLHF & RAG</title>
+<title>DA 225o — Lecture 8: RLHF &amp; RAG</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0b12;--bg2:#13131d;--card:#17171f;--border:#26263a;--a1:#f7c948;--a2:#f06b6b;--a3:#4ecdc4;--a4:#7c6af7;--a5:#6bd490;--text:#e6e4f0;--muted:#7a7a90}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.65;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden}
 #pbar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--a1),var(--a3));z-index:300;width:0;transition:width .1s}
-nav{position:sticky;top:0;z-index:200;background:rgba(11,11,18,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:.6rem 1.5rem;display:flex;gap:.2rem;overflow-x:auto;scrollbar-width:none}
+nav{position:sticky;top:0;z-index:200;background:rgba(11,11,18,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:.55rem 1.2rem;display:flex;gap:.15rem;overflow-x:auto;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-.ni{font-family:'Space Mono',monospace;font-size:.62rem;color:var(--muted);padding:.35rem .8rem;white-space:nowrap;cursor:pointer;border-radius:6px;transition:all .2s;text-decoration:none;border:1px solid transparent}
-.ni:hover,.ni.active{color:var(--a1);background:rgba(247,201,72,.1);border-color:rgba(247,201,72,.25)}
-.ni.qlink{color:var(--a4)}.ni.qlink:hover{color:var(--a4);border-color:rgba(124,106,247,.3);background:rgba(124,106,247,.08)}
-#hero{min-height:55vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem;position:relative;overflow:hidden}
-#hero::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(247,201,72,.1) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
-.htag{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);border:1px solid var(--a1);padding:.3rem .9rem;border-radius:100px;margin-bottom:1.5rem;display:inline-block}
-.htitle{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:1rem}
+.ni{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.04em;color:var(--muted);padding:.3rem .65rem;white-space:nowrap;cursor:pointer;border-radius:6px;transition:all .2s;text-decoration:none;border:1px solid transparent}
+.ni:hover,.ni.active{color:var(--a1);background:rgba(247,201,72,.1);border-color:rgba(247,201,72,.22)}
+.ni.qlink{color:var(--a4)}.ni.qlink:hover{color:var(--a4);border-color:rgba(124,106,247,.28);background:rgba(124,106,247,.07)}
+#hero{min-height:52vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3.5rem 2rem;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(247,201,72,.12) 0%,transparent 68%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.htag{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);border:1px solid var(--a1);padding:.28rem .85rem;border-radius:100px;margin-bottom:1.4rem;display:inline-block}
+.htitle{font-family:'Syne',sans-serif;font-size:clamp(1.9rem,5vw,4rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:1rem}
 .htitle span{color:var(--a1)}.htitle em{font-style:normal;color:var(--a3)}
-.hsub{font-size:.95rem;color:var(--muted);max-width:560px;margin:0 auto 2rem}
-.hpills{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:2rem}
-.hpill{font-family:'Space Mono',monospace;font-size:.62rem;padding:.28rem .75rem;border-radius:100px;border:1px solid var(--border);color:var(--muted)}
+.hsub{font-size:.93rem;color:var(--muted);max-width:540px;margin:0 auto 1.5rem}
+.hpills{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}
+.hpill{font-family:'Space Mono',monospace;font-size:.62rem;padding:.25rem .7rem;border-radius:100px;border:1px solid var(--border);color:var(--muted)}
 .hpill.p1{border-color:rgba(247,201,72,.4);color:var(--a1);background:rgba(247,201,72,.07)}
 .hpill.p2{border-color:rgba(78,205,196,.4);color:var(--a3);background:rgba(78,205,196,.07)}
 .hpill.p3{border-color:rgba(124,106,247,.4);color:var(--a4);background:rgba(124,106,247,.07)}
 .hpill.p4{border-color:rgba(107,212,144,.4);color:var(--a5);background:rgba(107,212,144,.07)}
 .hpill.p5{border-color:rgba(240,107,107,.4);color:var(--a2);background:rgba(240,107,107,.07)}
-.sec{max-width:900px;margin:0 auto;padding:4rem 2rem}
-.slabel{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);margin-bottom:.7rem;display:flex;align-items:center;gap:.6rem}
-.slabel::after{content:'';flex:1;height:1px;background:var(--border);max-width:50px}
-.stitle{font-family:'Syne',sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;line-height:1.1;margin-bottom:.9rem}
-.sdesc{color:var(--muted);max-width:620px;margin-bottom:1.5rem;font-size:.9rem}
+.sec{max-width:920px;margin:0 auto;padding:3.5rem 2rem}
+.slabel{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);margin-bottom:.6rem;display:flex;align-items:center;gap:.55rem}
+.slabel::after{content:'';flex:1;height:1px;background:var(--border);max-width:45px}
+.stitle{font-family:'Syne',sans-serif;font-size:clamp(1.45rem,3vw,2.1rem);font-weight:700;line-height:1.1;margin-bottom:.8rem}
+.sdesc{color:var(--muted);max-width:640px;margin-bottom:1.4rem;font-size:.9rem;line-height:1.65}
 hr.div{border:none;border-top:1px solid var(--border);margin:0 2rem}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 @media(max-width:680px){.g2,.g3{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;transition:all .3s}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.35rem;transition:all .28s}
 .card:hover{border-color:var(--a1);transform:translateY(-3px)}
-.ct{font-family:'Syne',sans-serif;font-weight:700;font-size:.92rem;margin-bottom:.4rem}.cb{color:var(--muted);font-size:.85rem}
-.ci{font-size:1.5rem;margin-bottom:.6rem;display:block}
-.kfact{background:var(--card);border-left:3px solid var(--a1);border-radius:0 10px 10px 0;padding:1rem 1.2rem;margin-bottom:.7rem;font-size:.88rem}
+.ct{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:.38rem}.cb{color:var(--muted);font-size:.84rem;line-height:1.55}
+.tbox{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.6rem;margin-bottom:1.2rem}
+.tbox-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+.tbox p{color:var(--muted);font-size:.88rem;line-height:1.7;margin-bottom:.8rem}
+.tbox p:last-child{margin-bottom:0}
+.tbox p strong{color:var(--text)}
+.example-row{display:flex;gap:.8rem;margin:.9rem 0;flex-wrap:wrap}
+.ex-card{flex:1;min-width:180px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1rem}
+.ex-label{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+.ex-content{font-size:.84rem;line-height:1.55}
+.step-list{counter-reset:step-counter;list-style:none;padding:0;margin:.7rem 0}
+.step-list li{counter-increment:step-counter;display:flex;gap:.8rem;align-items:flex-start;margin-bottom:.6rem;font-size:.87rem;color:var(--muted)}
+.step-list li::before{content:counter(step-counter);font-family:'Syne',sans-serif;font-weight:800;font-size:.82rem;color:var(--a1);background:rgba(247,201,72,.12);border:1px solid rgba(247,201,72,.25);width:25px;height:25px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-list li strong{color:var(--text)}
+.compare-table{width:100%;border-collapse:collapse;font-size:.84rem;margin:.8rem 0}
+.compare-table th{background:rgba(247,201,72,.1);color:var(--a1);font-family:'Syne',sans-serif;padding:.6rem .9rem;text-align:left;border-bottom:1px solid var(--border)}
+.compare-table td{padding:.55rem .9rem;border-bottom:1px solid rgba(38,38,58,.5);color:var(--muted);vertical-align:top}
+.compare-table tr:hover td{background:rgba(247,201,72,.04);color:var(--text)}
+.compare-table td:first-child{color:var(--a1);font-family:'Space Mono',monospace;font-size:.8rem}
+.formula-box{background:rgba(247,201,72,.07);border:1px solid rgba(247,201,72,.2);border-radius:10px;padding:.9rem 1.2rem;font-family:'Space Mono',monospace;font-size:.82rem;color:var(--a3);margin:.8rem 0;text-align:center}
+.misconception{background:rgba(240,107,107,.06);border:1px solid rgba(240,107,107,.2);border-radius:10px;padding:.9rem 1.1rem;margin:.8rem 0;font-size:.86rem}
+.misconception-label{font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;color:var(--a2);margin-bottom:.35rem}
+.correction{background:rgba(107,212,144,.06);border:1px solid rgba(107,212,144,.2);border-radius:10px;padding:.9rem 1.1rem;margin:.5rem 0;font-size:.86rem}
+.correction-label{font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;color:var(--a5);margin-bottom:.35rem}
+.highlight{background:rgba(247,201,72,.07);border:1px solid rgba(247,201,72,.22);border-radius:10px;padding:.75rem 1rem;font-size:.86rem;color:var(--a1);margin:.7rem 0}
+.kfact{background:var(--card);border-left:3px solid var(--a1);border-radius:0 10px 10px 0;padding:.9rem 1.2rem;margin-bottom:.7rem;font-size:.87rem}
 .kfact strong{color:var(--a1)}
-/* tbox */
-.tbox{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.4rem;margin-bottom:1rem}
-.tbox-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;color:var(--a1);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem}
-.tbox-title::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--a1);flex-shrink:0}
-/* compare-table */
-.compare-table{width:100%;border-collapse:collapse;font-size:.82rem;margin-bottom:1rem}
-.compare-table th{background:rgba(247,201,72,.1);color:var(--a1);font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:.55rem .75rem;border:1px solid var(--border);text-align:left}
-.compare-table td{padding:.5rem .75rem;border:1px solid var(--border);color:var(--text);vertical-align:top}
-.compare-table tr:hover td{background:rgba(255,255,255,.02)}
-.compare-table .best{color:var(--a5);font-weight:700}
-.compare-table .mid{color:var(--a1)}
-.compare-table .weak{color:var(--a2)}
-/* step-list */
-.step-list{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin-bottom:1rem}
-.step-list li{display:flex;align-items:flex-start;gap:.8rem;font-size:.88rem}
-.step-list li .sn{font-family:'Space Mono',monospace;font-size:.7rem;font-weight:700;color:var(--bg);background:var(--a1);border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
-/* code-box */
-.code-box{font-family:'Space Mono',monospace;font-size:.75rem;background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:8px;padding:.85rem 1rem;margin-bottom:.8rem;color:var(--a3);line-height:1.8;overflow-x:auto}
-/* highlight */
-.highlight{color:var(--a1);font-weight:700}
-/* misconception / correction */
-.misconception{background:rgba(240,107,107,.07);border:1px solid rgba(240,107,107,.22);border-radius:8px;padding:.75rem 1rem;margin-bottom:.5rem;font-size:.85rem}
-.misconception::before{content:'Common Misconception — ';color:var(--a2);font-weight:700}
-.correction{background:rgba(107,212,144,.07);border:1px solid rgba(107,212,144,.22);border-radius:8px;padding:.75rem 1rem;margin-bottom:.8rem;font-size:.85rem}
-.correction::before{content:'Correction — ';color:var(--a5);font-weight:700}
-.quizsec{background:linear-gradient(135deg,rgba(247,201,72,.05) 0%,rgba(78,205,196,.04) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3.5rem 0}
-.qinner{max-width:760px;margin:0 auto;padding:0 2rem}
-.qheader{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.8rem}
-.qbadge{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;background:linear-gradient(135deg,var(--a1),var(--a3));color:var(--bg);padding:.32rem .85rem;border-radius:100px;font-weight:700;white-space:nowrap;margin-top:.3rem}
-.qtitle{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem}.qsubtitle{font-size:.8rem;color:var(--muted);margin-top:.2rem}
-.scorebar{display:flex;align-items:center;gap:.9rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.7rem 1rem;margin-bottom:1.5rem;font-family:'Space Mono',monospace;font-size:.7rem}
-.sblabel{color:var(--muted)}.sbtrack{flex:1;height:5px;background:var(--border);border-radius:100px;overflow:hidden}
-.sbfill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--a1),var(--a3));transition:width .5s;width:0%}
+.quizsec{background:linear-gradient(135deg,rgba(247,201,72,.06) 0%,rgba(78,205,196,.04) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3rem 0}
+.qinner{max-width:780px;margin:0 auto;padding:0 2rem}
+.qheader{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.6rem}
+.qbadge{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(135deg,var(--a1),var(--a3));color:var(--bg);padding:.3rem .8rem;border-radius:100px;font-weight:700;white-space:nowrap;margin-top:.25rem}
+.qtitle{font-family:'Syne',sans-serif;font-weight:800;font-size:1.15rem;line-height:1.25}
+.qsubtitle{font-size:.78rem;color:var(--muted);margin-top:.18rem}
+.scorebar{display:flex;align-items:center;gap:.8rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.65rem 1rem;margin-bottom:1.3rem;font-family:'Space Mono',monospace;font-size:.68rem}
+.sblabel{color:var(--muted)}.sbtrack{flex:1;height:4px;background:var(--border);border-radius:100px;overflow:hidden}
+.sbfill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--a1),var(--a3));transition:width .45s;width:0%}
 .sbval{color:var(--a4);font-weight:700;white-space:nowrap}
-.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1rem;transition:border-color .3s}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.45rem;margin-bottom:.95rem;transition:border-color .3s}
 .qcard.qcorrect{border-color:var(--a5)}.qcard.qwrong{border-color:var(--a2)}
-.qn{font-family:'Space Mono',monospace;font-size:.6rem;color:var(--muted);margin-bottom:.5rem}
-.qq{font-family:'Syne',sans-serif;font-weight:600;font-size:.94rem;margin-bottom:1rem;line-height:1.4}
-.qopts{display:flex;flex-direction:column;gap:.45rem}
-.qopt{display:flex;align-items:flex-start;gap:.7rem;padding:.65rem .9rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .2s;background:var(--bg2);user-select:none}
+.qn{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.08em;color:var(--muted);margin-bottom:.45rem}
+.qq{font-family:'Syne',sans-serif;font-weight:600;font-size:.93rem;margin-bottom:.95rem;line-height:1.45}
+.qopts{display:flex;flex-direction:column;gap:.42rem}
+.qopt{display:flex;align-items:flex-start;gap:.65rem;padding:.62rem .88rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .18s;background:var(--bg2);user-select:none}
 .qopt:hover:not(.qlocked){border-color:var(--a1);background:rgba(247,201,72,.08)}
-.qopt.qok{border-color:var(--a5);background:rgba(107,212,144,.11)}.qopt.qbad{border-color:var(--a2);background:rgba(240,107,107,.09)}
-.qopt.qshow{border-color:var(--a5);background:rgba(107,212,144,.06);opacity:.75}.qopt.qlocked{cursor:default}
-.qkey{font-family:'Space Mono',monospace;font-size:.66rem;width:20px;height:20px;border-radius:5px;background:var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted);margin-top:1px}
+.qopt.qok{border-color:var(--a5);background:rgba(107,212,144,.1)}.qopt.qbad{border-color:var(--a2);background:rgba(240,107,107,.08)}
+.qopt.qshow{border-color:var(--a5);background:rgba(107,212,144,.05);opacity:.72}.qopt.qlocked{cursor:default}
+.qkey{font-family:'Space Mono',monospace;font-size:.64rem;width:19px;height:19px;border-radius:4px;background:var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted);margin-top:2px}
 .qopt.qok .qkey{background:var(--a5);color:var(--bg)}.qopt.qbad .qkey{background:var(--a2);color:var(--bg)}.qopt.qshow .qkey{background:var(--a5);color:var(--bg)}
-.qopttext{font-size:.86rem;line-height:1.4}
-.qfb{margin-top:.8rem;padding:.7rem .9rem;border-radius:8px;font-size:.82rem;line-height:1.5;display:none}
+.qopttext{font-size:.85rem;line-height:1.42}
+.qfb{margin-top:.75rem;padding:.65rem .88rem;border-radius:8px;font-size:.81rem;line-height:1.55;display:none}
 .qfb.qfbshow{display:block}
-.qfbok{background:rgba(107,212,144,.09);border:1px solid rgba(107,212,144,.28);color:var(--a5)}
-.qfbbad{background:rgba(240,107,107,.07);border:1px solid rgba(240,107,107,.22);color:var(--a2)}
-.qresult{display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.8rem;text-align:center;margin-top:1.2rem}
+.qfbok{background:rgba(107,212,144,.08);border:1px solid rgba(107,212,144,.25);color:var(--a5)}
+.qfbbad{background:rgba(240,107,107,.06);border:1px solid rgba(240,107,107,.2);color:var(--a2)}
+.qresult{display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.7rem;text-align:center;margin-top:1.1rem}
 .qresult.qrshow{display:block;animation:fadeup .4s ease}
-@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-.remoji{font-size:2.5rem;margin-bottom:.6rem}.rscore{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--a1);margin-bottom:.3rem}
-.rmsg{color:var(--muted);font-size:.86rem;margin-bottom:1rem}
-.rretry{font-family:'Space Mono',monospace;font-size:.68rem;padding:.5rem 1.2rem;background:rgba(247,201,72,.1);border:1px solid var(--a1);color:var(--a1);border-radius:8px;cursor:pointer;transition:all .2s}
+@keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.remoji{font-size:2.4rem;margin-bottom:.55rem}.rscore{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;color:var(--a1);margin-bottom:.28rem}
+.rmsg{color:var(--muted);font-size:.84rem;margin-bottom:.95rem}
+.rretry{font-family:'Space Mono',monospace;font-size:.66rem;padding:.48rem 1.1rem;background:rgba(247,201,72,.09);border:1px solid var(--a1);color:var(--a1);border-radius:8px;cursor:pointer;transition:all .18s}
 .rretry:hover{background:var(--a1);color:var(--bg)}
-footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);font-family:'Space Mono',monospace;font-size:.68rem;color:var(--muted);line-height:2}
+footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);font-family:'Space Mono',monospace;font-size:.66rem;color:var(--muted);line-height:2}
 </style>
 </head>
 <body>
 <div id="pbar"></div>
 <nav>
   <a class="ni" href="#s1">SFT &amp; RLHF</a>
-  <a class="ni qlink" href="#quiz1">Quiz 1</a>
-  <a class="ni" href="#s2">Reward Models</a>
-  <a class="ni qlink" href="#quiz2">Quiz 2</a>
+  <a class="ni qlink" href="#quiz1">📝 Q1</a>
+  <a class="ni" href="#s2">Reward Models &amp; RL</a>
+  <a class="ni qlink" href="#quiz2">📝 Q2</a>
   <a class="ni" href="#s3">RAG Architecture</a>
-  <a class="ni qlink" href="#quiz3">Quiz 3</a>
-  <a class="ni" href="#s4">Hybrid RAG</a>
-  <a class="ni qlink" href="#quiz4">Quiz 4</a>
+  <a class="ni qlink" href="#quiz3">📝 Q3</a>
+  <a class="ni" href="#s4">Hybrid RAG &amp; HyDE</a>
+  <a class="ni qlink" href="#quiz4">📝 Q4</a>
   <a class="ni" href="#s5">Vector DBs &amp; ANN</a>
-  <a class="ni qlink" href="#quiz5">Quiz 5</a>
+  <a class="ni qlink" href="#quiz5">📝 Q5</a>
   <a class="ni" href="#s6">IR History &amp; Production</a>
-  <a class="ni qlink" href="#quiz6">Quiz 6</a>
+  <a class="ni qlink" href="#quiz6">📝 Q6</a>
 </nav>
 
 <section id="hero">
-  <div class="htag">DA 225o · Lecture 8 (Thursday) · Summer 2026</div>
+  <div class="htag">DA 225o · Lecture 8 (Thursday) · May 28, 2026</div>
   <h1 class="htitle"><span>RLHF</span> &amp; <em>RAG</em><br>Post-Training &amp; Retrieval</h1>
-  <p class="hsub">30 questions across 6 quizzes covering SFT costs, preference data, reward models, RL for LLMs, RAG architecture, vector databases, ANN algorithms, IR history, and production RAG stacks.</p>
+  <p class="hsub">36 questions across 6 quizzes — SFT costs, Netflix analogy, passbook context engineering, hot dog problem, JEE Mains RRF, HyDE, ANN algorithms, and the production RAG stack.</p>
   <div class="hpills">
     <span class="hpill p1">SFT vs RLHF</span>
     <span class="hpill p2">Reward Models</span>
@@ -130,300 +129,450 @@ footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);fo
     <span class="hpill p5">Vector DBs &amp; ANN</span>
     <span class="hpill p1">IR History</span>
     <span class="hpill p2">Production RAG</span>
+    <span class="hpill p3">Context Engineering</span>
   </div>
 </section>
 
+<!-- ========== SECTION 1 ========== -->
 <section class="sec" id="s1">
-  <div class="slabel">01 · Post-Training</div>
-  <h2 class="stitle">SFT vs <span style="color:var(--a3)">RLHF</span></h2>
-  <p class="sdesc">SFT requires humans to write full outputs. RLHF only needs binary comparisons — much cheaper at scale.</p>
-  <div class="g2">
-    <div class="card"><div class="ct" style="color:var(--a2)">SFT — Expensive</div><div class="cb">Human must write full correct output (translation, code, summary). Cost: ~₹100/pair for translation. 100K pairs = ₹1 crore. Limited by expert availability.</div></div>
-    <div class="card"><div class="ct" style="color:var(--a1)">RLHF — Cheaper</div><div class="cb">Human compares two outputs and picks better. ~₹25/rating. Netflix analogy: thumbs up/down is cleaner signal than 1-5 stars. Humans are better at comparing than absolute rating.</div></div>
+  <div class="slabel">01 · SFT &amp; RLHF</div>
+  <h2 class="stitle">SFT vs <span style="color:var(--a3)">RLHF</span>: The Cost Problem</h2>
+  <p class="sdesc">Both SFT and RLHF update model weights via backpropagation. The difference is entirely in the type of human signal required — and that difference has enormous cost implications.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">SFT Cost Breakdown: The ₹1 Crore Problem</div>
+    <p>Using translation as a concrete example from the lecture:</p>
+    <table class="compare-table">
+      <thead><tr><th>Factor</th><th>Value</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>Expert translator speed</td><td>~5 sentence pairs / hour</td><td>Reading source + translating + QC</td></tr>
+        <tr><td>Daily rate</td><td>₹4,000/day</td><td>8-hour workday = 40 pairs</td></tr>
+        <tr><td>Cost per pair</td><td>₹100/pair</td><td>₹4000 ÷ 40 = ₹100</td></tr>
+        <tr><td>100K pairs total</td><td>₹1 crore (₹100 lakh)</td><td>100,000 × ₹100 = ₹1,00,00,000</td></tr>
+      </tbody>
+    </table>
+    <p><strong>The problem:</strong> Expert translators, medical annotators, and legal reviewers are expensive and scarce. SFT is limited by expert availability. You cannot simply hire untrained workers for a task requiring domain expertise.</p>
+    <p><strong>RLHF alternative:</strong> Instead of writing the translation, ask a human to compare TWO model-generated translations and say which is better. Cost per comparison: ~₹25. You still need domain experts for judgment, but comparison is 4× cheaper than generation. And you can use non-expert annotators for many tasks where "better" is subjective.</p>
   </div>
-  <div class="kfact" style="margin-top:1.2rem"><strong>RLHF pipeline:</strong> (1) Small SFT dataset. (2) Generate multiple outputs. (3) Humans rate (compare). (4) Train Reward Model on ratings. (5) Reward model replaces human. (6) RL algorithm (PPO or GRPO) updates LLM weights using reward signals.</div>
+
+  <div class="tbox">
+    <div class="tbox-title">The Netflix Rating Analogy</div>
+    <p>Netflix's evolution in ratings illustrates exactly why preference data is cleaner than absolute ratings:</p>
+    <table class="compare-table">
+      <thead><tr><th>Era</th><th>System</th><th>Problem</th></tr></thead>
+      <tbody>
+        <tr><td>Pre-2018</td><td>1–5 star ratings</td><td>Noisy — users became "movie critics" giving inconsistent scores; what does 3 stars mean to me vs you?</td></tr>
+        <tr><td>2018–present</td><td>Thumbs up / thumbs down (now 3 levels)</td><td>Much cleaner signal — "did you like it?" is a simpler, more reliable judgment</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Prof.'s point:</strong> Humans are <em>much</em> better at making relative comparisons (A is better than B) than at absolute rating (this deserves 7/10). The RLHF preference collection is designed around this human cognitive strength. Even Netflix's engineers figured this out — ML researchers just applied the same insight to LLM fine-tuning.</p>
+  </div>
+
+  <div class="kfact"><strong>RLHF pipeline (6 steps):</strong> (1) Small SFT dataset. (2) Generate multiple outputs per prompt via stochastic sampling. (3) Humans compare outputs and pick better. (4) Train reward model on preference pairs. (5) Reward model replaces human annotator at scale. (6) PPO or GRPO updates LLM weights to maximize reward model scores.</div>
 </section>
 
 <div class="quizsec" id="quiz1">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">Quiz 1</div><div><div class="qtitle">SFT vs RLHF · Preference Data Collection</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q1fill"></div></div><span class="sbval" id="q1score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 1</div><div><div class="qtitle">SFT vs RLHF · Preference Data · Netflix Analogy</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q1fill"></div></div><span class="sbval" id="q1score">0 / 6</span></div>
     <div id="q1qs"></div>
-    <div class="qresult" id="q1res"><div class="remoji" id="q1emoji"></div><div class="rscore" id="q1rtxt"></div><div class="rmsg" id="q1rmsg"></div><button class="rretry" onclick="retryQuiz(1)">Retry</button></div>
+    <div class="qresult" id="q1res"><div class="remoji" id="q1emoji"></div><div class="rscore" id="q1rtxt"></div><div class="rmsg" id="q1rmsg"></div><button class="rretry" onclick="retryQuiz(1)">↺ Retry</button></div>
   </div>
 </div>
 
+<!-- ========== SECTION 2 ========== -->
 <hr class="div">
 <section class="sec" id="s2">
-  <div class="slabel">02 · Reward Models</div>
-  <h2 class="stitle">Reward Models &amp; <span style="color:var(--a4)">RL for LLMs</span></h2>
-  <p class="sdesc">A reward model replaces the human judge. RL algorithms update model weights even with noisy rewards.</p>
-  <div class="kfact"><strong>RL concepts mapped to LLMs:</strong> Agent=LLM | Policy=weights &amp; biases | State=prompt/context | Action=generated text | Reward=reward model score.</div>
-  <div class="kfact"><strong>RL algorithms:</strong> PPO (Proximal Policy Optimization) — used by OpenAI. GRPO (Group Relative Policy Optimization) — used by DeepSeek. DPO (Direct Preference Optimization) — no explicit reward model.</div>
-  <div class="kfact"><strong>Why RL (not SFT) for preference data?</strong> Preference data gives ONE reward for an ENTIRE generated sequence — not token-level cross-entropy. RL is designed for exactly this: sparse, late, noisy rewards.</div>
-  <div class="kfact"><strong>RLHF vs RLVR vs RLAIF:</strong> RLHF = human feedback → reward model. RLVR = deterministic verification (code execution, math). RLAIF = another AI model as judge.</div>
+  <div class="slabel">02 · Reward Models &amp; RL for LLMs</div>
+  <h2 class="stitle">Reward Models: <span style="color:var(--a4)">Predictive AI Inside Generative AI</span></h2>
+  <p class="sdesc">The reward model is a BERT-like classifier — a predictive AI system — trained to predict human preferences. It sits inside the RLHF loop replacing human judgment at scale.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">RL Framework Mapped to LLMs</div>
+    <table class="compare-table">
+      <thead><tr><th>RL Concept</th><th>LLM Equivalent</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Agent</td><td>The language model itself</td><td>The entity that takes actions</td></tr>
+        <tr><td>Policy (π)</td><td>LLM weights and biases</td><td>Determines action given state; updated by RL</td></tr>
+        <tr><td>State / Observation</td><td>Input prompt + conversation context</td><td>Current situation the agent observes</td></tr>
+        <tr><td>Action</td><td>Generated text / response</td><td>What the agent produces</td></tr>
+        <tr><td>Environment</td><td>Reward model (or verifiable reward system)</td><td>Returns reward after action</td></tr>
+        <tr><td>Reward</td><td>Scalar score from reward model</td><td>How good was the generated response?</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Why RL and not cross-entropy?</strong> SFT's cross-entropy loss requires a ground-truth label at EVERY token position. Preference data gives ONE signal for an ENTIRE generated sequence of 200+ tokens — you can't assign credit to individual tokens. RL algorithms (PPO, GRPO) are specifically designed for this: sparse, late, delayed reward signals. They solve the credit assignment problem.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">Verifiable Rewards vs Reward Models</div>
+    <p>Not all tasks require a learned reward model. When the ground truth is <em>computable with certainty</em>, use a deterministic verifier instead:</p>
+    <div class="example-row">
+      <div class="ex-card">
+        <div class="ex-label">Reward Model (RLHF)</div>
+        <div class="ex-content">A BERT-like classifier trained on human preference comparisons. Outputs a scalar reward. Can be noisy (the model can be wrong). Required when ground truth is subjective (helpfulness, style, safety).</div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-label">Verifiable Reward (RLVR)</div>
+        <div class="ex-content">Math: check if answer equals known solution. Code: execute and run test suite. Physics: verify logical consistency. Deterministic, zero-noise. DeepSeek R1 trained with pure RLVR. Cheapest and most reliable when applicable.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="misconception">
+    <div class="misconception-label">Misconception</div>
+    The reward model in RLHF is a generative model like the LLM being trained.
+  </div>
+  <div class="correction">
+    <div class="correction-label">Correct</div>
+    The reward model is a <strong>predictive AI classifier</strong> (typically BERT-like) — NOT a generative model. It takes the prompt + response as input and outputs a single scalar score predicting human preference. It is a predictive AI system embedded inside a generative AI training pipeline.
+  </div>
 </section>
 
 <div class="quizsec" id="quiz2">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">Quiz 2</div><div><div class="qtitle">Reward Models · RL Concepts · RLHF Variants</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q2fill"></div></div><span class="sbval" id="q2score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 2</div><div><div class="qtitle">Reward Models · RL Framework · RLHF vs RLVR</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q2fill"></div></div><span class="sbval" id="q2score">0 / 6</span></div>
     <div id="q2qs"></div>
-    <div class="qresult" id="q2res"><div class="remoji" id="q2emoji"></div><div class="rscore" id="q2rtxt"></div><div class="rmsg" id="q2rmsg"></div><button class="rretry" onclick="retryQuiz(2)">Retry</button></div>
+    <div class="qresult" id="q2res"><div class="remoji" id="q2emoji"></div><div class="rscore" id="q2rtxt"></div><div class="rmsg" id="q2rmsg"></div><button class="rretry" onclick="retryQuiz(2)">↺ Retry</button></div>
   </div>
 </div>
 
+<!-- ========== SECTION 3 ========== -->
 <hr class="div">
 <section class="sec" id="s3">
-  <div class="slabel">03 · RAG</div>
+  <div class="slabel">03 · RAG Architecture</div>
   <h2 class="stitle">Retrieval-Augmented <span style="color:var(--a2)">Generation</span></h2>
-  <p class="sdesc">RAG = Retrieve relevant context from external memory → inject into prompt → generate. Two retrieval paradigms: sparse (term-based) and dense (embedding-based).</p>
-  <div class="g2">
-    <div class="card"><div class="ct" style="color:var(--a3)">Sparse / Lexical</div><div class="cb">BM25, Elasticsearch. Matches exact terms. TF-IDF weighted. Fast, no GPU. Fails on synonyms and semantic similarity. "Hot dog" matches "dog" query.</div></div>
-    <div class="card"><div class="ct" style="color:var(--a1)">Dense / Semantic</div><div class="cb">Embed query + documents → cosine similarity in vector space. Handles synonyms, cross-lingual, paraphrases. Requires embedding model + GPU. Vector databases: FAISS, Milvus, Qdrant, Pinecone.</div></div>
+  <p class="sdesc">RAG = retrieve relevant context from external memory → inject into prompt → generate. The passbook analogy explains why context (not just instructions) is essential.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">The Passbook Analogy for Context Engineering</div>
+    <p>Prof. Subramani's analogy: <em>"If you ask your personal assistant to update your passbook, that's a vague instruction. They also need: which bank, which branch location, your account number, your customer ID, the current balance — that's the context."</em></p>
+    <p>Instructions alone are insufficient. The model needs BOTH: the right instruction (how to do the task) AND the right context (the information needed to do it correctly). Context engineering is the discipline of providing both optimally.</p>
+    <p><strong>Two main patterns for sourcing context:</strong></p>
+    <table class="compare-table">
+      <thead><tr><th>Pattern</th><th>How it works</th><th>Best for</th></tr></thead>
+      <tbody>
+        <tr><td>RAG (Retrieval-Augmented Generation)</td><td>Retrieve relevant chunks from external memory and inject into context</td><td>Static knowledge bases, documents, databases that change over time</td></tr>
+        <tr><td>Agents (Perceive-Plan-Act-Verify)</td><td>Use tools (web search, API calls, code execution) to dynamically gather context</td><td>Real-time information, multi-step tasks, external system interaction</td></tr>
+      </tbody>
+    </table>
   </div>
-  <div class="kfact" style="margin-top:1.2rem"><strong>Why not just give the full database as context?</strong> 30 trillion tokens of context → 30T² attention operations = computationally impossible. Fine-tuning on the whole database = $500M and 3 weeks per query. RAG retrieves only the relevant subset.</div>
+
+  <div class="tbox">
+    <div class="tbox-title">Why Not Give the Full Database as Context?</div>
+    <p>Two naive alternatives to RAG — and why both are impossible:</p>
+    <div class="example-row">
+      <div class="ex-card">
+        <div class="ex-label">Option 1: Full DB as Context</div>
+        <div class="ex-content">A large enterprise knowledge base might have 30 trillion tokens. Attention complexity = O(n²). 30T² attention operations = computationally impossible. Even the context window of the largest LLMs is measured in millions of tokens, not trillions.</div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-label">Option 2: Fine-tune on DB</div>
+        <div class="ex-content">Cost estimate: ~$500M and 3 weeks to train a frontier model. You would need to retrain every time the database changes (daily for enterprise). Plus: baked knowledge cannot be selectively updated or retracted (hallucination risk).</div>
+      </div>
+    </div>
+    <p><strong>Solution:</strong> Retrieve only the relevant subset of context needed for the specific query. This is RAG — Information Retrieval (a 100+ year-old science) applied at inference time to provide just the right context.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">The Hot Dog Problem: Why Sparse Retrieval Isn't Enough</div>
+    <p>Prof.'s exact example: <em>"If I search for 'brown coloured dog,' I don't want 'hot dog' to get retrieved. Hot dog is a completely different concept. But term-based retrieval would return it because 'dog' appears in both."</em></p>
+    <p><strong>Sparse retrieval (BM25/TF-IDF):</strong> Matches on exact terms. "dog" in "brown coloured dog" matches "dog" in "hot dog." This is a fundamental polysemy failure — same word, completely different meaning.</p>
+    <p><strong>Dense retrieval (embeddings):</strong> Embed "brown coloured dog" → vector in animal/pet semantic region. Embed "hot dog" → vector in food/cuisine region. Cosine similarity correctly separates them. Semantic meaning is preserved in the vector representation.</p>
+    <p>This is why IR moved from pure BM25 to hybrid retrieval: BM25 for precision on exact terms (product codes, proper names, numbers), dense for semantic flexibility (paraphrases, synonyms, cross-lingual).</p>
+  </div>
 </section>
 
 <div class="quizsec" id="quiz3">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">Quiz 3</div><div><div class="qtitle">RAG Architecture · Sparse vs Dense Retrieval</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q3fill"></div></div><span class="sbval" id="q3score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 3</div><div><div class="qtitle">RAG Architecture · Sparse vs Dense · Hot Dog Problem</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q3fill"></div></div><span class="sbval" id="q3score">0 / 6</span></div>
     <div id="q3qs"></div>
-    <div class="qresult" id="q3res"><div class="remoji" id="q3emoji"></div><div class="rscore" id="q3rtxt"></div><div class="rmsg" id="q3rmsg"></div><button class="rretry" onclick="retryQuiz(3)">Retry</button></div>
+    <div class="qresult" id="q3res"><div class="remoji" id="q3emoji"></div><div class="rscore" id="q3rtxt"></div><div class="rmsg" id="q3rmsg"></div><button class="rretry" onclick="retryQuiz(3)">↺ Retry</button></div>
   </div>
 </div>
 
+<!-- ========== SECTION 4 ========== -->
 <hr class="div">
 <section class="sec" id="s4">
-  <div class="slabel">04 · Hybrid RAG</div>
-  <h2 class="stitle">Hybrid RAG, Re-ranking &amp; <span style="color:var(--a5)">HyDE</span></h2>
-  <p class="sdesc">Naive RAG fails in production. Hybrid RAG = BM25 + dense + Reciprocal Rank Fusion + cross-encoder reranking.</p>
-  <div class="kfact"><strong>4 failure modes of naive RAG:</strong> (1) Single-hop only — no multi-step reasoning across chunks. (2) Lexical gaps — query words not in documents. (3) No reranking — top-K by similarity is not top-K by relevance. (4) No evaluation of context quality.</div>
-  <div class="kfact"><strong>Hybrid search pipeline:</strong> User query → BM25 (sparse) + Vector DB (dense) → Reciprocal Rank Fusion (RRF) → merged ranked list → Cross-encoder re-ranking → Top-K context → LLM.</div>
-  <div class="kfact"><strong>HyDE (Hypothetical Document Embedding):</strong> (1) LLM generates a hypothetical answer to the query. (2) Embed the hypothetical answer (not the original question). (3) Search vector DB with the hypothetical embedding. (4) Retrieve REAL documents. (5) Use real documents for generation.</div>
-  <div class="kfact"><strong>Production stack:</strong> Weaviate + Cohere Rerank = current standard. Pinecone + Cohere also works. Avoid naive RAG in production.</div>
+  <div class="slabel">04 · Hybrid RAG &amp; HyDE</div>
+  <h2 class="stitle">Hybrid RAG: <span style="color:var(--a5)">BM25 + Dense + RRF + Rerank</span></h2>
+  <p class="sdesc">Naive RAG fails in production. Hybrid RAG combines sparse and dense retrieval with Reciprocal Rank Fusion (RRF) and two-stage reranking.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">Why Naive RAG Fails: 4 Failure Modes</div>
+    <table class="compare-table">
+      <thead><tr><th>Failure Mode</th><th>Description</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td>Single-hop only</td><td>Cannot answer questions requiring synthesis across multiple retrieval steps ("Government office analogy" — Naive RAG stops at the first officer)</td><td>Agentic RAG with multi-hop</td></tr>
+        <tr><td>Lexical gaps</td><td>Query words may not appear verbatim in relevant documents (synonymy problem)</td><td>Dense/semantic retrieval</td></tr>
+        <tr><td>No reranking</td><td>Top-K by cosine similarity ≠ Top-K by actual relevance for the query</td><td>Cross-encoder reranking</td></tr>
+        <tr><td>No evaluation</td><td>No measurement of whether retrieved context is actually correct before generation</td><td>RAG evaluation frameworks</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">JEE Mains Analogy for Reciprocal Rank Fusion (RRF)</div>
+    <p>Prof. used JEE Mains percentile scoring to explain RRF. In JEE Mains across multiple exam sessions, different sessions have different difficulty. You cannot directly compare raw scores (80/100 in Session 1 vs 75/100 in Session 2). Instead, <strong>percentile ranks</strong> are used: your position relative to everyone in your session. This normalizes across sessions.</p>
+    <p>RRF works similarly: BM25 gives a ranked list based on term frequency. Vector DB gives a different ranked list based on semantic similarity. You cannot directly compare their raw scores (BM25 uses IDF-weighted counts; vector DB uses cosine similarity fractions). RRF formula: for each document, sum <strong>1/(rank_in_list + k)</strong> across all lists. This normalized rank-based fusion merges the two lists fairly — a document that ranks #3 in BM25 and #7 in dense gets a better combined score than one that ranks #1 in only one list.</p>
+    <div class="formula-box">RRF score = Σ 1 / (rank_in_list + k) &nbsp;&nbsp; (k = 60 by default)</div>
+    <p>Empirically, RRF improves context recall by <strong>10–30%</strong> over either method alone. It is now the production standard for RAG.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">HyDE: Hypothetical Document Embedding</div>
+    <p>A creative advanced retrieval technique. Problem: a short, vague user query ("What were the findings?") may not embed close to the verbose, detailed document that contains the answer. HyDE bridges this gap:</p>
+    <ol class="step-list">
+      <li><strong>Step-back prompting:</strong> Optionally rewrite query to a more general, abstract version</li>
+      <li><strong>Generate hypothetical answer:</strong> LLM generates what the answer MIGHT look like — a plausible paragraph, not a real answer</li>
+      <li><strong>Embed the hypothetical answer:</strong> Embed this generated text (richer, longer, more document-like than the original query)</li>
+      <li><strong>Search with hypothetical embedding:</strong> Find real documents whose embeddings are similar to the hypothetical answer's embedding</li>
+      <li><strong>Use REAL documents:</strong> The hypothetical answer is discarded; only the retrieved real documents are passed to the LLM for final generation</li>
+    </ol>
+    <p><strong>Why this works:</strong> Hypothetical answers are in the <em>same semantic space</em> as actual document content. A 200-token hypothetical answer embeds much closer to a 500-token matching document than a 15-token query does. The embedding bridge is longer and more precise.</p>
+  </div>
+
+  <div class="kfact"><strong>Production stack:</strong> Weaviate + Cohere Rerank = current gold standard. Weaviate supports hybrid search natively (BM25 + HNSW + RRF built-in). Cohere Rerank provides cross-encoder precision at stage 2. Pinecone + Cohere is also widely used.</div>
 </section>
 
 <div class="quizsec" id="quiz4">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">Quiz 4</div><div><div class="qtitle">Hybrid RAG · Reranking · HyDE · Query Rewriting</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q4fill"></div></div><span class="sbval" id="q4score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 4</div><div><div class="qtitle">Hybrid RAG · RRF · HyDE · Multi-hop · Production Stack</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q4fill"></div></div><span class="sbval" id="q4score">0 / 6</span></div>
     <div id="q4qs"></div>
-    <div class="qresult" id="q4res"><div class="remoji" id="q4emoji"></div><div class="rscore" id="q4rtxt"></div><div class="rmsg" id="q4rmsg"></div><button class="rretry" onclick="retryQuiz(4)">Retry</button></div>
+    <div class="qresult" id="q4res"><div class="remoji" id="q4emoji"></div><div class="rscore" id="q4rtxt"></div><div class="rmsg" id="q4rmsg"></div><button class="rretry" onclick="retryQuiz(4)">↺ Retry</button></div>
   </div>
 </div>
 
+<!-- ========== SECTION 5 ========== -->
 <hr class="div">
 <section class="sec" id="s5">
-  <div class="slabel">05 · Vector Databases &amp; ANN</div>
+  <div class="slabel">05 · Vector Databases &amp; ANN Algorithms</div>
   <h2 class="stitle">Vector Databases &amp; <span style="color:var(--a4)">ANN Algorithms</span></h2>
-  <p class="sdesc">Semantic search at scale requires storing dense embedding vectors and finding approximate nearest neighbors faster than exact search allows.</p>
+  <p class="sdesc">Semantic search at scale requires approximate nearest neighbor (ANN) algorithms — trading a small amount of recall accuracy for orders-of-magnitude speed improvement.</p>
 
   <div class="tbox">
-    <div class="tbox-title">Why Vector Databases?</div>
-    <p style="font-size:.88rem;color:var(--muted)">A query embedding has 768–4096 dimensions. Comparing it against millions of document embeddings via exact cosine similarity is O(N·D) — too slow. Vector DBs use <span class="highlight">ANN (Approximate Nearest Neighbor)</span> algorithms that trade a small amount of accuracy for orders-of-magnitude speed.</p>
-  </div>
-
-  <div class="tbox" style="margin-top:.8rem">
     <div class="tbox-title">ANN Algorithm Comparison</div>
     <table class="compare-table">
-      <tr><th>Algorithm</th><th>Mechanism</th><th>Speed</th><th>Recall</th><th>Memory</th><th>Notes</th></tr>
-      <tr><td><strong>HNSW</strong></td><td>Multi-layer proximity graph; coarse → fine navigation</td><td class="best">Excellent</td><td class="best">Excellent</td><td class="weak">High</td><td class="best">State-of-the-art; used by Milvus, Weaviate, Qdrant</td></tr>
-      <tr><td><strong>IVF</strong></td><td>K-means clusters; query scans nearest centroids</td><td class="mid">Good</td><td class="mid">Good</td><td class="mid">Medium</td><td>Backbone of FAISS; tunable nprobe</td></tr>
-      <tr><td><strong>LSH</strong></td><td>Hash similar vectors to same buckets</td><td class="best">Fast</td><td class="weak">Lower</td><td class="best">Low</td><td>Simple; loses recall at high dims</td></tr>
-      <tr><td><strong>PQ</strong></td><td>Split vector into sub-vectors, quantize independently</td><td class="mid">Good</td><td class="mid">Good</td><td class="best">Very low</td><td>Used for compression; often combined with IVF</td></tr>
-      <tr><td><strong>Annoy</strong></td><td>Forest of random split binary trees</td><td class="best">Fast reads</td><td class="mid">Moderate</td><td class="mid">Medium</td><td>Spotify-built; read-only after index build</td></tr>
+      <thead><tr><th>Algorithm</th><th>Mechanism</th><th>Speed</th><th>Recall</th><th>Memory</th><th>Used in</th></tr></thead>
+      <tbody>
+        <tr><td>HNSW</td><td>Multi-layer proximity graph; coarse→fine navigation</td><td>Excellent</td><td>Excellent</td><td>High</td><td>Milvus, Weaviate, Qdrant — current SOTA</td></tr>
+        <tr><td>IVF</td><td>K-means clusters; query scans nearest centroids</td><td>Good</td><td>Good</td><td>Medium</td><td>FAISS backbone; tunable</td></tr>
+        <tr><td>LSH</td><td>Hash similar vectors to same buckets</td><td>Very fast</td><td>Lower</td><td>Low</td><td>Simple, loses recall at high dims</td></tr>
+        <tr><td>PQ</td><td>Split vector into sub-vectors, quantize independently</td><td>Good</td><td>Good</td><td>Very low</td><td>IVF-PQ in FAISS; compression</td></tr>
+        <tr><td>Annoy</td><td>Forest of random split binary trees (Spotify)</td><td>Fast reads</td><td>Moderate</td><td>Medium</td><td>Read-only after index build</td></tr>
+      </tbody>
     </table>
   </div>
 
-  <div class="g2" style="margin-bottom:1rem">
-    <div class="card"><div class="ct" style="color:var(--a4)">Two-Stage Reranking</div>
-      <ul class="step-list" style="margin-top:.6rem">
-        <li><span class="sn">1</span>Bi-encoder: embed query + each doc independently → cosine similarity → fast → retrieve top ~100</li>
-        <li><span class="sn">2</span>Cross-encoder: pass (query, doc) pair TOGETHER → full interaction → much more precise → top 5</li>
-      </ul>
-      <div style="font-size:.8rem;color:var(--muted)">Stage 2 is ~100x slower but far more accurate. Bi-encoder for recall; cross-encoder for precision.</div>
-    </div>
-    <div class="card"><div class="ct" style="color:var(--a3)">Popular Vector Databases</div>
-      <div class="code-box">Chroma    — tutorials / learning
-FAISS     — billion-scale (Meta)
-Milvus    — HNSW, production
-Qdrant    — open-source, fast
-Pinecone  — proprietary, risk-averse
-Weaviate  — prod standard + Cohere
-Redis     — existing infra reuse</div>
-    </div>
+  <div class="tbox">
+    <div class="tbox-title">Two-Stage Reranking: Bi-Encoder → Cross-Encoder</div>
+    <table class="compare-table">
+      <thead><tr><th>Stage</th><th>Method</th><th>Speed</th><th>Precision</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Stage 1 (Recall)</td><td>Bi-encoder: encode query and documents independently → cosine similarity</td><td>Very fast</td><td>Moderate</td><td>Retrieve top ~100 candidates from millions</td></tr>
+        <tr><td>Stage 2 (Precision)</td><td>Cross-encoder: pass (query, document) pair together → joint encoding → scalar score</td><td>~100× slower</td><td>Very high</td><td>Rerank top ~100 → return top 5</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Why two stages?</strong> Cross-encoders are far more accurate than bi-encoders (they see both query and document simultaneously), but you cannot run cross-encoder inference on millions of documents per query — too slow. Bi-encoders narrow the field to ~100; cross-encoder picks the best 5. Best of both worlds.</p>
   </div>
 
-  <div class="kfact"><strong>MMR (Maximum Marginal Relevance):</strong> Select K chunks from N that are both similar to the query AND diverse from each other. Prevents returning 5 near-identical chunks from the same paragraph.</div>
-  <div class="kfact"><strong>RRF (Reciprocal Rank Fusion):</strong> RRF score = &sum; 1/(rank_in_list + k). Merges lexical + semantic ranked lists; improves context recall by 10-30%.</div>
-  <div class="misconception">HNSW is exact nearest-neighbor search.</div>
-  <div class="correction">HNSW is an <em>Approximate</em> Nearest Neighbor algorithm. It trades a small fraction of recall for massive speed gains via hierarchical graph navigation.</div>
+  <div class="kfact"><strong>MMR (Maximum Marginal Relevance):</strong> After finding N most similar chunks, select K that are both similar to the query AND diverse from each other. Formula: score = λ × sim(chunk, query) − (1−λ) × max_sim(chunk, already_selected). Prevents returning 5 near-identical chunks from the same paragraph.</div>
+
+  <div class="misconception">
+    <div class="misconception-label">Misconception</div>
+    HNSW is an exact nearest-neighbor algorithm — it always finds the true closest vector.
+  </div>
+  <div class="correction">
+    <div class="correction-label">Correct</div>
+    HNSW is an <strong>Approximate</strong> Nearest Neighbor algorithm. It trades a small fraction of recall (missing ~1-5% of truly closest vectors) for 100-1000× speed improvement via hierarchical graph navigation. The "A" in ANN is crucial.
+  </div>
 </section>
 
 <div class="quizsec" id="quiz5">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">Quiz 5</div><div><div class="qtitle">Vector Databases · ANN Algorithms · Reranking</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q5fill"></div></div><span class="sbval" id="q5score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 5</div><div><div class="qtitle">Vector Databases · ANN Algorithms · Reranking · MMR</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q5fill"></div></div><span class="sbval" id="q5score">0 / 6</span></div>
     <div id="q5qs"></div>
-    <div class="qresult" id="q5res"><div class="remoji" id="q5emoji"></div><div class="rscore" id="q5rtxt"></div><div class="rmsg" id="q5rmsg"></div><button class="rretry" onclick="retryQuiz(5)">Retry</button></div>
+    <div class="qresult" id="q5res"><div class="remoji" id="q5emoji"></div><div class="rscore" id="q5rtxt"></div><div class="rmsg" id="q5rmsg"></div><button class="rretry" onclick="retryQuiz(5)">↺ Retry</button></div>
   </div>
 </div>
 
+<!-- ========== SECTION 6 ========== -->
 <hr class="div">
 <section class="sec" id="s6">
   <div class="slabel">06 · IR History &amp; Production RAG</div>
-  <h2 class="stitle">Information Retrieval History &amp; <span style="color:var(--a2)">Production RAG</span></h2>
-  <p class="sdesc">Information retrieval is over 100 years old. The core idea — rank documents by relevance to query — has not changed. Modern RAG inherits this lineage.</p>
+  <h2 class="stitle">Information Retrieval: <span style="color:var(--a2)">100 Years Old</span></h2>
+  <p class="sdesc">The first retrieval system was described in 1920. BM25 has been iterating since 1980-1997. Modern RAG inherits a century of IR science — and sometimes reinvents what was already solved.</p>
 
   <div class="tbox">
-    <div class="tbox-title">IR Timeline</div>
-    <div class="code-box">1920   — First retrieval system described
-1970s  — TF-IDF formalized (term freq × inverse doc freq)
-1980–97— BM25 developed iteratively (Best Matching 25)
-2000s  — Elasticsearch / Lucene productionizes BM25
-2017   — Transformers → dense embeddings → semantic search
-2020   — RAG paper (Lewis et al.) formalizes retrieval + LLM
-2023+  — Agentic RAG: agent decides what/when to retrieve</div>
+    <div class="tbox-title">IR Timeline: A Century of Retrieval Science</div>
+    <table class="compare-table">
+      <thead><tr><th>Year</th><th>Milestone</th></tr></thead>
+      <tbody>
+        <tr><td>1920</td><td>First retrieval system described — the core idea: rank documents by relevance to query</td></tr>
+        <tr><td>1970s</td><td>TF-IDF formalized: term frequency × inverse document frequency</td></tr>
+        <tr><td>1980–1997</td><td>BM25 (Best Matching 25) developed iteratively — adds document-length normalization, saturation function; still powers Elasticsearch</td></tr>
+        <tr><td>2000s</td><td>Elasticsearch/Lucene productionizes BM25 for enterprise search</td></tr>
+        <tr><td>2017</td><td>Transformers → dense embeddings → semantic/neural retrieval becomes viable</td></tr>
+        <tr><td>2020</td><td>RAG paper (Lewis et al., Facebook) formalizes retrieve + generate paradigm</td></tr>
+        <tr><td>2023+</td><td>Agentic RAG: agent decides what to retrieve, when to retrieve, and how many hops</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Prof.'s observation:</strong> "Information retrieval has been around for at least 100 years. The first retrieval system was described in 1920. The core idea hasn't changed: rank documents based on how relevant they are to a given query." Modern RAG is IR applied at LLM inference time — with better embeddings, but the same fundamental problem.</p>
   </div>
 
-  <div class="g2" style="margin-top:.8rem;margin-bottom:1rem">
-    <div class="card"><div class="ct" style="color:var(--a1)">BM25 vs TF-IDF</div><div class="cb">TF-IDF = term frequency × inverse document frequency. BM25 adds document-length normalization — longer docs shouldn't score higher just for having more term occurrences. Powers Elasticsearch. Iterating since 1980-1997.</div></div>
-    <div class="card"><div class="ct" style="color:var(--a3)">Context Engineering</div><div class="cb">Providing the RIGHT information + the right instructions to the LLM. RAG (retrieval) and Agents (tool use) are the two primary patterns. Frontier models are enough for 99.99% of use cases through context engineering alone.</div></div>
+  <div class="tbox">
+    <div class="tbox-title">When Naive RAG Was Overkill: The Leave Application Case</div>
+    <p>Prof. shared a case where a student implemented naive RAG for an employee leave application system. The queries were things like "how to apply for casual leave" and the documents were HR policy PDFs. <strong>This was overkill.</strong></p>
+    <p>All queries and documents shared the same HR vocabulary ("leave," "application," "approval," "policy," "days"). There was no semantic gap — users and documents used the same words. A well-implemented Elasticsearch BM25 search would have achieved the same results at 10% of the complexity. The lesson: <em>choose the right tool for the job</em>. Semantic RAG shines when there is a vocabulary mismatch between queries and documents. Don't apply it blindly.</p>
+    <p><strong>Federated learning note:</strong> If asked whether federated learning changes the ML concepts here — no. Federated learning is a systems/engineering concern (where data is stored, how operations are distributed). The core ML, loss functions, and algorithms are identical. It is implementation detail, not deep learning theory.</p>
   </div>
 
-  <div class="tbox" style="margin-bottom:1rem">
-    <div class="tbox-title">RAG Progression: Naive → Hybrid → Agentic</div>
-    <ul class="step-list">
-      <li><span class="sn">1</span><strong style="color:var(--a2)">Naive RAG</strong> — query → single vector search → top-K chunks → LLM. Fails on multi-hop, lexical gaps, no reranking.</li>
-      <li><span class="sn">2</span><strong style="color:var(--a1)">Hybrid RAG</strong> — BM25 + vector search → RRF merger → cross-encoder reranking → LLM. Gold standard.</li>
-      <li><span class="sn">3</span><strong style="color:var(--a5)">Agentic RAG</strong> — agent decides what to retrieve, can multi-hop, queries multiple sources, synthesizes. State-of-the-art.</li>
-    </ul>
-  </div>
-
-  <div class="kfact"><strong>Multi-hop RAG (government office analogy):</strong> First officer directs you to second officer → second to third → final answer. Naive RAG stops at the first officer. Agentic RAG follows the chain.</div>
-  <div class="kfact"><strong>Why early RAG was sometimes overkill:</strong> Some early RAG applications could have been replaced by simple Elasticsearch — semantic search was unnecessary when queries and documents shared vocabulary.</div>
-  <div class="kfact"><strong>Why you cannot fine-tune on the full database:</strong> $500M cost and 3 weeks training per update. RAG answers queries over live, changing data that cannot be baked into weights.</div>
-  <div class="misconception">Semantic vector search is always better than BM25.</div>
-  <div class="correction">When query and document vocabulary overlap well (exact product names, codes, IDs), BM25 can outperform dense retrieval. Hybrid search captures the best of both.</div>
+  <div class="kfact"><strong>RAG evolution:</strong> Naive RAG (one vector search) → Hybrid RAG (BM25 + dense + RRF + rerank) → Agentic RAG (LLM decides when/what to retrieve, can multi-hop). Each generation fixes the previous one's failure modes.</div>
+  <div class="kfact"><strong>BM25 vs TF-IDF:</strong> TF-IDF = raw term frequency × log(N/df). BM25 adds: (1) a saturation function on term frequency (prevents very frequent terms from dominating), (2) document-length normalization (prevents long docs from unfairly accumulating high scores). Both are sparse retrieval — no embeddings, no GPU.</div>
 </section>
 
 <div class="quizsec" id="quiz6">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">Quiz 6</div><div><div class="qtitle">IR History · BM25 · Production RAG Stacks</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
-    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q6fill"></div></div><span class="sbval" id="q6score">0 / 5</span></div>
+    <div class="qheader"><div class="qbadge">📝 Quiz 6</div><div><div class="qtitle">IR History · BM25 · Production RAG · Context Engineering</div><div class="qsubtitle">6 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q6fill"></div></div><span class="sbval" id="q6score">0 / 6</span></div>
     <div id="q6qs"></div>
-    <div class="qresult" id="q6res"><div class="remoji" id="q6emoji"></div><div class="rscore" id="q6rtxt"></div><div class="rmsg" id="q6rmsg"></div><button class="rretry" onclick="retryQuiz(6)">Retry</button></div>
+    <div class="qresult" id="q6res"><div class="remoji" id="q6emoji"></div><div class="rscore" id="q6rtxt"></div><div class="rmsg" id="q6rmsg"></div><button class="rretry" onclick="retryQuiz(6)">↺ Retry</button></div>
   </div>
 </div>
 
-<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 8 (Thursday)<br>Prof. Deepak Subramani · IISc Bengaluru</footer>
+<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 8 (Thursday) · May 28<br>Prof. Deepak Subramani · IISc Bengaluru · 6 Quizzes · 36 Questions</footer>
 
 <script>
 window.addEventListener('scroll',function(){document.getElementById('pbar').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%'});
 var QUIZZES=[null,
-{title:'SFT vs RLHF · Preference Data',qs:[
+/* ===== QUIZ 1 ===== */
+{title:'SFT vs RLHF · Preference Data · Netflix Analogy',qs:[
+  {q:'An expert translator can complete ~5 sentence pairs per hour at ₹4,000/day. What is the cost of 100,000 SFT training pairs for a translation task?',
+   opts:['₹10 lakh (₹1 million)','₹1 crore (₹10 million)','₹50 crore','₹5 lakh'],
+   ans:1,exp:'✅ Cost per pair: ₹4,000/day ÷ 40 pairs/day = ₹100/pair. Total for 100K pairs: 100,000 × ₹100 = ₹1,00,00,000 = ₹1 crore. This is the concrete calculation from the lecture demonstrating why SFT at scale is expensive. For tasks requiring domain experts (medical, legal, specialized technical), the cost per pair is even higher.'},
+  {q:'The Netflix rating analogy illustrates which key insight about collecting training signal for RLHF?',
+   opts:['Streaming services use reinforcement learning for content recommendation','Humans are more reliable at making RELATIVE comparisons (A vs B is better) than at ABSOLUTE ratings (1-5 stars) — preference data is cleaner and cheaper to collect','Netflix uses RLHF to train its recommendation algorithm on user preference data','Subscription revenue data can serve as a direct reward signal'],
+   ans:1,exp:'✅ Netflix found 1-5 star ratings were noisy and inconsistent — users struggled with absolute scoring. Thumbs up/down gave cleaner signal because comparison is cognitively easier than scoring. RLHF applies the same insight: instead of asking humans to write correct outputs (expensive, requires expertise), ask them "which response is better?" Easier judgment, cheaper per signal, more consistent.'},
   {q:'The primary reason RLHF is more cost-effective than SFT at scale is:',
-   opts:['RLHF requires fewer GPU hours','RLHF uses synthetic data — no humans needed','RLHF only requires humans to COMPARE two outputs (binary preference), not write full correct outputs from scratch','RLHF trains a smaller model than SFT'],
-   ans:2,exp:'✅ SFT: human expert must produce a full correct output (entire translation, full code solution). Expensive, slow, limited by expert availability. RLHF: show human two model outputs → pick which is better. ~4× cheaper per signal. At scale, this difference allows RLHF to collect orders of magnitude more training signal.'},
-  {q:'The Netflix analogy in the lecture illustrates that:',
-   opts:['Streaming companies use AI for content recommendation','Humans are better at making relative comparisons (A vs B) than absolute ratings (1-5 stars) — preference data is cleaner','Netflix uses RLHF to train its recommendation model','Subscription data can be used as reward signal'],
-   ans:1,exp:'✅ Netflix found 1-5 star ratings were noisy (users became "movie critics"). Switching to thumbs up/down gave cleaner, more consistent signal. Similarly in RLHF: "which response is better?" gives cleaner signal than "rate this response 1-10." Humans are more reliable as judges/rankers than as absolute scorers.'},
-  {q:'Supervised Fine-Tuning (SFT) updates which parts of the model?',
-   opts:['Only the final linear layer (LM head)','Only the attention layers, keeping FFN frozen','ALL weights and biases of the model (with a lower learning rate than pre-training)','Only newly added adapter layers (like LoRA)'],
-   ans:2,exp:'✅ Full SFT updates ALL weights with a lower learning rate. The rationale: the weights are already in a "good region" of parameter space (from pre-training) and the local loss landscape around that point is approximately convex — so SGD converges reliably without resetting to random initialization.'},
-  {q:'A key advantage of RLVR (Reinforcement Learning with Verifiable Rewards) over RLHF is:',
-   opts:['RLVR is always faster to train','RLVR eliminates the need for GPU clusters','RLVR uses deterministic verification (e.g., running code tests, checking math) rather than a learned reward model — cheaper, more reliable for tasks with knowable ground truth','RLVR requires no training data at all'],
-   ans:2,exp:'✅ When ground truth is verifiable (code: does it pass unit tests? math: is the answer correct?), you can skip the expensive reward model entirely. The verifier is a deterministic function — no noise, no hallucination, no model to train. DeepSeek R1 used RLVR (pure RL on verified math/code rewards) and achieved state-of-the-art results.'},
-  {q:'The RLHF pipeline step where "the reward model REPLACES the human" means:',
-   opts:['Human annotators are fired permanently','The reward model scores outputs automatically during RL training — providing feedback at ML training speed without requiring a human for every sample','The reward model generates new training data for the LLM','The reward model becomes the new LLM'],
-   ans:1,exp:'✅ RLHF setup: (1) Collect human preference data. (2) Train reward model on those preferences. (3) Use reward model to automatically score LLM outputs during RL. The reward model acts as a learned proxy for human judgment — fast enough for thousands of RL training steps per second, unlike actual human annotation.'}
+   opts:['RLHF requires fewer GPU hours during training','RLHF uses entirely synthetic data without human involvement','RLHF only requires humans to compare two outputs rather than write complete correct outputs from scratch — ~4× cheaper per signal unit','RLHF trains a smaller model that fits on fewer GPUs'],
+   ans:2,exp:'✅ SFT: human expert must produce a complete correct output (full translation, working code solution, comprehensive summary). Expensive and slow. RLHF: show human two model outputs → pick better one. ~4× cheaper per unit. The preference judgment is simpler than generation. At scale: RLHF can generate 4× more training signal for the same human annotation budget.'},
+  {q:'During RLHF preference collection, model outputs are generated using:',
+   opts:['Greedy decoding (temperature=0) to ensure deterministic outputs','Stochastic sampling (temperature>0, Top-K/Top-P) to generate DIVERSE outputs — if all outputs are identical, humans cannot meaningfully compare them','Beam search to find the single most probable completion','Weighted averaging of multiple forward passes'],
+   ans:1,exp:'✅ For meaningful preference comparisons, the two (or more) outputs shown to annotators must be different. Greedy decoding (temperature=0) always produces the same output — comparing identical responses is meaningless. Stochastic sampling generates diverse outputs that span different quality levels, giving annotators something meaningful to compare.'},
+  {q:'Which statement best describes the role of the reward model in the RLHF pipeline?',
+   opts:['The reward model generates new training prompts for the LLM','The reward model IS the LLM after alignment training is complete','The reward model is a trained classifier that scores LLM outputs — replacing slow, expensive human annotation with fast, scalable automated scoring during RL training','The reward model is only used at inference time, not during RL training'],
+   ans:2,exp:'✅ RLHF steps: (1-3) collect human preferences → (4) train reward model on preferences → (5) reward model REPLACES the human: during RL optimization, the LLM generates outputs and the reward model scores them instantly at training speed. Without the reward model, you would need human feedback on millions of RL training steps — physically impossible. The reward model is a learned proxy for human judgment.'},
+  {q:'SFT and RLHF both update which model parameters?',
+   opts:['SFT updates only the LM head; RLHF updates all layers','SFT updates attention layers; RLHF updates FFN layers','Both update ALL weights and biases — the full model — but SFT uses cross-entropy on labeled data while RLHF uses RL objectives on reward signals','Neither updates the embedding matrix — it is frozen after pre-training'],
+   ans:2,exp:'✅ Both SFT and RLHF perform full fine-tuning: all weights and biases are updated (not just specific layers). The difference is in the LOSS SIGNAL: SFT uses cross-entropy with token-level labels (dense supervision). RLHF uses RL objectives (PPO/GRPO) with sequence-level reward signals (sparse supervision). Same optimization mechanism (SGD/Adam backprop), different signal source.'}
 ]},
-{title:'Reward Models · RL Concepts',qs:[
-  {q:'In the RL framework applied to LLM training, the "action" corresponds to:',
-   opts:['The gradient update to model weights','The model\'s generated text/response','The temperature used during sampling','The training batch selected for each iteration'],
-   ans:1,exp:'✅ RL → LLM mapping: Agent=LLM. State=prompt+conversation context. Action=generated text (the response). Reward=score from reward model or verifier. Policy=the LLM\'s weights (what determines action given state). Training objective: update the policy to maximize expected reward.'},
-  {q:'Why is RL suitable for training on preference data, when cross-entropy loss is not?',
-   opts:['RL is faster to compute than cross-entropy','Cross-entropy requires probability distributions; RL works with discrete rewards','Preference data provides ONE reward for an ENTIRE generated sequence — not token-level labels. RL is designed for sparse, late, delayed reward signals. Cross-entropy requires dense token-level targets.','Cross-entropy cannot handle sequences longer than 512 tokens'],
-   ans:2,exp:'✅ Cross-entropy needs ground truth at every token position (dense supervision). Preference data says "response A is better than response B" — ONE signal for HUNDREDS of tokens. RL handles exactly this: sparse rewards that arrive after the entire action (response) is completed. PPO, GRPO handle the credit assignment problem of mapping late rewards to individual token decisions.'},
-  {q:'What type of model is typically used as a reward model in RLHF?',
-   opts:['A full generative model (same size as the LLM being trained)','A simple lookup table of preference scores','A smaller classification model (e.g., BERT-like) that takes LLM output as input and predicts a scalar preference score','A retrieval system that finds similar training examples'],
-   ans:2,exp:'✅ The reward model is a predictive AI classifier, NOT a generative model. It takes the prompt + LLM response as input and outputs a scalar score (how good is this response?). It is trained on human preference data (pairs with labels). Typically much smaller than the LLM — inference must be fast during RL training.'},
-  {q:'RLAIF (Reinforcement Learning from AI Feedback) uses:',
-   opts:['Random reward signals generated algorithmically','A verifiable ground-truth checker','A separate AI model (e.g., a more capable LLM) as the judge/evaluator instead of humans or a trained reward model','The same LLM to evaluate its own outputs'],
-   ans:2,exp:'✅ RLAIF: substitute human preference collectors with a capable AI judge (e.g., GPT-4 or Claude rating responses). Advantages: faster, cheaper, scalable. Disadvantages: AI judge may have its own biases, can be manipulated if the generator learns to fool the AI judge. Used when human annotation is too slow or expensive.'},
-  {q:'The RL objective in RLHF is to:',
-   opts:['Minimize the cross-entropy loss on the pre-training corpus','Maximize the expected reward from the reward model, E[R(generated_text)]','Minimize the KL divergence between training and validation distributions','Maximize the log-likelihood of the SFT dataset'],
-   ans:1,exp:'✅ RLHF objective: maximize E_π[R(x)] where π is the LLM policy (weights), x is the generated text, and R is the reward model score. Algorithms like PPO constrain how much the policy can change per step (prevents reward hacking and catastrophic forgetting of pre-training knowledge) while maximizing this expectation.'}
+/* ===== QUIZ 2 ===== */
+{title:'Reward Models · RL Framework · RLHF vs RLVR',qs:[
+  {q:'In the RL framework applied to LLM training, the "policy" corresponds to:',
+   opts:['The reward model that scores outputs','The training data distribution','The LLM\'s weights and biases — the learned parameters that determine what action (text) is generated given a state (prompt)','The temperature used during sampling'],
+   ans:2,exp:'✅ RL policy π(action|state) = probability of taking action given state. For LLMs: π(generated_text | prompt) = determined by the LLM\'s weights and biases. The RL training objective: update the policy (weights) to maximize expected reward. PPO/GRPO are the optimization algorithms that do this safely without diverging too far from the initial policy.'},
+  {q:'Why cannot standard cross-entropy loss be used to train on preference data?',
+   opts:['Cross-entropy requires large batch sizes unavailable for preference learning','Cross-entropy can only be applied to classification tasks, not generation tasks','Cross-entropy requires a ground-truth label at EVERY token position — but preference data gives ONE reward signal for the ENTIRE generated sequence; RL algorithms handle this sparse, sequence-level signal','Cross-entropy loss would require computing gradients through the reward model, which is not differentiable'],
+   ans:2,exp:'✅ SFT with cross-entropy: for a 200-token response, you need 200 ground-truth labels (one per position). Preference data: you have "response A > response B" — one bit of information for the entire sequence. RL credit assignment: PPO/GRPO figure out which tokens in the response contributed to the high/low reward, distributing that single sequence-level reward back across all tokens.'},
+  {q:'A reward model in RLHF is architecturally best described as:',
+   opts:['A copy of the original LLM fine-tuned to generate reward scores','A rule-based system using predefined quality criteria','A smaller BERT-like CLASSIFICATION model — a predictive AI — that takes (prompt, response) as input and outputs a scalar reward predicting human preference','A lookup table mapping responses to pre-computed human ratings'],
+   ans:2,exp:'✅ The reward model is a PREDICTIVE AI classifier (typically BERT-like), NOT a generative model. Input: (prompt + LLM response) → Output: a single scalar reward score. Trained on human preference pairs. Typically much smaller than the LLM being trained (faster inference needed during RL). This is a fascinating architecture: a predictive AI model embedded inside a generative AI training pipeline.'},
+  {q:'RLVR (Verifiable Rewards) was used by DeepSeek R1. What tasks are ideal candidates for RLVR?',
+   opts:['Creative writing and open-ended conversation — where quality is subjective','Tasks where the ground truth can be verified deterministically: math (check answer against known solution), code (execute and run test suite), formal logic','Tasks where the reward model has been trained on millions of examples','Long-form text generation where humans can most reliably evaluate quality'],
+   ans:1,exp:'✅ RLVR requires verifiable ground truth. Math: known correct answers. Code: runnable tests (does `assert output == expected_output` pass?). Physics: conservation laws. These give deterministic rewards with zero noise — better than any learned reward model. DeepSeek R1 achieved frontier-level reasoning using primarily RLVR (math/code verification) with minimal human annotations.'},
+  {q:'The RL training objective in RLHF is to:',
+   opts:['Minimize the cross-entropy loss between model outputs and pre-training corpus','Maximize E[R(generated_text)] — the expected reward from the reward model — while staying close to the initial policy to prevent reward hacking','Minimize the KL divergence between the LLM and the reward model\'s distribution','Maximize the perplexity of the validation set'],
+   ans:1,exp:'✅ RLHF objective: maximize E_π[R(x)] where π = LLM policy (weights), x = generated text, R = reward model score. PPO adds a KL divergence penalty: don\'t let the policy deviate too far from the initial SFT model. Why the KL penalty? Without it, the model might "reward hack" — learn to generate responses that fool the reward model without actually being better (e.g., very long responses that overwhelm the classifier).'},
+  {q:'RLAIF (AI Feedback) differs from RLHF in that:',
+   opts:['RLAIF uses code execution to verify answers; RLHF uses human ratings','RLAIF is only applicable for math tasks; RLHF works for any task','RLAIF uses a capable AI model (e.g., Claude, GPT-4) as the judge instead of human annotators — enabling massive scale without human bottlenecks','RLAIF requires no reward model training; RLHF requires an explicit reward model'],
+   ans:2,exp:'✅ RLAIF: substitute human annotators with a capable AI judge. A frontier model evaluates responses ("Is Response A better than Response B?"). This scales to billions of comparisons per day at near-zero marginal cost. Disadvantage: the AI judge can have systematic biases; the generator may learn to game the AI judge rather than genuinely improve. Anthropic\'s Constitutional AI is a prominent RLAIF approach.'}
 ]},
-{title:'RAG Architecture · Sparse vs Dense',qs:[
-  {q:'The retriever in a RAG system has TWO jobs. What are they?',
-   opts:['Translate queries and generate answers','Tokenize inputs and embed outputs','INDEXING (process and store external memory for efficient search) and QUERYING (find relevant chunks for a given user query)','Train the embedding model and update the vector database'],
-   ans:2,exp:'✅ Retriever = (1) INDEXING: process documents (chunk, embed, store in vector DB or inverted index). Done offline. (2) QUERYING: at inference time, embed the user query → search indexed store → return top-K relevant chunks. These chunks are then concatenated with the user prompt before LLM generation.'},
-  {q:'BM25 (used in Elasticsearch) is an example of:',
-   opts:['Dense / semantic retrieval using vector embeddings','Sparse / lexical / term-based retrieval','Neural retrieval requiring GPU inference','Hybrid retrieval combining BM25 and embeddings'],
-   ans:1,exp:'✅ BM25 = Best Matching 25 — a term frequency-inverse document frequency (TF-IDF) variant. It ranks documents by exact term overlap, adjusted for document length. No GPU needed. Very fast. Production-grade (powers Elasticsearch). Weakness: "hot dog" matches "dog" query; synonyms not handled; semantic similarity ignored.'},
-  {q:'Why does dense (embedding-based) retrieval handle the "hot dog" problem better than sparse retrieval?',
-   opts:['Dense retrieval filters out stop words like "hot"','Dense retrieval uses exact substring matching','Dense retrieval embeds both query and documents into a vector space where semantic similarity is captured — "hot dog" and "dog" land in different regions because their meaning differs','Dense retrieval uses keyword blacklists to filter out food terms'],
-   ans:2,exp:'✅ Dense retrieval: embed "brown coloured dog" → vector near dog-related content. Embed "hot dog" → vector near food-related content. Cosine similarity correctly distinguishes them. Sparse retrieval: "dog" in "brown coloured dog" matches "dog" in "hot dog" — same term, different meaning. Semantic retrieval solves the polysemy problem.'},
-  {q:'HNSW (Hierarchical Navigable Small World) is:',
-   opts:['A transformer architecture variant for retrieval tasks','An approximate nearest neighbor (ANN) algorithm used in vector databases — current state-of-the-art for speed/recall tradeoff','A hierarchical chunking strategy for RAG documents','A technique for compressing large language models'],
-   ans:1,exp:'✅ HNSW = a proximity graph with multiple layers (coarse at top, fine at bottom). Navigation: enter at coarse layer → find approximate nearest cluster → descend to fine layer for precise search. Used by Milvus, Weaviate, Qdrant. Offers state-of-the-art recall/speed tradeoff among ANN algorithms.'},
-  {q:'The key difference between a Bi-Encoder and a Cross-Encoder in retrieval reranking is:',
-   opts:['Bi-encoders are slower; cross-encoders are faster','Bi-encoders encode query and document independently (fast, used for recall stage); Cross-encoders encode them jointly (slow, much higher precision, used for reranking)','Bi-encoders produce scalar scores; cross-encoders produce vector scores','Bi-encoders require GPU; cross-encoders work on CPU only'],
-   ans:1,exp:'✅ Two-stage retrieval: Stage 1: Bi-encoder — embed query and all documents INDEPENDENTLY → cosine similarity → fast → retrieve top ~100 candidates. Stage 2: Cross-encoder — pass (query, document) pair TOGETHER → full interaction → much better relevance judgment → pick top 5. Stage 2 is 100× slower but far more accurate.'}
+/* ===== QUIZ 3 ===== */
+{title:'RAG Architecture · Sparse vs Dense · Hot Dog Problem',qs:[
+  {q:'The "passbook analogy" for context engineering illustrates:',
+   opts:['That bank passbooks can be used as training data for financial LLMs','The two-stage architecture of RAG: retriever (passbook lookup) and generator (bank teller)','That the model needs BOTH good instructions AND the relevant context — "update the passbook" requires knowing which bank, account number, location, and balance','That personal assistants should use RAG to answer questions about bank accounts'],
+   ans:2,exp:'✅ Prof.: "If you ask your personal assistant to update your passbook, that\'s a vague instruction. They also need: which bank, location, account number, customer details — that\'s the context." The passbook example shows that instructions alone are insufficient. Context engineering = designing both the instruction component AND the information component of the input to the LLM.'},
+  {q:'Why is putting the entire enterprise knowledge base directly into the LLM context window impossible?',
+   opts:['Context windows have a maximum size of exactly 4096 tokens','Enterprise databases are always stored in proprietary formats incompatible with LLM tokenizers','A large knowledge base might have trillions of tokens, and attention complexity is O(n²) — trillions² attention operations is computationally impossible','LLMs cannot process text longer than the pre-training sequence length'],
+   ans:2,exp:'✅ Attention complexity O(n²): for n=30 trillion tokens, you need 30T² ≈ 900 septillion (9×10²³) attention scores — orders of magnitude beyond any feasible computation. Even the most advanced LLMs (128K context) can process ~100K tokens. RAG solves this by retrieving only the relevant subset (typically 5-20 chunks = thousands of tokens) rather than the full database.'},
+  {q:'The "hot dog problem" illustrates the failure mode of:',
+   opts:['Dense semantic retrieval — because semantic embeddings confuse hot dogs with dogs','Sparse term-based retrieval — "hot dog" matches a query for "dog" because exact term matching ignores meaning','Cross-encoder reranking — because cross-encoders cannot distinguish food from animals','Product Quantization — because PQ compression loses the distinction between food and animal terms'],
+   ans:1,exp:'✅ BM25/TF-IDF: match documents containing query terms. Query "brown coloured dog" contains "dog." Document "hot dog recipe" contains "dog." BM25 gives this a non-zero score. The problem: "dog" in "hot dog" is a food term, completely unrelated. Dense retrieval solves this: embed "brown coloured dog" → animal vector region. Embed "hot dog" → food vector region. Cosine similarity correctly separates them.'},
+  {q:'A RAG retriever has TWO distinct jobs. Which pair correctly describes them?',
+   opts:['Train the embedding model AND evaluate retrieval quality','Translate queries into SQL AND execute SQL queries against the database','INDEXING (chunk documents, embed, store in vector DB offline) AND QUERYING (embed user query at inference time, find relevant chunks via ANN search)','Generate hypothetical answers AND validate them against ground truth'],
+   ans:2,exp:'✅ Retriever = (1) INDEXING phase (offline): split documents into chunks → embed with an embedding model → store in vector database with metadata. This is done once (and re-done when database updates). (2) QUERYING phase (inference time): for each user query, embed the query → search the vector index via ANN → return top-K most similar chunks → inject into LLM context.'},
+  {q:'Dense embedding retrieval handles synonyms and paraphrases better than BM25 because:',
+   opts:['Dense retrieval uses a larger vocabulary, capturing more word variations','Dense retrieval processes documents after retrieval to expand synonym matches','Dense retrieval maps query and documents into a vector space where SEMANTIC MEANING is captured — "car" and "automobile" land near each other regardless of spelling; BM25 would not match "car" in a document containing only "automobile"','Dense retrieval applies stemming and lemmatization that BM25 does not'],
+   ans:2,exp:'✅ A good embedding model places semantically similar text near each other in the vector space: "car" and "automobile" → close vectors. "happy" and "joyful" → close vectors. Cross-lingual: "dog" (English) and "perro" (Spanish) → close vectors. BM25 works on exact term overlap — "car" does not match "automobile." Dense retrieval bridges the vocabulary gap between how users phrase queries and how documents are written.'},
+  {q:'The two main patterns for context engineering (providing context to an LLM) are:',
+   opts:['Pre-training (bake knowledge into weights) and SFT (update weights with new knowledge)','System prompt and user prompt — the two components of every LLM API call','RAG (retrieve relevant chunks from external memory) and Agents (use tools to dynamically perceive, plan, and gather context)','In-context learning (few-shot examples) and fine-tuning (weight updates)'],
+   ans:2,exp:'✅ Prof. identified two dominant patterns: (1) RAG — retrieve from a pre-indexed external memory; good for static knowledge bases. (2) Agents — the LLM uses tools (web search, code execution, API calls) to dynamically gather the context it needs; good for real-time or multi-step tasks. Both operate WITHOUT modifying model weights — they are inference-time context provision strategies.'}
 ]},
-{title:'Hybrid RAG · HyDE · Query Rewriting',qs:[
-  {q:'Reciprocal Rank Fusion (RRF) in hybrid RAG combines:',
-   opts:['Multiple LLM responses into one coherent answer','BM25 lexical search results AND dense vector search results into a single merged ranked list — improving recall by 10-30%','Multiple embedding models\' outputs into one vector','User query rewrites into a single canonical query'],
-   ans:1,exp:'✅ RRF merges two rank lists: (1) BM25 ranks by term overlap. (2) Vector DB ranks by semantic similarity. RRF formula: score = Σ 1/(rank_in_list + k). Merging recovers documents that rank high in either list but may not top both. Empirically improves context recall by 10-30%. Now the production standard for RAG.'},
-  {q:'In HyDE (Hypothetical Document Embedding), what is embedded and used for retrieval?',
-   opts:['The original user query (same as standard dense retrieval)','A HYPOTHETICAL ANSWER generated by the LLM in response to the query — then real documents semantically similar to this hypothetical answer are retrieved','The concatenation of query + retrieved documents','The user\'s chat history'],
-   ans:1,exp:'✅ HyDE: (1) User query → LLM → hypothetical answer ("The capital of Brazil is..."). (2) Embed the hypothetical answer (not the question). (3) Search vector DB for real documents with similar embeddings. (4) Use REAL documents (not hypothetical) for generation. Why it works: hypothetical answers are in the same semantic space as real document content.'},
-  {q:'Query rewriting in RAG improves retrieval because:',
-   opts:['It shortens queries to fit within the vector database token limit','It translates queries into SQL before retrieval','It rewrites vague or context-dependent user queries into explicit, self-contained search queries that match document vocabulary better','It deduplicates similar queries to reduce vector database load'],
-   ans:2,exp:'✅ Users write queries like "What did the second paper say about attention?" — which references conversational context not in the query text. Query rewriting: LLM expands this to "What does the paper [Full Title] say about attention mechanisms?" The explicit, standalone query retrieves the right chunks much more reliably.'},
-  {q:'Why does naive RAG fail for questions requiring information from MULTIPLE document chunks?',
-   opts:['Naive RAG can only process documents under 10KB','Naive RAG compresses all chunks into one embedding before retrieval','Naive RAG is single-hop — it retrieves once and generates immediately, with no ability to follow leads or synthesize across multiple retrieval steps','Naive RAG stores documents in the wrong file format'],
-   ans:2,exp:'✅ Naive RAG: query → retrieve top-K chunks → LLM generates. No multi-hop. If the answer requires: "find paper A" → "find the follow-up paper B that author X wrote after A" → "compare claims", naive RAG fails because it cannot iteratively retrieve. Agentic RAG solves this by having the LLM decide whether to retrieve again based on intermediate results.'},
-  {q:'Maximum Marginal Relevance (MMR) in chunk selection ensures:',
-   opts:['Only the most recent documents are selected','Retrieved chunks are both relevant to the query AND diverse from each other — preventing redundant chunks from the same section','All chunks score above a minimum similarity threshold','The total token count of selected chunks stays under the context limit'],
-   ans:1,exp:'✅ MMR selects K chunks from N candidates that maximize: relevance to query AND diversity from already-selected chunks. Without MMR, you might return 5 near-identical chunks from the same paragraph. MMR picks chunks spread across different parts of the relevant content, giving the LLM a more complete, non-redundant picture of the information.'}
+/* ===== QUIZ 4 ===== */
+{title:'Hybrid RAG · RRF · HyDE · Multi-hop · Production Stack',qs:[
+  {q:'The JEE Mains percentile analogy for Reciprocal Rank Fusion (RRF) illustrates:',
+   opts:['That entrance exams use AI for grading, similar to how LLMs use rewards','JEE Mains and RAG both require retrieval of relevant information from large databases','Just as JEE Mains uses percentile ranks (not raw scores) to fairly compare students across different sessions, RRF uses rank positions (not raw similarity scores) to fairly merge two ranked lists with incomparable scales','The competitive nature of AI development mirrors competitive exam preparation'],
+   ans:2,exp:'✅ JEE Mains: Session 1 has 200 students, Session 2 has 300. You cannot compare a raw score of 80 from Session 1 with 75 from Session 2 (different difficulty). Solution: percentile rank normalizes across sessions. RRF: BM25 gives IDF-weighted counts (scale 0-100); vector DB gives cosine similarities (scale 0-1). You cannot directly compare. Solution: use rank position — RRF score = Σ 1/(rank+k). A document ranked #3 in BM25 and #3 in dense gets a better combined score than one ranked #1 in only one list.'},
+  {q:'In HyDE (Hypothetical Document Embedding), which text is ACTUALLY embedded for retrieval?',
+   opts:['The original user query (same as standard dense retrieval)','The HYPOTHETICAL ANSWER generated by the LLM — a plausible paragraph describing what the answer might look like — not the original question','The top-K retrieved documents themselves','A combined embedding of query + retrieved documents'],
+   ans:1,exp:'✅ HyDE: user query → LLM generates a hypothetical answer paragraph → embed the hypothetical answer (not the query) → search vector DB for real documents whose embeddings are close to this hypothetical answer embedding → retrieve REAL documents → use real documents for final generation. Why: a 200-token hypothetical answer embeds much closer to the matching 500-token real document than a 15-token query does. The hypothetical bridges the embedding gap.'},
+  {q:'The "government office analogy" for multi-hop RAG means:',
+   opts:['Government regulations are the primary use case for RAG applications','Multi-hop RAG requires government-approved data sources','Complex questions require chaining multiple retrieval steps — like following a chain of government officers (Officer A → room 3 → Officer B → department C → Officer C) — which naive RAG cannot do because it stops at the first officer','Government offices use vector databases to store their procedural documents'],
+   ans:2,exp:'✅ Naive RAG: one retrieval step → generate immediately. For simple questions this works. For complex questions ("What regulations govern the contractor who built building X where accident Y happened?"), you need: retrieve building owner → follow reference to contractor → retrieve contractor regulations → synthesize. Naive RAG stops at step 1. Agentic RAG follows the chain — just like navigating a multi-department government process.'},
+  {q:'The recommended production-standard RAG stack from the lecture is:',
+   opts:['FAISS + OpenAI Embeddings','Chroma + HuggingFace + BM25','Weaviate + Cohere Rerank (or Pinecone + Cohere)','Milvus + Annoy + TF-IDF'],
+   ans:2,exp:'✅ Prof.: "Weaviate + Cohere Rerank = production standard." Weaviate natively supports hybrid search (BM25 + HNSW vector search + RRF fusion built-in). Cohere Rerank provides state-of-the-art cross-encoder reranking. Pinecone + Cohere is also production-grade. Chroma = for learning/tutorials. FAISS = for offline billion-scale indices, not an end-to-end RAG product.'},
+  {q:'Query rewriting in RAG improves retrieval quality because:',
+   opts:['Shorter queries match more documents by reducing specificity','It adds metadata tags to queries for better filter matching in vector databases','Vague or context-dependent queries like "What did the second paper say?" are rewritten to explicit, self-contained queries like "What does [Paper Title] say about X?" — dramatically improving vocabulary match with indexed documents','It removes stop words that would otherwise confuse BM25 scoring'],
+   ans:2,exp:'✅ User queries in multi-turn conversations often reference prior context: "What was the limitation mentioned?" The word "limitation" exists in the document, but the pronoun-heavy phrasing doesn\'t clearly identify WHICH paper. Query rewriting: LLM + conversation history → "What limitation does [Paper X] on transformer attention describe?" This explicit, self-contained query matches the document content much more reliably in both BM25 and dense search.'},
+  {q:'Reciprocal Rank Fusion (RRF) improves context recall compared to using either BM25 or dense retrieval alone because:',
+   opts:['RRF learns which retrieval method is better for each query type','RRF averages the similarity scores from both methods, giving a more precise score','RRF captures documents that rank high in EITHER list — a document relevant via exact term match (BM25) but not semantic similarity (rare vocabulary) is captured; and vice versa for semantic-only documents','RRF eliminates duplicate chunks from the two result lists'],
+   ans:2,exp:'✅ RRF is a union with rank-based weighting. A technical document using rare acronyms (e.g., "RFC 7231") ranks highly in BM25 (exact match) but may not embed near the query. A paraphrase like "the HTTP method specification" ranks highly in dense but not BM25. RRF captures BOTH: documents that any retrieval method finds useful. Empirically: 10-30% recall improvement. This is why hybrid RAG is the production standard.'}
 ]},
-{title:'Vector Databases · ANN Algorithms',qs:[
-  {q:'Why are approximate nearest neighbor (ANN) algorithms used in vector databases instead of exact nearest neighbor search?',
-   opts:['ANN algorithms always return the wrong answer, which adds creative noise to search results','Exact nearest neighbor search is mathematically unsolvable in high dimensions','Exact search over millions of high-dimensional vectors is too slow for real-time queries; ANN trades a small amount of recall accuracy for orders-of-magnitude speed improvement','ANN uses less electricity, which reduces cloud costs'],
-   ans:2,exp:'✅ Exact cosine similarity across N documents of dimension D costs O(N·D) per query. With 10M documents at 1536 dimensions, this is billions of floating-point ops per query — infeasible in real-time. ANN algorithms (HNSW, IVF, LSH) use data structures that narrow the search space, sacrificing only a few percent recall for 100-1000× speed improvement.'},
-  {q:'HNSW achieves its state-of-the-art speed/recall tradeoff through:',
-   opts:['Storing all vectors in RAM to avoid disk reads','Randomly sampling 1% of documents to search','A hierarchical multi-layer graph where the top layer captures coarse structure and bottom layers capture fine-grained proximity — navigation starts coarse and narrows down','Splitting the vector space into axis-aligned grid cells'],
-   ans:2,exp:'✅ HNSW = Hierarchical Navigable Small World. Top layer: sparse long-range links for fast traversal. Bottom layer: dense short-range links for precise local search. Query navigation: enter at top → greedily follow links toward query vector → descend to finer layers → locate approximate nearest neighbors. This "zooming in" strategy gives excellent recall while visiting only a small fraction of all nodes.'},
-  {q:'Product Quantization (PQ) in vector databases is primarily used for:',
-   opts:['Improving recall by searching more candidates','Reducing vector storage footprint by compressing vectors into compact codes — enabling billion-scale indices to fit in RAM','Generating better embedding vectors from raw text','Reranking retrieved results using a cross-encoder'],
-   ans:1,exp:'✅ PQ splits each vector into M sub-vectors, then independently quantizes each sub-vector to one of K centroids. The result: a full 4096-dim float32 vector (16KB) is compressed to M bytes. This drastic compression enables billion-vector indices (that would need TBs of RAM) to fit in 10-100GB. PQ is often combined with IVF (IVF-PQ) in FAISS.'},
-  {q:'Locality-Sensitive Hashing (LSH) works by:',
-   opts:['Learning a neural hash function that maps semantically similar text to identical strings','Randomly projecting vectors and hashing them so similar vectors tend to land in the same hash bucket — enabling fast candidate retrieval','Sorting all vectors lexicographically to enable binary search','Clustering vectors by their L2 norm before search'],
-   ans:1,exp:'✅ LSH: choose random hyperplanes → project each vector → assign a binary hash bit per hyperplane → similar vectors have similar projections → collide in the same bucket. At query time: hash the query → look up only vectors in matching buckets. Speed increases as accuracy decreases — a coarser hash means fewer exact matches but faster lookup. LSH is simple and parallelizable but has weaker recall than HNSW at high dimensions.'},
-  {q:'The recommended production-standard vector database + reranker combination discussed in the lecture is:',
-   opts:['FAISS + BM25','Chroma + OpenAI embeddings','Weaviate + Cohere Rerank','Annoy + TF-IDF'],
-   ans:2,exp:'✅ Weaviate + Cohere Rerank is described as the current production standard for hybrid RAG. Weaviate supports both dense (HNSW) and sparse (BM25) search natively with RRF fusion built-in. Cohere Rerank provides a cross-encoder reranking step that significantly boosts precision. Pinecone + Cohere is also mentioned as a valid choice. Chroma is for learning/tutorials, not production. FAISS is for billion-scale offline indices.'}
+/* ===== QUIZ 5 ===== */
+{title:'Vector Databases · ANN Algorithms · Reranking · MMR',qs:[
+  {q:'Why are ANN (Approximate Nearest Neighbor) algorithms used instead of exact nearest neighbor search in vector databases?',
+   opts:['ANN algorithms provide more accurate results than exact search for text retrieval','Exact nearest neighbor search is mathematically impossible in >100 dimensions','Exact search over millions of high-dimensional vectors is too slow for real-time queries — ANN trades ~1-5% recall accuracy for 100-1000× speed improvement via smart data structures','ANN algorithms use less disk space, which matters for large vector databases'],
+   ans:2,exp:'✅ Exact cosine similarity search: O(N·D) per query. For N=10M documents at D=1536 dimensions = 15.36 billion floating-point operations per query. At real-time latency requirements (<100ms), this is infeasible. ANN algorithms (HNSW, IVF, LSH) narrow the search to a small subset of candidates, achieving typical recall of 95-99% in <10ms. The ~1-5% accuracy loss is acceptable for retrieval applications.'},
+  {q:'HNSW achieves state-of-the-art speed/recall tradeoff through which mechanism?',
+   opts:['Randomly sampling 5% of all vectors for fast approximate matching','Compressing all vectors to 8-bit precision before search','A hierarchical multi-layer graph: top layers capture coarse long-range structure for fast traversal; bottom layers capture fine-grained proximity. Navigation starts at the top and zooms in.','Sorting all vectors by their L1 norm to enable binary search'],
+   ans:2,exp:'✅ HNSW = Hierarchical Navigable Small World. Layer structure: each layer contains a random subset of vectors. Layer 0 (bottom, densest): local neighborhood connections. Layer N (top, sparsest): long-range "highway" connections for fast traversal. Query: enter at top layer, greedily follow edges toward query vector, descend to finer layers. Like navigating a city: use highways for long distances, local roads for precision. State-of-the-art recall-per-millisecond.'},
+  {q:'What does "approximate" mean in the context of HNSW?',
+   opts:['HNSW only works on approximately normalized vectors','HNSW sometimes returns the wrong document — it misses ~1-5% of the true nearest neighbors in exchange for 100-1000× speed improvement','HNSW produces approximate probability scores, not exact cosine similarities','HNSW is only an approximate implementation of exact search that has occasional bugs'],
+   ans:1,exp:'✅ ANN: search finds the k-nearest vectors in most (but not all) cases. HNSW with typical settings achieves ~95-99% recall (finds 95-99% of the true top-k results). The 1-5% miss rate means occasionally retrieving a slightly less relevant document. For retrieval tasks this is acceptable — you then have a reranker in stage 2 to further refine. The speed gain (from seconds to milliseconds) far outweighs the small accuracy loss.'},
+  {q:'The bi-encoder vs cross-encoder distinction in two-stage reranking is:',
+   opts:['Bi-encoders use bidirectional attention; cross-encoders use causal attention','Bi-encoders encode query and documents INDEPENDENTLY (fast, enables pre-computed document indices); cross-encoders encode the QUERY+DOCUMENT PAIR together (slow but much more accurate — sees interaction between them)','Bi-encoders are used for documents; cross-encoders are used for queries only','Bi-encoders require more GPU memory; cross-encoders run on CPU'],
+   ans:1,exp:'✅ Bi-encoder: embed query independently; embed each document independently (can be done offline). At query time: compare query embedding against pre-computed document embeddings via cosine similarity. Very fast. Cross-encoder: concatenate (query, document) → run through transformer together → output relevance score. Sees full interaction between query and document tokens. Much higher precision — but you cannot pre-compute; must run inference for every (query, document) pair at query time.'},
+  {q:'Maximum Marginal Relevance (MMR) addresses which specific problem in chunk selection?',
+   opts:['The problem of retrieving chunks that are too long for the context window','The problem of chunks being from outdated documents','Retrieving redundant chunks — multiple nearly identical excerpts from the same section that waste context space and provide no new information','The problem of BM25 scores being incompatible with cosine similarity scores'],
+   ans:2,exp:'✅ Without MMR: top-5 cosine similarity might return 5 nearly identical excerpts from paragraphs 2, 3, 4, 5, 6 of the same document section — all highly similar to the query AND highly similar to each other. MMR selects chunks that are: (1) similar to the query AND (2) diverse from already-selected chunks. Result: 5 chunks from different sections, giving the LLM a much more complete, non-redundant picture of the relevant content.'},
+  {q:'Product Quantization (PQ) is primarily used in vector databases for:',
+   opts:['Improving retrieval precision by computing more accurate distance metrics','Reducing the storage footprint of embeddings by compressing them into compact codes — enabling billion-scale indices in manageable memory','Accelerating cross-encoder reranking by pre-computing interaction features','Translating queries from natural language to SQL for structured databases'],
+   ans:1,exp:'✅ PQ splits each D-dimensional vector into M sub-vectors (each D/M dimensional), then quantizes each sub-vector to one of K centroids (typically K=256). Storage: instead of D float32 values (~6KB for D=1536), you store M bytes. Compression ratio: 1536×4 bytes = 6KB → M bytes (e.g., M=96 bytes). 64× compression enables a 10B-vector index that would need ~60TB RAM to fit in ~1TB. Used in IVF-PQ (FAISS) for billion-scale search.'}
 ]},
-{title:'IR History · BM25 · Production RAG',qs:[
-  {q:'BM25 improves on basic TF-IDF scoring by:',
-   opts:['Using neural networks to estimate relevance','Adding a document-length normalization term so that longer documents do not unfairly accumulate high term-frequency scores','Replacing sparse term matching with dense vector similarity','Removing stop words before indexing'],
-   ans:1,exp:'✅ TF-IDF scores a document by term frequency × inverse document frequency. Problem: a 10,000-word document that mentions "attention" 50 times scores higher than a 200-word abstract mentioning it 10 times, even if the abstract is more relevant. BM25 normalizes by document length (and applies a saturation function to TF), correcting this bias. BM25 has been iteratively refined from 1980 to 1997 and still powers Elasticsearch today.'},
-  {q:'The "government office analogy" for multi-hop RAG illustrates that:',
-   opts:['Government bureaucracy slows down all AI systems','Naive RAG can only answer questions about government documents','Answering complex questions sometimes requires chaining multiple retrieval steps — where one retrieved document points to another source, and so on — which naive RAG cannot do','Multi-hop RAG requires internet access to government databases'],
-   ans:2,exp:'✅ The analogy: you ask Officer A about a permit; Officer A says "go to Officer B in room 3"; Officer B says "you need document X from Officer C." A naive RAG system would stop at Officer A\'s desk and generate an incomplete answer. Agentic RAG follows the chain: retrieve → read → decide to retrieve again → follow the reference → retrieve again → synthesize final answer.'},
-  {q:'Why is fine-tuning the LLM on the full enterprise knowledge base NOT a viable alternative to RAG?',
-   opts:['Fine-tuning does not update the model\'s knowledge','LLMs cannot be fine-tuned on factual documents','Fine-tuning costs hundreds of millions of dollars and takes weeks — making it impractical for knowledge that changes over time; RAG retrieves from live data in milliseconds at negligible cost','Fine-tuning requires labeled question-answer pairs, not raw documents'],
-   ans:2,exp:'✅ The lecture states: $500M and 3 weeks per query if you fine-tuned on the full database for every update. Enterprise knowledge changes daily (new reports, new products, new policies). Fine-tuning bakes knowledge into weights — it cannot be selectively updated or retracted. RAG keeps knowledge external and queryable; updates to the database are instantly reflected in responses with zero retraining.'},
-  {q:'The statement "some early RAG applications could have been replaced by simple Elasticsearch" implies that:',
-   opts:['Elasticsearch is always better than vector search','RAG is unnecessary for all applications','When query and document vocabulary overlap well, BM25 sparse retrieval achieves the same result as semantic vector search — dense embeddings add complexity without benefit in those cases','Elasticsearch is a vector database'],
-   ans:2,exp:'✅ Semantic (dense) retrieval shines when queries and documents use different words for the same concept (synonymy, paraphrase, cross-lingual). But if users search for "invoice number 12345" or "Python ImportError," exact term matching via BM25/Elasticsearch finds the right document instantly — no embeddings needed. Engineers should choose the right tool: BM25 for lexical precision, dense search for semantic flexibility, hybrid for both.'},
-  {q:'Context engineering is best described as:',
-   opts:['Writing better system prompts by using more adjectives','A technique to compress the context window to save tokens','The practice of providing the RIGHT information and the RIGHT instructions to the LLM at inference time — with RAG and Agents as the two main patterns for sourcing that context','A method to cache previous LLM responses to reduce API costs'],
-   ans:2,exp:'✅ Context engineering is the discipline of constructing the ideal context window for each query. Two patterns: (1) RAG — retrieve relevant external knowledge and inject it. (2) Agents — use tools to gather information dynamically. The lecture emphasizes: "Frontier models are enough for 99.99% of use cases through context engineering." Fine-tuning is for changing model behavior, not for injecting knowledge — that is context engineering\'s job.'}
+/* ===== QUIZ 6 ===== */
+{title:'IR History · BM25 · Production RAG · Context Engineering',qs:[
+  {q:'BM25 improves over basic TF-IDF by:',
+   opts:['Using neural networks to compute document relevance scores','Matching documents based on semantic similarity rather than term overlap','Adding document-length normalization (longer documents no longer unfairly accumulate higher term-frequency scores) and a saturation function on term frequency — BM25 has been iterating since 1980-1997 and still powers Elasticsearch','Using pre-trained word embeddings to compute weighted TF-IDF scores'],
+   ans:2,exp:'✅ TF-IDF problem: a 10K-word document mentioning "attention" 50 times scores higher than a 200-word abstract mentioning it 10 times. Not necessarily more relevant. BM25 fix: (1) document-length normalization — score adjusted by document length vs average length. (2) TF saturation — each additional mention of a term contributes less (logarithmic saturation). Result: more balanced, reliable scoring. BM25 has been the backbone of enterprise search for 25+ years.'},
+  {q:'Information retrieval as a scientific field dates back to approximately:',
+   opts:['The 1970s with the development of UNIX and early database systems','The 1950s with the emergence of electronic computers','1920 — the first retrieval system was described then; the core idea (rank documents by relevance to query) has not fundamentally changed in 100 years','The year 2000 with the launch of Google Search and PageRank'],
+   ans:2,exp:'✅ Prof.: "Information retrieval has been around for at least 100 years. The first retrieval system was described in 1920." TF-IDF was formalized in the 1970s. BM25 iterated 1980-1997. Modern neural/dense retrieval arrived post-2017 with transformers. RAG (Lewis et al.) was formalized in 2020. The fundamental problem — rank documents by query relevance — has not changed. Modern RAG inherits a century of IR science.'},
+  {q:'Why could some early naive RAG applications (like employee leave policy chatbots) have been replaced by simple Elasticsearch?',
+   opts:['Elasticsearch is always more accurate than vector search','RAG is unnecessary for all HR applications by definition','When query and document vocabulary overlap well (users search with the same words that appear in the documents), exact term matching (BM25) achieves the same results without the complexity of embedding models, vector databases, and chunking strategies','Elasticsearch is cheaper to host than vector databases'],
+   ans:2,exp:'✅ Employee queries: "how to apply for casual leave," "leave approval process." HR policy documents: "casual leave application procedure," "leave approval by manager." These share vocabulary — no semantic gap. BM25 exact term matching retrieves the correct sections perfectly. Semantic/dense retrieval adds: embedding models, GPU inference, vector databases, chunking decisions, cosine similarity — all for no accuracy benefit when vocabulary matches. Choose the right tool.'},
+  {q:'The government office analogy illustrates which specific failure of naive RAG?',
+   opts:['The failure to authenticate users before allowing document access','The inability to handle PDF and Word document formats','The single-hop limitation — naive RAG retrieves once and generates immediately, unable to follow a chain of references where one document points to another required source','The failure to cache retrieved documents for repeated queries'],
+   ans:2,exp:'✅ Analogy: Officer A says "you need form X, go to Officer B in room 3." Officer B says "you also need approval from Officer C in building D." Naive RAG stops at Officer A — takes whatever was returned from the first retrieval and generates an incomplete answer. Agentic RAG follows the chain: retrieve from A → read → recognize you need to retrieve from B → retrieve → read → retrieve from C → synthesize full answer.'},
+  {q:'Fine-tuning an LLM on an enterprise knowledge base is NOT a viable alternative to RAG because:',
+   opts:['Fine-tuning does not update the model\'s knowledge, only its behavior','LLMs cannot learn factual information through fine-tuning','Fine-tuning costs hundreds of millions of dollars and takes weeks — making it impractical for knowledge that changes over time (daily new reports, policies, products); RAG queries live data at negligible cost','Fine-tuning requires the knowledge base to be in a specific JSON format'],
+   ans:2,exp:'✅ Cost argument: frontier model pre-training ≈ $500M+, weeks of compute. Full fine-tuning on a large knowledge base costs comparable to training a new model. Enterprise knowledge changes daily. You cannot afford to retrain on every update. RAG updates: modify the vector database (ingest new documents, delete outdated ones) — zero model retraining. The knowledge is stored externally and retrieved at inference time, not baked into weights.'},
+  {q:'Context engineering, as described in the lecture, is best understood as:',
+   opts:['The practice of writing system prompts with careful word choice to maximize model compliance','A technique to compress long documents before inserting them into the context window','The discipline of providing the RIGHT information AND the RIGHT instructions to the LLM at inference time — with RAG and Agents as the two primary patterns for sourcing that information; sufficient for 99.99% of use cases without any fine-tuning','A method for caching LLM responses to reduce repeated API calls and costs'],
+   ans:2,exp:'✅ Prof.: "Frontier models are enough to develop the application layer through context engineering for 99.99% of tasks." Context engineering = design both what instructions go into the system prompt AND what information is provided at inference time (via RAG retrieval or agent tool calls). The model checkpoint stays fixed; you only engineer the context. Fine-tuning is reserved for the rare 0.01% of cases where context engineering is genuinely insufficient.'}
 ]}
 ];
 var qState={};for(var qi=1;qi<=6;qi++)qState[qi]={answered:0,correct:0,done:[]};
