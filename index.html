@@ -1,0 +1,257 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep Learning â€” DA 225o Â· IISc</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b12;--bg2:#13131d;--card:#17171f;--border:#26263a;--a1:#6bd490;--a2:#f06b6b;--a3:#7c6af7;--a4:#f7c948;--a5:#4ecdc4;--text:#e6e4f0;--muted:#7a7a90}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden}
+
+/* â”€â”€ HERO â”€â”€ */
+#hero{min-height:56vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(124,106,247,.13) 0%,transparent 68%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+#hero::after{content:'';position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(107,212,144,.08) 0%,transparent 68%);bottom:0;right:20%;pointer-events:none}
+.htag{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a3);border:1px solid var(--a3);padding:.28rem .85rem;border-radius:100px;margin-bottom:1.4rem;display:inline-block}
+.htitle{font-family:'Syne',sans-serif;font-size:clamp(2.6rem,7vw,5.2rem);font-weight:800;line-height:1.0;letter-spacing:-.04em;margin-bottom:.9rem}
+.htitle span{color:var(--a3)}.htitle em{font-style:normal;color:var(--a1)}
+.hsub{font-size:.95rem;color:var(--muted);max-width:520px;margin:0 auto 1.8rem;line-height:1.7}
+.hstats{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center}
+.hstat{font-family:'Space Mono',monospace;font-size:.64rem;letter-spacing:.06em;padding:.32rem .9rem;border-radius:100px;border:1px solid var(--border);color:var(--muted)}
+.hstat.s1{border-color:rgba(107,212,144,.35);color:var(--a1);background:rgba(107,212,144,.06)}
+.hstat.s2{border-color:rgba(124,106,247,.35);color:var(--a3);background:rgba(124,106,247,.06)}
+.hstat.s3{border-color:rgba(247,201,72,.35);color:var(--a4);background:rgba(247,201,72,.06)}
+.hstat.s4{border-color:rgba(78,205,196,.35);color:var(--a5);background:rgba(78,205,196,.06)}
+
+/* â”€â”€ GRID â”€â”€ */
+.grid-wrap{max-width:1060px;margin:0 auto;padding:3rem 2rem 5rem}
+.grid-label{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:1.4rem;padding-bottom:.7rem;border-bottom:1px solid var(--border)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.1rem}
+@media(max-width:500px){.grid{grid-template-columns:1fr}}
+
+/* â”€â”€ LECTURE CARD â”€â”€ */
+.lcard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:.85rem;transition:all .25s;position:relative;overflow:hidden}
+.lcard::before{content:'';position:absolute;inset:0;border-radius:14px;opacity:0;transition:opacity .25s}
+.lcard:hover{transform:translateY(-4px);border-color:var(--accent, var(--a3))}
+.lcard:hover::before{opacity:1}
+.lcard[data-accent="green"]{--accent:var(--a1)}.lcard[data-accent="green"]::before{background:radial-gradient(circle at top left,rgba(107,212,144,.06) 0%,transparent 55%)}
+.lcard[data-accent="yellow"]{--accent:var(--a4)}.lcard[data-accent="yellow"]::before{background:radial-gradient(circle at top left,rgba(247,201,72,.06) 0%,transparent 55%)}
+.lcard[data-accent="purple"]{--accent:var(--a3)}.lcard[data-accent="purple"]::before{background:radial-gradient(circle at top left,rgba(124,106,247,.07) 0%,transparent 55%)}
+.lcard[data-accent="teal"]{--accent:var(--a5)}.lcard[data-accent="teal"]::before{background:radial-gradient(circle at top left,rgba(78,205,196,.06) 0%,transparent 55%)}
+.lcard[data-accent="red"]{--accent:var(--a2)}.lcard[data-accent="red"]::before{background:radial-gradient(circle at top left,rgba(240,107,107,.06) 0%,transparent 55%)}
+
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem}
+.lbadge{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .65rem;border-radius:6px;white-space:nowrap;flex-shrink:0;border:1px solid;margin-top:2px}
+.lbadge.bg{border-color:rgba(107,212,144,.35);color:var(--a1);background:rgba(107,212,144,.1)}
+.lbadge.by{border-color:rgba(247,201,72,.35);color:var(--a4);background:rgba(247,201,72,.1)}
+.lbadge.bp{border-color:rgba(124,106,247,.35);color:var(--a3);background:rgba(124,106,247,.1)}
+.lbadge.bt{border-color:rgba(78,205,196,.35);color:var(--a5);background:rgba(78,205,196,.1)}
+.lbadge.br{border-color:rgba(240,107,107,.35);color:var(--a2);background:rgba(240,107,107,.1)}
+
+.qcount{font-family:'Space Mono',monospace;font-size:.58rem;color:var(--muted);border:1px solid var(--border);padding:.22rem .6rem;border-radius:6px;white-space:nowrap}
+
+.lcard-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.98rem;line-height:1.3;color:var(--text)}
+.lcard-desc{font-size:.83rem;color:var(--muted);line-height:1.55;flex:1}
+.lpills{display:flex;flex-wrap:wrap;gap:.35rem}
+.lpill{font-family:'Space Mono',monospace;font-size:.58rem;padding:.18rem .55rem;border-radius:5px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--muted)}
+.larrow{font-family:'Space Mono',monospace;font-size:.7rem;color:var(--accent,var(--a3));display:flex;align-items:center;gap:.35rem;margin-top:.1rem;opacity:.7;transition:opacity .2s}
+.lcard:hover .larrow{opacity:1}
+
+/* â”€â”€ FOOTER â”€â”€ */
+footer{text-align:center;padding:2.5rem 2rem;border-top:1px solid var(--border);font-family:'Space Mono',monospace;font-size:.65rem;color:var(--muted);line-height:2.2}
+</style>
+</head>
+<body>
+
+<section id="hero">
+  <div class="htag">DA 225o Â· IISc Bengaluru Â· Summer 2026</div>
+  <h1 class="htitle">Deep<br><em>Learning</em></h1>
+  <p class="hsub">Prof. Deepak Subramani Â· Interactive lecture quizzes with tutorials, worked examples, and instant feedback.</p>
+  <div class="hstats">
+    <span class="hstat s2">10 Lectures</span>
+    <span class="hstat s1">342 Questions</span>
+    <span class="hstat s4">60 Quiz Sections</span>
+    <span class="hstat s3">Instant Feedback</span>
+  </div>
+</section>
+
+<div class="grid-wrap">
+  <div class="grid-label">All Lectures â€” click to open</div>
+  <div class="grid">
+
+    <a class="lcard" href="L01_WhatIsAI.html" data-accent="purple">
+      <div class="card-top">
+        <span class="lbadge bp">Lecture 01</span>
+        <span class="qcount">30 Qs</span>
+      </div>
+      <div class="lcard-title">What is AI?</div>
+      <div class="lcard-desc">AI vs ML vs DL hierarchy, Turing Test, narrow vs general vs super AI, predictive vs generative, benchmark saturation, and the intelligence debate.</div>
+      <div class="lpills">
+        <span class="lpill">AI hierarchy</span>
+        <span class="lpill">Turing Test</span>
+        <span class="lpill">GenAI vs PredAI</span>
+        <span class="lpill">Benchmarks</span>
+      </div>
+      <div class="larrow">Open quiz â†’</div>
+    </a>
+
+    <a class="lcard" href="L02_PredvsGen.html" data-accent="teal">
+      <div class="card-top">
+        <span class="lbadge bt">Lecture 02 Â· Thu</span>
+        <span class="qcount">30 Qs</span>
+      </div>
+      <div class="lcard-title">Predictive vs Generative AI</div>
+      <div class="lcard-desc">Predictive AI taxonomy, discriminative vs generative models, ChatGPT moment, RLHF overview, and the boundary between the two paradigms.</div>
+      <div class="lpills">
+        <span class="lpill">Discriminative</span>
+        <span class="lpill">Generative</span>
+        <span class="lpill">RLHF</span>
+        <span class="lpill">ChatGPT</span>
+      </div>
+      <div class="larrow">Open quiz â†’</div>
+    </a>
+
+    <a class="lcard" href="L03_SDD.html" data-accent="green">
+      <div class="card-top">
+        <span class="lbadge bg">Lecture 02 Â· Sat</span>
+        <span class="qcount">30 Qs</span>
+      </div>
+      <div class="lcard-title">SDD &amp; Agentic AI</div>
+      <div class="lcard-desc">Specification-Driven Development, agentic AI design patterns, system prompts, tool use, multi-agent orchestration, and building with LLMs.</div>
+      <div class="lpills">
+        <span class="lpill">SDD</span>
+        <span class="lpill">Agents</span>
+        <span class="lpill">Tool Use</span>
+        <span class="lpill">Orchestration</span>
+      </div>
+      <div class="larrow">Open quiz â†’</div>
+    </a>
+
+    <a class="lcard" href="L04_Tokenization.html" data-accent="yellow">
+      <div class="card-top">
+        <span class="lbadge by">Lecture 03</span>
+        <span class="qcount">36 Qs</span>
+      </div>
+      <div class="lcard-title">Tokenization, Embeddings &amp; Neural Networks</div>
+      <div class="lcard-desc">BPE algorithm walkthrough, subword motivation, one-hot encoding, embedding matrices, CV/NLP task spectrum, VLMs, and the TF Playground experiments.</div>
+      <div class="lpills">
+        <span class="lpill">BPE</span>
+        <span class="lpill">Embeddings</span>
+        <span class="lpill">One-hot</span>
+        <span class="lpill">VLMs</span>
+        <span class="lpill">TF Playground</span>
+      </div>
+      <div class="larrow">Open quiz â†’</div>
+    </a>
+
+    <a class="lcard" href="L05_Training.html" data-accent="green">
+      <div class="card-top">
+        <span class="lbadge bg">Lecture 05</span>
+        <span class="qcount">36 Qs</span>
+      </div>
+      <div class="lcard-title">Training Neural Networks &amp; Gradient Descent</div>
+      <div class="lcard-desc">MNIST parameter counting, cross-entropy loss, batches/epochs, Nandi Hills SGD analogy, learning â‰  optimization, test set sanctity, and hyperparameter tuning.</div>
+      <div class="lpills">
+        <span class="lpill">SGD</span>
+        <span class="lpill">Cross-entropy</span>
+        <span class="lpill">Batches/Epochs</span>
+        <span class="lpill">Nandi Hills</span>
+      </div>
+      <div class="larrow">Open quiz â†’</div>
+    </a>
+
+    <a class="lcard" href="L06_Transformer.html" data-accent="purple">
+      <div class="card-top">
+        <span class="lbadge bp">Lecture 06</span>
+        <span class="qcount">36 Qs</span>
+      </div>
+      <div class="lcard-title">Transformer Architecture (GPT)</div>
+      <div class="lcard-desc">Self-attention intuition, level-zero attention walkthrough, Q/K/V mechanism, causal masking, multi-head attention (Fluffy analogy), and positional encoding.</div>
+      <div class="lpills">
+        <span class="lpill">Self-Attention</span>
+        <span class="lpill">QKV</span>
+        <span class="lpill">Causal Mask</span>
+        <span class="lpill">Multi-head</span>
+      </div>
+      <div class="larrow">Open quiz â†’</div>
+    </a>
+
+    <a class="lcard" href="L07_FullTransformer.html" data-accent="teal">
+      <div class="card-top">
+        <span class="lbadge bt">Lecture 07</span>
+        <span class="qcount">36 Qs</span>
+      </div>
+      <div class="lcard-title">Full Transformer, Training &amp; Inference</div>
+      <div class="lcard-desc">14-step full pipeline, GPT-2 dimensions, skip connections, layer norm, ReLUâ†’SwiGLU evolution, temperature &amp; Top-P sampling, pre-training data mix, RLHF 6-step pipeline.</div>
+      <div class="lpills">
+        <span class="lpill">GPT-2 dims</span>
+        <span class="lpill">SwiGLU</span>
+        <span class="lpill">Temperature</span>
+        <span class="lpill">RLHF</span>
+      </div>
+      <div class="larrow">Open quiz â†’</div>
+    </a>
+
+    <a class="lcard" href="L08_RLHF_RAG.html" data-accent="yellow">
+      <div class="card-top">
+        <span class="lbadge by">Lecture 08</span>
+        <span class="qcount">36 Qs</span>
+      </div>
+      <div class="lcard-title">RLHF &amp; Retrieval-Augmented Generation</div>
+      <div class="lcard-desc">SFT cost (â‚¹1 crore/100K pairs), RL framework mapping, passbook analogy, hot dog problem, BM25, HNSW &amp; ANN algorithms, HyDE, RRF, two-stage reranking.</div>
+      <div class="lpills">
+        <span class="lpill">RLHF</span>
+        <span class="lpill">RAG</span>
+        <span class="lpill">BM25</span>
+        <span class="lpill">HyDE</span>
+        <span class="lpill">HNSW</span>
+      </div>
+      <div class="larrow">Open quiz â†’</div>
+    </a>
+
+    <a class="lcard" href="L09_AgenticPatterns.html" data-accent="red">
+      <div class="card-top">
+        <span class="lbadge br">Lecture 09</span>
+        <span class="qcount">36 Qs</span>
+      </div>
+      <div class="lcard-title">Agentic Patterns</div>
+      <div class="lcard-desc">Spectrum of agency, 3 levels, 7 LLM call components, 5 workflow patterns (chaining, routing, parallelization, orchestrator-worker, evaluator-optimizer), CoT priming.</div>
+      <div class="lpills">
+        <span class="lpill">5 Patterns</span>
+        <span class="lpill">Tool Calling</span>
+        <span class="lpill">Orchestrator</span>
+        <span class="lpill">CoT prefix</span>
+      </div>
+      <div class="larrow">Open quiz â†’</div>
+    </a>
+
+    <a class="lcard" href="L10_MCP_A2A.html" data-accent="green">
+      <div class="card-top">
+        <span class="lbadge bg">Lecture 10</span>
+        <span class="qcount">36 Qs</span>
+      </div>
+      <div class="lcard-title">MCP, A2A &amp; Agentic Implementation</div>
+      <div class="lcard-desc">NÃ—M problem, USB-C analogy, 3 MCP primitives, 12-step invocation flow, A2A 3 layers, agent loop, drink name bug, @mcp.tool decorator, LangGraph, harness engineering.</div>
+      <div class="lpills">
+        <span class="lpill">MCP</span>
+        <span class="lpill">A2A</span>
+        <span class="lpill">Agent Loop</span>
+        <span class="lpill">LangGraph</span>
+      </div>
+      <div class="larrow">Open quiz â†’</div>
+    </a>
+
+  </div>
+</div>
+
+<footer>
+  DA 225o Â· Deep Learning Â· Summer 2026<br>
+  Prof. Deepak Subramani Â· IISc Bengaluru<br>
+  10 Lectures Â· 342 Questions Â· 60 Quiz Sections
+</footer>
+
+</body>
+</html>
+
+

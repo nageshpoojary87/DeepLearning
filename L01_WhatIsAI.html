@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DA 225o — Lecture 1: What is AI? (Full Tutorial + Quiz)</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b12;--bg2:#13131d;--card:#17171f;--border:#26263a;--a1:#7c6af7;--a2:#f06b6b;--a3:#4ecdc4;--a4:#f7c948;--a5:#6bd490;--text:#e6e4f0;--muted:#7a7a90}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden}
+#pbar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--a1),var(--a3));z-index:300;width:0;transition:width .1s}
+nav{position:sticky;top:0;z-index:200;background:rgba(11,11,18,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:.55rem 1.2rem;display:flex;gap:.15rem;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.ni{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.04em;color:var(--muted);padding:.3rem .65rem;white-space:nowrap;cursor:pointer;border-radius:6px;transition:all .2s;text-decoration:none;border:1px solid transparent}
+.ni:hover,.ni.active{color:var(--a1);background:rgba(124,106,247,.1);border-color:rgba(124,106,247,.22)}
+.ni.qlink{color:var(--a4)}.ni.qlink:hover{color:var(--a4);border-color:rgba(247,201,72,.28);background:rgba(247,201,72,.07)}
+#hero{min-height:52vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3.5rem 2rem;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(124,106,247,.13) 0%,transparent 68%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.htag{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);border:1px solid var(--a1);padding:.28rem .85rem;border-radius:100px;margin-bottom:1.4rem;display:inline-block}
+.htitle{font-family:'Syne',sans-serif;font-size:clamp(1.9rem,5vw,4rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:1rem}
+.htitle span{color:var(--a1)}.htitle em{font-style:normal;color:var(--a3)}
+.hsub{font-size:.93rem;color:var(--muted);max-width:520px;margin:0 auto 1.5rem}
+.hpills{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}
+.hpill{font-family:'Space Mono',monospace;font-size:.62rem;padding:.25rem .7rem;border-radius:100px;border:1px solid var(--border);color:var(--muted);text-decoration:none;transition:all .22s}
+.hpill:hover{border-color:var(--a1);color:var(--a1)}
+.sec{max-width:920px;margin:0 auto;padding:3.5rem 2rem}
+.slabel{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);margin-bottom:.6rem;display:flex;align-items:center;gap:.55rem}
+.slabel::after{content:'';flex:1;height:1px;background:var(--border);max-width:45px}
+.stitle{font-family:'Syne',sans-serif;font-size:clamp(1.45rem,3vw,2.1rem);font-weight:700;line-height:1.1;margin-bottom:.8rem}
+.sdesc{color:var(--muted);max-width:640px;margin-bottom:1.4rem;font-size:.9rem;line-height:1.65}
+hr.div{border:none;border-top:1px solid var(--border);margin:0 2rem}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+@media(max-width:680px){.g2,.g3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.35rem;transition:all .28s}
+.card:hover{border-color:var(--a1);transform:translateY(-3px)}
+.ct{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:.38rem}.cb{color:var(--muted);font-size:.84rem;line-height:1.55}
+.ci{font-size:1.5rem;margin-bottom:.55rem;display:block}
+/* Tutorial box styles */
+.tbox{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.6rem;margin-bottom:1.2rem}
+.tbox-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+.tbox p{color:var(--muted);font-size:.88rem;line-height:1.7;margin-bottom:.8rem}
+.tbox p:last-child{margin-bottom:0}
+.tbox p strong{color:var(--text)}
+.example-row{display:flex;gap:.8rem;margin:.9rem 0;flex-wrap:wrap}
+.ex-card{flex:1;min-width:200px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1rem}
+.ex-label{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+.ex-content{font-size:.85rem;line-height:1.55}
+.verdict{display:inline-block;font-family:'Space Mono',monospace;font-size:.62rem;padding:.18rem .55rem;border-radius:5px;margin-top:.4rem;font-weight:700}
+.v-yes{background:rgba(107,212,144,.15);color:var(--a5);border:1px solid rgba(107,212,144,.3)}
+.v-no{background:rgba(240,107,107,.12);color:var(--a2);border:1px solid rgba(240,107,107,.25)}
+.v-maybe{background:rgba(247,201,72,.12);color:var(--a4);border:1px solid rgba(247,201,72,.25)}
+.formula-box{background:rgba(124,106,247,.07);border:1px solid rgba(124,106,247,.2);border-radius:10px;padding:.9rem 1.2rem;font-family:'Space Mono',monospace;font-size:.8rem;color:var(--a3);margin:.8rem 0;text-align:center}
+.step-list{counter-reset:step-counter;list-style:none;padding:0}
+.step-list li{counter-increment:step-counter;display:flex;gap:.8rem;align-items:flex-start;margin-bottom:.7rem;font-size:.88rem;color:var(--muted)}
+.step-list li::before{content:counter(step-counter);font-family:'Syne',sans-serif;font-weight:800;font-size:.85rem;color:var(--a1);background:rgba(124,106,247,.12);border:1px solid rgba(124,106,247,.25);width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-list li strong{color:var(--text)}
+.compare-table{width:100%;border-collapse:collapse;font-size:.84rem;margin:.8rem 0}
+.compare-table th{background:rgba(124,106,247,.1);color:var(--a1);font-family:'Syne',sans-serif;padding:.6rem .9rem;text-align:left;border-bottom:1px solid var(--border)}
+.compare-table td{padding:.55rem .9rem;border-bottom:1px solid rgba(38,38,58,.5);color:var(--muted);vertical-align:top}
+.compare-table tr:hover td{background:rgba(124,106,247,.04);color:var(--text)}
+.tag{display:inline-block;font-family:'Space Mono',monospace;font-size:.6rem;padding:.15rem .45rem;border-radius:4px;margin:.15rem}
+.tag-a1{background:rgba(124,106,247,.12);color:var(--a1);border:1px solid rgba(124,106,247,.25)}
+.tag-a3{background:rgba(78,205,196,.12);color:var(--a3);border:1px solid rgba(78,205,196,.25)}
+.tag-a4{background:rgba(247,201,72,.12);color:var(--a4);border:1px solid rgba(247,201,72,.25)}
+.tag-a2{background:rgba(240,107,107,.12);color:var(--a2);border:1px solid rgba(240,107,107,.25)}
+.misconception{background:rgba(240,107,107,.06);border:1px solid rgba(240,107,107,.2);border-radius:10px;padding:.9rem 1.1rem;margin:.8rem 0;font-size:.86rem}
+.misconception-label{font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;color:var(--a2);margin-bottom:.35rem}
+.correction{background:rgba(107,212,144,.06);border:1px solid rgba(107,212,144,.2);border-radius:10px;padding:.9rem 1.1rem;margin:.5rem 0;font-size:.86rem}
+.correction-label{font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;color:var(--a5);margin-bottom:.35rem}
+/* Quiz styles */
+.quizsec{background:linear-gradient(135deg,rgba(124,106,247,.06) 0%,rgba(78,205,196,.04) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3rem 0}
+.qinner{max-width:780px;margin:0 auto;padding:0 2rem}
+.qheader{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.6rem}
+.qbadge{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(135deg,var(--a1),var(--a3));color:var(--bg);padding:.3rem .8rem;border-radius:100px;font-weight:700;white-space:nowrap;margin-top:.25rem}
+.qtitle{font-family:'Syne',sans-serif;font-weight:800;font-size:1.15rem;line-height:1.25}
+.qsubtitle{font-size:.78rem;color:var(--muted);margin-top:.18rem}
+.scorebar{display:flex;align-items:center;gap:.8rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.65rem 1rem;margin-bottom:1.3rem;font-family:'Space Mono',monospace;font-size:.68rem}
+.sblabel{color:var(--muted)}.sbtrack{flex:1;height:4px;background:var(--border);border-radius:100px;overflow:hidden}
+.sbfill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--a1),var(--a3));transition:width .45s;width:0%}
+.sbval{color:var(--a4);font-weight:700;white-space:nowrap}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.45rem;margin-bottom:.95rem;transition:border-color .3s}
+.qcard.qcorrect{border-color:var(--a5)}.qcard.qwrong{border-color:var(--a2)}
+.qn{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.08em;color:var(--muted);margin-bottom:.45rem}
+.qq{font-family:'Syne',sans-serif;font-weight:600;font-size:.93rem;margin-bottom:.95rem;line-height:1.45}
+.qopts{display:flex;flex-direction:column;gap:.42rem}
+.qopt{display:flex;align-items:flex-start;gap:.65rem;padding:.62rem .88rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .18s;background:var(--bg2);user-select:none}
+.qopt:hover:not(.qlocked){border-color:var(--a1);background:rgba(124,106,247,.08)}
+.qopt.qok{border-color:var(--a5);background:rgba(107,212,144,.1)}.qopt.qbad{border-color:var(--a2);background:rgba(240,107,107,.08)}
+.qopt.qshow{border-color:var(--a5);background:rgba(107,212,144,.05);opacity:.72}.qopt.qlocked{cursor:default}
+.qkey{font-family:'Space Mono',monospace;font-size:.64rem;width:19px;height:19px;border-radius:4px;background:var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted);margin-top:2px;transition:all .18s}
+.qopt.qok .qkey{background:var(--a5);color:var(--bg)}.qopt.qbad .qkey{background:var(--a2);color:var(--bg)}.qopt.qshow .qkey{background:var(--a5);color:var(--bg)}
+.qopttext{font-size:.85rem;line-height:1.42}
+.qfb{margin-top:.75rem;padding:.65rem .88rem;border-radius:8px;font-size:.81rem;line-height:1.55;display:none}
+.qfb.qfbshow{display:block}
+.qfbok{background:rgba(107,212,144,.08);border:1px solid rgba(107,212,144,.25);color:var(--a5)}
+.qfbbad{background:rgba(240,107,107,.06);border:1px solid rgba(240,107,107,.2);color:var(--a2)}
+.qresult{display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.7rem;text-align:center;margin-top:1.1rem}
+.qresult.qrshow{display:block;animation:fadeup .4s ease}
+@keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.remoji{font-size:2.4rem;margin-bottom:.55rem}.rscore{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;color:var(--a4);margin-bottom:.28rem}
+.rmsg{color:var(--muted);font-size:.84rem;margin-bottom:.95rem}
+.rretry{font-family:'Space Mono',monospace;font-size:.66rem;padding:.48rem 1.1rem;background:rgba(124,106,247,.09);border:1px solid var(--a1);color:var(--a1);border-radius:8px;cursor:pointer;transition:all .18s}
+.rretry:hover{background:var(--a1);color:var(--bg)}
+footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);font-family:'Space Mono',monospace;font-size:.66rem;color:var(--muted);line-height:2}
+</style>
+</head>
+<body>
+<div id="pbar"></div>
+<nav>
+  <a class="ni" href="#s1">What is AI?</a>
+  <a class="ni qlink" href="#quiz1">📝 Q1</a>
+  <a class="ni" href="#s2">Three-Question Test</a>
+  <a class="ni qlink" href="#quiz2">📝 Q2</a>
+  <a class="ni" href="#s3">I/O Space</a>
+  <a class="ni qlink" href="#quiz3">📝 Q3</a>
+  <a class="ni" href="#s4">GenAI Use Cases</a>
+  <a class="ni qlink" href="#quiz4">📝 Q4</a>
+  <a class="ni" href="#s5">Agentic AI</a>
+  <a class="ni qlink" href="#quiz5">📝 Q5</a>
+  <a class="ni" href="#s6">SDD & Workflow</a>
+  <a class="ni qlink" href="#quiz6">📝 Q6</a>
+</nav>
+
+<section id="hero">
+  <div class="htag">DA 225o · Lecture 1 · Tutorial + Quiz</div>
+  <h1 class="htitle"><span>What is AI?</span><br>GenAI, Agentic Systems & <em>SDD</em></h1>
+  <p class="hsub">Comprehensive tutorial covering all Lecture 1 concepts, followed by 30 MCQs across 6 topic quizzes. Study the content, then test yourself.</p>
+  <div class="hpills">
+    <a class="hpill" href="#s1">AI Fundamentals</a>
+    <a class="hpill" href="#s2">3-Question Test</a>
+    <a class="hpill" href="#s3">I/O Framework</a>
+    <a class="hpill" href="#s4">GenAI Use Cases</a>
+    <a class="hpill" href="#s5">Agentic AI</a>
+    <a class="hpill" href="#s6">SDD Workflow</a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ S1 ═══ -->
+<section class="sec" id="s1">
+  <div class="slabel">01 · Foundations</div>
+  <h2 class="stitle">What is <span style="color:var(--a2)">Artificial Intelligence?</span></h2>
+  <p class="sdesc">AI is one of the most overloaded terms in technology. Before exploring it further, we must agree on a precise definition.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">📖 The Formal Definition</div>
+    <p>The formal definition of AI is: <strong>"The ability of a digital computer or computer-controlled robot to perform tasks commonly associated with intelligent beings."</strong> Breaking this down, natural intelligence is the ability to <strong>acquire</strong> and <strong>apply</strong> knowledge and skills. Artificial Intelligence gives this same ability to computers — the emphasis is on those two verbs: acquire (learn) and apply (use in context).</p>
+    <p>AI can emerge in two ways: <strong>data-driven</strong> (a system that learns patterns from examples, like a neural network) or <strong>rule-based</strong> (an expert system where a human encodes knowledge as if-then rules). Both qualify as AI if they meet the criteria, though in modern practice "AI" almost always refers to data-driven systems.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">🎯 Narrow AI vs. AGI</div>
+    <p><strong>Narrow AI</strong> excels at one specific task. An X-ray fracture detection system has been trained on thousands of X-rays and outperforms a general physician — but it can do absolutely nothing else. It cannot play chess, write a poem, or schedule a meeting. This is the form of AI deployed everywhere today: spam filters, recommendation engines, fraud detection, voice assistants.</p>
+    <p><strong>Artificial General Intelligence (AGI)</strong> refers to a machine that can perform any intellectual task a human can — learning, reasoning, creative problem-solving, emotional intelligence, and more — across all domains. The "Chitti Robot" from the Tamil film Enthiran is the pop-culture archetype. AGI remains debated in academia; some argue Claude Opus 4 approaches this by generous definitions, but the consensus is we are not there yet.</p>
+  </div>
+
+  <div class="misconception">
+    <div class="misconception-label">❌ Common Misconception</div>
+    <strong>"If it uses computers and makes decisions, it's AI."</strong> — A thermostat "decides" to turn on the AC. A database query "decides" which records to return. These are deterministic rule executions — no learning, no emergence, no autonomy. They fail the AI test.
+  </div>
+  <div class="correction">
+    <div class="correction-label">✅ Correction</div>
+    AI requires that the behavior <strong>emerges from learning or searching</strong>, not from direct programming. The threshold is whether a human explicitly wrote the decision logic (not AI) or whether a system discovered that logic from data (AI).
+  </div>
+</section>
+
+<div class="quizsec" id="quiz1">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">📝 Quiz 1 of 6</div><div><div class="qtitle">AI Fundamentals · Narrow AI vs AGI</div><div class="qsubtitle">5 questions · instant feedback with explanations</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q1fill"></div></div><span class="sbval" id="q1score">0 / 5</span></div>
+    <div id="q1qs"></div>
+    <div class="qresult" id="q1res"><div class="remoji" id="q1emoji"></div><div class="rscore" id="q1rtxt"></div><div class="rmsg" id="q1rmsg"></div><button class="rretry" onclick="retryQuiz(1)">↺ Retry Quiz 1</button></div>
+  </div>
+</div>
+
+<hr class="div">
+<!-- ═══════════════════════════════════════════ S2 ═══ -->
+<section class="sec" id="s2">
+  <div class="slabel">02 · Identifying AI</div>
+  <h2 class="stitle">The Three-Question <span style="color:var(--a3)">AI Litmus Test</span></h2>
+  <p class="sdesc">Rather than debating philosophy, Prof. Subramani gives three practical questions that together identify whether a system is truly AI.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">❓ Question 1: Does the task require significant human training?</div>
+    <p>If any untrained adult can do the task in minutes — clicking a button, typing text into a form — it does not warrant AI. But if the task requires years of specialist training (reading X-rays requires ~15 years of medical education; interpreting legal documents requires a law degree), automating it likely involves AI. The higher the human skill requirement, the stronger the case for AI.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">❓ Question 2: Was the system behavior directly coded, or did it emerge?</div>
+    <p>This is the most important question. Two hospitals might build triage systems. Hospital A's system was programmed by a physician: <strong>"If SpO₂ &lt; 90%, route to ICU."</strong> That rule is hard-coded — it emerged from the physician's knowledge, not from the system learning. Hospital B's system was trained on 10,000 patient records and discovered the threshold itself. Hospital B's system is AI; Hospital A's is not.</p>
+    <p>The key test: could a programmer have written explicit if-then rules, or did the behavior <em>emerge</em> from data, search, or learning? Emergence is the hallmark of AI.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">❓ Question 3: Can the system make autonomous decisions with flexibility?</div>
+    <p>A self-driving car doesn't follow a fixed script. It perceives sensor data in real time and autonomously decides steering angle, brake pressure, and acceleration in situations it may never have seen before. This flexibility — handling novel situations through learned generalisation — is the third criterion. A fixed-menu kiosk that routes customers to departments is not flexible; it has no autonomous decision-making.</p>
+  </div>
+
+  <div class="example-row">
+    <div class="ex-card">
+      <div class="ex-label">Scenario A: Pizza Order Form</div>
+      <div class="ex-content">Dropdown menus, radio buttons, fixed options. Backend routes the order via fixed logic.</div>
+      <div class="verdict v-no">NOT AI — narrow I/O, directly coded</div>
+    </div>
+    <div class="ex-card">
+      <div class="ex-label">Scenario B: Live Translation</div>
+      <div class="ex-content">Any speech in Language A → real-time translation in Language B. Cannot be enumerated or coded explicitly.</div>
+      <div class="verdict v-yes">AI — wide I/O, learned behavior</div>
+    </div>
+    <div class="ex-card">
+      <div class="ex-label">Scenario C: Hospital OPD Desk</div>
+      <div class="ex-content">Backend: rule-based. BUT if voice/camera input is added, the interface layer needs AI.</div>
+      <div class="verdict v-maybe">AI at CHI layer only</div>
+    </div>
+  </div>
+
+  <div class="misconception">
+    <div class="misconception-label">❌ Mistake: Requiring ALL three to be obvious</div>
+    AI doesn't need to pass all three with flying colors. Some borderline systems (partial automation, narrow autonomy) may satisfy only two. The test helps think critically, not draw hard lines in all cases.
+  </div>
+</section>
+
+<div class="quizsec" id="quiz2">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">📝 Quiz 2 of 6</div><div><div class="qtitle">The Three-Question AI Test · Real Scenarios</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q2fill"></div></div><span class="sbval" id="q2score">0 / 5</span></div>
+    <div id="q2qs"></div>
+    <div class="qresult" id="q2res"><div class="remoji" id="q2emoji"></div><div class="rscore" id="q2rtxt"></div><div class="rmsg" id="q2rmsg"></div><button class="rretry" onclick="retryQuiz(2)">↺ Retry Quiz 2</button></div>
+  </div>
+</div>
+
+<hr class="div">
+<!-- ═══════════════════════════════════════════ S3 ═══ -->
+<section class="sec" id="s3">
+  <div class="slabel">03 · Framework</div>
+  <h2 class="stitle">The Input/Output <span style="color:var(--a4)">Space Framework</span></h2>
+  <p class="sdesc">Prof. Subramani calls this "the single most important framework from Lecture 1." It tells you WHERE in a system AI is needed — and whether it is needed at all.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">📐 Wide vs Narrow Spaces</div>
+    <p><strong>Narrow I/O space:</strong> The set of possible inputs or outputs is small, finite, and enumerable. A pizza order form has narrow input (choose from dropdown) and narrow output (an order record in a database). You can list every valid input in a spreadsheet. Classical rule-based software handles this perfectly — no AI needed.</p>
+    <p><strong>Wide I/O space:</strong> The set of possible inputs or outputs is effectively infinite — all sentences in English, all photographs, all possible audio utterances. You cannot enumerate them. You cannot write if-then rules for all of them. This is where AI becomes necessary. The key rule: <strong>whenever natural language appears as input or output, AI is almost certainly required</strong>, because natural language is an infinite-dimensional space by definition.</p>
+  </div>
+
+  <table class="compare-table">
+    <thead><tr><th>Input Space</th><th>Output Space</th><th>AI Needed?</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>Narrow (dropdown/form)</td><td>Narrow (DB record)</td><td><span class="verdict v-no">NO</span></td><td>Pizza order form</td></tr>
+      <tr><td>Wide (natural language)</td><td>Wide (natural language)</td><td><span class="verdict v-yes">ESSENTIAL</span></td><td>Live translation</td></tr>
+      <tr><td>Wide (voice command)</td><td>Narrow (single action)</td><td><span class="verdict v-yes">YES</span></td><td>Voice-activated AC</td></tr>
+      <tr><td>Narrow (sensor readings)</td><td>Narrow (binary alert)</td><td><span class="verdict v-maybe">SOMETIMES</span></td><td>Rule-based triage</td></tr>
+    </tbody>
+  </table>
+
+  <div class="tbox">
+    <div class="tbox-title">💡 The CHI Layer Insight (Hospital OPD)</div>
+    <p>When asked "Is the hospital OPD registration system AI?", the answer is: <strong>it depends on the interface layer.</strong> If patients register by typing into a keyboard form — narrow input — no AI is needed at the interface. The backend scheduling logic is entirely rule-based. BUT: if you add a voice interface ("I have a fever and chest pain"), that Computer-Human Interface (CHI) layer receives wide-input natural language and DOES require AI to interpret and extract structured information.</p>
+    <p>The lesson: <strong>AI placement matters</strong>. It often sits at the interface layer, not at the core backend logic. Identify exactly where the I/O space widens, and that is where AI lives.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">💰 Cost-Benefit Thinking</div>
+    <p>Every API call to an LLM costs money. The default mindset should be: <strong>"Can I solve this WITHOUT an AI call?"</strong> If a rule-based system, a database query, or a simple classifier handles the task, use it. AI adds latency, cost, and failure modes. Use it only when the I/O space is genuinely wide. This is not laziness — it is engineering pragmatism. Sometimes a customer wants an AI interface even when a simpler solution would work equally well. Know both options so you can make informed tradeoffs.</p>
+  </div>
+</section>
+
+<div class="quizsec" id="quiz3">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">📝 Quiz 3 of 6</div><div><div class="qtitle">Input/Output Space Framework · Scenario Analysis</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q3fill"></div></div><span class="sbval" id="q3score">0 / 5</span></div>
+    <div id="q3qs"></div>
+    <div class="qresult" id="q3res"><div class="remoji" id="q3emoji"></div><div class="rscore" id="q3rtxt"></div><div class="rmsg" id="q3rmsg"></div><button class="rretry" onclick="retryQuiz(3)">↺ Retry Quiz 3</button></div>
+  </div>
+</div>
+
+<hr class="div">
+<!-- ═══════════════════════════════════════════ S4 ═══ -->
+<section class="sec" id="s4">
+  <div class="slabel">04 · Applications</div>
+  <h2 class="stitle">GenAI Use Cases & <span style="color:var(--a5)">Conversational Commerce</span></h2>
+  <p class="sdesc">Generative AI is creating a new business paradigm — especially in markets like India where most small businesses are not yet digitised.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">🛒 Conversational Commerce — The Kirana Opportunity</div>
+    <p>Traditional e-commerce works through menus: choose a category, filter, add to cart, check out. <strong>Conversational commerce</strong> replaces this with a natural language conversation: "Send me 2 kg basmati rice, 500g butter, and a dozen eggs" — processed through WhatsApp or Instagram.</p>
+    <p>The scale of this opportunity in India is enormous. Millions of kirana (neighbourhood grocery) stores are not digitised. A WhatsApp chatbot with inventory management and payment integration could digitise them overnight. Research shows <strong>3-5× higher conversion rates</strong> for conversational commerce vs. menu-based e-commerce, because conversation is natural and frictionless.</p>
+    <p>Meta's strategic logic: open-source their AI models (LLaMA) while owning the distribution channel (WhatsApp, Instagram, Facebook). This positions them as the dominant platform for conversational commerce globally.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">☕ The Barista Bot — A Deep Dive</div>
+    <p>The automated barista demo illustrates a sophisticated agentic AI system that feels simple to the end user. Under the hood, it queries <strong>four separate databases</strong> to serve a single customer:</p>
+    <ol class="step-list">
+      <li><strong>Customer Database:</strong> Purchase history, preferred branch, dietary preferences, loyalty points</li>
+      <li><strong>Menu Database:</strong> Available drinks, seasonal specials, customisations and prices</li>
+      <li><strong>Trends Database:</strong> What is popular in the customer's geographic area this week</li>
+      <li><strong>Staff Database:</strong> Who is serving at which branch — personalising "Ahmed will be making your coffee"</li>
+    </ol>
+    <p>Key behaviours: <strong>upselling</strong> ("Belgian chocolate coffee is trending in your area"), <strong>cross-selling</strong> ("Would you like a masala cheese toast?"), <strong>personalisation</strong>, <strong>knowing when to stop</strong> (doesn't push once the customer decides), and <strong>payment integration</strong> (QR code in chat).</p>
+  </div>
+
+  <div class="g3">
+    <div class="card"><span class="ci">🤝</span><div class="ct">Personal Assistant</div><div class="cb">Scheduling, email drafting, task management, summarising documents for decision-makers.</div></div>
+    <div class="card"><span class="ci">✍️</span><div class="ct">Content Creation</div><div class="cb">Marketing copy, social media posts, articles, product descriptions at scale.</div></div>
+    <div class="card"><span class="ci">⚖️</span><div class="ct">Legal & Compliance</div><div class="cb">Contract review, clause extraction, regulation analysis, compliance checking.</div></div>
+    <div class="card"><span class="ci">🎮</span><div class="ct">Interactive Entertainment</div><div class="cb">Game NPC dialogue, dynamic storytelling, personalised interactive narratives.</div></div>
+    <div class="card"><span class="ci">📊</span><div class="ct">Customer Insights</div><div class="cb">Sentiment analysis at scale, trend detection from unstructured feedback.</div></div>
+    <div class="card"><span class="ci">👥</span><div class="ct">HR Management</div><div class="cb">Resume screening, interview scheduling, onboarding chatbots, policy Q&amp;A.</div></div>
+  </div>
+</section>
+
+<div class="quizsec" id="quiz4">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">📝 Quiz 4 of 6</div><div><div class="qtitle">GenAI Use Cases · Conversational Commerce · Barista Bot</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q4fill"></div></div><span class="sbval" id="q4score">0 / 5</span></div>
+    <div id="q4qs"></div>
+    <div class="qresult" id="q4res"><div class="remoji" id="q4emoji"></div><div class="rscore" id="q4rtxt"></div><div class="rmsg" id="q4rmsg"></div><button class="rretry" onclick="retryQuiz(4)">↺ Retry Quiz 4</button></div>
+  </div>
+</div>
+
+<hr class="div">
+<!-- ═══════════════════════════════════════════ S5 ═══ -->
+<section class="sec" id="s5">
+  <div class="slabel">05 · Agentic AI</div>
+  <h2 class="stitle">Agentic AI — <span style="color:var(--a1)">Architecture & Design</span></h2>
+  <p class="sdesc">Agentic AI systems independently pursue goals, make decisions, and take actions. Understanding their architecture is essential for building production systems.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">🤖 Definition & Three Core Properties</div>
+    <p>An <strong>agentic AI system</strong> is one that "independently pursues goals, makes decisions, and takes actions in its domain of expertise." This definition has three critical properties that distinguish agents from simple LLM calls:</p>
+    <ol class="step-list">
+      <li><strong>State Awareness:</strong> The agent knows the current context and history. The barista bot knows the customer has been to Branch 7 before and ordered an oat latte last Tuesday.</li>
+      <li><strong>Reactive AND Proactive Actions:</strong> Reactive means responding to user requests ("take my order"). Proactive means initiating actions without being asked ("Would you like to try the seasonal Belgian chocolate drink?"). Most systems only implement reactive; proactive requires initiative.</li>
+      <li><strong>Tool Access:</strong> The agent can call external systems — databases, APIs, payment gateways. Without tools, an agent can only reason; with tools, it can act on the world.</li>
+    </ol>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">⚡ Monolithic vs Multi-Agent Architecture</div>
+    <p>Should you build one large agent or multiple specialised sub-agents? The tradeoff:</p>
+    <table class="compare-table">
+      <thead><tr><th>Aspect</th><th>Monolithic (Single Agent)</th><th>Multi-Agent (Sub-Agents)</th></tr></thead>
+      <tbody>
+        <tr><td>Response time</td><td>Slower (sequential)</td><td>Faster (parallel execution)</td></tr>
+        <tr><td>Time to first token</td><td>Higher</td><td>Reduced (sub-agents pre-compute)</td></tr>
+        <tr><td>Maintainability</td><td>Harder as complexity grows</td><td>Easier (separation of concerns)</td></tr>
+        <tr><td>User experience</td><td>Acceptable</td><td>Better</td></tr>
+      </tbody>
+    </table>
+    <p>In the barista system: an upselling sub-agent, a cross-selling sub-agent, and a trend recommendation sub-agent all run in <strong>parallel</strong>, feeding their results to the main orchestrator. This reduces the time-to-first-token and delivers a snappier response.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">🔄 The Reasoning + Action Loop</div>
+    <p><strong>Reasoning</strong> is performed by the Language Model. <strong>Actions</strong> are performed through tools and MCP-based integrations. The standard pattern: the LLM reasons about what to do, generates a tool call, the harness executes the tool, the result is returned to the LLM, and the loop continues until the goal is met.</p>
+    <p>This is the basis of ALL modern agentic systems — from the barista bot to Claude Code to autonomous research agents. The complexity differs in the sophistication of tools and the length of the reasoning chain, not in the fundamental structure.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">🏗️ The Customer Support Design (End-to-End)</div>
+    <p>When a customer says "I received rotten apples," the system must handle this intelligently. A well-designed pipeline includes:</p>
+    <ol class="step-list">
+      <li><strong>Intent Detection:</strong> Classify query as simple (where is my order?) vs. complex (damaged goods) vs. critical (unknown). Simple queries get direct tool calls; complex queries go to an AI-assisted agent; critical queries escalate to humans.</li>
+      <li><strong>Fraud Detection Sub-Agent:</strong> Checks the customer's complaint history before deciding whether to ask for photo evidence. A customer with 20 previous damage claims this year gets a different response than a first-time complainant.</li>
+      <li><strong>Image Verification Sub-Agent:</strong> A simple computer vision model (not necessarily a full LLM) that checks if the uploaded apple photo actually shows rotting. This is a <em>predictive AI</em> sub-component inside a <em>generative AI</em> system.</li>
+      <li><strong>Satisfaction Check:</strong> After the response, the system asks if the issue is resolved. If not → escalate to human. If yes → close case.</li>
+    </ol>
+  </div>
+</section>
+
+<div class="quizsec" id="quiz5">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">📝 Quiz 5 of 6</div><div><div class="qtitle">Agentic AI Architecture · Multi-Agent Design</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q5fill"></div></div><span class="sbval" id="q5score">0 / 5</span></div>
+    <div id="q5qs"></div>
+    <div class="qresult" id="q5res"><div class="remoji" id="q5emoji"></div><div class="rscore" id="q5rtxt"></div><div class="rmsg" id="q5rmsg"></div><button class="rretry" onclick="retryQuiz(5)">↺ Retry Quiz 5</button></div>
+  </div>
+</div>
+
+<hr class="div">
+<!-- ═══════════════════════════════════════════ S6 ═══ -->
+<section class="sec" id="s6">
+  <div class="slabel">06 · Professional Practice</div>
+  <h2 class="stitle">Specification-Driven Development & <span style="color:var(--a3)">The 6-Step Workflow</span></h2>
+  <p class="sdesc">The engineer's role has fundamentally shifted. Coding is no longer the primary skill — specification writing and systems thinking are.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">🔄 The Paradigm Shift (2024 → 2026)</div>
+    <table class="compare-table">
+      <thead><tr><th>Era</th><th>Human Skill</th><th>What AI Does</th></tr></thead>
+      <tbody>
+        <tr><td>Pre-2024</td><td>Writing code</td><td>Autocomplete, syntax checking</td></tr>
+        <tr><td>2024–2026</td><td>Writing <strong>specifications</strong> + defining <strong>unit tests</strong></td><td>Writing ALL the code</td></tr>
+      </tbody>
+    </table>
+    <p>Your USP as an engineer is no longer coding — it is <strong>writing clear, detailed specifications</strong>, defining correct unit tests and evaluation criteria, anticipating edge cases and failure modes, understanding business requirements deeply, and architecting solutions as modular microservices.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">📋 The 6-Step AI Problem-Solving Workflow</div>
+    <p>Every real-world AI project follows this loop. Prof. Subramani says: <em>"Memorise this workflow."</em></p>
+    <ol class="step-list">
+      <li><strong>Frame the AI Problem:</strong> Identify sub-problems. Establish the current baseline. Define what "success" looks like quantitatively. Determine which sub-problems actually need AI.</li>
+      <li><strong>Gather Data & Wrangle:</strong> Collect data from relevant teams/databases. Explore, clean, and prepare it. Understand input-output modalities. Establish domain and state-of-the-art baselines.</li>
+      <li><strong>Explore Models:</strong> Survey SoTA models (10–20 options). Try in order: prompt engineering → RAG → fine-tuning → development from scratch. Run baselines with cross-validation.</li>
+      <li><strong>Assemble & Communicate:</strong> Integrate sub-solutions end-to-end. Tabulate metrics. Build stakeholder trust. <strong>Tell the data story</strong> — presentation skills matter as much as model accuracy.</li>
+      <li><strong>Deploy:</strong> MLOps · AIOps · LLMOps. Package, serve, monitor latency and data drift. Version everything.</li>
+      <li><strong>Monitor & Retrain:</strong> Real-world data distributions shift over time. Set up monitoring, feedback loops, and scheduled retraining pipelines.</li>
+    </ol>
+    <p><strong>Your role is concentrated at two bookends:</strong> Step 1 (Specification) and Step 4 (Story). Steps 2–3 can be handled by AI coding agents. Steps 5–6 are increasingly automated by MLOps platforms.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">⚠️ The Specification Trap — Why Generic Solutions Have No Value</div>
+    <p>If you say to Claude: <em>"Build me a customer support system"</em>, you get a generic solution. Every other team using Claude gets the same generic solution. Nobody will pay you for that. <strong>Your value comes from writing specifications that are unique to the business context</strong> — capturing the specific fraud patterns, the specific product catalogue, the specific escalation policies, the specific success metrics of your client's business.</p>
+    <p>When code breaks, don't patch endlessly. Scrap and regenerate from an updated specification. This reduces token usage (avoids AI going into fix-loops) and produces cleaner, more maintainable code.</p>
+  </div>
+</section>
+
+<div class="quizsec" id="quiz6">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">📝 Quiz 6 of 6</div><div><div class="qtitle">SDD · 6-Step Workflow · Professional Practice</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q6fill"></div></div><span class="sbval" id="q6score">0 / 5</span></div>
+    <div id="q6qs"></div>
+    <div class="qresult" id="q6res"><div class="remoji" id="q6emoji"></div><div class="rscore" id="q6rtxt"></div><div class="rmsg" id="q6rmsg"></div><button class="rretry" onclick="retryQuiz(6)">↺ Retry Quiz 6</button></div>
+  </div>
+</div>
+
+<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 1 — What is AI? &amp; Foundations<br>Prof. Deepak Subramani · QUEST Lab · Dept. of Computational and Data Sciences · IISc Bengaluru<br><span style="opacity:.45">30 questions across 6 topic areas · Self-contained tutorial + quiz</span></footer>
+
+<script>
+window.addEventListener('scroll',function(){var pct=window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;document.getElementById('pbar').style.width=pct+'%';});
+
+var QUIZZES=[null,
+/* Q1 */
+{title:'AI Fundamentals · Narrow AI vs AGI',qs:[
+  {q:'The formal definition of AI emphasises that it gives computers the ability to perform tasks "commonly associated with intelligent beings." The two key verbs in the underlying definition of natural intelligence are:',
+   opts:['Process and store','Acquire and apply','Simulate and replicate','Compute and output'],
+   ans:1,exp:'✅ Natural intelligence = the ability to ACQUIRE (learn) and APPLY (use in context) knowledge and skills. AI replicates these two capacities in machines. This is why AI is different from simple computation — it must both learn patterns AND apply them to new situations.'},
+  {q:'A hospital AI system detects tumours in X-ray images with 94% accuracy, matching the average radiologist. However, it cannot interpret ECGs, write medical notes, or do anything else. This system is BEST classified as:',
+   opts:['Artificial General Intelligence — it matches human performance','Narrow AI — it excels at one specific task only','A rule-based expert system — it uses fixed medical rules','A foundation model — it can generalise across medical imaging tasks'],
+   ans:1,exp:'✅ Narrow AI = specialist at one task. 94% accuracy on X-ray fracture detection, regardless of how impressive, still means the system can ONLY do that one task. It cannot adapt to ECGs, pathology slides, or any other task without retraining from scratch. This is the defining limitation of Narrow AI.'},
+  {q:'Which of the following is TRUE about the distinction between data-driven AI and rule-based AI?',
+   opts:['Only data-driven systems qualify as AI — rule-based systems never do','Both can qualify as AI; rule-based systems encode expert knowledge explicitly while data-driven systems discover it from data','Rule-based systems are always more accurate than data-driven systems','Data-driven AI requires human-written decision trees at the core'],
+   ans:1,exp:'✅ Both can be AI. A chess expert system that uses handcrafted heuristics (rule-based) qualifies. A neural network trained on 10M chess games (data-driven) qualifies. In modern practice "AI" almost always refers to data-driven systems, but the category isn\'t exclusive. What matters is whether the system acquires and applies knowledge.'},
+  {q:'The concept of AGI (Artificial General Intelligence) refers to:',
+   opts:['Any AI model with more than 1 billion parameters','A machine that can perform any intellectual task a human can, across all domains','AI that has been trained on more than 1 trillion tokens of text','An AI system that passes the Turing test in a controlled setting'],
+   ans:1,exp:'✅ AGI = artificial GENERAL intelligence. The "general" is the crucial word — it implies the full breadth of human intellectual capability: learning, reasoning, creativity, emotional intelligence, domain transfer. Parameter count, training data, or passing a text-based Turing test are insufficient proxies for true generality.'},
+  {q:'A college student who has never played chess can learn it from a YouTube video. An AI chess system trained on 100 million chess games cannot play draughts. This illustrates:',
+   opts:['That humans are always smarter than AI systems','That AI systems have more memory but less intelligence','The difference between Narrow AI (single-task specialist) and human general intelligence — humans transfer knowledge across domains; today\'s AI systems largely cannot','That YouTube videos are a superior training corpus to game databases'],
+   ans:2,exp:'✅ This is the core AGI vs Narrow AI contrast. A human\'s general intelligence allows cross-domain transfer: learn chess → understand draughts intuitively. A Narrow AI chess engine, despite superhuman performance at chess, starts completely from scratch for draughts. This inability to generalise across fundamentally different domains is what separates today\'s AI from AGI.'}
+]},
+/* Q2 */
+{title:'Three-Question AI Test',qs:[
+  {q:'A COVID triage system applies the rule: "If SpO₂ < 90% AND temperature > 38.5°C, route to the ICU." Question 2 of the AI test asks whether behavior emerged from learning. How does this system perform on Q2?',
+   opts:['PASSES Q2 — the system processes real patient data to make decisions','FAILS Q2 — the specific threshold and rule were written directly by a physician; no learning occurred','PASSES Q2 — the SpO₂ threshold was statistically derived from patient outcomes','Cannot be determined without knowing the hospital\'s data infrastructure'],
+   ans:1,exp:'✅ Behavior DIRECTLY CODED = fails Q2. The physician sat down and wrote "< 90%" based on medical knowledge. The system executes that rule. There was no training on patient data to discover the threshold. Contrast this with a learned model that was shown thousands of outcomes and discovered the threshold itself — that would pass Q2.'},
+  {q:'A self-driving car uses cameras, LIDAR, and GPS to navigate city streets, making real-time decisions about steering, braking, and acceleration in situations it may never have seen before. Which Q3 criterion does this satisfy?',
+   opts:['Q3: The system makes autonomous decisions with flexibility in novel situations — it is not following a fixed script','Q3: The system makes human-supervised decisions that require approval','Q1 only: Driving requires human training, therefore it qualifies','This does not satisfy Q3 because it is programmed by engineers'],
+   ans:0,exp:'✅ Q3 = autonomous + flexible + handles novelty. A self-driving car at 3am encounters a fallen tree blocking the road — a situation not in any training script. It must reason about alternatives: slow down, change lanes, stop and alert emergency services. This real-time autonomous decision-making in novel situations is exactly what Q3 tests.'},
+  {q:'An e-commerce website recommends products using the rule: "Show the 3 bestsellers in the category the user is browsing." Is this AI?',
+   opts:['YES — it makes recommendations, which requires intelligence','YES — it adapts to each user\'s current behaviour','NO — bestseller ranking is a simple aggregate query; no learning, no model, no intelligence','YES — e-commerce systems always qualify as AI because of their scale'],
+   ans:2,exp:'✅ This fails Q2 (no learning) and Q3 (no autonomous decision-making). "Show bestsellers in browsed category" is a SQL query: SELECT top 3 products WHERE category = $current_category ORDER BY sales DESC. Any database can execute this. No learning, no model, no emergence. AI would be: a model that learns which products a specific user is likely to buy based on their behaviour pattern.'},
+  {q:'A hospital OPD system with a keyboard entry form registers patients and routes them to appropriate departments based on their symptoms (typed as free text). Where, if anywhere, is AI needed?',
+   opts:['Nowhere — the system uses a form and is entirely rule-based','At the Natural Language Understanding (NLU) layer — parsing the free-text symptom description into structured medical codes requires AI','At the database layer — storing patient records requires AI','At the routing layer — directing patients to departments requires AI'],
+   ans:1,exp:'✅ Free-text symptom input is WIDE input (infinite possible descriptions). Converting "sharp pain in my left arm since morning" into structured codes (ICD-10: I20.9, Angina pectoris) requires NLU — that\'s AI. The downstream routing (if code I20.9 → Cardiology) can be rule-based. AI is needed specifically at the I/O boundary where unstructured language meets structured systems.'},
+  {q:'An AC thermostat senses room temperature every 30 seconds and turns the compressor on if temp > 26°C, off if temp < 24°C. Applying the three-question test, this system:',
+   opts:['IS AI — it senses the environment and takes autonomous action','IS AI — it adapts to real-world conditions','IS NOT AI — its behavior was directly programmed (Q2 fails); it makes no autonomous decisions beyond the fixed threshold (Q3 fails)','IS AI — it performs a task that requires training for humans to understand (thermodynamics)'],
+   ans:2,exp:'✅ Q1: Operating a thermostat doesn\'t require significant human training — anyone can understand the concept. Q2: FAILS — the thresholds (26°C on, 24°C off) were directly coded; no learning. Q3: FAILS — there is zero flexibility; it cannot adapt to occupancy, humidity, preferences, or novel situations. Pure classical control theory, not AI.'}
+]},
+/* Q3 */
+{title:'Input/Output Space Framework',qs:[
+  {q:'The I/O Space Framework\'s core claim is that "whenever natural language appears as input or output, AI is almost certainly required." The underlying reason is:',
+   opts:['Natural language processing requires large datasets that only AI can handle','Natural language is effectively infinite-dimensional — you cannot enumerate all valid inputs or outputs, making rule-based approaches impossible','Natural language models are cheaper than rule-based systems at scale','Regulations require AI systems for natural language processing'],
+   ans:1,exp:'✅ The size of the I/O space is the key. Natural language sentences come from a combinatorially infinite space. You cannot write if-then rules for every possible sentence a user might type. Contrast with a form with 5 dropdown fields — you can enumerate all 5×10×3×8×4 = 4,800 combinations and handle each with rules. The moment you open the door to natural language, the space becomes effectively infinite.'},
+  {q:'A temperature monitoring system in a pharmaceutical cold-chain warehouse: sensors send numerical readings every 5 seconds → if any reading exceeds thresholds, an alert is generated and logged. The I/O analysis is:',
+   opts:['Wide input (sensor data can be anything) → AI essential','Narrow input (numerical sensor values within a known range) + narrow output (binary alert + log entry) → rule-based sufficient, no AI needed','Wide output (alerts can say anything) → AI needed for generation','Requires AI because the warehouse is a complex environment'],
+   ans:1,exp:'✅ Sensor readings are numerical, bounded, and structured. "Temperature: 4.7°C" is narrow input — finite precision floats within a known physical range. The output is binary (alert/no-alert) plus a structured log record — narrow output. A simple comparison operator handles this: if temp > threshold: send_alert(). No learning, no language, no AI needed.'},
+  {q:'A doctor asks: "What are the three most common side effects reported for metformin in patients over 65 with kidney disease?" This query goes to a medical literature search system. The I/O analysis is:',
+   opts:['Narrow input and narrow output — medical databases are structured','Wide input (free-form clinical question in natural language) + wide output (requires synthesising information from multiple sources and generating a coherent answer) → AI essential','Wide input only — the output is always a fixed list format','Narrow input — medical queries always follow standard PICO format'],
+   ans:1,exp:'✅ The query is free-form natural language (wide input). The answer requires: understanding the clinical context, searching across thousands of papers, synthesising findings from multiple sources, and generating a coherent multi-sentence answer (wide output). This is exactly the RAG + LLM use case — wide I/O on both ends. A simple keyword search would surface wrong papers; NLU is required to understand the nuanced clinical question.'},
+  {q:'Meta\'s strategic decision to open-source the LLaMA model family while keeping WhatsApp, Instagram and Facebook proprietary reflects which insight from the I/O framework?',
+   opts:['Meta cannot compete with Anthropic and OpenAI on model quality, so gives models away','The model is the commodity — the narrow layer (weights) matters less than owning the wide-I/O distribution channel (the interface where billions of users interact)','Open-sourcing reduces AI safety risks that regulators would otherwise target','Meta plans to charge for LLaMA API access once adoption is high enough'],
+   ans:1,exp:'✅ The I/O framework shows that value in AI is concentrated at the wide-I/O interface — where users interact in natural language. Meta gives away the model (a commodity in a world of open weights) but retains control of WhatsApp (3B users) and Instagram (2B users). These platforms are the interface layer where conversational commerce happens. Own the interface, own the value.'},
+  {q:'A company wants to add an AI layer to their existing customer support system. Their support agents currently type responses using templates selected from a dropdown of 200 options. Which part most needs AI?',
+   opts:['The database storing customer records — it processes vast amounts of data','The dropdown template selection — it should be replaced with AI-generated free-form responses','The INTAKE layer — where customers describe their problems in natural language (the wide-input side); classifying that natural language into one of 200 categories is the AI task','The backend CRM system — it needs AI to update records automatically'],
+   ans:2,exp:'✅ The wide-I/O boundary is at the intake: customers write free-form text ("My order arrived damaged and the packaging looked like it had been opened"). Classifying this into one of 200 support categories is an NLU task requiring AI. The downstream template selection and CRM update can remain rule-based. AI lives where the input space is wide — the customer\'s natural language description.'}
+]},
+/* Q4 */
+{title:'GenAI Use Cases · Conversational Commerce',qs:[
+  {q:'The barista bot in the demo queries four databases to serve a customer. Which database provides the "Trending in your area" recommendation?',
+   opts:['Customer database — it stores past trending preferences','Menu database — it contains seasonal and trending items','Regional Trends database — tracks what is popular in the customer\'s geographic area this week','Staff database — baristas report trending orders at end of shift'],
+   ans:2,exp:'✅ The four databases: (1) Customer DB — history, preferred branch, loyalty. (2) Menu DB — items, prices, customisations. (3) Staff DB — who is serving where. (4) Trends DB — regional popularity data. The trending recommendation ("Belgian chocolate coffee is trending in your area") comes from the Trends DB — a separate data source that requires geo-location aware querying.'},
+  {q:'Conversational commerce through messaging apps shows 3–5× higher conversion rates than traditional menu-based e-commerce. The PRIMARY reason, according to the lecture, is:',
+   opts:['Messaging apps have more users than e-commerce websites','Conversational interfaces are more natural and reduce friction — typing "send me 2kg rice and 1kg dal" matches how humans naturally think about buying, unlike navigating category trees and filter menus','AI chatbots can process orders faster than checkout pages','Messaging notifications have higher open rates than email'],
+   ans:1,exp:'✅ The key insight is friction reduction through naturalness. Traditional e-commerce forces users into an unnatural mental model (category → filter → cart → checkout). Conversational commerce matches how humans think: "I need groceries — rice, dal, oil." The natural expression reduces cognitive load and drop-off. 3-5× conversion improvement follows directly from this friction reduction.'},
+  {q:'The barista bot demonstrates a "knowing when to stop" capability. This means:',
+   opts:['The bot stops recommending once the store closes','The bot stops upselling and cross-selling once the customer has made a specific taste or product decision — further recommendations would feel pushy and reduce satisfaction','The bot stops responding after 5 turns to conserve API costs','The bot stops when it detects that the customer is about to leave the conversation'],
+   ans:1,exp:'✅ A critical product design principle: once a customer says "I\'ll have the oat latte, medium size," the bot should stop. Continuing to push "But have you considered the Belgian chocolate?" after a decision is made feels manipulative and reduces trust. The bot must detect decision-finality and pivot to confirmation + payment. This is a context-awareness skill that distinguishes well-designed agents from annoying ones.'},
+  {q:'The kirana store digitisation opportunity in India through WhatsApp conversational commerce represents which type of AI value creation?',
+   opts:['Replacing existing digital systems with more efficient AI equivalents','Digitising currently non-digital transactions — creating a new market that did not exist in digital form before','Improving the performance of existing e-commerce platforms','Reducing the cost of existing customer service operations'],
+   ans:1,exp:'✅ This is a "greenfield" digitisation opportunity — millions of kirana stores have NO digital presence at all. Conversational commerce doesn\'t replace an existing digital channel; it creates one where none existed. A WhatsApp interface (which the store owner already uses personally) plus an AI backend can digitise order taking, inventory, and payment overnight. The value is not efficiency gain but entirely new capability.'},
+  {q:'Which GenAI use case category does "generating a personalised marketing email based on a customer\'s last 5 purchases and browsing history" belong to?',
+   opts:['Personal Assistant — it assists the customer in their personal tasks','Content Creation with Personalisation — generating unique content at scale tailored to individual data','Customer & Marketing Insights — it analyses customer behaviour','HR Management — it manages customer relationships'],
+   ans:1,exp:'✅ This is Content Creation at scale with personalisation. Writing one marketing email is human work; writing 10 million unique versions — each tailored to one customer\'s specific history — is what GenAI enables. The "content" is the email text (generated); the "personalisation" is the conditioning on each customer\'s data. This is different from insights (which is analysis/understanding, not generation).'}
+]},
+/* Q5 */
+{title:'Agentic AI Architecture',qs:[
+  {q:'The three core properties of an agentic AI system are State Awareness, Reactive + Proactive Actions, and Tool Access. Which property explains why the barista bot can say "Welcome back, Nagesh — your usual oat latte from Branch 7?"',
+   opts:['Tool Access — it calls the menu database to retrieve drink options','Proactive Actions — it initiates the greeting without being asked','State Awareness — it knows the customer\'s history, preferred branch, and past orders from the Customer DB','Reactive Actions — it responds to the customer having visited before'],
+   ans:2,exp:'✅ State Awareness = knowing the current context AND history. "Welcome back, Nagesh — your usual oat latte from Branch 7" requires: (1) recognising this is a returning customer (identity from context), (2) knowing their name (stored state), (3) remembering their preferred branch (historical state), (4) knowing their last/usual order (historical state). This is the State Awareness property in action.'},
+  {q:'In the customer support agentic system, the Fraud Detection sub-agent checks a customer\'s complaint history BEFORE the system decides whether to request photo evidence. This design decision reflects:',
+   opts:['A cost-cutting measure — photo verification is expensive','State Awareness + Tool Access working together — past interaction history (state) accessed via the Customer DB (tool) informs the current decision','Proactive action — the agent initiates fraud detection without user input','The human-in-the-loop design — fraud cases always require human review'],
+   ans:1,exp:'✅ State Awareness: the agent maintains awareness that this customer has complaint history (historical state). Tool Access: it queries the Customer DB to retrieve that history. Together, these two properties enable the intelligent decision: 20 damage complaints in 3 months = high fraud risk → request photo evidence. 1st complaint ever = low risk → process immediately. The combination is more sophisticated than either property alone.'},
+  {q:'Multi-agent architectures reduce "time-to-first-token" compared to monolithic agents. Why?',
+   opts:['Sub-agents use smaller, faster models','Sub-agents skip the reasoning step to respond faster','Sub-agents execute tasks in PARALLEL — while the upselling agent queries the menu, the cross-selling agent queries purchase history, and the trends agent queries regional data. All three complete simultaneously before the main agent assembles the response.','Sub-agents are pre-cached so they don\'t need to process tokens'],
+   ans:2,exp:'✅ In a monolithic agent: query menu → wait → query history → wait → query trends → wait → compose response. Sequential, so total time = sum of all wait times. In multi-agent: query menu, query history, query trends ALL happen simultaneously. Total time = max(wait times), not sum. This parallelism is the primary latency benefit of multi-agent architectures. The "time-to-first-token" (when the user sees the first word of the response) is directly reduced.'},
+  {q:'The lecture describes the customer support system\'s Intent Detection step. Why is it critical that this step happens FIRST in the pipeline?',
+   opts:['Legal compliance requires classifying customer intent before processing','Intent detection is the cheapest computation so it optimises for cost','It routes simple queries (direct tool call → fast response) vs complex queries (multi-agent pipeline → slower) vs critical issues (human escalation) — optimising latency for the majority of queries that are simple','It trains the sub-agents on live customer data in real time'],
+   ans:2,exp:'✅ Most customer queries are simple: "Where is my order?" → GPS lookup → respond. If you route these through the full multi-agent pipeline (fraud check + image verification + ...) you waste time and compute for the 80% of queries that don\'t need it. Intent detection up front routes simple queries directly to tool calls (fast path) and sends complex queries to the expensive pipeline. This dramatically improves average response time.'},
+  {q:'The barista agent\'s system prompt includes descriptions of all 4 tools (customer DB, menu DB, trends DB, staff DB) and their usage. If the developer REMOVES the staff DB tool description from the system prompt, what happens?',
+   opts:['The agent crashes — it cannot function without all tool descriptions','The agent will hallucinate staff names and pretend to know who is serving','The agent loses the ability to personalise responses with staff names ("Ahmed will be making your coffee") — it cannot use a tool it doesn\'t know exists','The agent automatically discovers the staff DB through the MCP protocol without needing a description'],
+   ans:2,exp:'✅ LLMs can only call tools they know about (via tool descriptions in context). If the staff DB tool description is removed from the system prompt, the LLM never generates a call for it, never gets staff data, and cannot include staff personalisation in responses. The agent doesn\'t crash — it simply operates with 3 tools instead of 4 and provides less personalised responses. Tool descriptions = agent capability declarations.'}
+]},
+/* Q6 */
+{title:'SDD · 6-Step Workflow · Professional Practice',qs:[
+  {q:'In the 6-step AI workflow, which TWO steps represent the primary professional value of a human engineer that cannot be easily automated by AI coding agents?',
+   opts:['Steps 2 and 3 — data wrangling and model exploration, as they require technical expertise','Steps 1 and 4 — problem framing (specification) and stakeholder communication (storytelling), as they require business understanding and human communication','Steps 5 and 6 — deployment and monitoring, as they require system administration skills','Steps 3 and 5 — model exploration and deployment, as they require deep ML knowledge'],
+   ans:1,exp:'✅ Steps 2–3 (data + modelling) can be handled by AI coding agents given a good spec. Steps 5–6 (deploy + monitor) are increasingly automated by MLOps platforms. Steps 1 and 4 require human judgment: Step 1 = understanding the business problem deeply enough to write a correct specification; Step 4 = building stakeholder trust and translating results into executive decisions. These two bookends are where human value is concentrated.'},
+  {q:'A student sends Claude the prompt: "Build me an AI-powered customer support chatbot." According to Prof. Subramani, what is wrong with this approach?',
+   opts:['Claude cannot build customer support chatbots — it is not trained for that task','The prompt is too short — it should be at least 500 words','Everyone gets the same generic solution. The engineer\'s value comes from specifying the unique business context: specific fraud patterns, escalation policies, product catalogue, success metrics. Without this, the output is indistinguishable from a generic tutorial.','Nothing is wrong — Claude will ask clarifying questions to fill in the missing context'],
+   ans:2,exp:'✅ This is the "specification trap." A generic prompt produces a generic solution. The professional\'s value is NOT prompting Claude — it is writing a SPEC.md that captures: this client\'s specific fraud detection thresholds, their specific return policies, their specific escalation flow, their specific SLA requirements, their specific integration points. That context cannot come from Claude — only from the human who did the business analysis.'},
+  {q:'Step 2 of the 6-step workflow says "Establish data baseline, domain baseline, and SoTA baseline." What is the PURPOSE of establishing these three baselines before building any model?',
+   opts:['It is a regulatory requirement for AI projects in India','Baselines define what "better" means — without them, you cannot know if your sophisticated model actually adds value over simpler approaches','Baselines are required to apply for research grants and publications','It prevents the AI coding agent from building unnecessary complexity'],
+   ans:1,exp:'✅ Without baselines: you build a fancy transformer model that achieves 78% accuracy and call it a success. But if a simple rule-based system achieves 76% accuracy with 0 training cost and 1ms latency — your model adds almost nothing. Data baseline = what simple heuristics achieve. Domain baseline = what human experts achieve. SoTA baseline = what the best published models achieve. These three numbers tell you exactly where the bar is set.'},
+  {q:'When an AI-generated code solution fails during testing, the SDD principle says to:',
+   opts:['Ask Claude to fix the bug and patch the specific failing line','Increase the model\'s context window to give it more history','First determine if the failure is a SPEC BUG (the specification was wrong or incomplete) or an IMPLEMENTATION BUG (the code doesn\'t match the spec), then fix the spec and regenerate OR ask the AI to retry against the existing spec','Delete the entire project and start from scratch with a different AI model'],
+   ans:2,exp:'✅ SDD bug taxonomy: (1) Spec Bug — the specification was wrong, ambiguous, or incomplete. The AI implemented it correctly, but "correctly" meant the wrong thing. Fix: update SPEC.md, then regenerate the code entirely. (2) Implementation Bug — the spec was correct but the AI\'s code doesn\'t match. Fix: rewind and retry against the existing spec. Patching code without this diagnosis creates technical debt and masks the root cause.'},
+  {q:'The lecture emphasises that in specification-driven development "code is disposable, but specifications are permanent." What is the practical implication of this principle?',
+   opts:['All code should be deleted and rewritten every month','Developers should not write comments in their code','The intellectual investment is in the spec — a good spec regenerates correct code in minutes. Becoming emotionally attached to generated code is a mistake: if it\'s wrong, throw it away and regenerate from the (corrected) spec. The spec itself is the asset that should be version-controlled.','Specifications should never change once written'],
+   ans:2,exp:'✅ Before SDD: engineers spent weeks writing code and became emotionally attached to it. With SDD: code is generated in minutes. If it\'s wrong, throw it away — there\'s no sunk cost. The asset is the SPEC.md, which encodes all the business understanding, edge cases, and design decisions. A team\'s competitive advantage lives in their specification quality, not in their generated code. Git history of SPEC.md is more valuable than git history of code.'}
+]}
+];
+
+var qState={};
+for(var qi=1;qi<=6;qi++) qState[qi]={answered:0,correct:0,done:[]};
+
+function buildQuiz(n){
+  var quiz=QUIZZES[n];var c=document.getElementById('q'+n+'qs');if(!c)return;
+  c.innerHTML='';qState[n]={answered:0,correct:0,done:[]};updateBar(n);
+  quiz.qs.forEach(function(q,i){
+    var card=document.createElement('div');card.className='qcard';card.id='qcard'+n+'_'+i;
+    var keys=['A','B','C','D'];
+    var opts=q.opts.map(function(o,oi){
+      return '<div class="qopt" onclick="pickOpt('+n+','+i+','+oi+')">'
+        +'<span class="qkey">'+keys[oi]+'</span><span class="qopttext">'+o+'</span></div>';
+    }).join('');
+    card.innerHTML='<div class="qn">Q'+(i+1)+' of '+quiz.qs.length+'</div>'
+      +'<div class="qq">'+q.q+'</div>'
+      +'<div class="qopts">'+opts+'</div>'
+      +'<div class="qfb" id="qfb'+n+'_'+i+'"></div>';
+    c.appendChild(card);
+  });
+  var res=document.getElementById('q'+n+'res');if(res)res.classList.remove('qrshow');
+}
+function pickOpt(n,qi,oi){
+  var state=qState[n];if(state.done.indexOf(qi)!==-1)return;state.done.push(qi);
+  var q=QUIZZES[n].qs[qi];var isOk=oi===q.ans;
+  var card=document.getElementById('qcard'+n+'_'+qi);
+  var fb=document.getElementById('qfb'+n+'_'+qi);
+  var opts=card.querySelectorAll('.qopt');
+  opts.forEach(function(o){o.classList.add('qlocked');});
+  opts[oi].classList.add(isOk?'qok':'qbad');
+  if(!isOk)opts[q.ans].classList.add('qshow');
+  fb.textContent=q.exp;fb.className='qfb qfbshow '+(isOk?'qfbok':'qfbbad');
+  card.classList.add(isOk?'qcorrect':'qwrong');
+  state.answered++;if(isOk)state.correct++;updateBar(n);
+  if(state.answered===QUIZZES[n].qs.length)setTimeout(function(){showResult(n);},600);
+}
+function updateBar(n){
+  var s=qState[n];var t=QUIZZES[n].qs.length;
+  var f=document.getElementById('q'+n+'fill');var sc=document.getElementById('q'+n+'score');
+  if(f)f.style.width=(s.answered/t*100)+'%';
+  if(sc)sc.textContent=s.correct+' / '+t;
+}
+function showResult(n){
+  var s=qState[n];var t=QUIZZES[n].qs.length;var p=Math.round(s.correct/t*100);
+  var panel=document.getElementById('q'+n+'res');if(!panel)return;
+  var em=['😅','😬','🤔','👍','🎯','🏆'];
+  var ms=['Review the tutorial above and try again!','Getting there — re-read the explanations.','Solid effort! A couple of tricky ones.','Good work — strong understanding.','Excellent — very few slip-ups!','Perfect score! Outstanding.'];
+  var tier=Math.min(Math.floor(s.correct/t*5),5);
+  document.getElementById('q'+n+'emoji').textContent=em[tier];
+  document.getElementById('q'+n+'rtxt').textContent=s.correct+' / '+t+' correct ('+p+'%)';
+  document.getElementById('q'+n+'rmsg').textContent=ms[tier];
+  panel.classList.add('qrshow');panel.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function retryQuiz(n){buildQuiz(n);document.getElementById('q'+n+'qs').scrollIntoView({behavior:'smooth',block:'start'});}
+document.addEventListener('DOMContentLoaded',function(){for(var n=1;n<=6;n++)buildQuiz(n);});
+(function(){for(var n=1;n<=6;n++)buildQuiz(n);})();
+</script>
+</body>
+</html>

@@ -1,0 +1,505 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DA 225o — Lecture 2: Predictive vs Generative AI (Full Tutorial + Quiz)</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b12;--bg2:#13131d;--card:#17171f;--border:#26263a;--a1:#4ecdc4;--a2:#f06b6b;--a3:#7c6af7;--a4:#f7c948;--a5:#6bd490;--text:#e6e4f0;--muted:#7a7a90}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden}
+#pbar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--a1),var(--a3));z-index:300;width:0;transition:width .1s}
+nav{position:sticky;top:0;z-index:200;background:rgba(11,11,18,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:.55rem 1.2rem;display:flex;gap:.15rem;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.ni{font-family:'Space Mono',monospace;font-size:.58rem;color:var(--muted);padding:.3rem .65rem;white-space:nowrap;cursor:pointer;border-radius:6px;transition:all .2s;text-decoration:none;border:1px solid transparent}
+.ni:hover,.ni.active{color:var(--a1);background:rgba(78,205,196,.1);border-color:rgba(78,205,196,.22)}
+.ni.qlink{color:var(--a4)}.ni.qlink:hover{color:var(--a4);border-color:rgba(247,201,72,.28);background:rgba(247,201,72,.07)}
+#hero{min-height:50vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3.5rem 2rem;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(78,205,196,.11) 0%,transparent 68%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.htag{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);border:1px solid var(--a1);padding:.28rem .85rem;border-radius:100px;margin-bottom:1.3rem;display:inline-block}
+.htitle{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,5vw,3.8rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:.9rem}
+.htitle span{color:var(--a1)}.htitle em{font-style:normal;color:var(--a4)}
+.hsub{font-size:.92rem;color:var(--muted);max-width:520px;margin:0 auto 1.5rem}
+.hpills{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}
+.hpill{font-family:'Space Mono',monospace;font-size:.62rem;padding:.25rem .7rem;border-radius:100px;border:1px solid var(--border);color:var(--muted);text-decoration:none;transition:all .22s}
+.hpill:hover{border-color:var(--a1);color:var(--a1)}
+.sec{max-width:920px;margin:0 auto;padding:3.5rem 2rem}
+.slabel{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);margin-bottom:.6rem;display:flex;align-items:center;gap:.55rem}
+.slabel::after{content:'';flex:1;height:1px;background:var(--border);max-width:45px}
+.stitle{font-family:'Syne',sans-serif;font-size:clamp(1.45rem,3vw,2.1rem);font-weight:700;line-height:1.1;margin-bottom:.75rem}
+.sdesc{color:var(--muted);max-width:640px;margin-bottom:1.3rem;font-size:.9rem;line-height:1.65}
+hr.div{border:none;border-top:1px solid var(--border);margin:0 2rem}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+@media(max-width:680px){.g2,.g3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.3rem;transition:all .28s}
+.card:hover{border-color:var(--a1);transform:translateY(-3px)}
+.ct{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:.38rem}.cb{color:var(--muted);font-size:.84rem;line-height:1.55}
+.tbox{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.55rem;margin-bottom:1.15rem}
+.tbox-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.97rem;margin-bottom:.65rem;display:flex;align-items:center;gap:.45rem}
+.tbox p{color:var(--muted);font-size:.87rem;line-height:1.7;margin-bottom:.75rem}
+.tbox p:last-child{margin-bottom:0}
+.tbox p strong{color:var(--text)}
+.formula-box{background:rgba(78,205,196,.07);border:1px solid rgba(78,205,196,.2);border-radius:10px;padding:.85rem 1.15rem;font-family:'Space Mono',monospace;font-size:.78rem;color:var(--a3);margin:.75rem 0;text-align:center}
+.compare-table{width:100%;border-collapse:collapse;font-size:.83rem;margin:.75rem 0}
+.compare-table th{background:rgba(78,205,196,.1);color:var(--a1);font-family:'Syne',sans-serif;padding:.58rem .88rem;text-align:left;border-bottom:1px solid var(--border)}
+.compare-table td{padding:.52rem .88rem;border-bottom:1px solid rgba(38,38,58,.5);color:var(--muted);vertical-align:top}
+.compare-table tr:hover td{background:rgba(78,205,196,.04);color:var(--text)}
+.step-list{counter-reset:step-counter;list-style:none;padding:0}
+.step-list li{counter-increment:step-counter;display:flex;gap:.75rem;align-items:flex-start;margin-bottom:.65rem;font-size:.87rem;color:var(--muted)}
+.step-list li::before{content:counter(step-counter);font-family:'Syne',sans-serif;font-weight:800;font-size:.82rem;color:var(--a1);background:rgba(78,205,196,.12);border:1px solid rgba(78,205,196,.25);width:25px;height:25px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-list li strong{color:var(--text)}
+.highlight{background:rgba(78,205,196,.08);border:1px solid rgba(78,205,196,.2);border-radius:10px;padding:.88rem 1.1rem;margin:.75rem 0;font-size:.86rem;color:var(--text)}
+.misconception{background:rgba(240,107,107,.06);border:1px solid rgba(240,107,107,.2);border-radius:10px;padding:.88rem 1.1rem;margin:.75rem 0;font-size:.85rem}
+.misconception strong{color:var(--a2)}
+.correction{background:rgba(107,212,144,.06);border:1px solid rgba(107,212,144,.2);border-radius:10px;padding:.88rem 1.1rem;margin:.5rem 0;font-size:.85rem}
+.correction strong{color:var(--a5)}
+.quizsec{background:linear-gradient(135deg,rgba(78,205,196,.06) 0%,rgba(124,106,247,.04) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3rem 0}
+.qinner{max-width:780px;margin:0 auto;padding:0 2rem}
+.qheader{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.5rem}
+.qbadge{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(135deg,var(--a1),var(--a3));color:var(--bg);padding:.28rem .78rem;border-radius:100px;font-weight:700;white-space:nowrap;margin-top:.22rem}
+.qtitle{font-family:'Syne',sans-serif;font-weight:800;font-size:1.12rem;line-height:1.25}
+.qsubtitle{font-size:.76rem;color:var(--muted);margin-top:.16rem}
+.scorebar{display:flex;align-items:center;gap:.8rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.62rem .95rem;margin-bottom:1.25rem;font-family:'Space Mono',monospace;font-size:.67rem}
+.sblabel{color:var(--muted)}.sbtrack{flex:1;height:4px;background:var(--border);border-radius:100px;overflow:hidden}
+.sbfill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--a1),var(--a3));transition:width .45s;width:0%}
+.sbval{color:var(--a4);font-weight:700;white-space:nowrap}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;margin-bottom:.9rem;transition:border-color .3s}
+.qcard.qcorrect{border-color:var(--a5)}.qcard.qwrong{border-color:var(--a2)}
+.qn{font-family:'Space Mono',monospace;font-size:.57rem;color:var(--muted);margin-bottom:.42rem}
+.qq{font-family:'Syne',sans-serif;font-weight:600;font-size:.92rem;margin-bottom:.9rem;line-height:1.45}
+.qopts{display:flex;flex-direction:column;gap:.4rem}
+.qopt{display:flex;align-items:flex-start;gap:.62rem;padding:.6rem .85rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .18s;background:var(--bg2);user-select:none}
+.qopt:hover:not(.qlocked){border-color:var(--a1);background:rgba(78,205,196,.07)}
+.qopt.qok{border-color:var(--a5);background:rgba(107,212,144,.1)}.qopt.qbad{border-color:var(--a2);background:rgba(240,107,107,.08)}
+.qopt.qshow{border-color:var(--a5);background:rgba(107,212,144,.05);opacity:.72}.qopt.qlocked{cursor:default}
+.qkey{font-family:'Space Mono',monospace;font-size:.63rem;width:19px;height:19px;border-radius:4px;background:var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted);margin-top:2px}
+.qopt.qok .qkey{background:var(--a5);color:var(--bg)}.qopt.qbad .qkey{background:var(--a2);color:var(--bg)}.qopt.qshow .qkey{background:var(--a5);color:var(--bg)}
+.qopttext{font-size:.84rem;line-height:1.42}
+.qfb{margin-top:.72rem;padding:.62rem .85rem;border-radius:8px;font-size:.8rem;line-height:1.55;display:none}
+.qfb.qfbshow{display:block}
+.qfbok{background:rgba(107,212,144,.08);border:1px solid rgba(107,212,144,.25);color:var(--a5)}
+.qfbbad{background:rgba(240,107,107,.06);border:1px solid rgba(240,107,107,.2);color:var(--a2)}
+.qresult{display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.65rem;text-align:center;margin-top:1rem}
+.qresult.qrshow{display:block;animation:fadeup .4s ease}
+@keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.remoji{font-size:2.3rem;margin-bottom:.5rem}.rscore{font-family:'Syne',sans-serif;font-size:1.85rem;font-weight:800;color:var(--a4);margin-bottom:.25rem}
+.rmsg{color:var(--muted);font-size:.83rem;margin-bottom:.9rem}
+.rretry{font-family:'Space Mono',monospace;font-size:.65rem;padding:.45rem 1.05rem;background:rgba(78,205,196,.09);border:1px solid var(--a1);color:var(--a1);border-radius:8px;cursor:pointer;transition:all .18s}
+.rretry:hover{background:var(--a1);color:var(--bg)}
+footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);font-family:'Space Mono',monospace;font-size:.66rem;color:var(--muted);line-height:2}
+</style>
+</head>
+<body>
+<div id="pbar"></div>
+<nav>
+  <a class="ni" href="#s1">Pred vs Gen AI</a>
+  <a class="ni qlink" href="#quiz1">ðŸ“ Q1</a>
+  <a class="ni" href="#s2">Autoregressive</a>
+  <a class="ni qlink" href="#quiz2">ðŸ“ Q2</a>
+  <a class="ni" href="#s3">LLM Terminology</a>
+  <a class="ni qlink" href="#quiz3">ðŸ“ Q3</a>
+  <a class="ni" href="#s4">Foundation Models</a>
+  <a class="ni qlink" href="#quiz4">ðŸ“ Q4</a>
+  <a class="ni" href="#s5">Pre/Post Training</a>
+  <a class="ni qlink" href="#quiz5">ðŸ“ Q5</a>
+  <a class="ni" href="#s6">6-Step Workflow</a>
+  <a class="ni qlink" href="#quiz6">ðŸ“ Q6</a>
+</nav>
+
+<section id="hero">
+  <div class="htag">DA 225o Â· Lecture 2 (Thursday) Â· Tutorial + Quiz</div>
+  <h1 class="htitle"><span>Predictive</span> vs <em>Generative AI</em><br>LLMs, Foundation Models & Workflow</h1>
+  <p class="hsub">Comprehensive tutorial + 30 MCQs covering output spaces, autoregressive generation, LLM terminology, pre/post-training, and the 6-step workflow.</p>
+  <div class="hpills">
+    <a class="hpill" href="#s1">Output Space</a>
+    <a class="hpill" href="#s2">Autoregressive Loop</a>
+    <a class="hpill" href="#s3">GPT / LLM Terms</a>
+    <a class="hpill" href="#s4">Foundation Models</a>
+    <a class="hpill" href="#s5">Pre/Post Training</a>
+    <a class="hpill" href="#s6">6-Step Workflow</a>
+  </div>
+</section>
+
+<!-- S1 -->
+<section class="sec" id="s1">
+  <div class="slabel">01 Â· Core Distinction</div>
+  <h2 class="stitle">Predictive AI vs <span style="color:var(--a2)">Generative AI</span> — The Output Space</h2>
+  <p class="sdesc">The single most important conceptual distinction in all of modern AI. Everything else flows from this.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">ðŸ“ What "Output Dimension" Means</div>
+    <p><strong>Predictive AI</strong> maps any input to a <strong>fixed-dimensional output</strong> whose size is decided at training time. A loan default classifier trained on 2 classes (default / no default) will always output exactly 2 numbers (probabilities). This is true no matter how complex the input — a thousand-page loan application document produces exactly 2 output numbers. The output dimension is frozen when you build the model.</p>
+    <p><strong>Generative AI</strong> maps input to a <strong>variable-length output</strong> whose size is determined at generation time. Ask an LLM for a haiku — 17 syllables. Ask for an essay — 5,000 words. Ask for a one-word answer — 1 token. The same model, the same weights, but radically different output lengths depending on what was asked and what stop conditions were met. This variability is what makes generative AI qualitatively different.</p>
+  </div>
+
+  <table class="compare-table">
+    <thead><tr><th>Property</th><th>Predictive AI</th><th>Generative AI</th></tr></thead>
+    <tbody>
+      <tr><td>Output dimension</td><td>Fixed at training time (C classes or K numbers)</td><td>Variable — determined at generation time</td></tr>
+      <tr><td>Output type</td><td>Label, probability, or continuous value</td><td>Text, image, audio, video, code</td></tr>
+      <tr><td>Output length</td><td>Always the same size regardless of input</td><td>1 token to millions of tokens — model decides</td></tr>
+      <tr><td>Primary task</td><td>Discriminate patterns (classify/regress)</td><td>Synthesise new content from learned distributions</td></tr>
+      <tr><td>Example architectures</td><td>XGBoost, CNN classifier, BERT for classification</td><td>GPT, Stable Diffusion, Whisper, LLaMA</td></tr>
+    </tbody>
+  </table>
+
+  <div class="tbox">
+    <div class="tbox-title">ðŸ”¢ The Output Space Explosion — Why Generative AI is Hard</div>
+    <p>With a vocabulary of 20,000 words, the number of possible 5-word outputs is 20,000âµ = 3.2 Ã— 10Â²Â¹. That is 3.2 sextillion — more than all the atoms in the Earth's crust. For a typical 200-token response: 20,000Â²â°â° — a number that has no physical analogue in the universe. This astronomical combinatorial space is what generative AI must navigate to produce <em>useful</em> output rather than random token sequences.</p>
+    <p>Prof. Subramani calls this "taming the machine" — training transforms a model that could output any of these incomprehensible combinations into one that reliably produces coherent, useful, safe text. This is the entire challenge of pre-training, post-training, and alignment research.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">âš ï¸ Important Nuance: When is Image â†’ Text Predictive vs Generative?</div>
+    <p>If a model takes an image as input and outputs a <strong>free-form text description</strong> of any length — that is a generative task (Vision-Language Model). But if the same model outputs <strong>exactly one word from a predefined list of 1000 categories</strong> — that is classification (predictive AI). The output space determines the category, not the input type. You can use a generative model for classification tasks (and this is increasingly common), but it is "bringing a big gun for a small fight" — wasteful and expensive.</p>
+  </div>
+</section>
+
+<div class="quizsec" id="quiz1">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">ðŸ“ Quiz 1 of 6</div><div><div class="qtitle">Predictive vs Generative AI Â· Output Space</div><div class="qsubtitle">5 questions Â· instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q1fill"></div></div><span class="sbval" id="q1score">0 / 5</span></div>
+    <div id="q1qs"></div>
+    <div class="qresult" id="q1res"><div class="remoji" id="q1emoji"></div><div class="rscore" id="q1rtxt"></div><div class="rmsg" id="q1rmsg"></div><button class="rretry" onclick="retryQuiz(1)">â†º Retry</button></div>
+  </div>
+</div>
+
+<hr class="div">
+<!-- S2 -->
+<section class="sec" id="s2">
+  <div class="slabel">02 Â· How LLMs Generate</div>
+  <h2 class="stitle">Autoregressive Generation — <span style="color:var(--a5)">The Core Loop</span></h2>
+  <p class="sdesc">Every LLM generates text one token at a time in a loop. Understanding this loop is essential for understanding LLM behaviour, cost, and failure modes.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">ðŸ”„ The Autoregressive Loop Step-by-Step</div>
+    <ol class="step-list">
+      <li><strong>Input tokens (prompt) â†’ Transformer â†’ Softmax over vocabulary:</strong> The model processes all input tokens simultaneously in one forward pass and produces a probability distribution over every word in the vocabulary (e.g., 50,257 probabilities for GPT-2, each summing to 1.0).</li>
+      <li><strong>Sample one token from the distribution:</strong> A token is selected — either greedily (highest probability), or sampled randomly with temperature/top-K/top-P control.</li>
+      <li><strong>Append the new token to the input:</strong> The generated token becomes part of the input sequence. The model now processes [original prompt + token 1].</li>
+      <li><strong>Repeat:</strong> Run the transformer again, get a new distribution, sample token 2, append. Repeat.</li>
+      <li><strong>Stop when:</strong> Either the model generates a special EOS (End-of-Sequence) token, or the sequence reaches a pre-set maximum length limit.</li>
+    </ol>
+    <p>The word "autoregressive" means <strong>self-feeding</strong>: each output becomes part of the next input. The model conditions every new token on ALL previous tokens. This is why LLMs maintain coherence over long generations — the context grows with each step.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">âš¡ Autoregressive vs Diffusion — Two Paradigms</div>
+    <p><strong>Autoregressive models</strong> generate tokens sequentially — one at a time, left to right. Every output is deterministic given the random seed at each step. This is what GPT, Claude, LLaMA, and Gemini use for text generation. The sequential nature means generation time scales linearly with output length — a 1,000-token output takes roughly 10Ã— longer than a 100-token output.</p>
+    <p><strong>Diffusion models</strong> take a completely different approach. They start from pure Gaussian noise and iteratively denoise the entire output in parallel. Stable Diffusion generates all pixels of an image simultaneously at each denoising step — not pixel-by-pixel. This "all positions at once" approach makes diffusion efficient for images but was originally poorly suited for text (where left-to-right order matters).</p>
+    <p>As of 2026, both paradigms are used for both text AND images. The "Ghibli moment" (viral Studio Ghibli style transfer) marked the breakthrough of autoregressive image generation. DALL-E 3 and GPT-4o use hybrid architectures. <strong>Both are powered by the Transformer architecture</strong> — the underlying neural network is the same in both cases; the generation strategy differs.</p>
+  </div>
+
+  <div class="misconception">
+    <strong>âŒ Misconception:</strong> "Auto" in autoregressive means automatic — as in, the model automatically produces good output without intervention. <strong>âœ… Correction:</strong> "Auto" means self-referential — the model's own past output becomes its next input. It has nothing to do with quality or automation.
+  </div>
+</section>
+
+<div class="quizsec" id="quiz2">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">ðŸ“ Quiz 2 of 6</div><div><div class="qtitle">Autoregressive Generation Â· Diffusion vs AR</div><div class="qsubtitle">5 questions Â· instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q2fill"></div></div><span class="sbval" id="q2score">0 / 5</span></div>
+    <div id="q2qs"></div>
+    <div class="qresult" id="q2res"><div class="remoji" id="q2emoji"></div><div class="rscore" id="q2rtxt"></div><div class="rmsg" id="q2rmsg"></div><button class="rretry" onclick="retryQuiz(2)">â†º Retry</button></div>
+  </div>
+</div>
+
+<hr class="div">
+<!-- S3 -->
+<section class="sec" id="s3">
+  <div class="slabel">03 Â· Terminology</div>
+  <h2 class="stitle">LLM, GPT & <span style="color:var(--a4)">Terminology Demystified</span></h2>
+  <p class="sdesc">Precision matters. These terms are used interchangeably in popular media but have distinct meanings.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">ðŸ“– Decoding "LLM"</div>
+    <p><strong>L — Large:</strong> Many parameters. In 2026, "large" means roughly 5â€“10 billion or more. In 2016, 100 million would have been large. The threshold is relative to the era and computational norms. Size matters because larger models exhibit "emergent abilities" — capabilities that appear suddenly above certain parameter counts and cannot be predicted by scaling laws extrapolated from smaller models.</p>
+    <p><strong>L — Language:</strong> Generates from a language (word/subword) vocabulary. If the model generates from an image vocabulary (pixels or patches) â†’ image model. Audio vocabulary â†’ audio model. Mixed â†’ multimodal model. The "language" qualifier specifies the token type, not the application domain.</p>
+    <p><strong>M — Model:</strong> A trained neural network with fixed weights. A model is distinct from a system (which may include retrieval, tools, etc.) or an application (which uses the model as a component).</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">ðŸ“– Decoding "GPT"</div>
+    <p><strong>G — Generative:</strong> The model produces sequences of tokens as output, rather than predicting a fixed-dimensional vector. Every modern frontier model (Claude, Gemini, Grok, LLaMA, Mistral) is generative in this sense — GPT is an architectural description, not a brand.</p>
+    <p><strong>P — Pre-trained:</strong> The model has been trained on a massive corpus before being deployed. Pre-training is self-supervised (no human labels needed) — the training task is next-token prediction on raw text. This distinguishes "Pre-trained" models from models trained from scratch for specific tasks.</p>
+    <p><strong>T — Transformer:</strong> The specific neural network architecture introduced by Vaswani et al. ("Attention is All You Need," 2017). All modern frontier models use transformer-based architectures. The attention mechanism is now so deeply integrated into NVIDIA GPU hardware that it would be extremely difficult to replace transformers even if a better architecture were discovered.</p>
+  </div>
+
+  <table class="compare-table">
+    <thead><tr><th>Model Family</th><th>Creator</th><th>Post-Training Specialisation</th></tr></thead>
+    <tbody>
+      <tr><td>Claude</td><td>Anthropic</td><td>Code generation, safety, long-context reasoning</td></tr>
+      <tr><td>GPT-4/o</td><td>OpenAI</td><td>General-purpose, reasoning, multimodal</td></tr>
+      <tr><td>Gemini</td><td>Google</td><td>Search, question answering, multimodal</td></tr>
+      <tr><td>Grok</td><td>xAI</td><td>General-purpose, real-time web access</td></tr>
+      <tr><td>DeepSeek R1</td><td>DeepSeek</td><td>Mathematical reasoning, STEM tasks</td></tr>
+      <tr><td>LLaMA 3</td><td>Meta</td><td>Open-weight, general-purpose baseline</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="quizsec" id="quiz3">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">ðŸ“ Quiz 3 of 6</div><div><div class="qtitle">LLM Terminology Â· GPT Â· Model Families</div><div class="qsubtitle">5 questions Â· instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q3fill"></div></div><span class="sbval" id="q3score">0 / 5</span></div>
+    <div id="q3qs"></div>
+    <div class="qresult" id="q3res"><div class="remoji" id="q3emoji"></div><div class="rscore" id="q3rtxt"></div><div class="rmsg" id="q3rmsg"></div><button class="rretry" onclick="retryQuiz(3)">â†º Retry</button></div>
+  </div>
+</div>
+
+<hr class="div">
+<!-- S4 -->
+<section class="sec" id="s4">
+  <div class="slabel">04 Â· Foundation Models</div>
+  <h2 class="stitle">Foundation Models — <span style="color:var(--a3)">What They Are & How They Work</span></h2>
+  <p class="sdesc">Foundation models are the base layer of modern AI. Everything else — RAG systems, fine-tuned specialists, agentic pipelines — builds on top of them.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">ðŸ›ï¸ What Is a Foundation Model?</div>
+    <p>A <strong>foundation model</strong> (also called a base model) is a large-scale neural network pre-trained on massive, diverse data to develop broad capabilities that can be adapted to many downstream tasks. The term "foundation" signals that it serves as the base upon which specialised applications are built — like a building's foundation that supports different structures above it.</p>
+    <p>Key characteristics: trained on internet-scale data (trillions of tokens of text, billions of images), demonstrates emergent abilities (capabilities not explicitly trained for), and can be adapted to new tasks through prompting, RAG, or fine-tuning without retraining from scratch.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">ðŸ“Š What Base Models Are Good At vs Not Good At</div>
+    <table class="compare-table">
+      <thead><tr><th>Good At (after pre-training only)</th><th>NOT Good At (without post-training)</th></tr></thead>
+      <tbody>
+        <tr><td>Completing sentences and passages</td><td>Following specific instructions reliably</td></tr>
+        <tr><td>Broad general knowledge</td><td>Answering factual questions accurately</td></tr>
+        <tr><td>Basic pattern recognition across domains</td><td>Performing tasks in the exact manner requested</td></tr>
+        <tr><td>Code completion (to some extent)</td><td>Multi-step reasoning</td></tr>
+        <tr><td>Translation and paraphrase</td><td>Refusing harmful requests</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">ðŸ”§ Three Ways to Adapt a Foundation Model</div>
+    <p>Always try in this order — each step is more expensive than the last:</p>
+    <ol class="step-list">
+      <li><strong>Prompt Engineering (cheapest):</strong> Ask the model in a specific manner. Zero-shot, few-shot, chain-of-thought. No model modification required. Works when the model already has the knowledge; it just needs the right framing.</li>
+      <li><strong>Retrieval-Augmented Generation — RAG (medium):</strong> Retrieve relevant information from external databases and include it in the prompt. Solves factual accuracy without retraining. The model reasons over provided context rather than relying on memorised knowledge.</li>
+      <li><strong>Fine-tuning (most expensive):</strong> Update the model's weights on task-specific curated data. Required when the model's behaviour fundamentally needs to change, not just its knowledge access. This is computationally expensive and requires curated dataset creation.</li>
+    </ol>
+    <div class="highlight">ðŸ’¡ Rule of thumb: if the model has the knowledge but not the right format â†’ prompt engineering. If it needs external facts â†’ RAG. If it needs a fundamentally different behaviour that prompting and RAG cannot achieve â†’ fine-tune. Never fine-tune when simpler approaches work.</div>
+  </div>
+</section>
+
+<div class="quizsec" id="quiz4">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">ðŸ“ Quiz 4 of 6</div><div><div class="qtitle">Foundation Models Â· Adaptation Hierarchy Â· RAG vs Fine-tuning</div><div class="qsubtitle">5 questions Â· instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q4fill"></div></div><span class="sbval" id="q4score">0 / 5</span></div>
+    <div id="q4qs"></div>
+    <div class="qresult" id="q4res"><div class="remoji" id="q4emoji"></div><div class="rscore" id="q4rtxt"></div><div class="rmsg" id="q4rmsg"></div><button class="rretry" onclick="retryQuiz(4)">â†º Retry</button></div>
+  </div>
+</div>
+
+<hr class="div">
+<!-- S5 -->
+<section class="sec" id="s5">
+  <div class="slabel">05 Â· Training Pipeline</div>
+  <h2 class="stitle">Pre-Training vs <span style="color:var(--a2)">Post-Training</span> — Making Models Actually Useful</h2>
+  <p class="sdesc">A base model from pre-training is impressive but not reliably helpful. Post-training is what makes Claude, ChatGPT, and Gemini act as useful assistants.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">ðŸ“š Pre-Training — The Knowledge Phase</div>
+    <p><strong>Pre-training</strong> is self-supervised learning on internet-scale text. The model is given a sequence of tokens and must predict the next token at each position. No human labels are needed — the text itself provides the signal. With enough data and compute, the model develops broad knowledge, language understanding, reasoning patterns, and even some capabilities that were never explicitly trained (emergence).</p>
+    <p>GPT-3 was trained on 300 billion tokens. GPT-4 on an estimated 13 trillion tokens. Pre-training compute costs millions of dollars and takes weeks on thousands of GPUs. <strong>The data mix</strong> — what sources to include and in what proportions — is considered the primary competitive moat. After 2020, no frontier lab reveals their pre-training data composition.</p>
+    <p>After pre-training: the model is good at sentence completion but unreliable at instruction following. Ask a base model "What is 2+2?" and it might continue: "What is 2+2? The answer is 4, and here are other simple arithmetic questions: What is 3+3?..." It completes the text rather than answering the question.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">ðŸŽ¯ Post-Training — The Alignment Phase</div>
+    <p><strong>Post-training</strong> makes the model behave the way users expect. It has two main stages:</p>
+    <ol class="step-list">
+      <li><strong>Instruction Fine-Tuning (SFT):</strong> Train on (instruction, ideal response) pairs. This teaches the model to answer questions, follow formats, refuse harmful requests, and behave as an assistant rather than a text completer. Data is expensive — human experts must write or curate ideal responses.</li>
+      <li><strong>RLHF (Reinforcement Learning from Human Feedback):</strong> Cheaper than SFT at scale. Humans compare two model outputs and pick the better one. A reward model learns from these comparisons. The LLM is then updated using RL to maximise the reward model's score. This teaches nuances that are hard to specify explicitly (helpfulness, appropriate tone, avoiding subtle harms).</li>
+    </ol>
+    <p><strong>Critical insight:</strong> Fine-tuning teaches HOW to respond — not WHAT to know. A small model fine-tuned on medical Q&A pairs learns to format responses like a doctor, but does not gain medical knowledge it didn't have from pre-training. Factual knowledge must come from pre-training data.</p>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">ðŸ” Why Models Differ Despite Sharing the Same Architecture</div>
+    <p>GPT-4, Claude, Gemini, and LLaMA 3 all use transformer-based architectures. Their differences come from: (1) data mix in pre-training, (2) post-training recipes (what instructions and feedback signals were used), (3) alignment approaches (what safety and helpfulness criteria were prioritised), and (4) hyperparameter choices (embedding dimensions, attention heads, depth, learning rate schedules). The architecture is largely commoditised; the differentiation is in training craft.</p>
+  </div>
+</section>
+
+<div class="quizsec" id="quiz5">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">ðŸ“ Quiz 5 of 6</div><div><div class="qtitle">Pre-Training vs Post-Training Â· RLHF Â· Model Differences</div><div class="qsubtitle">5 questions Â· instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q5fill"></div></div><span class="sbval" id="q5score">0 / 5</span></div>
+    <div id="q5qs"></div>
+    <div class="qresult" id="q5res"><div class="remoji" id="q5emoji"></div><div class="rscore" id="q5rtxt"></div><div class="rmsg" id="q5rmsg"></div><button class="rretry" onclick="retryQuiz(5)">â†º Retry</button></div>
+  </div>
+</div>
+
+<hr class="div">
+<!-- S6 -->
+<section class="sec" id="s6">
+  <div class="slabel">06 Â· Workflow & Ops</div>
+  <h2 class="stitle">The 6-Step Workflow & <span style="color:var(--a1)">LLM Operations</span></h2>
+  <p class="sdesc">Every professional AI project follows a structured lifecycle. Understanding this prevents the common failures of skipping steps or ignoring operational concerns.</p>
+
+  <div class="tbox">
+    <div class="tbox-title">ðŸ“‹ The Complete 6-Step AI Workflow</div>
+    <table class="compare-table">
+      <thead><tr><th>Step</th><th>Name</th><th>Key Activities</th><th>Who Does It</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Frame the AI Problem</td><td>Identify sub-problems needing AI, establish baselines, define success metrics (F1, latency, cost), determine scope</td><td>Human (you)</td></tr>
+        <tr><td>2</td><td>Gather & Prepare Data</td><td>Collect data, EDA, clean, understand modalities, survey SoTA</td><td>AI coding agent</td></tr>
+        <tr><td>3</td><td>Explore Models</td><td>Prompt eng â†’ RAG â†’ fine-tune â†’ from scratch; cross-validation; iterate</td><td>AI coding agent</td></tr>
+        <tr><td>4</td><td>Assemble & Communicate</td><td>Integrate sub-solutions, tabulate metrics, build stakeholder trust, tell the data story</td><td>Human (you)</td></tr>
+        <tr><td>5</td><td>Deploy</td><td>MLOps/LLMOps: containerise, serve, version prompts/data/models</td><td>DevOps / automated</td></tr>
+        <tr><td>6</td><td>Monitor & Retrain</td><td>Track data drift, success metric trends, schedule retraining, feedback loops</td><td>Automated + DevOps</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">ðŸ“¡ LLM Ops — What to Version-Control</div>
+    <p>When deploying LLM-based systems, four assets require careful version control — each can silently change system behaviour:</p>
+    <ol class="step-list">
+      <li><strong>Data versions:</strong> Know which training data produced which model behaviour. A model trained on 2024 data behaves differently from one trained on 2026 data even with the same architecture.</li>
+      <li><strong>Model versions:</strong> GPT-3.5-turbo-0301 vs gpt-3.5-turbo-1106 behave differently. Always pin model versions in production; never use the floating alias (just "gpt-3.5-turbo") that silently updates.</li>
+      <li><strong>Prompt versions:</strong> A prompt change is a behaviour change. Prompt version control (with git) allows rollback when new prompts degrade performance.</li>
+      <li><strong>API versions:</strong> Frontier model API contracts change. A breaking change in the function calling API can fail silently. Track which API version your production system depends on.</li>
+    </ol>
+  </div>
+
+  <div class="tbox">
+    <div class="tbox-title">âš ï¸ Data Drift — The Silent Killer of Production AI</div>
+    <p>A model trained on customer complaints from 2023 may fail in 2026 because customers are complaining about different things (new products, new failure modes, new language patterns). This is <strong>data drift</strong> — the statistical distribution of incoming data shifts over time, causing the model's performance to silently degrade without any code changes.</p>
+    <p>Detection: monitor performance metrics over time with a held-out evaluation set. If accuracy, F1, or customer satisfaction scores trend downward, investigate for drift. Resolution: collect new representative data and retrain. In LLM applications, drift can also mean reprompting with updated context (much cheaper than full retraining).</p>
+  </div>
+</section>
+
+<div class="quizsec" id="quiz6">
+  <div class="qinner">
+    <div class="qheader"><div class="qbadge">ðŸ“ Quiz 6 of 6</div><div><div class="qtitle">6-Step Workflow Â· LLM Ops Â· Data Drift Â· SDD</div><div class="qsubtitle">5 questions Â· instant feedback</div></div></div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q6fill"></div></div><span class="sbval" id="q6score">0 / 5</span></div>
+    <div id="q6qs"></div>
+    <div class="qresult" id="q6res"><div class="remoji" id="q6emoji"></div><div class="rscore" id="q6rtxt"></div><div class="rmsg" id="q6rmsg"></div><button class="rretry" onclick="retryQuiz(6)">â†º Retry</button></div>
+  </div>
+</div>
+
+<footer>DA 225o Â· Deep Learning Â· Summer 2026 Â· Lecture 2 (Thursday) — Predictive vs Generative AI<br>Prof. Deepak Subramani Â· QUEST Lab Â· IISc Bengaluru<br><span style="opacity:.45">30 questions across 6 topic areas Â· Tutorial + Quiz</span></footer>
+
+<script>
+window.addEventListener('scroll',function(){var pct=window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;document.getElementById('pbar').style.width=pct+'%';});
+var QUIZZES=[null,
+{title:'Predictive vs Generative AI Â· Output Space',qs:[
+  {q:'A weather forecasting model takes satellite imagery, pressure readings, and historical data as input, and outputs a 7Ã—24 grid of predicted temperatures (7 days Ã— 24 hours). Is this Predictive or Generative AI, and why?',
+   opts:['Generative AI — the output is a large matrix, indicating infinite-dimensional space','Predictive AI — the output is a fixed-dimensional tensor (7Ã—24 = 168 numbers) whose size was determined when the model was designed','Generative AI — the model creates new weather that did not exist before','Cannot be determined without knowing the model architecture'],
+   ans:1,exp:'âœ… Predictive AI. Despite the complexity of the input (satellite imagery, multi-sensor data) and the relatively large output (168 numbers), the output dimension is FIXED: always 7 days Ã— 24 hours. That grid shape was decided when building the model and never changes. This is the defining characteristic of predictive AI: fixed-dimensional output set at training time.'},
+  {q:'With vocabulary size V = 50,000 and output length n = 100 tokens, approximately how many possible outputs can an autoregressive language model produce?',
+   opts:['50,000 Ã— 100 = 5 million possible outputs','50,000 + 100 = 50,100 possible outputs','50,000^100 — an astronomically large number that makes the output space effectively infinite','100^50,000 — output length raised to vocabulary size power'],
+   ans:2,exp:'âœ… The output space size is V^n = 50,000^100. This is a number with approximately 460 digits. For context, there are an estimated 10^80 atoms in the observable universe. The number of possible 100-token outputs from a 50K-vocab model completely dwarfs any physical quantity in the universe. This is why the output space is called "effectively infinite" and why training to produce useful outputs is the central challenge.'},
+  {q:'A model takes a product photograph as input and classifies it into one of 1,000 product categories, outputting the category name as a string. Is this Predictive or Generative AI?',
+   opts:['Generative AI — the output is text (a string)','Predictive AI — despite producing text, the output comes from a fixed set of 1,000 categories known at training time; the "string" is just a label from a predefined list','Generative AI — image-to-text is always generative','Neither — classification is not AI'],
+   ans:1,exp:'âœ… Predictive AI. The output format (text string) is irrelevant; what matters is the output SPACE. With 1,000 predefined categories, the output space has exactly 1,000 possibilities — fixed at training time. Even if the model outputs the category as a natural language string rather than an integer index, it is still classification. Generative would be: "Describe this product in detail" â†’ unbounded text.'},
+  {q:'The lecture states that using a generative LLM for a classification task (instead of a smaller classifier) is "bringing a big gun for a small fight." What does this mean in practice?',
+   opts:['Generative models are less accurate on classification tasks than specialized classifiers','A generative LLM is orders of magnitude more expensive in compute and latency than a small classifier fine-tuned for the same task, providing no benefit when the output space is already narrow (fixed categories)','Generative models cannot be used for classification tasks','Classification tasks damage the generative model\'s capabilities'],
+   ans:1,exp:'âœ… Cost mismatch. Classifying a tweet into one of 5 sentiment categories requires: a fine-tuned BERT-tiny: $0.00001/query, <1ms latency. Using GPT-4: ~$0.01/query, 1-3 second latency. The output space is a fixed 5 labels in both cases — the LLM\'s generative capability provides zero benefit while costing 1000Ã— more. Always match the tool complexity to the task\'s actual output space.'},
+  {q:'A researcher asks: "Is image segmentation (assigning a class label to every pixel in an image) Predictive or Generative AI?" The correct answer is:',
+   opts:['Generative — the model "generates" a mask image as output','Predictive — for a 1024Ã—1024 image segmented into C=20 classes, the output is a fixed 1024Ã—1024Ã—20 probability tensor determined at model design time','Generative — pixel-level prediction involves creating new images','Neither — segmentation is a computer vision task, not an AI task'],
+   ans:1,exp:'âœ… Predictive AI. Segmentation outputs a class probability for each pixel — a fixed tensor shape determined by (image_height Ã— image_width Ã— num_classes). For a given camera and class set, this output dimension never changes. It is, at its core, millions of parallel classification problems performed simultaneously — all with fixed output dimensionality. The confusion arises because the output LOOKS like an image, but it\'s actually a fixed-dimensional prediction.'}
+]},
+{title:'Autoregressive Generation Â· Diffusion',qs:[
+  {q:'During autoregressive generation, the model produces a probability distribution over the vocabulary at each step. If the vocabulary has 50,000 tokens, how many probabilities are in this distribution?',
+   opts:['1 (the model selects one token directly)','The current sequence length (one probability per input token)','50,000 (one probability for each possible next token, summing to 1.0)','50,000 Ã— current_sequence_length'],
+   ans:2,exp:'âœ… At each step, the transformer outputs exactly 50,000 numbers — one probability for each token in the vocabulary. These sum to 1.0 (a valid probability distribution). The model then samples from this distribution (or takes the argmax for greedy decoding) to select the single next token. This softmax-over-vocabulary is the core operation repeated at every generation step.'},
+  {q:'An autoregressive model has generated the sequence "The quick brown fox" and is about to generate the 5th token. What is the input to the transformer for this 5th forward pass?',
+   opts:['Only the 4th token ("fox") — the model only needs the most recent token','Only the original prompt — the model stores context internally','The ENTIRE sequence including the original prompt AND all 4 generated tokens: [prompt tokens + "The" + "quick" + "brown" + "fox"]','A compressed summary of the previous 4 tokens'],
+   ans:2,exp:'âœ… Autoregressive models are stateless between calls — they have no memory. Every forward pass receives the COMPLETE context: original prompt + every token generated so far. This is why context length matters so much: a 128K context window allows the model to condition on 128,000 tokens of history. It also explains why generation cost (compute) grows with sequence length — more tokens in â†’ more computation per step.'},
+  {q:'A Diffusion model generates an image by starting from random noise and running 50 denoising steps. Which statement correctly describes what happens at each step?',
+   opts:['One pixel is "revealed" at each step, left to right','ALL pixels across the ENTIRE image are updated simultaneously at every denoising step — no sequential spatial ordering','A 64Ã—64 region of the image is denoised at each step, region by region','The model generates the image once and then applies 50 post-processing filters'],
+   ans:1,exp:'âœ… Diffusion is spatially parallel. At each denoising step t: the noisy image of shape HÃ—WÃ—C is passed through a U-Net/Transformer. The model predicts the noise component for every pixel simultaneously. All pixel estimates are updated at once. After 50 such steps, the noise is fully removed. This "all positions simultaneously" approach is why diffusion is efficient for images — there is no inherent sequential left-to-right ordering as in text.'},
+  {q:'As of 2026, which statement about Autoregressive and Diffusion models is TRUE?',
+   opts:['Autoregressive is exclusively for text; Diffusion is exclusively for images','Autoregressive generates better quality; Diffusion is faster but lower quality','Both Autoregressive AND Diffusion approaches are used for both text AND image generation, and both are powered by Transformer-based neural networks','Diffusion models have entirely replaced Autoregressive models for all tasks'],
+   ans:2,exp:'âœ… The boundaries between the two paradigms have blurred in 2026. Autoregressive: originally dominant for text (GPT-2, GPT-3) but now also for images (GPT-4o, Chameleon, Gemini). Diffusion: originally dominant for images (DALL-E 2, Stable Diffusion) but now also explored for text (Diffusion-LM research). Both use Transformer architectures at their core. The generation STRATEGY differs; the underlying neural network structure is the same.'},
+  {q:'Why is the autoregressive generation time for a 1,000-token output approximately 10Ã— longer than for a 100-token output (assuming all else equal)?',
+   opts:['The model runs 10Ã— more forward passes, and each pass processes 10Ã— more tokens — latency scales with lengthÂ²','The model runs 10Ã— more forward passes (one per token), each with increasing context length — generation time scales approximately linearly with output length','The model pre-computes all 1,000 tokens but displays them 10Ã— slower','Longer outputs require more post-processing time in the tokenizer'],
+   ans:1,exp:'âœ… Generation time is proportional to the number of tokens because each token requires one complete forward pass through the transformer. With KV caching (standard in production), each forward pass is O(n) in the new sequence length, making total time approximately O(nÂ²) in the worst case, or O(n) with full KV cache reuse. Practically: 1,000 tokens â‰ˆ 10Ã— longer than 100 tokens. This linear relationship (approximately) with output length is a fundamental cost structure of autoregressive models.'}
+]},
+{title:'LLM Terminology Â· GPT Â· Model Families',qs:[
+  {q:'"Large" in LLM is a relative term. In 2016, a model with 100M parameters was considered large. In 2026, the threshold is approximately:',
+   opts:['1 million parameters — small models have become much more capable','100 million parameters — the threshold has remained the same','5â€“10 billion parameters or more — the bar rises as compute scales','100 billion parameters minimum — anything less is now considered "tiny"'],
+   ans:2,exp:'âœ… "Large" is always relative to the era\'s computational norms. In 2026: "Large" â‰ˆ 5-10B+ parameters. "Small" â‰ˆ < 3B (Phi-3 mini, Gemma 2B, LLaMA 3.2 1B). The threshold shifts upward every 2-3 years as training compute becomes cheaper. A model called "large" today will be called "medium" or "small" in 5 years. This is why LLM benchmarks always specify parameter counts explicitly rather than relying on size labels.'},
+  {q:'The lecture says Claude\'s post-training specialises it in code generation partly because "Anthropic has developers on staff." What does this mean for the training pipeline?',
+   opts:['Anthropic\'s developers manually review every code response before it is shipped','Anthropic collected code-specific instruction-response pairs (write code for X â†’ correct implementation) and used them in SFT, and developers provided high-quality preference signals for code quality in RLHF','Developers wrote special code-generating rules that Claude follows','Anthropic purchased exclusive access to GitHub\'s code repository for training'],
+   ans:1,exp:'âœ… Post-training specialisation = curated data + targeted RLHF. Anthropic, having many software engineers, could: (1) create high-quality SFT datasets of (programming instruction â†’ correct code) pairs, (2) have developers rate generated code outputs in RLHF to teach the reward model what "good code" looks like. This specialisation makes Claude\'s code generation more reliable than a model where code wasn\'t explicitly prioritised in post-training.'},
+  {q:'The letter "P" in GPT stands for "Pre-trained." What specifically does pre-training refer to?',
+   opts:['Training the model on a task-specific labelled dataset before deploying it','Self-supervised training on a massive corpus using next-token prediction — the text itself provides the training signal, no human labels needed','Training the model on synthetic data generated by a previous model','Pre-processing the training data before feeding it to the neural network'],
+   ans:1,exp:'âœ… Pre-training is self-supervised: the model is given a sequence of tokens and must predict what comes next. The "label" is the actual next token in the text — already present in the corpus. No human needs to annotate anything. This is how a model trained on trillions of tokens can develop broad knowledge without any human labelling effort — the structure of language itself provides billions of training examples.'},
+  {q:'DeepSeek R1\'s reasoning capabilities were initially developed by "distilling reasoning from Claude and OpenAI outputs." Practically, this means DeepSeek:',
+   opts:['Copied Anthropic\'s and OpenAI\'s model weights directly','Prompted Claude and GPT with reasoning tasks, collected the generated chain-of-thought reasoning traces as data, and fine-tuned a smaller model on those reasoning examples','Hired Anthropic\'s employees to train their model','Used Claude\'s API for production inference while branding it as DeepSeek'],
+   ans:1,exp:'âœ… "Knowledge distillation" via output collection: prompt a capable teacher model (Claude) with reasoning problems, collect the detailed step-by-step reasoning traces it produces, use those as SFT training data for a student model. The student learns to reason by imitating the teacher\'s reasoning style. This is a legal technique (querying public APIs is permitted) but controversial, and frontier labs now implement rate limiting and detection to prevent systematic distillation.'},
+  {q:'All frontier models (Claude, GPT-4, Gemini, LLaMA 3) use transformer-based architectures. Their observed behavioural differences primarily arise from:',
+   opts:['Different mathematical operations in the attention mechanism','Different programming languages used to implement them','Data mix in pre-training, post-training recipes (SFT+RLHF datasets), alignment strategies, and hyperparameter choices — the architecture is largely commoditised','Different hardware (NVIDIA vs AMD vs TPU changes model behaviour fundamentally'],
+   ans:2,exp:'âœ… The transformer architecture is well-standardised and shared across all frontier labs. Differences come from everything AROUND the architecture: what text was pre-trained on and in what proportions, what instruction-response pairs were used for SFT, what preference feedback was collected for RLHF, and what safety constraints were applied. The recipe — not the architecture — is the secret sauce. This is why the data mix is considered the primary competitive moat and is never publicly disclosed.'}
+]},
+{title:'Foundation Models Â· Adaptation',qs:[
+  {q:'A company wants to deploy a model that answers employee HR questions using the company\'s internal HR policies (stored in a SharePoint wiki). The HR policies change quarterly. Which adaptation approach is most appropriate?',
+   opts:['Fine-tuning — train the model on the HR policies so it knows them deeply','Full pre-training from scratch — train a custom model that only knows HR content','RAG — at query time, retrieve relevant policy sections from the wiki and include them in the prompt; the model reasons over current documents; updating the wiki automatically updates model responses','Prompt engineering alone — write a system prompt that tells the model to behave like an HR expert'],
+   ans:2,exp:'âœ… RAG is ideal here for three reasons: (1) The information is factual and must be exact — RAG retrieves actual policy text rather than relying on the model\'s potentially outdated memory. (2) Policies change quarterly — RAG automatically reflects updates when the wiki is updated, while fine-tuning would need retraining every quarter. (3) Cost: RAG is far cheaper than quarterly fine-tuning runs. Fine-tuning is the wrong tool; it teaches behaviour patterns, not updatable factual content.'},
+  {q:'After extensive fine-tuning on a medical Q&A dataset, a small language model (7B parameters) incorrectly states that metformin increases kidney function. This error demonstrates:',
+   opts:['A bug in the fine-tuning code that caused incorrect weight updates','That fine-tuning smaller models always produces hallucinations','That fine-tuning teaches response FORMAT and STYLE but cannot inject factual knowledge not present in pre-training data — if the base model misunderstood metformin, fine-tuning on Q&A format won\'t fix the factual error','That medical fine-tuning requires at least 70B parameters to be accurate'],
+   ans:2,exp:'âœ… "Fine-tuning teaches HOW, not WHAT." The factual claim about metformin comes from the model\'s pre-training weights. Fine-tuning on Q&A pairs teaches the model to format its response as an answer to a medical question — it doesn\'t correct underlying factual errors baked into the pre-trained weights. Correcting factual errors requires either: (1) pre-training data correction (impractical), (2) RAG (correct facts at inference time), or (3) full retraining with corrected data.'},
+  {q:'A startup has a well-performing Claude integration for their customer support application. Their largest competitor launches a cheaper API that is 30% less expensive per token. Should the startup switch immediately?',
+   opts:['Yes — 30% cost reduction is always worth switching','No — never switch AI providers; it creates engineering risk','No immediately — but evaluate: re-test performance on their specific use cases, assess the new provider\'s reliability and latency, consider the engineering cost of migration, and factor in potential performance regression for their specific task distribution','Yes, but only after the new provider achieves SOC 2 certification'],
+   ans:2,exp:'âœ… "Cheaper" doesn\'t mean "better for your specific application." A model tuned differently in post-training may perform worse on your exact use case even if generally competitive. Evaluation protocol: (1) Benchmark both models on a representative sample of YOUR actual queries. (2) Measure latency and reliability. (3) Estimate migration engineering cost. (4) Compare total cost of ownership including potential accuracy regression. Only switch if the full picture favours migration.'},
+  {q:'An organisation cannot use OpenAI or Anthropic APIs due to data sovereignty regulations — all data must remain on Indian servers. Which adaptation approach is the only viable option?',
+   opts:['RAG — retrieve data from Indian servers and send queries to US-based APIs','Fine-tuning on OpenAI infrastructure — Anthropic allows Indian data fine-tuning under DPA','Deploy open-weight models (like LLaMA 3) on their own Indian infrastructure, then fine-tune or use RAG on premise','Use prompt engineering to tell Claude it is a sovereign Indian model'],
+   ans:2,exp:'âœ… Data sovereignty = data cannot leave Indian jurisdiction. OpenAI and Anthropic APIs send data to US servers â†’ violates data localisation requirements. The only compliant solution: deploy open-weight models (LLaMA 3, Mistral, Falcon) on Indian infrastructure the organisation controls. These can be fine-tuned and served entirely on-premises. This is exactly why India promotes sovereign AI models — Sarvam AI, Bharat GPT, and similar initiatives use open weights deployed domestically.'},
+  {q:'The concept of "emergent abilities" in foundation models means:',
+   opts:['Abilities that emerge only after fine-tuning — the base model lacks them','Abilities that appear suddenly above certain model sizes and were not predictably extrapolated from smaller model performance — they were never explicitly trained but arise from scale','Abilities that emerge over time as the model is used in production','Abilities that emerge from combining multiple models into an ensemble'],
+   ans:1,exp:'âœ… Emergence = sudden appearance above a scale threshold. Below 10B parameters: a model cannot reliably do multi-step arithmetic. Above 100B parameters: it can. Below some threshold: a model fails consistently at logical fallacy detection. Above threshold: near-perfect. Crucially, these abilities were NEVER explicitly trained — no "teach multi-step arithmetic" SFT data was provided. They emerge from scale as a side effect of the model learning to predict text across all domains of human knowledge.'}
+]},
+{title:'Pre-Training Â· Post-Training Â· RLHF',qs:[
+  {q:'A base model (pre-trained only, no post-training) is prompted with: "What is the capital of France?" The most likely response is:',
+   opts:['"Paris." (Direct, correct answer — pre-training gives factual knowledge)','A continuation: "What is the capital of France? Name the largest city in France. What river flows through Paris? ..." (text completion behaviour)','An error message: "I am not trained to answer factual questions"','A refusal: "I cannot answer this without more context"'],
+   ans:1,exp:'âœ… Base models are text completers, not question answerers. They predict: "given this sequence of tokens, what token comes next?" The sequence "What is the capital of France?" in a Q&A format would be followed by more Q&A in the training corpus. So the model continues the Q&A format. Post-training (instruction fine-tuning) teaches the model to recognise questions and produce answers, rather than more questions.'},
+  {q:'RLHF (Reinforcement Learning from Human Feedback) was developed largely because of a practical problem with SFT (Supervised Fine-Tuning). What was that problem?',
+   opts:['SFT required too much GPU compute','SFT training was unstable and frequently diverged','Collecting high-quality human-written correct responses at scale is extremely expensive and slow; RLHF only needs humans to COMPARE outputs (much cheaper), and scales better by using a reward model to replace humans in the feedback loop','SFT only works for models under 7B parameters'],
+   ans:2,exp:'âœ… The SFT bottleneck: writing a correct medical diagnosis explanation costs hours of an expert\'s time. For 100K training examples: months of work and millions in cost. RLHF breakthrough: instead of writing the correct response, a human just reads two model-generated responses and picks the better one — taking seconds instead of hours. A reward model learns from thousands of these comparisons and can then rate millions of responses automatically, scaling the feedback signal without proportional human cost.'},
+  {q:'A company wants to train a model that can review legal contracts and flag problematic clauses. They have: (1) 10,000 contracts with problematic clauses highlighted by lawyers. (2) A rating dataset where lawyers compared two contract reviews and picked the better one. What is the CORRECT training sequence?',
+   opts:['Use the ratings (RLHF) first, then fine-tune on the highlighted clauses','Use all data simultaneously in one training run','Pre-train (or use existing pre-trained model) â†’ SFT on the 10,000 highlighted contracts â†’ RLHF using the comparison ratings to refine behaviour. Always: pre-train base â†’ SFT â†’ RLHF in this order.','Use only the ratings data — SFT is not needed when RLHF data is available'],
+   ans:2,exp:'âœ… The canonical order: (1) Start with a pre-trained base model — this gives broad legal language knowledge from pre-training. (2) SFT on the 10,000 highlighted contracts — teaches the specific format of contract review and which clause patterns to flag. (3) RLHF using the comparison ratings — refines the quality, tone, and accuracy of reviews based on expert preference signals. Skipping SFT and doing RLHF directly on a base model is unstable because the base model has no concept of contract review format.'},
+  {q:'The lecture notes that the DATA MIX used in pre-training is the primary competitive moat of frontier labs. Why is the data mix so important?',
+   opts:['Different data mixes change the model\'s architecture — more diverse data requires more attention heads','Data mix determines what the model knows and how well it reasons about different domains; a model pre-trained with more code is better at programming regardless of how it is fine-tuned later','Data mix only affects fine-tuning performance, not pre-training','Different data mixes affect only the model\'s language and translation capabilities'],
+   ans:1,exp:'âœ… Pre-training data mix shapes the model\'s fundamental knowledge and reasoning capabilities — capabilities that cannot be easily added later through fine-tuning. A model pre-trained with 20% code becomes a naturally better programmer than one with 1% code. A model with diverse scientific text develops better scientific reasoning. Since fine-tuning teaches behaviour patterns (not facts), the factual knowledge and reasoning patterns embedded during pre-training become permanent characteristics. This is why the data mix is the "secret sauce" that differentiates frontier models.'},
+  {q:'DeepSeek released its training methodology, showing it used GRPO (Group Relative Policy Optimization) instead of PPO (Proximal Policy Optimization) used by OpenAI. The key difference is that GRPO:',
+   opts:['Is slower but produces better models than PPO','Uses human feedback instead of model feedback','Does not require a separate critic model — it uses group-relative rewards instead of absolute value estimates, reducing compute cost — making high-quality RLHF more accessible with less infrastructure','Requires a larger base model than PPO to work effectively'],
+   ans:2,exp:'âœ… PPO requires training a CRITIC model (a value function estimator) alongside the policy (LLM) — doubling the compute footprint. GRPO eliminates the critic by computing rewards relative to a group of rollouts: for each prompt, generate N responses, compute rewards for all N, use the group\'s mean as baseline, train on the relative differences. No separate critic needed. This significantly reduces memory and compute requirements, which is part of why DeepSeek could train a competitive model at lower cost than frontier labs using PPO.'}
+]},
+{title:'6-Step Workflow Â· LLM Ops Â· SDD',qs:[
+  {q:'A team completes Steps 1-3 (framing, data, modelling) of the 6-step workflow and achieves 88% accuracy on validation. They deploy directly to production. Three months later, accuracy on live traffic is 71%. The most likely explanation is:',
+   opts:['The model overfit to the validation set','They skipped Step 6 (Monitor & Retrain) — data drift in production caused accuracy degradation, which went undetected because no monitoring was set up','The model was too small for production traffic volumes','A bug in the deployment code caused incorrect predictions'],
+   ans:1,exp:'âœ… Deploying without Step 6 means flying blind. 88% â†’ 71% over 3 months is a classic data drift signature: the model was trained on a distribution that has shifted. Live customers are now describing issues in new ways, complaining about new products, or exhibiting new behaviour patterns. Without monitoring: the drift was invisible until customers or business metrics revealed it. With Step 6: alerts would have flagged the accuracy trend at 85% and triggered investigation/retraining before reaching 71%.'},
+  {q:'In the 6-step workflow, Step 4 is "Assemble & Communicate." Why does the workflow include communication skills explicitly in a technical AI workflow?',
+   opts:['Regulatory requirements mandate stakeholder communication for AI projects','Communication is included to document the project for audit purposes','An AI model with 88% accuracy that stakeholders don\'t trust and won\'t use has zero business value. The "data story" — translating technical results into business language, explaining confidence, limitations, and impact — is often what determines whether a technically successful model gets deployed and adopted','Communication is only relevant for enterprise-grade AI projects'],
+   ans:2,exp:'âœ… Prof. Subramani emphasises: a model that works technically but isn\'t adopted has failed. Stakeholders make deployment decisions based on trust and understood impact, not F1 scores they don\'t understand. The "data story" means: translating "F1 = 0.88, AUC = 0.92, recall = 0.85" into "this model correctly identifies 85% of fraudulent transactions, reducing annual fraud losses by an estimated â‚¹2.3 crore while generating 15% more false alerts for the fraud team to review." Human-readable, decision-enabling communication is Step 4\'s deliverable.'},
+  {q:'A product manager proposes adding a feature: "users can rate each AI response 1-5 stars." From an LLM Ops perspective, this data should be used to:',
+   opts:['Publish the ratings to improve model reputation','Track average rating trends over time as a performance metric, and if trends decline, trigger investigation for data drift, model regression, or prompt degradation','Use only ratings â‰¥ 4 stars for marketing materials','Share with OpenAI to improve their base model'],
+   ans:1,exp:'âœ… User ratings are a proxy performance metric for production monitoring. Trend analysis: if 30-day moving average of ratings drops from 4.2 to 3.7 over 6 weeks, something has degraded. Investigation: was there a prompt change? A model API version update? A change in user behaviour? Connecting rating trends to model/prompt versions allows root cause analysis. This is Step 6 (Monitor) in practice — using real-world feedback as a performance signal to trigger retraining or prompt revision.'},
+  {q:'Why should model API versions ALWAYS be pinned (e.g., "gpt-4-0613" not "gpt-4") in production LLM applications?',
+   opts:['Pinned versions are cheaper than floating versions','Floating versions cause billing errors','Frontier labs silently update models behind floating aliases — a new model version may behave differently, format outputs differently, or handle edge cases differently. Pinning ensures deterministic, testable, version-controlled behaviour. A floating alias can introduce a regression invisibly.','Pinned versions have lower latency than floating versions'],
+   ans:2,exp:'âœ… This is a hard-learned production lesson. When OpenAI updated gpt-3.5-turbo in November 2023, many companies using the floating alias found their applications broke overnight — changed output formats, different token counts, modified behaviour on edge cases. Pinning to "gpt-3.5-turbo-0613" meant the update didn\'t affect you until YOU chose to migrate. In LLM Ops, a model version is a software dependency just like a library version — it must be pinned, tested, and deliberately upgraded.'},
+  {q:'The specification-driven development principle says "your value comes from writing specifications unique to the business context." In the 6-step workflow, this primarily manifests at which step?',
+   opts:['Step 3 — Explore Models (choosing the right architecture)','Step 5 — Deploy (choosing the right MLOps infrastructure)','Step 1 — Frame the AI Problem: the unique specification captures this specific business\'s problem decomposition, success metrics, baselines, and constraints — things no generic AI system can derive automatically','Step 2 — Gather Data (specifying which datasets to collect)'],
+   ans:2,exp:'âœ… Step 1 is where specification expertise creates differentiated value. A generic specification produces a generic solution. A specific specification for a Bangalore-based NBFC\'s loan default prediction — with their specific borrower demographics, their specific regulatory constraints from RBI, their specific definition of "default" (60 days vs 90 days overdue), their specific false positive tolerance (10% max) — produces a solution that actually serves their business. This specificity cannot come from an AI; it comes from the engineer who did the stakeholder discovery and business analysis.'}
+]}
+];
+var qState={};for(var qi=1;qi<=6;qi++)qState[qi]={answered:0,correct:0,done:[]};
+function buildQuiz(n){var quiz=QUIZZES[n];var c=document.getElementById('q'+n+'qs');if(!c)return;c.innerHTML='';qState[n]={answered:0,correct:0,done:[]};updateBar(n);quiz.qs.forEach(function(q,i){var card=document.createElement('div');card.className='qcard';card.id='qcard'+n+'_'+i;var keys=['A','B','C','D'];var opts=q.opts.map(function(o,oi){return '<div class="qopt" onclick="pickOpt('+n+','+i+','+oi+')">'+'<span class="qkey">'+keys[oi]+'</span><span class="qopttext">'+o+'</span></div>';}).join('');card.innerHTML='<div class="qn">Q'+(i+1)+' of '+quiz.qs.length+'</div><div class="qq">'+q.q+'</div><div class="qopts">'+opts+'</div><div class="qfb" id="qfb'+n+'_'+i+'"></div>';c.appendChild(card);});var res=document.getElementById('q'+n+'res');if(res)res.classList.remove('qrshow');}
+function pickOpt(n,qi,oi){var state=qState[n];if(state.done.indexOf(qi)!==-1)return;state.done.push(qi);var q=QUIZZES[n].qs[qi];var isOk=oi===q.ans;var card=document.getElementById('qcard'+n+'_'+qi);var fb=document.getElementById('qfb'+n+'_'+qi);var opts=card.querySelectorAll('.qopt');opts.forEach(function(o){o.classList.add('qlocked');});opts[oi].classList.add(isOk?'qok':'qbad');if(!isOk)opts[q.ans].classList.add('qshow');fb.textContent=q.exp;fb.className='qfb qfbshow '+(isOk?'qfbok':'qfbbad');card.classList.add(isOk?'qcorrect':'qwrong');state.answered++;if(isOk)state.correct++;updateBar(n);if(state.answered===QUIZZES[n].qs.length)setTimeout(function(){showResult(n);},600);}
+function updateBar(n){var s=qState[n];var t=QUIZZES[n].qs.length;var f=document.getElementById('q'+n+'fill');var sc=document.getElementById('q'+n+'score');if(f)f.style.width=(s.answered/t*100)+'%';if(sc)sc.textContent=s.correct+' / '+t;}
+function showResult(n){var s=qState[n];var t=QUIZZES[n].qs.length;var p=Math.round(s.correct/t*100);var panel=document.getElementById('q'+n+'res');if(!panel)return;var em=['ðŸ˜…','ðŸ˜¬','ðŸ¤”','ðŸ‘','ðŸŽ¯','ðŸ†'];var ms=['Re-read the tutorial and try again!','Getting there — check the explanations.','Solid effort!','Good work!','Excellent!','Perfect score!'];var tier=Math.min(Math.floor(s.correct/t*5),5);document.getElementById('q'+n+'emoji').textContent=em[tier];document.getElementById('q'+n+'rtxt').textContent=s.correct+' / '+t+' ('+p+'%)';document.getElementById('q'+n+'rmsg').textContent=ms[tier];panel.classList.add('qrshow');panel.scrollIntoView({behavior:'smooth',block:'center'});}
+function retryQuiz(n){buildQuiz(n);document.getElementById('q'+n+'qs').scrollIntoView({behavior:'smooth',block:'start'});}
+document.addEventListener('DOMContentLoaded',function(){for(var n=1;n<=6;n++)buildQuiz(n);});
+(function(){for(var n=1;n<=6;n++)buildQuiz(n);})();
+</script>
+</body>
+</html>
+

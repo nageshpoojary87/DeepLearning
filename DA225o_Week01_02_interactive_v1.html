@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DA 225o — Deep Learning: GenAI &amp; Neural Networks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0b0b12; --bg2:#13131d; --card:#17171f; --border:#26263a;
+  --a1:#7c6af7; --a2:#f06b6b; --a3:#4ecdc4; --a4:#f7c948; --a5:#6bd490;
+  --text:#e6e4f0; --muted:#7a7a90; --glow:rgba(124,106,247,.22);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.65;overflow-x:hidden}
+
+/* ── PROGRESS ── */
+#pbar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--a1),var(--a3));z-index:300;width:0;transition:width .1s}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:200;background:rgba(11,11,18,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:.6rem 1.5rem;display:flex;gap:.2rem;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.ni{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.05em;color:var(--muted);padding:.35rem .8rem;white-space:nowrap;cursor:pointer;border-radius:6px;transition:all .2s;text-decoration:none;border:1px solid transparent}
+.ni:hover,.ni.active{color:var(--a1);background:rgba(124,106,247,.1);border-color:rgba(124,106,247,.25)}
+.ni.qlink{color:var(--a4)}
+.ni.qlink:hover{color:var(--a4);border-color:rgba(247,201,72,.3);background:rgba(247,201,72,.08)}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(124,106,247,.15) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);animation:orb 7s ease-in-out infinite alternate;pointer-events:none}
+@keyframes orb{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50%,-50%) scale(1.2)}}
+.htag{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);border:1px solid var(--a1);padding:.3rem .9rem;border-radius:100px;margin-bottom:1.5rem;display:inline-block}
+.htitle{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,6vw,5rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:1.2rem}
+.htitle span{color:var(--a1)}.htitle em{font-style:normal;color:var(--a3)}
+.hsub{font-size:1rem;color:var(--muted);max-width:520px;margin:0 auto 2.5rem}
+.hpills{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:2.5rem}
+.hpill{font-family:'Space Mono',monospace;font-size:.68rem;padding:.3rem .8rem;border-radius:100px;border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:all .25s;text-decoration:none}
+.hpill:hover{border-color:var(--a1);color:var(--a1);background:rgba(124,106,247,.08)}
+
+/* ── CONTENT SECTIONS ── */
+.sec{max-width:980px;margin:0 auto;padding:5rem 2rem}
+.slabel{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);margin-bottom:.7rem;display:flex;align-items:center;gap:.6rem}
+.slabel::after{content:'';flex:1;height:1px;background:var(--border);max-width:50px}
+.stitle{font-family:'Syne',sans-serif;font-size:clamp(1.7rem,3.5vw,2.6rem);font-weight:700;line-height:1.1;margin-bottom:.9rem;letter-spacing:-.02em}
+.sdesc{color:var(--muted);max-width:600px;margin-bottom:2.5rem;font-size:.93rem}
+hr.div{border:none;border-top:1px solid var(--border);margin:0 2rem}
+
+/* ── CARDS ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.6rem;transition:border-color .3s,transform .3s,box-shadow .3s;position:relative;overflow:hidden}
+.card:hover{border-color:var(--a1);transform:translateY(-4px);box-shadow:0 14px 36px rgba(124,106,247,.13)}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--a1),var(--a3));opacity:0;transition:opacity .3s}
+.card:hover::before{opacity:1}
+.ci{font-size:1.8rem;margin-bottom:.8rem;display:block}
+.ct{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:.45rem}
+.cb{color:var(--muted);font-size:.88rem}
+
+/* ── GRIDS ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+@media(max-width:680px){.g2,.g3,.g4{grid-template-columns:1fr}}
+@media(min-width:681px) and (max-width:860px){.g3,.g4{grid-template-columns:1fr 1fr}}
+
+/* ── Q-BLOCKS (AI 3 questions) ── */
+.qblock{display:flex;gap:1.1rem;align-items:flex-start;padding:1.3rem 1.6rem;background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:.8rem;transition:border-color .3s,transform .3s;cursor:default}
+.qblock:hover{border-color:var(--a4);transform:translateX(5px)}
+.qnum{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--a4);opacity:.3;min-width:2rem;line-height:1}
+.qtxt{font-size:.93rem} .qtxt strong{color:var(--a4);font-weight:600}
+
+/* ── COMPARE ── */
+.cmp{display:grid;grid-template-columns:1fr auto 1fr;border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.cmpcol{padding:1.8rem}.cmpcol.L{background:rgba(124,106,247,.06)}.cmpcol.R{background:rgba(78,205,196,.06)}
+.cmpdiv{display:flex;align-items:center;justify-content:center;padding:0 .8rem;background:var(--card);border-left:1px solid var(--border);border-right:1px solid var(--border);font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;color:var(--muted);writing-mode:vertical-rl;letter-spacing:.1em}
+.cmph{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;margin-bottom:.5rem}
+.cmph span{display:block;font-size:.72rem;font-weight:400;color:var(--muted);font-family:'Space Mono',monospace;margin-top:.2rem}
+.cmprow{display:flex;align-items:baseline;gap:.5rem;margin-bottom:.55rem;font-size:.88rem}
+.cmpd{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:7px}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.8rem}
+.chip{font-family:'Space Mono',monospace;font-size:.62rem;padding:.22rem .55rem;border-radius:100px;border:1px solid}
+@media(max-width:680px){.cmp{grid-template-columns:1fr}.cmpdiv{writing-mode:horizontal-tb;padding:.7rem;border-left:none;border-right:none;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}}
+
+/* ── AUTOREGRESSIVE BOX ── */
+.autobox{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.8rem;margin-top:1.8rem}
+.trow{display:flex;flex-wrap:wrap;gap:.35rem;margin:1.1rem 0;align-items:center}
+.tok{display:inline-block;border-radius:7px;padding:.15rem .4rem;font-family:'Space Mono',monospace;font-size:.82rem;transition:all .25s;cursor:default}
+.tok:hover{transform:translateY(-2px) scale(1.06)}
+.ta{background:rgba(124,106,247,.16);border:1px solid rgba(124,106,247,.35);color:var(--a1)}
+.tb{background:rgba(78,205,196,.16);border:1px solid rgba(78,205,196,.35);color:var(--a3)}
+.tc{background:rgba(247,201,72,.16);border:1px solid rgba(247,201,72,.35);color:var(--a4)}
+.td{background:rgba(240,107,107,.16);border:1px solid rgba(240,107,107,.35);color:var(--a2)}
+.te{background:rgba(107,212,144,.16);border:1px solid rgba(107,212,144,.35);color:var(--a5)}
+.tcursor{background:rgba(240,107,107,.12);border:1px solid rgba(240,107,107,.35);color:var(--a2);animation:blink 1s ease-in-out infinite}
+.tnew{animation:tpop .4s ease}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes tpop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.genbtn{font-family:'Space Mono',monospace;font-size:.7rem;padding:.5rem 1.3rem;background:rgba(124,106,247,.1);border:1px solid var(--a1);color:var(--a1);border-radius:8px;cursor:pointer;transition:all .2s;margin-top:.5rem}
+.genbtn:hover{background:var(--a1);color:var(--bg)}
+
+/* ── DATA CARDS ── */
+.dcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;transition:all .3s;cursor:default;position:relative;overflow:hidden}
+.dcard:hover{transform:translateY(-4px)}
+.dci{font-size:1.9rem;margin-bottom:.7rem}
+.dcn{font-family:'Syne',sans-serif;font-weight:700;margin-bottom:.35rem;font-size:.92rem}
+.dcd{font-size:.8rem;color:var(--muted)}
+.dcdim{margin-top:.7rem;font-family:'Space Mono',monospace;font-size:.68rem;color:var(--a3);background:rgba(78,205,196,.08);padding:.2rem .45rem;border-radius:5px;display:inline-block}
+
+/* ── FLOW ── */
+.ftree{display:flex;flex-direction:column;align-items:center;gap:.7rem;padding:1.5rem 0}
+.fnode{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.65rem 1.4rem;font-family:'Space Mono',monospace;font-size:.78rem;text-align:center;cursor:default;transition:all .3s;white-space:nowrap}
+.fnode:hover{border-color:var(--a1);color:var(--a1)}
+.farrow{color:var(--muted);font-size:1.1rem}
+.fbranches{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;width:100%;max-width:660px}
+.fbranch{display:flex;flex-direction:column;align-items:center;gap:.55rem}
+.fleaf{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.45rem .9rem;font-size:.74rem;color:var(--muted);text-align:center;font-family:'Space Mono',monospace;width:100%}
+
+/* ── NLP SPECTRUM ── */
+.specbar{height:7px;border-radius:100px;background:linear-gradient(90deg,var(--a5),var(--a4),var(--a2));margin-bottom:2rem}
+.speclabels{display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:.62rem;color:var(--muted);margin-bottom:1.2rem}
+.nlptask{display:flex;align-items:center;gap:.9rem;padding:.75rem 1.1rem;border-radius:9px;margin-bottom:.45rem;border:1px solid var(--border);background:var(--card);transition:all .22s;cursor:default;position:relative;overflow:hidden}
+.nlptask:hover{transform:translateX(5px)}
+.nlpfill{position:absolute;left:0;top:0;bottom:0;opacity:.07;transition:width .5s}
+.nlpname{font-family:'Syne',sans-serif;font-weight:700;font-size:.83rem;position:relative;z-index:1;min-width:190px}
+.nlplvl{font-family:'Space Mono',monospace;font-size:.67rem;position:relative;z-index:1}
+.nlpex{font-size:.8rem;color:var(--muted);position:relative;z-index:1;font-style:italic;flex:1}
+.nlpcat{font-family:'Space Mono',monospace;font-size:.6rem;padding:.18rem .38rem;border-radius:4px;background:rgba(255,255,255,.05);color:var(--muted);position:relative;z-index:1}
+
+/* ── TOKENIZE ── */
+.tokbox{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.8rem}
+.toklbl{font-family:'Space Mono',monospace;font-size:.67rem;color:var(--muted);letter-spacing:.1em;margin-bottom:.55rem}
+.bpestep{display:flex;align-items:center;gap:.9rem;padding:.65rem .9rem;border-left:2px solid var(--border);margin-bottom:.5rem;font-family:'Space Mono',monospace;font-size:.75rem;transition:border-color .3s}
+.bpestep:hover{border-left-color:var(--a1)}
+.bpeiter{color:var(--muted);font-size:.62rem;min-width:3rem}
+.bpemerge{color:var(--a3)}.bpearrow{color:var(--muted)}.bperes{color:var(--a4)}
+.embedpairs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:1.4rem}
+@media(max-width:680px){.embedpairs{grid-template-columns:1fr}}
+.epair{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1.1rem;text-align:center;transition:all .3s;cursor:default}
+.epair:hover{border-color:var(--a5)}
+.ewords{display:flex;align-items:center;justify-content:center;gap:.4rem;margin-bottom:.4rem;font-family:'Syne',sans-serif;font-weight:700;flex-wrap:wrap}
+.eword{padding:.25rem .6rem;border-radius:7px;font-size:.88rem}
+.earrow{color:var(--muted);font-size:.78rem}
+.erel{font-family:'Space Mono',monospace;font-size:.68rem;color:var(--a5)}
+
+/* ── FOUNDATION ── */
+.fmwrap{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:2rem;display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.fmtasks{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
+.fmtask{background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:.65rem 1.1rem;font-size:.83rem;font-family:'Space Mono',monospace;transition:all .3s;cursor:default;text-align:center}
+.fmtask:hover{border-color:var(--a1);color:var(--a1);transform:translateY(-3px)}
+.fmbase{background:linear-gradient(135deg,var(--a1),var(--a3));padding:.9rem 3rem;border-radius:10px;font-family:'Syne',sans-serif;font-weight:800;font-size:.95rem;text-align:center;width:75%}
+.fmarrow{color:var(--muted);font-size:1.3rem}
+
+/* ── NEURAL NET ── */
+.nnvis{display:flex;align-items:center;justify-content:center;padding:1.8rem;background:var(--card);border:1px solid var(--border);border-radius:14px;overflow-x:auto;gap:4px}
+.nnlayer{display:flex;flex-direction:column;align-items:center;gap:.45rem}
+.nnlbl{font-family:'Space Mono',monospace;font-size:.58rem;color:var(--muted);margin-bottom:.3rem;white-space:nowrap}
+.nnn{width:34px;height:34px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;background:var(--bg);font-size:.6rem;color:var(--muted)}
+.nnn:hover{transform:scale(1.2);border-color:var(--a1);box-shadow:0 0 14px var(--glow);color:var(--a1)}
+.nnn.fired{background:var(--a1);border-color:var(--a1);box-shadow:0 0 18px rgba(124,106,247,.6);color:var(--bg)}
+.actcards{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.8rem}
+@media(max-width:680px){.actcards{grid-template-columns:1fr 1fr}}
+.acard{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:1.1rem;text-align:center;transition:all .3s;cursor:default}
+.acard:hover{border-color:var(--a3);transform:translateY(-4px)}
+.an{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;margin-bottom:.35rem}
+.af{font-family:'Space Mono',monospace;font-size:.68rem;color:var(--a3);margin-bottom:.45rem}
+.au{font-size:.72rem;color:var(--muted)}
+
+/* ── TRAINING ── */
+.tloop{display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:1.8rem}
+@media(max-width:680px){.tloop{grid-template-columns:1fr}}
+.lstep{padding:1.4rem 1rem;border-right:1px solid var(--border);text-align:center;transition:background .3s;cursor:default;position:relative}
+.lstep:last-child{border-right:none}
+.lstep:hover{background:rgba(124,106,247,.07)}
+.licon{font-size:1.7rem;margin-bottom:.55rem;display:block}
+.lname{font-family:'Syne',sans-serif;font-weight:700;font-size:.82rem;margin-bottom:.28rem}
+.ldesc{font-size:.73rem;color:var(--muted)}
+.lconn{position:absolute;right:-11px;top:50%;transform:translateY(-50%);font-size:1.1rem;color:var(--muted);z-index:1}
+.epochgrid{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;font-family:'Space Mono',monospace}
+.epochrow{display:flex;gap:.28rem;align-items:center;margin-bottom:.3rem}
+.elbl{font-size:.62rem;color:var(--muted);min-width:52px}
+.batch{width:26px;height:20px;border-radius:4px;background:rgba(124,106,247,.18);border:1px solid rgba(124,106,247,.35);display:flex;align-items:center;justify-content:center;font-size:.52rem;color:var(--a1);cursor:default;transition:all .2s}
+.batch:hover{background:var(--a1);color:var(--bg);transform:scale(1.1)}
+
+/* ── WORKFLOW ── */
+.wfsteps{display:flex;flex-direction:column;gap:0;position:relative}
+.wfsteps::before{content:'';position:absolute;left:23px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--a1),var(--a3),var(--a2));border-radius:1px}
+.wfstep{display:flex;gap:1.4rem;align-items:flex-start;padding:1.4rem 0;position:relative}
+.wfnum{width:46px;height:46px;border-radius:50%;background:var(--card);border:2px solid var(--a1);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:.88rem;color:var(--a1);flex-shrink:0;z-index:1;transition:all .3s}
+.wfstep:hover .wfnum{background:var(--a1);color:var(--bg)}
+.wfcon{padding-top:.55rem}
+.wftitle{font-family:'Syne',sans-serif;font-weight:700;margin-bottom:.28rem}
+.wfdesc{font-size:.86rem;color:var(--muted)}
+.wftags{display:flex;flex-wrap:wrap;gap:.28rem;margin-top:.5rem}
+.wftag{font-family:'Space Mono',monospace;font-size:.6rem;padding:.18rem .45rem;border-radius:100px;background:rgba(124,106,247,.1);border:1px solid rgba(124,106,247,.28);color:var(--a1)}
+
+/* ── STATS ── */
+.statcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;text-align:center}
+.bignum{font-family:'Syne',sans-serif;font-size:3.5rem;font-weight:800;color:var(--a1);line-height:1;display:block}
+.statlbl{font-size:.78rem;color:var(--muted);margin-top:.35rem}
+
+/* ── FOOTER ── */
+footer{text-align:center;padding:3.5rem 2rem;border-top:1px solid var(--border);font-family:'Space Mono',monospace;font-size:.7rem;color:var(--muted);line-height:2}
+footer a{color:var(--a1);text-decoration:none}
+
+/* ══════════════════════════════════════
+   MCQ QUIZ
+══════════════════════════════════════ */
+.quizsec{background:linear-gradient(135deg,rgba(124,106,247,.06) 0%,rgba(78,205,196,.04) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:4rem 0;position:relative;overflow:hidden}
+.quizsec::after{content:'QUIZ';position:absolute;right:-1.5rem;top:50%;transform:translateY(-50%) rotate(90deg);font-family:'Syne',sans-serif;font-size:5rem;font-weight:800;color:rgba(124,106,247,.04);pointer-events:none;user-select:none;letter-spacing:.3em}
+.qinner{max-width:780px;margin:0 auto;padding:0 2rem}
+.qheader{display:flex;align-items:flex-start;gap:1.1rem;margin-bottom:2rem}
+.qbadge{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;background:linear-gradient(135deg,var(--a1),var(--a3));color:var(--bg);padding:.32rem .85rem;border-radius:100px;font-weight:700;white-space:nowrap;margin-top:.3rem}
+.qtitle{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;line-height:1.2}
+.qsubtitle{font-size:.82rem;color:var(--muted);margin-top:.2rem}
+.scorebar{display:flex;align-items:center;gap:.9rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.75rem 1.1rem;margin-bottom:1.8rem;font-family:'Space Mono',monospace;font-size:.72rem}
+.sblabel{color:var(--muted)}
+.sbtrack{flex:1;height:5px;background:var(--border);border-radius:100px;overflow:hidden}
+.sbfill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--a1),var(--a3));transition:width .5s ease;width:0%}
+.sbval{color:var(--a4);font-weight:700;white-space:nowrap}
+
+/* Question card */
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.6rem;margin-bottom:1.2rem;transition:border-color .35s}
+.qcard.qcorrect{border-color:var(--a5)}
+.qcard.qwrong{border-color:var(--a2)}
+.qn{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.1em;color:var(--muted);margin-bottom:.55rem}
+.qq{font-family:'Syne',sans-serif;font-weight:600;font-size:.97rem;margin-bottom:1.1rem;line-height:1.4}
+.qopts{display:flex;flex-direction:column;gap:.5rem}
+.qopt{display:flex;align-items:center;gap:.8rem;padding:.7rem .95rem;border:1px solid var(--border);border-radius:9px;cursor:pointer;transition:all .2s;background:var(--bg2);user-select:none}
+.qopt:hover:not(.qlocked){border-color:var(--a1);background:rgba(124,106,247,.08)}
+.qopt.qsel{border-color:var(--a1);background:rgba(124,106,247,.12)}
+.qopt.qok{border-color:var(--a5);background:rgba(107,212,144,.11)}
+.qopt.qbad{border-color:var(--a2);background:rgba(240,107,107,.09)}
+.qopt.qshow{border-color:var(--a5);background:rgba(107,212,144,.06);opacity:.75}
+.qopt.qlocked{cursor:default}
+.qkey{font-family:'Space Mono',monospace;font-size:.68rem;width:20px;height:20px;border-radius:5px;background:var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;color:var(--muted)}
+.qopt.qok  .qkey{background:var(--a5);color:var(--bg)}
+.qopt.qbad .qkey{background:var(--a2);color:var(--bg)}
+.qopt.qshow .qkey{background:var(--a5);color:var(--bg)}
+.qopt.qsel .qkey{background:var(--a1);color:var(--bg)}
+.qopttext{font-size:.88rem;line-height:1.4}
+.qfb{margin-top:.9rem;padding:.75rem .95rem;border-radius:9px;font-size:.83rem;line-height:1.5;display:none}
+.qfb.qfbshow{display:block}
+.qfbok{background:rgba(107,212,144,.09);border:1px solid rgba(107,212,144,.28);color:var(--a5)}
+.qfbbad{background:rgba(240,107,107,.07);border:1px solid rgba(240,107,107,.22);color:var(--a2)}
+
+/* Result panel */
+.qresult{display:none;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:2rem;text-align:center;margin-top:1.4rem}
+.qresult.qrshow{display:block;animation:fadeup .45s ease}
+@keyframes fadeup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.remoji{font-size:2.8rem;margin-bottom:.7rem}
+.rscore{font-family:'Syne',sans-serif;font-size:2.3rem;font-weight:800;color:var(--a4);margin-bottom:.4rem}
+.rmsg{color:var(--muted);font-size:.88rem;margin-bottom:1.1rem}
+.rretry{font-family:'Space Mono',monospace;font-size:.7rem;padding:.55rem 1.4rem;background:rgba(124,106,247,.1);border:1px solid var(--a1);color:var(--a1);border-radius:9px;cursor:pointer;transition:all .2s}
+.rretry:hover{background:var(--a1);color:var(--bg)}
+</style>
+</head>
+<body>
+
+<div id="pbar"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="ni" href="#s1">AI &amp; Snake Oil</a>
+  <a class="ni" href="#s2">GenAI vs Pred.</a>
+  <a class="ni qlink" href="#quiz1">📝 Quiz 1</a>
+  <a class="ni" href="#s3">Data Types</a>
+  <a class="ni" href="#s4">Pred. AI Map</a>
+  <a class="ni qlink" href="#quiz2">📝 Quiz 2</a>
+  <a class="ni" href="#s5">NLP Tasks</a>
+  <a class="ni" href="#s6">Tokenization</a>
+  <a class="ni qlink" href="#quiz3">📝 Quiz 3</a>
+  <a class="ni" href="#s7">Foundation</a>
+  <a class="ni" href="#s8">Neural Nets</a>
+  <a class="ni qlink" href="#quiz4">📝 Quiz 4</a>
+  <a class="ni" href="#s9">Training</a>
+  <a class="ni" href="#s10">Workflow</a>
+  <a class="ni qlink" href="#quiz5">📝 Quiz 5</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="htag">DA 225o · Deep Learning · Summer 2026</div>
+  <h1 class="htitle"><span>GenAI</span> &amp; <em>Neural Networks</em><br>Week 1–2 Concepts</h1>
+  <p class="hsub">Interactive explainer covering Generative AI, NLP, Tokenization, and Neural Network fundamentals — with 5 embedded quizzes to test your understanding.</p>
+  <div class="hpills">
+    <a class="hpill" href="#s1">What is AI?</a>
+    <a class="hpill" href="#s2">GenAI vs Predictive</a>
+    <a class="hpill" href="#s3">Data Types</a>
+    <a class="hpill" href="#s5">NLP</a>
+    <a class="hpill" href="#s6">Tokenization</a>
+    <a class="hpill" href="#s8">Neural Networks</a>
+    <a class="hpill" href="#s9">Training</a>
+    <a class="hpill" href="#s10">Workflow</a>
+  </div>
+</section>
+
+<!-- ═══ S1: WHAT IS AI ═══ -->
+<section class="sec" id="s1">
+  <div class="slabel">01 · What is AI?</div>
+  <h2 class="stitle">From <span style="color:var(--a2)">Hype</span> to Reality</h2>
+  <p class="sdesc">Use these 3 questions to check whether something truly qualifies as AI — or is just marketing dressed up.</p>
+  <div class="qblock"><div class="qnum">1</div><div class="qtxt">Does the task require <strong>effort or training</strong> for a human to perform?</div></div>
+  <div class="qblock"><div class="qnum">2</div><div class="qtxt">Was system behaviour <strong>directly coded</strong>, or did it <strong>emerge</strong> from learning examples or searching a database?</div></div>
+  <div class="qblock"><div class="qnum">3</div><div class="qtxt">Can the system make <strong>autonomous decisions</strong> with some flexibility or adaptability to the environment?</div></div>
+  <div class="g2" style="margin-top:2rem">
+    <div class="card"><span class="ci">🎯</span><div class="ct">Data-driven or Rule-based</div><div class="cb">AI can emerge from data (neural networks, LLMs) or from encoded rules (expert systems). The key is intelligent behaviour.</div></div>
+    <div class="card"><span class="ci">🌐</span><div class="ct">The AGI Horizon</div><div class="cb">Artificial General Intelligence — performing any intellectual task a human can — remains the long-term frontier goal of AI research.</div></div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ═══ S2: GENAI vs PREDICTIVE ═══ -->
+<section class="sec" id="s2">
+  <div class="slabel">02 · Core Distinction</div>
+  <h2 class="stitle">Predictive AI <span style="color:var(--muted);font-weight:300">vs</span> Generative AI</h2>
+  <p class="sdesc">The fundamental difference is the <em>output space</em>. Predictive AI maps inputs to a fixed-size vector; Generative AI maps inputs to an infinite-dimensional space.</p>
+  <div class="cmp">
+    <div class="cmpcol L">
+      <div class="cmph" style="color:var(--a1)">Predictive AI<span>Fixed output space · f(x) → ℝⁿ</span></div>
+      <div class="cmprow"><div class="cmpd" style="background:var(--a1)"></div><span>Input: any data modality</span></div>
+      <div class="cmprow"><div class="cmpd" style="background:var(--a1)"></div><span>Output: <strong>continuous value</strong> or <strong>class label</strong></span></div>
+      <div class="cmprow"><div class="cmpd" style="background:var(--a1)"></div><span>Output dimension fixed at training time</span></div>
+      <div class="chips">
+        <span class="chip" style="border-color:var(--a1);color:var(--a1)">Classification → ℝᶜ</span>
+        <span class="chip" style="border-color:var(--a1);color:var(--a1)">Regression → ℝ¹</span>
+        <span class="chip" style="border-color:var(--a1);color:var(--a1)">Weather grid → ℝᴺ</span>
+      </div>
+    </div>
+    <div class="cmpdiv">VS</div>
+    <div class="cmpcol R">
+      <div class="cmph" style="color:var(--a3)">Generative AI<span>Infinite-dimensional output · G(x,z) → S</span></div>
+      <div class="cmprow"><div class="cmpd" style="background:var(--a3)"></div><span>Input: any modality + optional noise z</span></div>
+      <div class="cmprow"><div class="cmpd" style="background:var(--a3)"></div><span>Output: <strong>Text · Image · Video · Audio</strong></span></div>
+      <div class="cmprow"><div class="cmpd" style="background:var(--a3)"></div><span>Length / resolution not fixed at training</span></div>
+      <div class="chips">
+        <span class="chip" style="border-color:var(--a3);color:var(--a3)">LLM → token seq.</span>
+        <span class="chip" style="border-color:var(--a3);color:var(--a3)">Diffusion → image</span>
+        <span class="chip" style="border-color:var(--a3);color:var(--a3)">Audio model → waveform</span>
+      </div>
+    </div>
+  </div>
+  <div class="autobox">
+    <div class="ct" style="margin-bottom:.7rem">🤖 Autoregressive LLM — live token generation</div>
+    <p style="color:var(--muted);font-size:.86rem;margin-bottom:.8rem">One forward pass → softmax over ~50K vocabulary → sample one token → append → repeat until stop token.</p>
+    <div class="toklbl">CLICK TO GENERATE TOKENS</div>
+    <div class="trow" id="tokdemo">
+      <span class="tok ta">The</span><span class="tok tb">quick</span><span class="tok tc">brown</span><span class="tok tcursor">▋</span>
+    </div>
+    <button class="genbtn" onclick="addToken()">→ Generate Next Token</button>
+    <div class="g2" style="margin-top:1.4rem">
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:1rem">
+        <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:.4rem;color:var(--a1)">Autoregressive LLM</div>
+        <div style="font-size:.82rem;color:var(--muted)">Tokens generated <strong style="color:var(--text)">one-by-one</strong>. Each step conditions on all previous tokens.</div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:1rem">
+        <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:.4rem;color:var(--a3)">Diffusion Model</div>
+        <div style="font-size:.82rem;color:var(--muted)">All pixels updated <strong style="color:var(--text)">simultaneously</strong> at every denoising step. No sequential spatial ordering.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ QUIZ 1 ═══ -->
+<div class="quizsec" id="quiz1">
+  <div class="qinner">
+    <div class="qheader">
+      <div class="qbadge">📝 Quiz 1 of 5</div>
+      <div><div class="qtitle">What is AI? &amp; GenAI vs Predictive</div><div class="qsubtitle">5 questions · click an option · instant feedback</div></div>
+    </div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q1fill"></div></div><span class="sbval" id="q1score">0 / 5</span></div>
+    <div id="q1qs"></div>
+    <div class="qresult" id="q1res"><div class="remoji" id="q1emoji"></div><div class="rscore" id="q1rtxt"></div><div class="rmsg" id="q1rmsg"></div><button class="rretry" onclick="retryQuiz(1)">↺ Retry Quiz</button></div>
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- ═══ S3: DATA TYPES ═══ -->
+<section class="sec" id="s3">
+  <div class="slabel">03 · Data</div>
+  <h2 class="stitle">Types of <span style="color:var(--a4)">Data</span></h2>
+  <p class="sdesc">Understanding your data type determines which architecture to reach for. Hover each card to explore.</p>
+  <div class="g3">
+    <div class="dcard" style="border-color:rgba(124,106,247,.3)"><div class="dci">📊</div><div class="dcn" style="color:var(--a1)">Tabular</div><div class="dcd">Most common form. Rows = samples, Columns = features. Arises in almost all business use cases.</div><div class="dcdim">[n_samples × n_features]</div></div>
+    <div class="dcard" style="border-color:rgba(78,205,196,.3)"><div class="dci">📈</div><div class="dcn" style="color:var(--a3)">Timeseries</div><div class="dcd">Tabular with a logical ordering in time. Sequential structure matters for models like LSTMs and Transformers.</div><div class="dcdim">[N × T × n_features]</div></div>
+    <div class="dcard" style="border-color:rgba(247,201,72,.3)"><div class="dci">🖼️</div><div class="dcn" style="color:var(--a4)">Image</div><div class="dcd">Grid-structured pixels. Standard tensor: N samples, H height, W width, C sensor channels.</div><div class="dcdim">[N × H × W × C]</div></div>
+    <div class="dcard" style="border-color:rgba(240,107,107,.3)"><div class="dci">🎬</div><div class="dcn" style="color:var(--a2)">Video</div><div class="dcd">Timeseries of images. Vision tasks: optical flow, action recognition, video captioning.</div><div class="dcdim">[N × T × H × W × C]</div></div>
+    <div class="dcard" style="border-color:rgba(107,212,144,.3)"><div class="dci">📝</div><div class="dcn" style="color:var(--a5)">Text</div><div class="dcd">Language tasks. Must be tokenised → embedded → vectors before any ML model can process it.</div><div class="dcdim">text → tokens → embeddings</div></div>
+    <div class="dcard" style="border-color:rgba(124,106,247,.3)"><div class="dci">🎵</div><div class="dcn" style="color:var(--a1)">Audio</div><div class="dcd">Waveforms converted to log-mel spectrograms. Each vector = small time-window of signal features.</div><div class="dcdim">waveform → [T × mel_bins]</div></div>
+  </div>
+  <div class="g2" style="margin-top:1.8rem">
+    <div class="card" style="border-color:rgba(78,205,196,.3)"><span class="ci">🌡️</span><div class="ct" style="color:var(--a3)">Continuous Data</div><div class="cb">Takes any value in a range. <em>Example:</em> predicting mm of rainfall → Regression.</div></div>
+    <div class="card" style="border-color:rgba(247,201,72,.3)"><span class="ci">🏷️</span><div class="ct" style="color:var(--a4)">Categorical Data</div><div class="cb">Takes discrete labels. <em>Example:</em> "Will it rain? Yes/No" → Classification. Output = one of K classes.</div></div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ═══ S4: PREDICTIVE AI MAP ═══ -->
+<section class="sec" id="s4">
+  <div class="slabel">04 · Decision Tree</div>
+  <h2 class="stitle">Summary of <span style="color:var(--a1)">Predictive AI</span></h2>
+  <p class="sdesc">Use this decision tree to navigate to the right algorithm family for any problem.</p>
+  <div class="ftree">
+    <div class="fnode" style="border-color:var(--a1);color:var(--a1);font-size:.85rem;padding:.9rem 1.8rem">Do you know the targets / labels?</div>
+    <div class="farrow">↓</div>
+    <div class="fbranches">
+      <div class="fbranch">
+        <div class="fnode" style="border-color:var(--a5);color:var(--a5)">✓ YES → Supervised</div>
+        <div class="fnode" style="border-color:var(--a4);color:var(--a4)">Is target continuous or class?</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;width:100%">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:.4rem">
+            <div class="fnode" style="border-color:var(--a5);color:var(--a5);width:100%">Regression</div>
+            <div class="fleaf">Linear Regression</div><div class="fleaf">Tree-Based Models</div><div class="fleaf">Neural Networks</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:.4rem">
+            <div class="fnode" style="border-color:var(--a1);color:var(--a1);width:100%">Classification</div>
+            <div class="fleaf">Logistic Regression</div><div class="fleaf">Tree-Based Models</div><div class="fleaf">Neural Networks</div>
+          </div>
+        </div>
+      </div>
+      <div class="fbranch">
+        <div class="fnode" style="border-color:var(--a2);color:var(--a2)">✗ NO → Unsupervised</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;width:100%">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:.4rem">
+            <div class="fnode" style="border-color:var(--a3);color:var(--a3);width:100%">Clustering</div>
+            <div class="fleaf">K-Means</div><div class="fleaf">DBSCAN</div><div class="fleaf">GMM</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:.4rem">
+            <div class="fnode" style="border-color:var(--a4);color:var(--a4);width:100%">Anomaly Det.</div>
+            <div class="fleaf">Isolation Forest</div><div class="fleaf">GMM</div><div class="fleaf">PCA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ QUIZ 2 ═══ -->
+<div class="quizsec" id="quiz2">
+  <div class="qinner">
+    <div class="qheader">
+      <div class="qbadge">📝 Quiz 2 of 5</div>
+      <div><div class="qtitle">Data Types &amp; Predictive AI</div><div class="qsubtitle">5 questions · click an option · instant feedback</div></div>
+    </div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q2fill"></div></div><span class="sbval" id="q2score">0 / 5</span></div>
+    <div id="q2qs"></div>
+    <div class="qresult" id="q2res"><div class="remoji" id="q2emoji"></div><div class="rscore" id="q2rtxt"></div><div class="rmsg" id="q2rmsg"></div><button class="rretry" onclick="retryQuiz(2)">↺ Retry Quiz</button></div>
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- ═══ S5: NLP TASKS ═══ -->
+<section class="sec" id="s5">
+  <div class="slabel">05 · NLP</div>
+  <h2 class="stitle">Natural Language <span style="color:var(--a3)">Processing</span></h2>
+  <p class="sdesc">NLP's goal is to ingest text as input and return useful quantities. Tasks span a difficulty spectrum.</p>
+  <div class="g2" style="margin-bottom:2rem">
+    <div class="card" style="border-color:rgba(124,106,247,.3)"><div class="ct" style="color:var(--a1)">🧠 NLU — Understanding</div><div class="cb" style="margin-top:.4rem">Topic modelling · Sentiment analysis · Content filtering · NER · POS tagging · Information retrieval</div></div>
+    <div class="card" style="border-color:rgba(78,205,196,.3)"><div class="ct" style="color:var(--a3)">✍️ NLG — Generation</div><div class="cb" style="margin-top:.4rem">Language modelling · Machine translation · Text summarisation · Question answering · Sentence completion</div></div>
+  </div>
+  <div class="speclabels"><span>🟢 EASY</span><span>🔴 HARD</span></div>
+  <div class="specbar"></div>
+  <div id="nlplist"></div>
+</section>
+
+<hr class="div">
+
+<!-- ═══ S6: TOKENIZATION ═══ -->
+<section class="sec" id="s6">
+  <div class="slabel">06 · Tokenization</div>
+  <h2 class="stitle">Breaking Data into <span style="color:var(--a4)">Tokens</span></h2>
+  <p class="sdesc">Tokenization converts raw data into discrete units a neural network can process. The scheme chosen directly affects vocabulary size and context understanding.</p>
+  <div class="tokbox">
+    <div class="toklbl">EXAMPLE — subword tokenization. Hover any token.</div>
+    <div style="font-size:1rem;line-height:2;margin-bottom:1.2rem">
+      <span class="tok ta">The</span> <span class="tok tb">quick</span> <span class="tok tc">bro</span><span class="tok tc">wn</span> <span class="tok td">fox</span> <span class="tok te">jump</span><span class="tok te">s</span> <span class="tok ta">over</span> <span class="tok tb">the</span> <span class="tok tc">lazy</span> <span class="tok td">dog</span><span class="tok td">.</span>
+    </div>
+    <div style="font-size:.82rem;color:var(--muted);margin-bottom:1.4rem">"brown" → [bro][wn] · "jumps" → [jump][s] — this is <em>subword</em> tokenization balancing coverage with meaningful units.</div>
+    <div class="toklbl">BYTE PAIR ENCODING (BPE) — step-by-step</div>
+    <div id="bpelist"></div>
+  </div>
+  <div class="g3" style="margin-top:1.8rem">
+    <div class="card"><span class="ci">🔤</span><div class="ct">Text Tokens</div><div class="cb">Words, subwords, or characters. Vocabulary ≈ 50K tokens for GPT-class models. Built via BPE.</div></div>
+    <div class="card"><span class="ci">🖼️</span><div class="ct">Image Tokens</div><div class="cb">Patches (e.g., 16×16 pixels) linearly projected to embedding vectors + positional embeddings (ViT).</div></div>
+    <div class="card"><span class="ci">🎵</span><div class="ct">Audio Tokens</div><div class="cb">Log-mel spectrogram vectors; each vector represents a small time-window of the waveform.</div></div>
+  </div>
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.8rem;margin-top:1.8rem">
+    <div class="ct" style="margin-bottom:.5rem">💡 One-Hot Encoding → <span style="color:var(--a5)">Word Embeddings</span></div>
+    <p style="font-size:.86rem;color:var(--muted);margin-bottom:1rem">One-hot treats all words as orthogonal (independent). But <em>closet</em> and <em>cupboard</em> are not independent! Word embeddings learn dense vectors where geometric distance reflects semantic distance.</p>
+    <div class="embedpairs">
+      <div class="epair"><div class="ewords"><span class="eword" style="background:rgba(124,106,247,.15);color:var(--a1)">king</span><span class="earrow">−</span><span class="eword" style="background:rgba(240,107,107,.15);color:var(--a2)">man</span><span class="earrow">+</span><span class="eword" style="background:rgba(78,205,196,.15);color:var(--a3)">woman</span><span class="earrow">≈</span><span class="eword" style="background:rgba(107,212,144,.15);color:var(--a5)">queen</span></div><div class="erel">Gender analogy</div></div>
+      <div class="epair"><div class="ewords"><span class="eword" style="background:rgba(247,201,72,.15);color:var(--a4)">Spain</span><span class="earrow">→</span><span class="eword" style="background:rgba(78,205,196,.15);color:var(--a3)">Madrid</span></div><div class="erel">Country → Capital offset</div></div>
+      <div class="epair"><div class="ewords"><span class="eword" style="background:rgba(240,107,107,.15);color:var(--a2)">walking</span><span class="earrow">→</span><span class="eword" style="background:rgba(124,106,247,.15);color:var(--a1)">walked</span></div><div class="erel">Tense analogy</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ QUIZ 3 ═══ -->
+<div class="quizsec" id="quiz3">
+  <div class="qinner">
+    <div class="qheader">
+      <div class="qbadge">📝 Quiz 3 of 5</div>
+      <div><div class="qtitle">NLP Tasks &amp; Tokenization</div><div class="qsubtitle">5 questions · click an option · instant feedback</div></div>
+    </div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q3fill"></div></div><span class="sbval" id="q3score">0 / 5</span></div>
+    <div id="q3qs"></div>
+    <div class="qresult" id="q3res"><div class="remoji" id="q3emoji"></div><div class="rscore" id="q3rtxt"></div><div class="rmsg" id="q3rmsg"></div><button class="rretry" onclick="retryQuiz(3)">↺ Retry Quiz</button></div>
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- ═══ S7: FOUNDATION MODELS ═══ -->
+<section class="sec" id="s7">
+  <div class="slabel">07 · Foundation Models</div>
+  <h2 class="stitle">The <span style="color:var(--a1)">Foundation Model</span> Paradigm</h2>
+  <p class="sdesc">Large-scale models trained on massive diverse data that serve as a universal base — adapted via prompting, RAG, or fine-tuning.</p>
+  <div class="fmwrap">
+    <div class="fmtasks">
+      <div class="fmtask">📝 Summarization</div><div class="fmtask">❓ Question Answering</div><div class="fmtask">🤖 Instruction Following</div><div class="fmtask">✍️ Style Rewriting</div><div class="fmtask">💻 Code Generation</div><div class="fmtask">🌐 Translation</div>
+    </div>
+    <div class="fmarrow">↑ enabled by ↑</div>
+    <div class="fmbase">Base Foundation Model (GPT · BERT · T5 · Claude…)</div>
+  </div>
+  <div class="g3" style="margin-top:1.5rem">
+    <div class="card"><span class="ci">🔧</span><div class="ct">Prompt Engineering</div><div class="cb">No training required. Craft the right input — zero/few-shot examples, chain-of-thought, structured output formats.</div></div>
+    <div class="card"><span class="ci">📚</span><div class="ct">RAG</div><div class="cb">Retrieval Augmented Generation. Inject relevant external documents at inference time to reason over private data.</div></div>
+    <div class="card"><span class="ci">🎯</span><div class="ct">Fine-Tuning</div><div class="cb">Update model weights on task-specific data. More expensive but yields tighter specialisation (medical, legal, scientific).</div></div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ═══ S8: NEURAL NETWORKS ═══ -->
+<section class="sec" id="s8">
+  <div class="slabel">08 · Neural Networks</div>
+  <h2 class="stitle">From <span style="color:var(--a3)">Neurons</span> to Networks</h2>
+  <p class="sdesc">Every deep learning model is built from the same elementary unit: the neuron. Click neurons in the diagram to fire them.</p>
+  <div class="nnvis" id="nnvis">
+    <div class="nnlayer"><div class="nnlbl">INPUT</div><div class="nnn" onclick="fire(this)">x₁</div><div class="nnn" onclick="fire(this)">x₂</div><div class="nnn" onclick="fire(this)">x₃</div></div>
+    <svg width="56" height="130" style="overflow:visible;flex-shrink:0">
+      <line x1="0" y1="22" x2="56" y2="14" stroke="rgba(124,106,247,.2)" stroke-width="1"/>
+      <line x1="0" y1="22" x2="56" y2="58" stroke="rgba(124,106,247,.2)" stroke-width="1"/>
+      <line x1="0" y1="22" x2="56" y2="102" stroke="rgba(124,106,247,.2)" stroke-width="1"/>
+      <line x1="0" y1="62" x2="56" y2="14" stroke="rgba(124,106,247,.2)" stroke-width="1"/>
+      <line x1="0" y1="62" x2="56" y2="58" stroke="rgba(124,106,247,.2)" stroke-width="1"/>
+      <line x1="0" y1="62" x2="56" y2="102" stroke="rgba(124,106,247,.2)" stroke-width="1"/>
+      <line x1="0" y1="102" x2="56" y2="14" stroke="rgba(124,106,247,.2)" stroke-width="1"/>
+      <line x1="0" y1="102" x2="56" y2="58" stroke="rgba(124,106,247,.2)" stroke-width="1"/>
+      <line x1="0" y1="102" x2="56" y2="102" stroke="rgba(124,106,247,.2)" stroke-width="1"/>
+    </svg>
+    <div class="nnlayer"><div class="nnlbl">HIDDEN 1</div><div class="nnn" onclick="fire(this)">a₁</div><div class="nnn" onclick="fire(this)">a₂</div><div class="nnn" onclick="fire(this)">a₃</div><div class="nnn" onclick="fire(this)">a₄</div></div>
+    <svg width="56" height="160" style="overflow:visible;flex-shrink:0">
+      <line x1="0" y1="14" x2="56" y2="22" stroke="rgba(78,205,196,.2)" stroke-width="1"/>
+      <line x1="0" y1="14" x2="56" y2="70" stroke="rgba(78,205,196,.2)" stroke-width="1"/>
+      <line x1="0" y1="14" x2="56" y2="118" stroke="rgba(78,205,196,.2)" stroke-width="1"/>
+      <line x1="0" y1="58" x2="56" y2="22" stroke="rgba(78,205,196,.2)" stroke-width="1"/>
+      <line x1="0" y1="58" x2="56" y2="70" stroke="rgba(78,205,196,.2)" stroke-width="1"/>
+      <line x1="0" y1="58" x2="56" y2="118" stroke="rgba(78,205,196,.2)" stroke-width="1"/>
+      <line x1="0" y1="102" x2="56" y2="22" stroke="rgba(78,205,196,.2)" stroke-width="1"/>
+      <line x1="0" y1="102" x2="56" y2="70" stroke="rgba(78,205,196,.2)" stroke-width="1"/>
+      <line x1="0" y1="102" x2="56" y2="118" stroke="rgba(78,205,196,.2)" stroke-width="1"/>
+      <line x1="0" y1="146" x2="56" y2="22" stroke="rgba(78,205,196,.2)" stroke-width="1"/>
+      <line x1="0" y1="146" x2="56" y2="70" stroke="rgba(78,205,196,.2)" stroke-width="1"/>
+      <line x1="0" y1="146" x2="56" y2="118" stroke="rgba(78,205,196,.2)" stroke-width="1"/>
+    </svg>
+    <div class="nnlayer"><div class="nnlbl">HIDDEN 2</div><div class="nnn" onclick="fire(this)">h₁</div><div class="nnn" onclick="fire(this)">h₂</div><div class="nnn" onclick="fire(this)">h₃</div></div>
+    <svg width="56" height="120" style="overflow:visible;flex-shrink:0">
+      <line x1="0" y1="22" x2="56" y2="40" stroke="rgba(247,201,72,.2)" stroke-width="1"/>
+      <line x1="0" y1="22" x2="56" y2="88" stroke="rgba(247,201,72,.2)" stroke-width="1"/>
+      <line x1="0" y1="62" x2="56" y2="40" stroke="rgba(247,201,72,.2)" stroke-width="1"/>
+      <line x1="0" y1="62" x2="56" y2="88" stroke="rgba(247,201,72,.2)" stroke-width="1"/>
+      <line x1="0" y1="102" x2="56" y2="40" stroke="rgba(247,201,72,.2)" stroke-width="1"/>
+      <line x1="0" y1="102" x2="56" y2="88" stroke="rgba(247,201,72,.2)" stroke-width="1"/>
+    </svg>
+    <div class="nnlayer"><div class="nnlbl">OUTPUT</div><div class="nnn" style="border-color:var(--a2);color:var(--a2)" onclick="fire(this)">ŷ₁</div><div class="nnn" style="border-color:var(--a2);color:var(--a2)" onclick="fire(this)">ŷ₂</div></div>
+  </div>
+  <div class="g3" style="margin-top:1.5rem">
+    <div class="card"><span class="ci">⚡</span><div class="ct">The Neuron</div><div class="cb">z = Σ θᵢ·xᵢ + b &nbsp;(linear combination + bias)<br>a = f(z) &nbsp;(activation function)</div></div>
+    <div class="card"><span class="ci">📐</span><div class="ct">Parameters</div><div class="cb">Weights θ and biases b learned from data via gradient descent. Dense layer: N inputs × M neurons + M biases = N·M + M params.</div></div>
+    <div class="card"><span class="ci">🔧</span><div class="ct">Hyperparameters</div><div class="cb">Set before training: learning rate, batch size, layer count, neuron count, activation function, regularisation strength.</div></div>
+  </div>
+  <div class="actcards">
+    <div class="acard"><div class="an">Linear</div><div class="af">a = z</div><div class="au">Regression output layer</div></div>
+    <div class="acard"><div class="an">ReLU</div><div class="af">a = max(0, z)</div><div class="au">Hidden layers (default)</div></div>
+    <div class="acard"><div class="an">Sigmoid</div><div class="af">a = 1/(1+e⁻ᶻ)</div><div class="au">Binary classification output</div></div>
+    <div class="acard"><div class="an">Softmax</div><div class="af">aₖ = eᶻᵏ/Σeᶻʲ</div><div class="au">Multi-class output (sums to 1)</div></div>
+  </div>
+</section>
+
+<!-- ═══ QUIZ 4 ═══ -->
+<div class="quizsec" id="quiz4">
+  <div class="qinner">
+    <div class="qheader">
+      <div class="qbadge">📝 Quiz 4 of 5</div>
+      <div><div class="qtitle">Foundation Models &amp; Neural Networks</div><div class="qsubtitle">5 questions · click an option · instant feedback</div></div>
+    </div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q4fill"></div></div><span class="sbval" id="q4score">0 / 5</span></div>
+    <div id="q4qs"></div>
+    <div class="qresult" id="q4res"><div class="remoji" id="q4emoji"></div><div class="rscore" id="q4rtxt"></div><div class="rmsg" id="q4rmsg"></div><button class="rretry" onclick="retryQuiz(4)">↺ Retry Quiz</button></div>
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- ═══ S9: TRAINING ═══ -->
+<section class="sec" id="s9">
+  <div class="slabel">09 · Training</div>
+  <h2 class="stitle">Training, <span style="color:var(--a4)">Loss</span> &amp; Optimisation</h2>
+  <p class="sdesc">Training = finding weights θ that minimise a loss function using gradient descent. The loop runs for many epochs over batches.</p>
+  <div class="tloop">
+    <div class="lstep"><span class="licon">📥</span><div class="lname">Forward Pass</div><div class="ldesc">Data flows through layers. Predictions ŷ produced.</div><div class="lconn">→</div></div>
+    <div class="lstep"><span class="licon">📉</span><div class="lname">Compute Loss</div><div class="ldesc">MSE for regression. Cross-entropy for classification.</div><div class="lconn">→</div></div>
+    <div class="lstep"><span class="licon">🔙</span><div class="lname">Backprop</div><div class="ldesc">Chain rule computes ∂L/∂θ for every parameter.</div><div class="lconn">→</div></div>
+    <div class="lstep"><span class="licon">🎯</span><div class="lname">Update Weights</div><div class="ldesc">θ ← θ − η · ∂L/∂θ &nbsp;(SGD / Adam)</div><div class="lconn">↺</div></div>
+    <div class="lstep"><span class="licon">✅</span><div class="lname">Converge</div><div class="ldesc">Repeat until validation loss stops improving.</div></div>
+  </div>
+  <div class="g2" style="margin-bottom:1.8rem">
+    <div class="card" style="border-color:rgba(78,205,196,.3)"><div class="ct" style="color:var(--a3)">MSE Loss — Regression</div><div style="font-family:'Space Mono',monospace;font-size:.82rem;margin:1rem 0;color:var(--a3);background:rgba(78,205,196,.07);padding:.75rem;border-radius:8px;text-align:center">L = (1/m) Σᵢ (ŷᵢ − yᵢ)²</div><div class="cb">Penalises large errors quadratically. Sensitive to outliers. m = number of data points.</div></div>
+    <div class="card" style="border-color:rgba(124,106,247,.3)"><div class="ct" style="color:var(--a1)">Cross-Entropy — Classification</div><div style="font-family:'Space Mono',monospace;font-size:.8rem;margin:1rem 0;color:var(--a1);background:rgba(124,106,247,.07);padding:.75rem;border-radius:8px;text-align:center">L = −(1/m) Σᵢ Σₖ yᵢₖ log(p̂ᵢₖ)</div><div class="cb">Measures divergence between predicted distribution and true labels. K = number of classes.</div></div>
+  </div>
+  <div class="epochgrid"><div class="toklbl" style="margin-bottom:.8rem">EPOCHS, BATCHES &amp; ITERATIONS — 1000 samples, batch=200 → 5 iterations/epoch. Hover a block.</div><div id="epochrows"></div><div style="font-size:.68rem;color:var(--muted);margin-top:.7rem">Each row = 1 epoch. Each block = 1 batch (200 samples). Gradient update happens after each block.</div></div>
+  <div class="g2" style="margin-top:1.5rem">
+    <div class="card" style="border-color:rgba(107,212,144,.3)"><span class="ci">✅</span><div class="ct" style="color:var(--a5)">Robust Fit</div><div class="cb">Training loss ↓, validation loss ↓ together. The model generalises to unseen data. Stop here.</div></div>
+    <div class="card" style="border-color:rgba(240,107,107,.3)"><span class="ci">🚨</span><div class="ct" style="color:var(--a2)">Overfitting</div><div class="cb">Training loss → 0 but validation loss rises. Model memorises training data and fails on new inputs.</div></div>
+  </div>
+  <div class="card" style="margin-top:1.5rem">
+    <span class="ci">🔀</span><div class="ct">K-Fold Cross Validation</div>
+    <div class="cb" style="margin-bottom:.8rem">Split dev set into K folds. Train on K−1, validate on the held-out fold. Rotate K times. Average scores to reliably estimate hyperparameter quality.</div>
+    <div style="display:flex;flex-direction:column;gap:.35rem;font-family:'Space Mono',monospace;font-size:.7rem">
+      <div style="display:flex;gap:.3rem;align-items:center"><span style="color:var(--muted);min-width:42px">Fold 1</span><span style="padding:.28rem .7rem;background:rgba(240,107,107,.18);border:1px solid rgba(240,107,107,.35);border-radius:5px;color:var(--a2)">VAL</span><span style="padding:.28rem .7rem;background:rgba(124,106,247,.1);border:1px solid var(--border);border-radius:5px;color:var(--muted)">TRAIN</span><span style="padding:.28rem .7rem;background:rgba(124,106,247,.1);border:1px solid var(--border);border-radius:5px;color:var(--muted)">TRAIN</span></div>
+      <div style="display:flex;gap:.3rem;align-items:center"><span style="color:var(--muted);min-width:42px">Fold 2</span><span style="padding:.28rem .7rem;background:rgba(124,106,247,.1);border:1px solid var(--border);border-radius:5px;color:var(--muted)">TRAIN</span><span style="padding:.28rem .7rem;background:rgba(240,107,107,.18);border:1px solid rgba(240,107,107,.35);border-radius:5px;color:var(--a2)">VAL</span><span style="padding:.28rem .7rem;background:rgba(124,106,247,.1);border:1px solid var(--border);border-radius:5px;color:var(--muted)">TRAIN</span></div>
+      <div style="display:flex;gap:.3rem;align-items:center"><span style="color:var(--muted);min-width:42px">Fold 3</span><span style="padding:.28rem .7rem;background:rgba(124,106,247,.1);border:1px solid var(--border);border-radius:5px;color:var(--muted)">TRAIN</span><span style="padding:.28rem .7rem;background:rgba(124,106,247,.1);border:1px solid var(--border);border-radius:5px;color:var(--muted)">TRAIN</span><span style="padding:.28rem .7rem;background:rgba(240,107,107,.18);border:1px solid rgba(240,107,107,.35);border-radius:5px;color:var(--a2)">VAL</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ═══ S10: WORKFLOW ═══ -->
+<section class="sec" id="s10">
+  <div class="slabel">10 · Practice</div>
+  <h2 class="stitle">The AI/ML <span style="color:var(--a2)">Workflow</span></h2>
+  <p class="sdesc">Every real-world AI project follows this 6-step loop. Internalise this before writing a single line of code.</p>
+  <div class="wfsteps">
+    <div class="wfstep"><div class="wfnum">1</div><div class="wfcon"><div class="wftitle">Frame the AI Problem</div><div class="wfdesc">Identify sub-problems. Establish a current baseline. Define what "success" looks like quantitatively.</div><div class="wftags"><span class="wftag">problem framing</span><span class="wftag">baseline</span><span class="wftag">KPI definition</span></div></div></div>
+    <div class="wfstep"><div class="wfnum">2</div><div class="wfcon"><div class="wftitle">Gather Data &amp; Wrangle</div><div class="wfdesc">Explore, clean, and prepare data. Establish data baseline, domain baseline, and SoTA baseline.</div><div class="wftags"><span class="wftag">EDA</span><span class="wftag">data cleaning</span><span class="wftag">SoTA survey</span></div></div></div>
+    <div class="wfstep"><div class="wfnum">3</div><div class="wfcon"><div class="wftitle">Explore Models</div><div class="wfdesc">Prompt engineering → fine-tuning → development from scratch. Improve via cross-validation and new architecture design.</div><div class="wftags"><span class="wftag">prompt engineering</span><span class="wftag">fine-tuning</span><span class="wftag">cross-validation</span></div></div></div>
+    <div class="wfstep"><div class="wfnum">4</div><div class="wfcon"><div class="wftitle">Assemble &amp; Evaluate</div><div class="wfdesc">Tabulate metrics. Explain false positives, false negatives, and decision thresholds in plain language to stakeholders.</div><div class="wftags"><span class="wftag">metrics</span><span class="wftag">explainability</span><span class="wftag">communication</span></div></div></div>
+    <div class="wfstep"><div class="wfnum">5</div><div class="wfcon"><div class="wftitle">Deploy</div><div class="wfdesc">MLOps · AIOps · LLMOps. Package the model, serve it, monitor latency and data drift.</div><div class="wftags"><span class="wftag">MLOps</span><span class="wftag">LLMOps</span><span class="wftag">CI/CD</span></div></div></div>
+    <div class="wfstep"><div class="wfnum">6</div><div class="wfcon"><div class="wftitle">Monitor &amp; Retrain</div><div class="wfdesc">Real-world data distributions shift. Set up monitoring, feedback loops, and scheduled retraining pipelines.</div><div class="wftags"><span class="wftag">drift detection</span><span class="wftag">feedback loops</span><span class="wftag">retraining</span></div></div></div>
+  </div>
+</section>
+
+<!-- ═══ QUIZ 5 ═══ -->
+<div class="quizsec" id="quiz5">
+  <div class="qinner">
+    <div class="qheader">
+      <div class="qbadge">📝 Quiz 5 of 5</div>
+      <div><div class="qtitle">Training &amp; the AI/ML Workflow</div><div class="qsubtitle">5 questions · click an option · instant feedback</div></div>
+    </div>
+    <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q5fill"></div></div><span class="sbval" id="q5score">0 / 5</span></div>
+    <div id="q5qs"></div>
+    <div class="qresult" id="q5res"><div class="remoji" id="q5emoji"></div><div class="rscore" id="q5rtxt"></div><div class="rmsg" id="q5rmsg"></div><button class="rretry" onclick="retryQuiz(5)">↺ Retry Quiz</button></div>
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- STATS -->
+<section class="sec">
+  <div class="g4">
+    <div class="statcard"><span class="bignum" id="cnt1">0</span><div class="statlbl">Core concepts covered</div></div>
+    <div class="statcard"><span class="bignum" id="cnt2">0</span><div class="statlbl">MCQ questions, 5 quizzes</div></div>
+    <div class="statcard"><span class="bignum" id="cnt3">0</span><div class="statlbl">Activation functions</div></div>
+    <div class="statcard"><span class="bignum" id="cnt4">0</span><div class="statlbl">Workflow steps</div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:var(--text);margin-bottom:.5rem">DA 225o · Deep Learning · Summer 2026</div>
+  Deepak Subramani · QUEST Lab · Dept. of Computational and Data Sciences · IISc Bengaluru<br>
+  <a href="mailto:deepakns@iisc.ac.in">deepakns@iisc.ac.in</a><br>
+  <span style="font-size:.6rem;opacity:.4">Self-contained interactive explainer — Weeks 1–2 · GenAI &amp; Neural Networks</span>
+</footer>
+
+<script>
+// ─────────────────── PROGRESS BAR ───────────────────
+window.addEventListener('scroll', function() {
+  var pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  document.getElementById('pbar').style.width = pct + '%';
+});
+
+// ─────────────────── NAV HIGHLIGHT ──────────────────
+var allSecs = document.querySelectorAll('section[id], div[id^="quiz"]');
+var navLinks = document.querySelectorAll('nav .ni');
+window.addEventListener('scroll', function() {
+  var cur = '';
+  allSecs.forEach(function(s) { if (window.scrollY >= s.offsetTop - 130) cur = s.id; });
+  navLinks.forEach(function(n) { n.classList.toggle('active', n.getAttribute('href') === '#' + cur); });
+});
+
+// ─────────────────── TOKEN DEMO ─────────────────────
+var tokWords = [['fox','td'],['jumps','te'],['over','ta'],['the','tb'],['lazy','tc'],['dog','td'],['.','te'],['🎉','ta']];
+var tokIdx = 0;
+function addToken() {
+  var row = document.getElementById('tokdemo');
+  if (tokIdx >= tokWords.length) {
+    tokIdx = 0;
+    row.innerHTML = '<span class="tok ta">The</span><span class="tok tb">quick</span><span class="tok tc">brown</span><span class="tok tcursor">▋</span>';
+    return;
+  }
+  var w = tokWords[tokIdx][0], c = tokWords[tokIdx][1]; tokIdx++;
+  var cursor = row.querySelector('.tcursor');
+  var sp = document.createElement('span');
+  sp.className = 'tok ' + c + ' tnew';
+  sp.textContent = w;
+  row.insertBefore(sp, cursor);
+  setTimeout(function() { sp.classList.remove('tnew'); }, 450);
+}
+
+// ─────────────────── NLP TASKS ──────────────────────
+var nlpData = [
+  {name:'Spell Checking', lvl:'Easy', pct:6, cat:'NLU', ex:'Fix "teh" → "the"', col:'var(--a5)'},
+  {name:'Keyword Info Retrieval', lvl:'Easy', pct:16, cat:'NLU', ex:'Search docs for "climate"', col:'var(--a5)'},
+  {name:'Topic Modelling', lvl:'Easy–Med', pct:28, cat:'NLU', ex:'"What is this article about?"', col:'var(--a3)'},
+  {name:'Text Classification / Sentiment', lvl:'Medium', pct:40, cat:'NLU', ex:'"Is this review positive?"', col:'var(--a3)'},
+  {name:'Information Extraction / NER', lvl:'Medium', pct:52, cat:'NLU', ex:'"Find all person names"', col:'var(--a4)'},
+  {name:'Text Summarisation', lvl:'Med–Hard', pct:63, cat:'NLG', ex:'"Crux of this paragraph?"', col:'var(--a4)'},
+  {name:'Question Answering', lvl:'Hard', pct:74, cat:'NLG', ex:'"Nearest hair salon?"', col:'var(--a2)'},
+  {name:'Machine Translation', lvl:'Hard', pct:84, cat:'NLG', ex:'"What is AI in Tamil?"', col:'var(--a2)'},
+  {name:'Open-Domain Conversational Agent', lvl:'Very Hard', pct:96, cat:'NLG', ex:'General chatbot', col:'var(--a2)'},
+];
+var nlpEl = document.getElementById('nlplist');
+nlpData.forEach(function(t) {
+  var d = document.createElement('div'); d.className = 'nlptask';
+  d.innerHTML = '<div class="nlpfill" style="width:'+t.pct+'%;background:'+t.col+'"></div>'
+    +'<div class="nlpname">'+t.name+'</div>'
+    +'<div class="nlplvl" style="color:'+t.col+'">'+t.lvl+'</div>'
+    +'<div class="nlpex">'+t.ex+'</div>'
+    +'<div class="nlpcat">'+t.cat+'</div>';
+  nlpEl.appendChild(d);
+});
+
+// ─────────────────── BPE STEPS ──────────────────────
+var bpeData = [
+  {iter:'Iter 1', merge:'"e"+"s"', res:'"es"', note:'Most frequent pair'},
+  {iter:'Iter 2', merge:'"l"+"o"', res:'"lo"', note:'Next highest frequency'},
+  {iter:'Iter 3', merge:'"lo"+"w"', res:'"low"', note:'Subword emerges'},
+  {iter:'Iter 4', merge:'"lo"+"w"+"e"+"r"', res:'"lower"', note:'Full word token'},
+  {iter:'Iter n', merge:'…continue…', res:'target vocab size', note:'Until done'},
+];
+var bpeEl = document.getElementById('bpelist');
+bpeData.forEach(function(s) {
+  var d = document.createElement('div'); d.className = 'bpestep';
+  d.innerHTML = '<span class="bpeiter">'+s.iter+'</span><span class="bpemerge">'+s.merge+'</span><span class="bpearrow">→</span><span class="bperes">'+s.res+'</span><span style="color:var(--muted);font-size:.62rem">'+s.note+'</span>';
+  bpeEl.appendChild(d);
+});
+
+// ─────────────────── NEURON FIRE ────────────────────
+function fire(el) {
+  el.classList.add('fired');
+  setTimeout(function() { el.classList.remove('fired'); }, 750);
+}
+
+// ─────────────────── EPOCH ROWS ─────────────────────
+var epochEl = document.getElementById('epochrows');
+for (var e = 0; e < 4; e++) {
+  var row = document.createElement('div'); row.className = 'epochrow';
+  row.innerHTML = '<div class="elbl">Epoch '+(e+1)+'</div>';
+  for (var b = 0; b < 5; b++) {
+    var bl = document.createElement('div'); bl.className = 'batch';
+    bl.textContent = (e*5+b+1); bl.title = 'Iter '+(e*5+b+1)+' · Epoch '+(e+1)+' · Batch '+(b+1);
+    row.appendChild(bl);
+  }
+  epochEl.appendChild(row);
+}
+
+// ─────────────────── COUNTERS ───────────────────────
+function animCount(el, target) {
+  var cur = 0, step = target / 40;
+  var t = setInterval(function() {
+    cur = Math.min(cur + step, target);
+    el.textContent = Math.floor(cur);
+    if (cur >= target) clearInterval(t);
+  }, 28);
+}
+var cio = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (!e.isIntersecting) return;
+    var targets = {cnt1:10, cnt2:25, cnt3:4, cnt4:6};
+    var id = e.target.id;
+    if (targets[id]) { animCount(e.target, targets[id]); cio.unobserve(e.target); }
+  });
+}, {threshold:.5});
+['cnt1','cnt2','cnt3','cnt4'].forEach(function(id) { var el = document.getElementById(id); if(el) cio.observe(el); });
+
+// ══════════════════════════════════════════════════
+//  MCQ QUIZ ENGINE
+// ══════════════════════════════════════════════════
+var QUIZZES = [
+  null, // index 0 unused — quizzes are 1-indexed
+  {
+    title:'What is AI? & GenAI vs Predictive',
+    qs:[
+      { q:'Which of the following BEST defines Artificial Intelligence?',
+        opts:['Any software that runs without human input','The ability of a digital computer or robot to perform tasks normally requiring human intelligence','A database system that looks up answers from stored records','A program that always outperforms humans on tests'],
+        ans:1, exp:'✅ AI is the ability of a digital computer or computer-controlled robot to perform tasks normally associated with intelligent beings. It can be data-driven or rule-based and does not have to outperform humans.' },
+      { q:'A fraud detection model outputs "Fraud" or "Not Fraud" for every transaction. Which category does this fall into?',
+        opts:['Generative AI — it creates new content','Predictive AI — the output is a fixed categorical label','Agentic AI — it takes action autonomously','Unsupervised AI — it uses no labels'],
+        ans:1, exp:'✅ Predicting a binary label (Fraud / Not Fraud) is a classification task with a fixed output from a finite label set. That is Predictive AI, not Generative AI.' },
+      { q:'What is the KEY structural difference between Predictive AI and Generative AI models?',
+        opts:['Predictive AI uses more data','Generative AI models are always larger','Predictive AI has a fixed output size (ℝⁿ); Generative AI has an infinite-dimensional output space','Predictive AI cannot process images'],
+        ans:2, exp:'✅ The defining difference is the output space. Predictive AI maps to a fixed-length vector (n fixed at training time). Generative AI maps to sequences or images of variable length — an infinite-dimensional space.' },
+      { q:'In an autoregressive LLM, how is each new token produced?',
+        opts:['All tokens are produced simultaneously in one forward pass','The model runs one forward pass over all tokens so far, then samples one new token from a softmax over the vocabulary','Tokens are retrieved from a lookup table and concatenated','The model denoises a noisy sequence until tokens appear'],
+        ans:1, exp:'✅ Autoregressive generation is sequential: one forward pass → softmax over vocabulary → sample → append → repeat. This differs from diffusion models, where all spatial positions are updated in parallel.' },
+      { q:'Which is the BEST example of a Generative AI output?',
+        opts:['Predicting probability of rain given weather sensor data','Classifying an X-ray as "tumour" or "no tumour"','Translating an English sentence into Tamil','Detecting whether a credit card transaction is fraudulent'],
+        ans:2, exp:'✅ Machine translation produces a new variable-length text sequence — a generative task. The other options all map inputs to a fixed categorical or continuous output, making them Predictive AI tasks.' },
+    ]
+  },
+  {
+    title:'Data Types & Predictive AI',
+    qs:[
+      { q:'A satellite image dataset has shape [N, H, W, C]. What do N, H, W, C represent?',
+        opts:['Neurons, Height, Width, Channels','Number of samples, Height, Width, Sensor channels','Nodes, Hidden units, Weights, Classes','None of the above'],
+        ans:1, exp:'✅ Standard image tensor convention: N = number of samples, H = height in pixels, W = width in pixels, C = number of sensor/colour channels (e.g., 3 for RGB, more for multispectral data).' },
+      { q:'You want to predict the exact sea-surface temperature (°C) from ocean sensor data. Which paradigm applies?',
+        opts:['Unsupervised — Clustering','Supervised — Classification','Supervised — Regression','Unsupervised — Anomaly Detection'],
+        ans:2, exp:'✅ Predicting a continuous quantity like temperature is a regression task. You have labelled data (past measurements), making it supervised. Classification applies only when predicting a discrete category.' },
+      { q:'Timeseries data differs from ordinary tabular data primarily because:',
+        opts:['Timeseries data always has more features','Timeseries data has a meaningful temporal ordering between rows','Tabular data cannot be processed by neural networks','Timeseries data must be converted to images before processing'],
+        ans:1, exp:'✅ Timeseries is tabular data with a logical ordering in time. The temporal structure matters — models like LSTMs and Transformers exploit this ordering to learn temporal dependencies.' },
+      { q:'A biologist has thousands of gene expression profiles from cancer cells but NO pre-existing labels. She wants to discover natural patient subgroups. Which algorithm family is most appropriate?',
+        opts:['Regression (e.g., Linear Regression)','Classification (e.g., Logistic Regression)','Clustering (e.g., K-Means or DBSCAN)','Anomaly Detection (e.g., Isolation Forest)'],
+        ans:2, exp:'✅ No labels → Unsupervised. She wants to find natural groups → Clustering (K-Means, DBSCAN, GMM). Regression and classification need labelled targets. Anomaly detection finds outliers, not general subgroups.' },
+      { q:'In the Predictive AI decision tree, what determines whether to use Regression or Classification once you confirm the task is Supervised?',
+        opts:['Whether the dataset has more than 1000 rows','Whether the input data is continuous or categorical','Whether the target variable is a continuous value or a discrete class','Whether the model has more than 2 hidden layers'],
+        ans:2, exp:'✅ After confirming labels exist (supervised), the branch asks: is the target a continuous value → Regression, or a discrete class label → Classification. The nature of the inputs does not make this determination.' },
+    ]
+  },
+  {
+    title:'NLP Tasks & Tokenization',
+    qs:[
+      { q:'Which NLP task sits at the HARDEST end of the difficulty spectrum?',
+        opts:['Spell Checking','Text Classification / Sentiment Analysis','Machine Translation','Open-Domain Conversational Agent'],
+        ans:3, exp:'✅ Open-Domain Conversational Agents are at the hard end because they require understanding arbitrary topics, maintaining context, and generating coherent, relevant responses without a restricted domain.' },
+      { q:'Byte Pair Encoding (BPE) tokenization starts with which initial vocabulary?',
+        opts:['All words in the training corpus','Individual characters / bytes represented by UTF-8 (256 tokens)','A hand-crafted list of common English words','Random subword segments of length 3–5'],
+        ans:1, exp:'✅ BPE starts with 256 byte/character tokens from UTF-8. It then iteratively merges the most frequent adjacent pair, building subword units until reaching the target vocabulary size (e.g., 50K).' },
+      { q:'Why is one-hot encoding of words considered a poor representation?',
+        opts:['It requires too much memory for a single token','It assumes all words are orthogonal (independent) — ignoring semantic relationships','It can only represent a vocabulary of 256 words','It cannot be used as input to a neural network'],
+        ans:1, exp:'✅ One-hot vectors place every word at equal geometric distance from every other word. This is wrong — "closet" and "cupboard" should be close. Word embeddings learn dense vectors where distance reflects semantic similarity.' },
+      { q:'In the word embedding analogy: king − man + woman ≈ ?',
+        opts:['prince','queen','throne','crown'],
+        ans:1, exp:'✅ This is the classic analogy task. king − man captures the "royalty" dimension; adding woman shifts to the female counterpart → queen. This relational structure emerges naturally from training on large text corpora.' },
+      { q:'How are image patches tokenized in a Vision Transformer (ViT)?',
+        opts:['The full image is flattened into one token','Each pixel is a separate token','Fixed-size patches (e.g., 16×16) are linearly projected to embedding vectors plus positional embeddings','Patches are extracted with stride-1 sliding windows'],
+        ans:2, exp:'✅ ViT splits the image into non-overlapping patches, flattens each, applies a linear projection to get an embedding, adds positional embeddings, and feeds the resulting token sequence into a standard Transformer.' },
+    ]
+  },
+  {
+    title:'Foundation Models & Neural Networks',
+    qs:[
+      { q:'Which of the following is NOT a characteristic of a Foundation Model?',
+        opts:['Trained on vast diverse data','Can be adapted to downstream tasks via prompting or fine-tuning','Designed for exactly one task and cannot generalise','Serves as a base for multiple applications'],
+        ans:2, exp:'✅ Foundation Models are general-purpose by design. They are trained on diverse data and intentionally generalise to many tasks. Single-task specialisation is the opposite of what makes them "foundation" models.' },
+      { q:'What are the two mathematical operations performed inside a single neuron?',
+        opts:['Convolution followed by pooling','Weighted linear combination of inputs + bias, then a non-linear activation function','Softmax normalisation then argmax','Random projection then nearest-neighbour lookup'],
+        ans:1, exp:'✅ Every neuron computes: (1) z = Σᵢ θᵢ·xᵢ + b (linear combination + bias), then (2) a = f(z) where f is a non-linear activation. The non-linearity is what allows networks to approximate complex functions.' },
+      { q:'A dense layer receives 128 input features and has 64 neurons. How many trainable parameters does it have?',
+        opts:['128 × 64 = 8,192','128 + 64 = 192','128 × 64 + 64 = 8,256','128 × 64 + 128 = 8,320'],
+        ans:2, exp:'✅ A dense layer with N inputs and M neurons has N×M weight parameters plus M bias parameters = N×M + M. Here: 128×64 + 64 = 8,256. The per-neuron bias term is commonly forgotten!' },
+      { q:'Why is ReLU preferred over Sigmoid for hidden layers in deep networks?',
+        opts:['ReLU outputs values between 0 and 1, making it suitable for probabilities','ReLU avoids the vanishing gradient problem and is computationally cheaper','ReLU produces a smooth probability distribution','Sigmoid causes exploding gradients; ReLU saturates at both ends'],
+        ans:1, exp:'✅ Sigmoid saturates near 0 and 1, causing gradients to vanish during backpropagation in deep networks. ReLU has a constant gradient of 1 for positive inputs, avoiding this. It is also just a max operation — computationally trivial.' },
+      { q:'What is the key difference between parameters and hyperparameters?',
+        opts:['Parameters control architecture; hyperparameters control data','Parameters are set manually; hyperparameters are learned','Parameters (weights & biases) are learned from data; hyperparameters (learning rate, batch size) are set before training','There is no meaningful difference — both refer to learnable weights'],
+        ans:2, exp:'✅ Parameters (θ, b) are learned by the optimisation algorithm from training data. Hyperparameters (η, batch size, layer count, neuron count, etc.) are practitioner-chosen configuration decisions made before training begins.' },
+    ]
+  },
+  {
+    title:'Training & the AI/ML Workflow',
+    qs:[
+      { q:'A dataset has 10,000 samples and batch size = 500. How many iterations make up one epoch?',
+        opts:['10','20','500','10,000'],
+        ans:1, exp:'✅ One epoch = one full pass through all training data. Iterations per epoch = total samples ÷ batch size = 10,000 ÷ 500 = 20 iterations. Each iteration processes one batch and performs one weight update.' },
+      { q:'Training loss keeps decreasing but validation loss starts rising after epoch 15. This is called:',
+        opts:['Underfitting — the model is too simple','Overfitting — the model memorises training data and fails to generalise','Robust fit — the desired outcome','Gradient explosion — the learning rate is too high'],
+        ans:1, exp:'✅ When training loss → 0 but validation loss rises, the model has memorised the training set and fails on unseen data. This is overfitting. Remedies include early stopping, regularisation (L2, dropout), or collecting more data.' },
+      { q:'In K-Fold Cross Validation with K=5, if you search over 10 hyperparameter combinations, how many models are trained in total?',
+        opts:['1 — only one model is trained','5 — once per fold','50 — once per fold per combination','25 — K² models'],
+        ans:2, exp:'✅ For each hyperparameter combination you train K=5 models (one per fold) and average the validation scores. Across 10 combinations: 5×10 = 50 models trained in total. This is why cross-validation is expensive but gives robust estimates.' },
+      { q:'Which loss function is appropriate for a multi-class classification problem with 10 classes?',
+        opts:['Mean Squared Error (MSE)','Cross-Entropy Loss with Softmax output','Mean Absolute Error (MAE)','Hinge Loss with Linear output'],
+        ans:1, exp:'✅ For multi-class classification, use Cross-Entropy Loss + Softmax output. Softmax converts raw logits into a probability distribution over K classes (summing to 1); cross-entropy measures divergence from the true one-hot label. MSE is for regression.' },
+      { q:'In the AI/ML workflow, why is establishing a baseline important before exploring complex models?',
+        opts:['To save compute by avoiding model training','To define what "better" means — a baseline sets the floor against which new models must improve','Regulatory requirements mandate baselines first','Complex models always outperform baselines — it is mainly a formality'],
+        ans:1, exp:'✅ A baseline quantifies what you are trying to beat. Without it you cannot know whether your sophisticated model is actually adding value. It also prevents the common mistake of claiming success without proper comparison.' },
+    ]
+  }
+];
+
+// ── State
+var qState = {};
+for (var qi = 1; qi <= 5; qi++) qState[qi] = {answered:0, correct:0, done:[]};
+
+// ── Build a quiz
+function buildQuiz(n) {
+  var quiz = QUIZZES[n];
+  var container = document.getElementById('q'+n+'qs');
+  if (!container) return;
+  container.innerHTML = '';
+  qState[n] = {answered:0, correct:0, done:[]};
+  updateBar(n);
+
+  quiz.qs.forEach(function(q, qi) {
+    var card = document.createElement('div');
+    card.className = 'qcard';
+    card.id = 'qcard'+n+'_'+qi;
+
+    var keys = ['A','B','C','D'];
+    var optsHTML = q.opts.map(function(o, oi) {
+      return '<div class="qopt" id="qopt'+n+'_'+qi+'_'+oi+'" onclick="pickOpt('+n+','+qi+','+oi+')">'
+        +'<span class="qkey">'+keys[oi]+'</span>'
+        +'<span class="qopttext">'+o+'</span>'
+        +'</div>';
+    }).join('');
+
+    card.innerHTML = '<div class="qn">Q'+(qi+1)+' of '+quiz.qs.length+'</div>'
+      +'<div class="qq">'+q.q+'</div>'
+      +'<div class="qopts">'+optsHTML+'</div>'
+      +'<div class="qfb" id="qfb'+n+'_'+qi+'"></div>';
+
+    container.appendChild(card);
+  });
+
+  var res = document.getElementById('q'+n+'res');
+  if (res) res.classList.remove('qrshow');
+}
+
+// ── Pick an option
+function pickOpt(n, qi, oi) {
+  var state = qState[n];
+  if (state.done.indexOf(qi) !== -1) return;
+  state.done.push(qi);
+
+  var q = QUIZZES[n].qs[qi];
+  var isOk = oi === q.ans;
+  var card = document.getElementById('qcard'+n+'_'+qi);
+  var fb = document.getElementById('qfb'+n+'_'+qi);
+
+  // Lock all options
+  var opts = card.querySelectorAll('.qopt');
+  opts.forEach(function(o) { o.classList.add('qlocked'); });
+
+  // Style chosen
+  opts[oi].classList.add(isOk ? 'qok' : 'qbad');
+
+  // If wrong, reveal correct
+  if (!isOk) opts[q.ans].classList.add('qshow');
+
+  // Feedback
+  fb.textContent = q.exp;
+  fb.className = 'qfb qfbshow ' + (isOk ? 'qfbok' : 'qfbbad');
+
+  // Card border
+  card.classList.add(isOk ? 'qcorrect' : 'qwrong');
+
+  // State
+  state.answered++;
+  if (isOk) state.correct++;
+  updateBar(n);
+
+  if (state.answered === QUIZZES[n].qs.length) {
+    setTimeout(function() { showResult(n); }, 600);
+  }
+}
+
+// ── Score bar
+function updateBar(n) {
+  var state = qState[n];
+  var total = QUIZZES[n].qs.length;
+  var pct = (state.answered / total) * 100;
+  var fill = document.getElementById('q'+n+'fill');
+  var score = document.getElementById('q'+n+'score');
+  if (fill) fill.style.width = pct + '%';
+  if (score) score.textContent = state.correct + ' / ' + total;
+}
+
+// ── Result
+function showResult(n) {
+  var state = qState[n];
+  var total = QUIZZES[n].qs.length;
+  var pct = Math.round(state.correct / total * 100);
+  var panel = document.getElementById('q'+n+'res');
+  if (!panel) return;
+
+  var emojis = ['😅','😬','🤔','👍','🎯','🏆'];
+  var msgs = [
+    'Give the content another read and try again — you\'ve got this!',
+    'Getting there! Review the explanations above, then retry.',
+    'Solid effort. A couple of tricky ones slipped through.',
+    'Good work! Strong grasp of the core ideas.',
+    'Excellent — very few slip-ups. Well done!',
+    'Perfect score! Outstanding understanding of the material.'
+  ];
+  var tier = Math.min(Math.floor(state.correct / total * 5), 5);
+
+  document.getElementById('q'+n+'emoji').textContent = emojis[tier];
+  document.getElementById('q'+n+'rtxt').textContent = state.correct + ' / ' + total + ' correct (' + pct + '%)';
+  document.getElementById('q'+n+'rmsg').textContent = msgs[tier];
+  panel.classList.add('qrshow');
+  panel.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+// ── Retry
+function retryQuiz(n) {
+  buildQuiz(n);
+  document.getElementById('q'+n+'qs').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+// ── Init all quizzes
+document.addEventListener('DOMContentLoaded', function() {
+  for (var n = 1; n <= 5; n++) buildQuiz(n);
+});
+// Also run immediately as fallback
+(function() {
+  for (var n = 1; n <= 5; n++) buildQuiz(n);
+})();
+</script>
+</body>
+</html>
