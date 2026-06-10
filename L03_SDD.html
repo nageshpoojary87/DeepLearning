@@ -101,7 +101,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 </nav>
 
 <section id="hero">
-  <div class="htag">DA 225o Â· Lecture 2 (Saturday) Â· Tutorial + Quiz</div>
+  <div class="htag">DA 225o · Lecture 2 (Saturday) · Tutorial + Quiz</div>
   <h1 class="htitle"><span>Specification-Driven</span><br>Development & <em>Agentic AI</em></h1>
   <p class="hsub">Comprehensive tutorial + 30 MCQs on vibe coding pitfalls, SDD framework, spec writing, the agentic loop, tool calling, and Claude Code.</p>
   <div class="hpills">
@@ -112,13 +112,13 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 </section>
 
 <section class="sec" id="s1">
-  <div class="slabel">01 Â· The Problem</div>
+  <div class="slabel">01 · The Problem</div>
   <h2 class="stitle">Vibe Coding — Why It <span style="color:var(--a2)">Fails at Scale</span></h2>
   <p class="sdesc">Vibe coding was coined by Andrej Karpathy — but his "vibes" are informed by 30 years of software engineering experience. Uninformed vibes produce different results.</p>
 
   <div class="tbox">
     <div class="tbox-title">âš ï¸ The Vibe Coding Cycle</div>
-    <p>The cycle: prompt â†’ get code â†’ run it â†’ get error â†’ paste error back â†’ get patched code â†’ run it â†’ get another error â†’ repeat. This works for scripts under 100 lines. It breaks catastrophically above ~500 lines for four structural reasons:</p>
+    <p>The cycle: prompt → get code → run it → get error → paste error back → get patched code → run it → get another error → repeat. This works for scripts under 100 lines. It breaks catastrophically above ~500 lines for four structural reasons:</p>
     <ol class="step-list">
       <li><strong>No single source of truth:</strong> The "specification" is scattered across dozens of chat messages. When the context window fills, the AI forgets earlier requirements. Contradictions accumulate silently.</li>
       <li><strong>Context window exhaustion:</strong> Every new message costs tokens. A long debugging conversation eventually pushes earlier requirements out of context — the AI literally cannot remember what you asked for at the start.</li>
@@ -129,7 +129,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 
   <div class="tbox">
     <div class="tbox-title">âœ… The SDD Alternative</div>
-    <p><strong>Specification-Driven Development (SDD)</strong> inverts the process. Before any code is written: (1) write a comprehensive SPEC.md defining exactly what to build, with measurable acceptance criteria; (2) have the AI generate a PLAN.md breaking the spec into steps; (3) implement step-by-step; (4) verify against acceptance criteria; (5) if failure â†’ diagnose spec bug vs implementation bug â†’ fix spec and regenerate.</p>
+    <p><strong>Specification-Driven Development (SDD)</strong> inverts the process. Before any code is written: (1) write a comprehensive SPEC.md defining exactly what to build, with measurable acceptance criteria; (2) have the AI generate a PLAN.md breaking the spec into steps; (3) implement step-by-step; (4) verify against acceptance criteria; (5) if failure → diagnose spec bug vs implementation bug → fix spec and regenerate.</p>
     <p>The fundamental principle: <strong>the SPEC.md is the single source of truth</strong>. Everything the system does is defined in that document. It is version-controlled. It is reviewed by humans. It is the contract between the engineer and the AI contractor.</p>
   </div>
 
@@ -139,7 +139,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
       <tr><td>Source of truth</td><td>Scattered chat history</td><td>SPEC.md — version-controlled markdown</td></tr>
       <tr><td>When requirements are defined</td><td>Discovered during coding</td><td>BEFORE any code is written</td></tr>
       <tr><td>"Done" condition</td><td>Undefined — work continues indefinitely</td><td>Measurable acceptance criteria (binary pass/fail)</td></tr>
-      <tr><td>When code breaks</td><td>Patch and re-prompt in a loop</td><td>Diagnose: spec bug or implementation bug â†’ fix root cause</td></tr>
+      <tr><td>When code breaks</td><td>Patch and re-prompt in a loop</td><td>Diagnose: spec bug or implementation bug → fix root cause</td></tr>
       <tr><td>Code as asset</td><td>Yes — developers attach to their code</td><td>No — code is disposable; spec is the asset</td></tr>
       <tr><td>Works for team projects?</td><td>No — no shared truth, conflicts inevitable</td><td>Yes — team reads SPEC.md, not each other's code</td></tr>
     </tbody>
@@ -148,7 +148,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 
 <div class="quizsec" id="quiz1">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">ðŸ“ Quiz 1 of 6</div><div><div class="qtitle">Vibe Coding vs SDD Â· Core Philosophy</div><div class="qsubtitle">5 questions Â· instant feedback</div></div></div>
+    <div class="qheader"><div class="qbadge">ðŸ“ Quiz 1 of 6</div><div><div class="qtitle">Vibe Coding vs SDD · Core Philosophy</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
     <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q1fill"></div></div><span class="sbval" id="q1score">0 / 5</span></div>
     <div id="q1qs"></div>
     <div class="qresult" id="q1res"><div class="remoji" id="q1emoji"></div><div class="rscore" id="q1rtxt"></div><div class="rmsg" id="q1rmsg"></div><button class="rretry" onclick="retryQuiz(1)">â†º Retry</button></div>
@@ -157,7 +157,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 
 <hr class="div">
 <section class="sec" id="s2">
-  <div class="slabel">02 Â· The Loop</div>
+  <div class="slabel">02 · The Loop</div>
   <h2 class="stitle">The SDD Workflow Loop — <span style="color:var(--a3)">5 Phases</span></h2>
   <p class="sdesc">SDD is a disciplined loop that prevents the ad-hoc patching cycle and produces maintainable, testable code.</p>
 
@@ -174,11 +174,11 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
   </div>
 
   <div class="tbox">
-    <div class="tbox-title">ðŸ”„ Phases 2â€“5: Plan â†’ Implement â†’ Verify â†’ Iterate</div>
+    <div class="tbox-title">ðŸ”„ Phases 2â€“5: Plan → Implement → Verify → Iterate</div>
     <p><strong>Phase 2 (Plan):</strong> Prompt the AI: "Read SPEC.md and create a PLAN.md with numbered sequential implementation steps." The AI generates a step-by-step plan. You review it before any code is written. This is the contractor's project schedule.</p>
     <p><strong>Phase 3 (Implement):</strong> "Implement step 1 of PLAN.md." Review the diff. Approve or rewind. "Implement step 2." Repeat. Never let the AI implement multiple steps without human review of each.</p>
     <p><strong>Phase 4 (Verify):</strong> "Run all tests." Check results against acceptance criteria. Each criterion should be binary: PASS or FAIL.</p>
-    <p><strong>Phase 5 (Iterate):</strong> When tests fail, ask: Is this a <strong>spec bug</strong> (I specified the wrong thing) â†’ update SPEC.md â†’ re-implement from scratch. Or an <strong>implementation bug</strong> (AI code doesn't match spec) â†’ rewind â†’ retry. Or an <strong>upstream bug</strong> (external dependency issue) â†’ document workaround in spec.</p>
+    <p><strong>Phase 5 (Iterate):</strong> When tests fail, ask: Is this a <strong>spec bug</strong> (I specified the wrong thing) → update SPEC.md → re-implement from scratch. Or an <strong>implementation bug</strong> (AI code doesn't match spec) → rewind → retry. Or an <strong>upstream bug</strong> (external dependency issue) → document workaround in spec.</p>
   </div>
 
   <div class="highlight">ðŸ’¡ Key Insight: "Code is disposable, specification is permanent." A good spec can regenerate correct code in minutes. Therefore, the intellectual investment belongs in the spec, not in the generated code. Emotional attachment to generated code is the enemy of SDD.</div>
@@ -186,7 +186,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 
 <div class="quizsec" id="quiz2">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">ðŸ“ Quiz 2 of 6</div><div><div class="qtitle">SDD Workflow Â· Bug Taxonomy Â· PLAN.md</div><div class="qsubtitle">5 questions Â· instant feedback</div></div></div>
+    <div class="qheader"><div class="qbadge">ðŸ“ Quiz 2 of 6</div><div><div class="qtitle">SDD Workflow · Bug Taxonomy · PLAN.md</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
     <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q2fill"></div></div><span class="sbval" id="q2score">0 / 5</span></div>
     <div id="q2qs"></div>
     <div class="qresult" id="q2res"><div class="remoji" id="q2emoji"></div><div class="rscore" id="q2rtxt"></div><div class="rmsg" id="q2rmsg"></div><button class="rretry" onclick="retryQuiz(2)">â†º Retry</button></div>
@@ -195,7 +195,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 
 <hr class="div">
 <section class="sec" id="s3">
-  <div class="slabel">03 Â· Writing Specs</div>
+  <div class="slabel">03 · Writing Specs</div>
   <h2 class="stitle">Anatomy of a <span style="color:var(--a4)">Good Specification</span></h2>
   <p class="sdesc">The quality of the specification determines the quality of the output. Most engineering failures in AI projects trace back to specification defects, not AI failures.</p>
 
@@ -209,7 +209,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 
   <div class="tbox">
     <div class="tbox-title">âœ… The Architect vs Contractor Mindset</div>
-    <p>Prof. Subramani uses the interior design analogy: "When you renovate your house, you tell the designer: I want a modern kitchen with an island, white marble countertops, and storage for a family of 4. You don't specify which screws to use." The same applies to SDD:</p>
+    <p>the instructor uses the interior design analogy: "When you renovate your house, you tell the designer: I want a modern kitchen with an island, white marble countertops, and storage for a family of 4. You don't specify which screws to use." The same applies to SDD:</p>
     <table class="compare-table">
       <thead><tr><th>Role</th><th>Human (You)</th><th>AI (Claude Code)</th></tr></thead>
       <tbody>
@@ -219,7 +219,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
         <tr><td>Decision authority</td><td>Accept / reject / rewind</td><td>Execute faithfully</td></tr>
       </tbody>
     </table>
-    <p>Three commitments for SDD: (1) write airtight specifications, (2) define correct acceptance criteria, (3) review every diff. "If you don't review diffs, you deserve what you get." — Prof. Subramani</p>
+    <p>Three commitments for SDD: (1) write airtight specifications, (2) define correct acceptance criteria, (3) review every diff. "If you don't review diffs, you deserve what you get." — the instructor</p>
   </div>
 
   <div class="tbox">
@@ -231,7 +231,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 
 <div class="quizsec" id="quiz3">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">ðŸ“ Quiz 3 of 6</div><div><div class="qtitle">Spec Anti-Patterns Â· AI Slop Â· Architect Mindset</div><div class="qsubtitle">5 questions Â· instant feedback</div></div></div>
+    <div class="qheader"><div class="qbadge">ðŸ“ Quiz 3 of 6</div><div><div class="qtitle">Spec Anti-Patterns · AI Slop · Architect Mindset</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
     <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q3fill"></div></div><span class="sbval" id="q3score">0 / 5</span></div>
     <div id="q3qs"></div>
     <div class="qresult" id="q3res"><div class="remoji" id="q3emoji"></div><div class="rscore" id="q3rtxt"></div><div class="rmsg" id="q3rmsg"></div><button class="rretry" onclick="retryQuiz(3)">â†º Retry</button></div>
@@ -240,13 +240,13 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 
 <hr class="div">
 <section class="sec" id="s4">
-  <div class="slabel">04 Â· Agentic AI</div>
+  <div class="slabel">04 · Agentic AI</div>
   <h2 class="stitle">What is Agentic AI? — <span style="color:var(--a2)">Definition & Properties</span></h2>
   <p class="sdesc">Agentic AI is the frontier of AI application development in 2026. Understanding it precisely prevents both over-engineering and under-designing.</p>
 
   <div class="tbox">
     <div class="tbox-title">ðŸ¤– Definition (Refined from Student Discussion)</div>
-    <p>Prof. Subramani gathered student definitions in class: "AI that can take actions on its own," "AI that has tools and can use them," "AI with a goal it works toward autonomously," "AI that can reason about what to do next." Synthesising these:</p>
+    <p>Student definitions gathered in class: "AI that can take actions on its own," "AI that has tools and can use them," "AI with a goal it works toward autonomously," "AI that can reason about what to do next." Synthesising these:</p>
     <p><strong>Agentic AI = An AI system that autonomously pursues goals by combining reasoning, tool use, and execution in a loop — with the ability to observe results and adjust its approach.</strong></p>
     <p>Six properties distinguish agentic systems from simple LLM calls:</p>
     <ol class="step-list">
@@ -255,12 +255,12 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
       <li><strong>Tool-using:</strong> Invokes external tools (file system, APIs, shell commands, databases)</li>
       <li><strong>Reasoning:</strong> Plans, breaks down tasks, decides next steps</li>
       <li><strong>Self-correcting:</strong> Observes results and adjusts approach when things fail</li>
-      <li><strong>Looping:</strong> Operates in a continuous gatherâ†’actâ†’verify cycle</li>
+      <li><strong>Looping:</strong> Operates in a continuous gather→act→verify cycle</li>
     </ol>
   </div>
 
   <div class="tbox">
-    <div class="tbox-title">ðŸ”„ The Agentic Loop — Gather â†’ Act â†’ Verify</div>
+    <div class="tbox-title">ðŸ”„ The Agentic Loop — Gather → Act → Verify</div>
     <p>Every agentic system runs this loop, regardless of the framework or application:</p>
     <p><strong>1. Gather Context:</strong> Read files, search the codebase, check documentation, examine error logs, retrieve relevant information. The agent builds situational awareness before acting.</p>
     <p><strong>2. Take Action:</strong> Write code, edit files, run commands, call APIs, create or delete resources. Actions have real-world effects — this is where the agent "does" things.</p>
@@ -270,15 +270,15 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 
   <div class="tbox">
     <div class="tbox-title">ðŸŒ Physical World vs Software World Agents</div>
-    <p>Agentic AI extends beyond software. In the <strong>physical world</strong>: a robot folding laundry (VLA model — Vision-Language-Action), a self-driving car (perception â†’ planning â†’ control pipeline). These agents perceive with cameras/sensors, reason with neural networks, and act through physical actuators.</p>
-    <p>In the <strong>software world</strong>: Claude Code writing a program, an AI scheduling meetings from email, an agent performing research tasks. These agents perceive through file reads and API responses, reason with LLMs, and act through tool calls. The gatherâ†’actâ†’verify loop is identical; only the tools differ.</p>
+    <p>Agentic AI extends beyond software. In the <strong>physical world</strong>: a robot folding laundry (VLA model — Vision-Language-Action), a self-driving car (perception → planning → control pipeline). These agents perceive with cameras/sensors, reason with neural networks, and act through physical actuators.</p>
+    <p>In the <strong>software world</strong>: Claude Code writing a program, an AI scheduling meetings from email, an agent performing research tasks. These agents perceive through file reads and API responses, reason with LLMs, and act through tool calls. The gather→act→verify loop is identical; only the tools differ.</p>
     <p>Key distinction: modern agentic AI uses the LLM for <strong>dynamic reasoning</strong> — steps are not predetermined. A classical thermostat control loop is also an agent by Norvig's definition, but its reasoning is hard-coded and cannot adapt to novel situations. The LLM brings flexible, learned reasoning to the loop.</p>
   </div>
 </section>
 
 <div class="quizsec" id="quiz4">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">ðŸ“ Quiz 4 of 6</div><div><div class="qtitle">Agentic AI Definition Â· Properties Â· Agentic Loop</div><div class="qsubtitle">5 questions Â· instant feedback</div></div></div>
+    <div class="qheader"><div class="qbadge">ðŸ“ Quiz 4 of 6</div><div><div class="qtitle">Agentic AI Definition · Properties · Agentic Loop</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
     <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q4fill"></div></div><span class="sbval" id="q4score">0 / 5</span></div>
     <div id="q4qs"></div>
     <div class="qresult" id="q4res"><div class="remoji" id="q4emoji"></div><div class="rscore" id="q4rtxt"></div><div class="rmsg" id="q4rmsg"></div><button class="rretry" onclick="retryQuiz(4)">â†º Retry</button></div>
@@ -287,13 +287,13 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 
 <hr class="div">
 <section class="sec" id="s5">
-  <div class="slabel">05 Â· Tool Calling</div>
+  <div class="slabel">05 · Tool Calling</div>
   <h2 class="stitle">Tool Calling — How <span style="color:var(--a5)">LLMs Act on the World</span></h2>
   <p class="sdesc">This is perhaps the most important practical insight about LLM-based agents: the LLM can ONLY generate text. Everything else requires a scaffold.</p>
 
   <div class="tbox">
     <div class="tbox-title">ðŸ’¡ The Fundamental Insight</div>
-    <p>"Claude can ONLY generate text. It cannot read files, run code, or browse the internet. Everything it 'does' is through tool calls — structured text that a scaffold program executes." — Prof. Subramani</p>
+    <p>"Claude can ONLY generate text. It cannot read files, run code, or browse the internet. Everything it 'does' is through tool calls — structured text that a scaffold program executes." — the instructor</p>
     <p>The tool calling flow:</p>
     <ol class="step-list">
       <li>Human sends a prompt to Claude</li>
@@ -315,14 +315,14 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 
   <div class="tbox">
     <div class="tbox-title">ðŸŒ Vision-Language-Action (VLA) Models</div>
-    <p>VLA models extend the language model + tool call paradigm to the physical world. Architecture: a Vision-Language Model (VLM) receives visual input from cameras + text instructions â†’ generates action commands â†’ physical actuators execute those commands â†’ cameras observe result â†’ loop continues.</p>
-    <p>In coding agents: LLM generates tool calls (file operations, shell commands) â†’ harness executes â†’ agent observes output. In VLA: LLM generates action commands (move left gripper 3cm, apply 40N of torque) â†’ robot hardware executes â†’ cameras observe. The compute architecture is identical; the actuator medium differs.</p>
+    <p>VLA models extend the language model + tool call paradigm to the physical world. Architecture: a Vision-Language Model (VLM) receives visual input from cameras + text instructions → generates action commands → physical actuators execute those commands → cameras observe result → loop continues.</p>
+    <p>In coding agents: LLM generates tool calls (file operations, shell commands) → harness executes → agent observes output. In VLA: LLM generates action commands (move left gripper 3cm, apply 40N of torque) → robot hardware executes → cameras observe. The compute architecture is identical; the actuator medium differs.</p>
   </div>
 </section>
 
 <div class="quizsec" id="quiz5">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">ðŸ“ Quiz 5 of 6</div><div><div class="qtitle">Tool Calling Â· Context Engineering Â· VLA Models</div><div class="qsubtitle">5 questions Â· instant feedback</div></div></div>
+    <div class="qheader"><div class="qbadge">ðŸ“ Quiz 5 of 6</div><div><div class="qtitle">Tool Calling · Context Engineering · VLA Models</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
     <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q5fill"></div></div><span class="sbval" id="q5score">0 / 5</span></div>
     <div id="q5qs"></div>
     <div class="qresult" id="q5res"><div class="remoji" id="q5emoji"></div><div class="rscore" id="q5rtxt"></div><div class="rmsg" id="q5rmsg"></div><button class="rretry" onclick="retryQuiz(5)">â†º Retry</button></div>
@@ -331,7 +331,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 
 <hr class="div">
 <section class="sec" id="s6">
-  <div class="slabel">06 Â· Claude Code</div>
+  <div class="slabel">06 · Claude Code</div>
   <h2 class="stitle">Claude Code — CLAUDE.md, Tokens & <span style="color:var(--a1)">Skills</span></h2>
   <p class="sdesc">Practical Claude Code usage: understand CLAUDE.md hierarchy, manage token costs, and use skills for repeatable workflows.</p>
 
@@ -363,29 +363,29 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
     <div class="tbox-title">ðŸŽ¯ Where SDD Shines and Where It Struggles</div>
     <p><strong>SDD is effective for:</strong> greenfield projects (AI scaffolds from scratch), boilerplate-heavy work (REST APIs, CRUD, data pipelines, ETL), refactoring (rename, restructure, migrate APIs), unit tests and integration tests, documentation (README, API docs), standard patterns (MVC, factory, observer — patterns the AI has seen millions of times).</p>
     <p><strong>SDD struggles with:</strong> novel algorithms (if the algorithm doesn't exist in training data, the AI cannot implement it), new neural architectures (designing a genuinely new architecture requires human insight), deep mathematics (complex proofs, novel optimisation methods), numerical instabilities (subtle floating-point issues requiring deep expertise), cutting-edge research (if it's truly novel and unpublished, the AI has no reference).</p>
-    <p>The key distinction: tasks where the community knows the answer â†’ AI can help. Tasks where nobody knows the answer (novel research) â†’ AI cannot help. Use AI for the 80% engineering; invest human intelligence in the 20% that is genuinely novel.</p>
+    <p>The key distinction: tasks where the community knows the answer → AI can help. Tasks where nobody knows the answer (novel research) → AI cannot help. Use AI for the 80% engineering; invest human intelligence in the 20% that is genuinely novel.</p>
   </div>
 </section>
 
 <div class="quizsec" id="quiz6">
   <div class="qinner">
-    <div class="qheader"><div class="qbadge">ðŸ“ Quiz 6 of 6</div><div><div class="qtitle">CLAUDE.md Â· Token Management Â· Skills Â· SDD Scope</div><div class="qsubtitle">5 questions Â· instant feedback</div></div></div>
+    <div class="qheader"><div class="qbadge">ðŸ“ Quiz 6 of 6</div><div><div class="qtitle">CLAUDE.md · Token Management · Skills · SDD Scope</div><div class="qsubtitle">5 questions · instant feedback</div></div></div>
     <div class="scorebar"><span class="sblabel">Progress</span><div class="sbtrack"><div class="sbfill" id="q6fill"></div></div><span class="sbval" id="q6score">0 / 5</span></div>
     <div id="q6qs"></div>
     <div class="qresult" id="q6res"><div class="remoji" id="q6emoji"></div><div class="rscore" id="q6rtxt"></div><div class="rmsg" id="q6rmsg"></div><button class="rretry" onclick="retryQuiz(6)">â†º Retry</button></div>
   </div>
 </div>
 
-<footer>DA 225o Â· Deep Learning Â· Summer 2026 Â· Lecture 2 (Saturday) — SDD &amp; Agentic AI<br>Prof. Deepak Subramani Â· QUEST Lab Â· IISc Bengaluru<br><span style="opacity:.45">30 questions across 6 topic areas Â· Tutorial + Quiz</span></footer>
+<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 2 (Saturday) — SDD &amp; Agentic AI<br> · QUEST Lab · IISc Bengaluru<br><span style="opacity:.45">30 questions across 6 topic areas · Tutorial + Quiz</span></footer>
 
 <script>
 window.addEventListener('scroll',function(){document.getElementById('pbar').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%';});
 var QUIZZES=[null,
-{title:'Vibe Coding vs SDD Â· Core Philosophy',qs:[
+{title:'Vibe Coding vs SDD · Core Philosophy',qs:[
   {q:'Vibe coding fails at projects larger than ~500 lines primarily because of which compounding problem?',
    opts:['LLMs cannot generate code longer than 500 lines in a single response','The patch-on-patch cycle degrades code quality while the scattered chat history loses earlier requirements and accumulates contradictions — with no shared source of truth or acceptance criteria, there is no way to know when the project is correct or complete','Python\'s interpreter cannot handle files larger than 500 lines without performance degradation','Larger projects require multiple developers and vibe coding is inherently single-user'],
    ans:1,exp:'âœ… Four compounding failures: (1) No source of truth — requirements scatter across chat messages. (2) Context overflow — the AI forgets earlier requirements as the conversation grows. (3) Patch accumulation — each fix layered on previous fixes degrades maintainability. (4) No acceptance criteria — there\'s no definition of "done." These four problems are individually manageable but collectively catastrophic for large projects.'},
-  {q:'When Prof. Subramani says "Andrej Karpathy\'s vibes are informed vibes," he means:',
+  {q:'When The lecture states "Andrej Karpathy\'s vibes are informed vibes," he means:',
    opts:['Karpathy is biased toward AI tools because he works in the industry','Karpathy can successfully vibe code because 30 years of software engineering experience compensates for the lack of formal spec — his intuition is a substitute for explicit requirements. A student without that experience cannot rely on intuition the same way.','Karpathy\'s GitHub followers make his vibe-coded projects popular despite poor quality','Informed vibes means using multiple AI tools simultaneously'],
    ans:1,exp:'âœ… Karpathy\'s implicit experience acts as a mental specification. When he "sees things and says things," his engineering intuition fills in what an inexperienced person would need to write explicitly in a SPEC.md. His "vibes" are backed by deep knowledge of correct software architecture, edge cases, and testing. Without that foundation, vibe coding produces code that looks correct but fails in ways the author doesn\'t know to test for.'},
   {q:'The SDD principle "SPEC.md is the single source of truth" means that when a team member asks "What should the API endpoint return when the user is not found?", the answer should come from:',
@@ -394,11 +394,11 @@ var QUIZZES=[null,
   {q:'A developer discovers that the AI-generated code correctly implements the spec but the spec contains a logical error — the fee calculation formula is wrong. In SDD, what should happen next?',
    opts:['Patch the fee calculation code directly — that\'s the fastest fix','Ask Claude to fix "the fee calculation" without updating the spec','Classify this as a SPEC BUG, update the formula in SPEC.md, then regenerate the affected code from the corrected spec — do NOT patch the code, as the spec now contradicts the code','Open a Jira ticket and wait for the next sprint to fix it'],
    ans:2,exp:'âœ… Spec bug protocol: the AI implemented the formula you specified — correctly. But the formula in your spec was wrong. The fix is to correct SPEC.md first, making it the definitive truth, then regenerate the code. If you patch the code instead, you now have a code that doesn\'t match its spec — a more dangerous state because the spec will be used for future regenerations and will re-introduce the bug.'},
-  {q:'A junior engineer argues: "SDD is slower than vibe coding because you have to write the spec before starting." Prof. Subramani\'s counter-argument is:',
+  {q:'A junior engineer argues: "SDD is slower than vibe coding because you have to write the spec before starting." the instructor\'s counter-argument is:',
    opts:['SDD is not slower — AI writes specs very fast','The spec-writing time is recovered many times over: no patch-on-patch cycles, no debugging sessions to understand contradictory requirements, no rework when stakeholders say "this isn\'t what I meant," and any implementation failure regenerates in minutes instead of hours of debugging','SDD is indeed slower but produces better quality, so the tradeoff is worth it','Junior engineers don\'t need to write specs because they can use AI instead'],
-   ans:1,exp:'âœ… The time investment in spec writing is front-loaded but the total project time is lower. Without a spec: 2 hours writing vague prompts â†’ 8 hours debugging and patching â†’ 3 hours of rework because "this isn\'t what I meant" â†’ ongoing maintenance of patch-stacked code. With a spec: 3 hours writing spec + acceptance criteria â†’ 30 minutes AI implementation â†’ 30 minutes testing â†’ done. The spec writing time pays for itself in the first debugging session it prevents.'}
+   ans:1,exp:'âœ… The time investment in spec writing is front-loaded but the total project time is lower. Without a spec: 2 hours writing vague prompts → 8 hours debugging and patching → 3 hours of rework because "this isn\'t what I meant" → ongoing maintenance of patch-stacked code. With a spec: 3 hours writing spec + acceptance criteria → 30 minutes AI implementation → 30 minutes testing → done. The spec writing time pays for itself in the first debugging session it prevents.'}
 ]},
-{title:'SDD Workflow Â· Bug Taxonomy',qs:[
+{title:'SDD Workflow · Bug Taxonomy',qs:[
   {q:'The PLAN.md in SDD is created by the AI after reading SPEC.md. What is the human\'s responsibility regarding PLAN.md before implementation begins?',
    opts:['Nothing — if the AI wrote it from the spec, it must be correct','The human must REVIEW the plan and approve it before any code is written — the plan is the contractor\'s project schedule, and approving a flawed plan means implementing the wrong thing efficiently','The human must rewrite the PLAN.md in their own words to verify understanding','The human must convert PLAN.md into Jira tickets for team assignment'],
    ans:1,exp:'âœ… Review before implementation is critical. The AI\'s plan may: (1) miss a step that the human would have included, (2) propose an approach that is technically valid but architecturally wrong for the business context, (3) order steps in a way that creates integration problems. Reviewing the plan is like reviewing a contractor\'s project schedule before signing the contract — you catch misunderstandings before they become expensive code that needs to be thrown away.'},
@@ -408,14 +408,14 @@ var QUIZZES=[null,
   {q:'During SDD Phase 3 (Implement), the AI writes code for Step 2, but the diff shows it also modified files from Step 1 without being asked. The correct response is:',
    opts:['Accept the changes — the AI probably had a good reason','Thank the AI for the extra help and continue to Step 3','REJECT (rewind) the changes to Step 1 files and re-prompt the AI to implement ONLY Step 2 — SDD requires reviewing every diff and each step should be independently verifiable','Document the extra changes in PLAN.md and continue'],
    ans:2,exp:'âœ… Step isolation is a core SDD discipline. When the AI modifies files beyond the current step\'s scope, it creates: (1) unreviewed changes that may break Step 1\'s acceptance criteria, (2) unclear ownership of which step introduced which change, (3) difficulty rolling back if Step 2 itself needs to be rewound. Strict step isolation — review and approve each step before proceeding — is what makes the implementation controllable and reversible.'},
-  {q:'A student submits their SDD project with git history showing: write some code â†’ it works â†’ add SPEC.md file â†’ continue coding. Prof. Subramani\'s assessment would be:',
+  {q:'A student submits their SDD project with git history showing: write some code → it works → add SPEC.md file → continue coding. the instructor\'s assessment would be:',
    opts:['Excellent — the student demonstrated practical SDD by iterating quickly','Acceptable — the spec can be written at any point in the project lifecycle','This violates SDD fundamentally — the spec was written retroactively to document existing code, not to drive its development. This is documentation, not specification-driven development.','No issue — what matters is that SPEC.md exists, not when it was written'],
    ans:2,exp:'âœ… The SDD principle is that specs drive implementation, not document it. A post-hoc spec has zero corrective value — it cannot catch errors in the code it describes because the code was already written without it. The spec must be written before implementation to fulfil its purpose: forcing clear thinking about requirements before committing to code, and providing a regeneration target when code breaks. Git history reveals the truth about SDD compliance.'},
   {q:'The acceptance criterion "The model should be really good" is rejected in SDD. Which of the following CORRECTLY replaces it for an MNIST digit classifier?',
    opts:['"The model should achieve high accuracy on the test set and train quickly"','"Test accuracy â‰¥ 95.0% on the official MNIST test set (10,000 images) after 20 training epochs; training loss â‰¤ 0.10 by epoch 20; single-image inference latency â‰¤ 10ms on CPU"','"The model should be better than a random classifier (>10% accuracy)"','"The model should pass the tests in test_accuracy.py"'],
    ans:1,exp:'âœ… The correct acceptance criterion has: (1) a measurable threshold (â‰¥ 95.0%), (2) a defined evaluation dataset (official MNIST test set, 10K images), (3) a training condition (after 20 epochs), (4) additional measurable criteria (loss â‰¤ 0.10), (5) a practical constraint (â‰¤ 10ms inference). Each sub-criterion is binary: you either achieve it or you don\'t. "Really good" and "high accuracy" fail because they are subjective; ">10%" is measurable but trivially easy to meet; "pass the tests" defers the specification problem to the test file itself.'}
 ]},
-{title:'Spec Anti-Patterns Â· AI Slop',qs:[
+{title:'Spec Anti-Patterns · AI Slop',qs:[
   {q:'A spec says: "Use a while loop with index i starting at 0, increment i by 1 each iteration, check if data[i] is None before processing, else call data[i].transform()." What anti-pattern does this represent?',
    opts:['Missing measurable criteria','Ambiguous goal','Over-specifying implementation details — specifying HOW at the code level rather than WHAT at the requirement level. The spec should say "process all non-None items in the dataset" and let the AI choose the loop structure.','Spec written after code'],
    ans:2,exp:'âœ… Anti-pattern: over-specification at the implementation level. A spec is a contract between the architect and contractor — the architect specifies what a shelf must do (hold 50kg, be 2m wide), not how the contractor should cut each board. Specifying loop type, variable names, and index arithmetic is specifying HOW. This wastes spec-writing effort, prevents AI from choosing better implementations, and creates brittleness when edge cases require different loop structures.'},
@@ -425,16 +425,16 @@ var QUIZZES=[null,
   {q:'A developer writes the spec item: "The API should handle errors gracefully." This is rejected as an SDD anti-pattern. What replacement CORRECTLY captures the requirement?',
    opts:['"The API should return appropriate HTTP status codes"','"All API endpoints must return HTTP 4xx for client errors and 5xx for server errors, with a JSON body containing {error: string, code: string, timestamp: ISO8601}; all endpoints must respond to malformed JSON with HTTP 400 within 50ms"','"Error handling must be implemented according to best practices"','"The API should never crash"'],
    ans:1,exp:'âœ… "Gracefully" is unmeasurable. The correct replacement specifies: (1) what HTTP status codes are returned for which error types, (2) the exact response body structure (JSON schema), (3) a timing requirement (50ms for rejection). Each of these is verifiable with an automated test. An AI given the vague original spec will implement "graceful error handling" that satisfies a Google search for "best practices" — which may not match what your specific API contract requires.'},
-  {q:'Prof. Subramani\'s three commitments for SDD practitioners are: write airtight specs, define correct acceptance criteria, and:',
+  {q:'the instructor\'s three commitments for SDD practitioners are: write airtight specs, define correct acceptance criteria, and:',
    opts:['Use the latest AI model available','Review every diff — never blindly accept what the AI produces','Test only the acceptance criteria, not individual functions','Keep CLAUDE.md updated after every session'],
-   ans:1,exp:'âœ… "Review every diff" is non-negotiable. The AI generates code that looks correct; reviewing only the test results ("all green") is insufficient — tests may not cover the right cases. Reviewing the diff means: reading every line of code change, understanding why each change was made, and confirming the logic matches the spec\'s intent. "If you don\'t review diffs, you deserve what you get" — Prof. Subramani. The diff review is where the human\'s domain expertise catches AI slop before it ships.'},
+   ans:1,exp:'âœ… "Review every diff" is non-negotiable. The AI generates code that looks correct; reviewing only the test results ("all green") is insufficient — tests may not cover the right cases. Reviewing the diff means: reading every line of code change, understanding why each change was made, and confirming the logic matches the spec\'s intent. "If you don\'t review diffs, you deserve what you get" — the instructor. The diff review is where the human\'s domain expertise catches AI slop before it ships.'},
   {q:'Which SDD activity CANNOT be effectively automated by AI coding agents and remains fundamentally human work?',
    opts:['Writing boilerplate REST API endpoints','Generating unit test scaffolding','Writing the initial SPEC.md — capturing unique business context: this company\'s specific fraud thresholds, regulatory requirements, competitive differentiation, and success metrics. AI cannot divine these from code alone.','Generating API documentation from code'],
    ans:2,exp:'âœ… Specification writing requires business domain knowledge that the AI does not have. A generic spec produces a generic solution — indistinguishable from a tutorial. The value comes from encoding what is UNIQUE to this business: their specific compliance requirements, their specific edge cases, their specific definition of success. This knowledge comes from stakeholder discovery, domain expertise, and business analysis — all human activities. AI can help format and structure a spec, but the content must come from human understanding of the business context.'}
 ]},
-{title:'Agentic AI Â· Agentic Loop',qs:[
-  {q:'A student proposes: "Agentic AI is AI that takes actions automatically." Prof. Subramani\'s refinement to this definition adds which critical elements?',
-   opts:['Agentic AI must use reinforcement learning','The definition needs: goal-directed (has an objective), autonomous (acts without per-step human approval), tool-using (invokes external systems), reasoning (plans and adapts), self-correcting (adjusts based on results), and looping (gatherâ†’actâ†’verify cycle)','Agentic AI must have multiple agents running simultaneously','Agentic AI must use the Claude API specifically'],
+{title:'Agentic AI · Agentic Loop',qs:[
+  {q:'A student proposes: "Agentic AI is AI that takes actions automatically." the instructor\'s refinement to this definition adds which critical elements?',
+   opts:['Agentic AI must use reinforcement learning','The definition needs: goal-directed (has an objective), autonomous (acts without per-step human approval), tool-using (invokes external systems), reasoning (plans and adapts), self-correcting (adjusts based on results), and looping (gather→act→verify cycle)','Agentic AI must have multiple agents running simultaneously','Agentic AI must use the Claude API specifically'],
    ans:1,exp:'âœ… "Takes actions automatically" is necessary but insufficient. A script that runs automatically takes actions without agency. Agentic AI requires: (1) Goal-directedness — pursuing an objective, not just executing commands. (2) Autonomy — deciding what to do next without human instruction at each step. (3) Tool use — effecting change in external systems. (4) Reasoning — planning, not just scripting. (5) Self-correction — adapting when things fail. (6) Looping — the gather-act-verify cycle. All six together define agentic AI.'},
   {q:'In the agentic loop\'s "Gather Context" phase, a coding agent reads the SPEC.md, scans the codebase, and checks recent error logs. Why is gathering context the FIRST phase rather than acting immediately?',
    opts:['Reading is cheaper than writing, so it should always come first','Regulatory requirements mandate context gathering before action','Acting without sufficient context produces incorrect actions that waste subsequent steps (or cause irreversible damage). Gathering context first ensures the action is appropriate to the actual current state of the system — not the agent\'s assumptions about it.','Gathering context allows parallel execution of later steps'],
@@ -445,11 +445,11 @@ var QUIZZES=[null,
   {q:'An AI agent is tasked with "fix all failing tests in the repository." In the Verify phase, 3 of 47 tests still fail. The agent\'s correct response is:',
    opts:['Declare success — 44/47 tests passing is above 90%','Return the result to the user immediately — it is close enough','Return to the Gather Context phase to examine the 3 remaining failures, understand why they fail, and attempt to fix them — the goal "all failing tests" was not met, so the loop should continue','Ask the user if 44/47 is acceptable before proceeding'],
    ans:2,exp:'âœ… The goal was "all failing tests" — binary. 44/47 is not "all." The correct agentic behaviour: loop back to Gather Context, examine the 3 remaining failures (read the test output, understand the error), plan a fix, implement, verify again. The loop continues until the goal is met (47/47) or a hard limit (max iterations) is reached. An agent that declares success at 94% has not met its goal specification — this is the importance of precise, binary acceptance criteria.'},
-  {q:'How does the classical thermostat control loop DIFFER from a modern LLM-based agentic system, even though both involve sensing â†’ deciding â†’ acting loops?',
+  {q:'How does the classical thermostat control loop DIFFER from a modern LLM-based agentic system, even though both involve sensing → deciding → acting loops?',
    opts:['The thermostat loop is faster in execution speed','The thermostat has more tools available than an LLM agent','The thermostat\'s decision function is hard-coded (if temp > threshold: turn on) and cannot adapt to novel situations. An LLM-based agent uses dynamic, learned reasoning — it can plan, adapt to unexpected situations, decompose novel tasks, and modify its strategy based on intermediate results.','The thermostat requires more compute per loop iteration'],
    ans:2,exp:'âœ… The key distinction is the reasoning capability. Thermostat: fixed decision function, deterministic, incapable of handling anything outside its programmed logic. LLM agent: learned, generalised reasoning that can handle novel situations the developer never anticipated. The thermostat cannot handle "the temperature sensor is malfunctioning — use the humidity sensor as a proxy." An LLM agent can observe the anomaly, reason about alternatives, and adapt. This flexibility is what makes LLM agents genuinely agentic rather than merely automated.'}
 ]},
-{title:'Tool Calling Â· Context Engineering',qs:[
+{title:'Tool Calling · Context Engineering',qs:[
   {q:'When Claude generates a tool call like {"tool": "write_file", "path": "src/model.py", "content": "..."}, what entity actually writes the file to disk?',
    opts:['Claude — it has direct filesystem access through its training','The Anthropic API server — it handles all file operations on behalf of Claude','The scaffold/harness program (Claude Code CLI, LangChain, Anthropic SDK) — it intercepts the structured tool call from Claude\'s output, executes the actual file write, and returns the result to Claude as a new message','The operating system interprets Claude\'s JSON output directly'],
    ans:2,exp:'âœ… Claude can ONLY generate text — including structured JSON that describes what action it wants to take. The scaffold is the executor: it parses Claude\'s tool call JSON, calls the actual system function (open(path, \'w\').write(content)), and constructs a tool_result message. That result is then appended to the conversation and Claude\'s next generation incorporates the knowledge that the file was written. Claude never touches the filesystem; the scaffold is the only system with actual I/O access.'},
@@ -466,7 +466,7 @@ var QUIZZES=[null,
    opts:['Switch to a more powerful LLM model','Add more examples of similar bug fixes to the system prompt','Retrieve and inject into context: the exact error message, the failing test, the function being tested, the test\'s dependencies, and any related functions the test calls — ensuring the agent has complete situational awareness rather than only the failing line of code','Clear the entire context window and restart'],
    ans:2,exp:'âœ… Repeated failures often result from incomplete context — the agent only sees the failing line but not the broader system it interacts with. Adding: the full error stack trace (where exactly did it fail), the full test body (what exactly is being tested), all functions the test imports (what are the actual implementations), and the test setup/teardown (what state is established) — gives the agent the complete picture. With full context, it can identify the real root cause rather than symptom-patching. Switching models or clearing context loses diagnostic information.'}
 ]},
-{title:'CLAUDE.md Â· Token Management Â· Skills',qs:[
+{title:'CLAUDE.md · Token Management · Skills',qs:[
   {q:'A Python project has three CLAUDE.md files: ~/.claude/CLAUDE.md says "always add docstrings"; ./CLAUDE.md says "no docstrings needed for private functions"; ./src/models/CLAUDE.md says "add detailed docstrings with Args/Returns sections for all functions." When Claude edits a private function in src/models/, which rule applies?',
    opts:['The global rule — global always overrides local','The project rule — it overrides both global and subdirectory','The subdirectory rule — "most specific wins" — src/models/CLAUDE.md\'s instruction to add detailed docstrings applies to files under this path, overriding both the global default and the project-level exception','All three rules apply simultaneously, and Claude must synthesise a compromise'],
    ans:2,exp:'âœ… CLAUDE.md hierarchy: most specific wins on conflicts. For files in src/models/: the src/models/CLAUDE.md is the most specific applicable file, so "add detailed docstrings with Args/Returns for ALL functions" applies — including private functions. The project-level "no docstrings for private functions" is overridden for this subdirectory. All three files are MERGED (non-conflicting rules from all levels apply), but when rules conflict, the most specific wins.'},
@@ -481,7 +481,7 @@ var QUIZZES=[null,
    ans:1,exp:'âœ… Skills shared via git: (1) Create .claude/skills/git-commit.md with instructions for staged commit, message format, and commit command. (2) git commit .claude/ to the repository. (3) All developers who pull the repository immediately have the skill — no setup required. This is the proper SDD approach to workflow standardisation: version-control the AI\'s instructions the same way you version-control code. Everyone on the team gets consistent git commits without any coordination overhead.'},
   {q:'SDD is described as ineffective for "novel algorithms — if the algorithm doesn\'t exist in training data, the AI cannot implement it." What is the CORRECT use of AI in this scenario?',
    opts:['Switch to a larger model — bigger models know more novel algorithms','Generate multiple attempts and pick the best one','The AI cannot implement the genuinely novel core — use it for the 80% infrastructure (data pipeline, training loop boilerplate, evaluation framework, logging, testing infrastructure) while the human contributes the 20% that is the novel mathematical/algorithmic insight','Give up and use an existing algorithm instead'],
-   ans:2,exp:'âœ… "Use AI for the 80% plumbing, invest human intelligence in the 20% novel contribution" — Prof. Subramani. For a novel optimisation algorithm: the human designs the mathematical formulation and convergence properties (novel). AI implements: the data loading pipeline, the experiment tracking system, the hyperparameter sweep, the results visualisation, the unit tests, the documentation. The human contributes where novelty is required; AI contributes where patterns are repeated. This split maximises both human leverage and AI utility.'}
+   ans:2,exp:'âœ… "Use AI for the 80% plumbing, invest human intelligence in the 20% novel contribution" — the instructor. For a novel optimisation algorithm: the human designs the mathematical formulation and convergence properties (novel). AI implements: the data loading pipeline, the experiment tracking system, the hyperparameter sweep, the results visualisation, the unit tests, the documentation. The human contributes where novelty is required; AI contributes where patterns are repeated. This split maximises both human leverage and AI utility.'}
 ]}
 ];
 var qState={};for(var qi=1;qi<=6;qi++)qState[qi]={answered:0,correct:0,done:[]};

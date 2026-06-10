@@ -177,7 +177,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 <section class="sec" id="s2">
   <div class="slabel">02 · Identifying AI</div>
   <h2 class="stitle">The Three-Question <span style="color:var(--a3)">AI Litmus Test</span></h2>
-  <p class="sdesc">Rather than debating philosophy, Prof. Subramani gives three practical questions that together identify whether a system is truly AI.</p>
+  <p class="sdesc">Rather than debating philosophy, The lecture gives three practical questions that together identify whether a system is truly AI.</p>
 
   <div class="tbox">
     <div class="tbox-title">❓ Question 1: Does the task require significant human training?</div>
@@ -233,7 +233,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 <section class="sec" id="s3">
   <div class="slabel">03 · Framework</div>
   <h2 class="stitle">The Input/Output <span style="color:var(--a4)">Space Framework</span></h2>
-  <p class="sdesc">Prof. Subramani calls this "the single most important framework from Lecture 1." It tells you WHERE in a system AI is needed — and whether it is needed at all.</p>
+  <p class="sdesc">This is called "the single most important framework from Lecture 1." It tells you WHERE in a system AI is needed — and whether it is needed at all.</p>
 
   <div class="tbox">
     <div class="tbox-title">📐 Wide vs Narrow Spaces</div>
@@ -397,7 +397,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 
   <div class="tbox">
     <div class="tbox-title">📋 The 6-Step AI Problem-Solving Workflow</div>
-    <p>Every real-world AI project follows this loop. Prof. Subramani says: <em>"Memorise this workflow."</em></p>
+    <p>Every real-world AI project follows this loop. <em>"Memorise this workflow."</em></p>
     <ol class="step-list">
       <li><strong>Frame the AI Problem:</strong> Identify sub-problems. Establish the current baseline. Define what "success" looks like quantitatively. Determine which sub-problems actually need AI.</li>
       <li><strong>Gather Data & Wrangle:</strong> Collect data from relevant teams/databases. Explore, clean, and prepare it. Understand input-output modalities. Establish domain and state-of-the-art baselines.</li>
@@ -425,7 +425,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
   </div>
 </div>
 
-<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 1 — What is AI? &amp; Foundations<br>Prof. Deepak Subramani · QUEST Lab · Dept. of Computational and Data Sciences · IISc Bengaluru<br><span style="opacity:.45">30 questions across 6 topic areas · Self-contained tutorial + quiz</span></footer>
+<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 1 — What is AI? &amp; Foundations<br>Dept. of Computational and Data Sciences · IISc Bengaluru<br><span style="opacity:.45">30 questions across 6 topic areas · Self-contained tutorial + quiz</span></footer>
 
 <script>
 window.addEventListener('scroll',function(){var pct=window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;document.getElementById('pbar').style.width=pct+'%';});
@@ -505,9 +505,9 @@ var QUIZZES=[null,
 ]},
 /* Q5 */
 {title:'Agentic AI Architecture',qs:[
-  {q:'The three core properties of an agentic AI system are State Awareness, Reactive + Proactive Actions, and Tool Access. Which property explains why the barista bot can say "Welcome back, Nagesh — your usual oat latte from Branch 7?"',
+  {q:'The three core properties of an agentic AI system are State Awareness, Reactive + Proactive Actions, and Tool Access. Which property explains why the barista bot can say "Welcome back, Alex — your usual oat latte from Branch 7?"',
    opts:['Tool Access — it calls the menu database to retrieve drink options','Proactive Actions — it initiates the greeting without being asked','State Awareness — it knows the customer\'s history, preferred branch, and past orders from the Customer DB','Reactive Actions — it responds to the customer having visited before'],
-   ans:2,exp:'✅ State Awareness = knowing the current context AND history. "Welcome back, Nagesh — your usual oat latte from Branch 7" requires: (1) recognising this is a returning customer (identity from context), (2) knowing their name (stored state), (3) remembering their preferred branch (historical state), (4) knowing their last/usual order (historical state). This is the State Awareness property in action.'},
+   ans:2,exp:'✅ State Awareness = knowing the current context AND history. "Welcome back, Alex — your usual oat latte from Branch 7" requires: (1) recognising this is a returning customer (identity from context), (2) knowing their name (stored state), (3) remembering their preferred branch (historical state), (4) knowing their last/usual order (historical state). This is the State Awareness property in action.'},
   {q:'In the customer support agentic system, the Fraud Detection sub-agent checks a customer\'s complaint history BEFORE the system decides whether to request photo evidence. This design decision reflects:',
    opts:['A cost-cutting measure — photo verification is expensive','State Awareness + Tool Access working together — past interaction history (state) accessed via the Customer DB (tool) informs the current decision','Proactive action — the agent initiates fraud detection without user input','The human-in-the-loop design — fraud cases always require human review'],
    ans:1,exp:'✅ State Awareness: the agent maintains awareness that this customer has complaint history (historical state). Tool Access: it queries the Customer DB to retrieve that history. Together, these two properties enable the intelligent decision: 20 damage complaints in 3 months = high fraud risk → request photo evidence. 1st complaint ever = low risk → process immediately. The combination is more sophisticated than either property alone.'},
@@ -526,7 +526,7 @@ var QUIZZES=[null,
   {q:'In the 6-step AI workflow, which TWO steps represent the primary professional value of a human engineer that cannot be easily automated by AI coding agents?',
    opts:['Steps 2 and 3 — data wrangling and model exploration, as they require technical expertise','Steps 1 and 4 — problem framing (specification) and stakeholder communication (storytelling), as they require business understanding and human communication','Steps 5 and 6 — deployment and monitoring, as they require system administration skills','Steps 3 and 5 — model exploration and deployment, as they require deep ML knowledge'],
    ans:1,exp:'✅ Steps 2–3 (data + modelling) can be handled by AI coding agents given a good spec. Steps 5–6 (deploy + monitor) are increasingly automated by MLOps platforms. Steps 1 and 4 require human judgment: Step 1 = understanding the business problem deeply enough to write a correct specification; Step 4 = building stakeholder trust and translating results into executive decisions. These two bookends are where human value is concentrated.'},
-  {q:'A student sends Claude the prompt: "Build me an AI-powered customer support chatbot." According to Prof. Subramani, what is wrong with this approach?',
+  {q:'A student sends Claude the prompt: "Build me an AI-powered customer support chatbot." According to the instructor, what is wrong with this approach?',
    opts:['Claude cannot build customer support chatbots — it is not trained for that task','The prompt is too short — it should be at least 500 words','Everyone gets the same generic solution. The engineer\'s value comes from specifying the unique business context: specific fraud patterns, escalation policies, product catalogue, success metrics. Without this, the output is indistinguishable from a generic tutorial.','Nothing is wrong — Claude will ask clarifying questions to fill in the missing context'],
    ans:2,exp:'✅ This is the "specification trap." A generic prompt produces a generic solution. The professional\'s value is NOT prompting Claude — it is writing a SPEC.md that captures: this client\'s specific fraud detection thresholds, their specific return policies, their specific escalation flow, their specific SLA requirements, their specific integration points. That context cannot come from Claude — only from the human who did the business analysis.'},
   {q:'Step 2 of the 6-step workflow says "Establish data baseline, domain baseline, and SoTA baseline." What is the PURPOSE of establishing these three baselines before building any model?',

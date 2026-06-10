@@ -152,7 +152,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
         <div class="ex-content"><strong>Perceive:</strong> Read query + context + tool results.<br><strong>Reason:</strong> LLM dynamically generates a reasoning chain — steps are NOT predetermined.<br><strong>Act:</strong> LLM chooses which tool(s) to call, how to call them.<br><strong>Observe:</strong> LLM reads tool output and updates plan.<br><br>The steps are not fixed — the LLM invents them at runtime.</div>
       </div>
     </div>
-    <p><strong>Prof.'s quote:</strong> <em>"A language model comes in as a control in this loop and can dynamically perceive, reason, and act in steps that were NOT predetermined. That's the new capability."</em> The thermostat always does the same thing. The AI agent decides what to do based on context.</p>
+    <p><strong>Key quote:</strong> <em>"A language model comes in as a control in this loop and can dynamically perceive, reason, and act in steps that were NOT predetermined. That's the new capability."</em> The thermostat always does the same thing. The AI agent decides what to do based on context.</p>
   </div>
 
   <div class="tbox">
@@ -208,7 +208,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 
   <div class="tbox">
     <div class="tbox-title">Tool Calling: The Synchronous Loop</div>
-    <p>Prof.: <em>"The language model generates a token that says 'call calculator with 3, comma 3.' Then generation PAUSES, the harness runs the tool, and the result enters the context."</em></p>
+    <p><em>"The language model generates a token that says 'call calculator with 3, comma 3.' Then generation PAUSES, the harness runs the tool, and the result enters the context."</em></p>
     <div class="code-box">User: "What is 3 + 3?"
 LLM decides: → call_calculator(3, 3, "add")     ← generation pauses here
 Harness executes tool
@@ -262,7 +262,7 @@ LLM continues: "The answer is 6"</div>
 
   <div class="tbox">
     <div class="tbox-title">Priming Analogy for CoT Prefix</div>
-    <p>Prof.'s analogy: <em>"Like priming a groundwater motor — you give it some water from the outlet side so the machinery has water inside and starts working. Similarly, you kickstart the LLM's reasoning by seeding the assistant turn with partial reasoning: 'Let me break this down step by step:' and the LLM continues from there."</em></p>
+    <p>The analogy: <em>"Like priming a groundwater motor — you give it some water from the outlet side so the machinery has water inside and starts working. Similarly, you kickstart the LLM's reasoning by seeding the assistant turn with partial reasoning: 'Let me break this down step by step:' and the LLM continues from there."</em></p>
     <p>The CoT Prefix appears as the beginning of the assistant's turn — a partially written response that "primes" the model to reason in a particular style before generating the rest. It exploits the autoregressive nature of LLMs: what's already in context heavily influences what comes next.</p>
   </div>
 
@@ -326,7 +326,7 @@ LLM continues: "The answer is 6"</div>
         <tr><td>Schema Validation</td><td>Structured output matches expected format</td><td>"Is this valid JSON with required fields? → retry if not"</td></tr>
       </tbody>
     </table>
-    <p>Prof.: <em>"Guardrails are programmatic checks in the harness to see whether the output satisfies the requirements of your application."</em> They are NOT expensive — they are fast code checks, not additional LLM calls (unless using LLM-as-judge for hallucination checking).</p>
+    <p><em>"Guardrails are programmatic checks in the harness to see whether the output satisfies the requirements of your application."</em> They are NOT expensive — they are fast code checks, not additional LLM calls (unless using LLM-as-judge for hallucination checking).</p>
   </div>
 </section>
 
@@ -362,7 +362,7 @@ LLM continues: "The answer is 6"</div>
 
   <div class="tbox">
     <div class="tbox-title">Aggregator vs. Synthesizer: The YouTube Analogy</div>
-    <p>Prof.'s analogy illuminates the difference beautifully:</p>
+    <p>The analogy illuminates the difference:</p>
     <div class="example-row">
       <div class="ex-card">
         <div class="ex-label">Aggregator = YouTube Compilations</div>
@@ -370,7 +370,7 @@ LLM continues: "The answer is 6"</div>
       </div>
       <div class="ex-card">
         <div class="ex-label">Synthesizer = This Lecture</div>
-        <div class="ex-content">Prof. collected 5 workflow patterns from different papers and practice, then reasoned about how they connect, which covers 70-80% of cases, how to combine them, and where they fit in the 3-level hierarchy. High agency. Expensive. The synthesizer reasons about relationships.</div>
+        <div class="ex-content">The lecture collected 5 workflow patterns from different papers and practice, then reasoned about how they connect, which covers 70-80% of cases, how to combine them, and where they fit in the 3-level hierarchy. High agency. Expensive. The synthesizer reasons about relationships.</div>
       </div>
     </div>
     <p><strong>When to use which:</strong> If you need a list ("give me all relevant documents"), use an aggregator. If you need an integrated answer ("what does all this evidence suggest?"), use a synthesizer. Synthesizer = more LLM tokens, more coherent output.</p>
@@ -426,7 +426,7 @@ LLM continues: "The answer is 6"</div>
   </div>
 
   <div class="tbox">
-    <div class="tbox-title">The Lego Blocks Metaphor (Prof.'s Framing)</div>
+    <div class="tbox-title">The Lego Blocks Metaphor </div>
     <p>All 5 patterns are Lego blocks — NOT mutually exclusive. From the lecture:</p>
     <table class="compare-table">
       <thead><tr><th>Combination</th><th>How it works</th></tr></thead>
@@ -454,7 +454,7 @@ LLM continues: "The answer is 6"</div>
   </div>
 </div>
 
-<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 9 (Saturday) · May 31<br>Prof. Deepak Subramani · IISc Bengaluru · 6 Quizzes · 36 Questions</footer>
+<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 9 (Saturday) · May 31<br>IISc Bengaluru · 6 Quizzes · 36 Questions</footer>
 
 <script>
 window.addEventListener('scroll',function(){document.getElementById('pbar').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%'});
@@ -463,7 +463,7 @@ var QUIZZES=[null,
 {title:'Spectrum of Agency · 3 Levels · Thermostat vs AI Agent',qs:[
   {q:'An AC thermostat and a modern LLM-based agent both follow the perceive→reason→act→observe loop. What is the fundamental difference between them?',
    opts:['The thermostat is electronic while the LLM is software','The thermostat perceives temperature; the LLM perceives text — they perceive different input modalities','The thermostat follows deterministic, fixed, pre-programmed rules; the LLM DYNAMICALLY generates reasoning steps at runtime that were not predetermined — the LLM invents its next action based on context','The thermostat has no memory; the LLM has unlimited memory'],
-   ans:2,exp:'✅ Prof.: "A language model comes in and can dynamically perceive, reason, and act in steps that were NOT predetermined. That\'s the new capability." The thermostat always does the same thing (if temp > setpoint: cool). The LLM agent decides WHAT to do, HOW to do it, and WHICH tools to use — at runtime, based on the current context. The loop structure is the same; the reasoning is fundamentally different.'},
+   ans:2,exp:'✅ "A language model comes in and can dynamically perceive, reason, and act in steps that were NOT predetermined. That\'s the new capability." The thermostat always does the same thing (if temp > setpoint: cool). The LLM agent decides WHAT to do, HOW to do it, and WHICH tools to use — at runtime, based on the current context. The loop structure is the same; the reasoning is fundamentally different.'},
   {q:'The spectrum trade-off: moving from low autonomy (Level 1) to high autonomy (Level 3) means:',
    opts:['Higher predictability and higher cost','Lower predictability and lower cost','Lower predictability and higher cost — more autonomy = more token consumption for reasoning + planning, with less guaranteed behavior','Higher predictability and lower cost — LLMs make fewer mistakes with autonomy'],
    ans:2,exp:'✅ The trade-off is stark: LOW autonomy = HIGH predictability (deterministic workflow), LOW cost (few tokens, short calls). HIGH autonomy = LOW predictability (agent decisions are unpredictable), HIGH cost (planning tokens, tool calls, error recovery, replanning all consume tokens). SDD mitigates this by reducing aimless exploration.'},
@@ -508,7 +508,7 @@ var QUIZZES=[null,
    ans:3,exp:'✅ The system prompt is sent with EVERY API call. At 1,000 tokens of system prompt × 10,000 calls/day = 10M tokens of overhead per day — before the user has said anything. This is why the "sunk cost" framing matters: large system prompts that contain irrelevant specialist context burn tokens even for simple queries. Minimize it to only what\'s relevant for the current agent type.'},
   {q:'The CoT (Chain-of-Thought) Prefix component works like "priming a groundwater motor." What does this analogy mean technically?',
    opts:['CoT Prefix starts the LLM computation before the user types anything','CoT Prefix provides water molecules that the LLM needs for thermodynamic reasons','CoT Prefix seeds the assistant turn with partial reasoning ("Let me analyze this step by step:") — priming the LLM\'s autoregressive generation to continue in that reasoning style, before it generates the actual answer','CoT Prefix trains the LLM to reason better over multiple fine-tuning rounds'],
-   ans:2,exp:'✅ Prof.: "Like priming a groundwater motor — give it water from the outlet so it starts working." CoT Prefix = partial assistant turn already in context: "Thinking through this carefully: First I should..." The LLM, being autoregressive, continues generating from this seed. It\'s forced to reason step-by-step before concluding — because the beginning of its response is already written in that style. This exploits the model\'s tendency to continue the established pattern.'},
+   ans:2,exp:'✅ "Like priming a groundwater motor — give it water from the outlet so it starts working." CoT Prefix = partial assistant turn already in context: "Thinking through this carefully: First I should..." The LLM, being autoregressive, continues generating from this seed. It\'s forced to reason step-by-step before concluding — because the beginning of its response is already written in that style. This exploits the model\'s tendency to continue the established pattern.'},
   {q:'Tool Descriptions (component #4) are most commonly sourced from which technology discussed in Lecture 10?',
    opts:['RLHF preference datasets that describe tool capabilities','The LLM\'s pre-training data, which included API documentation','MCP (Model Context Protocol) — a standard that allows LLM clients to discover what tools an MCP server exposes, with auto-generated descriptions from type hints and docstrings','The vector database where tool specifications are stored'],
    ans:2,exp:'✅ MCP (Model Context Protocol, Lecture 10) provides a standard for tool discovery: an MCP server exposes its tools; the LLM client discovers them at runtime via session.list_tools(). The tool description (what it does, what parameters it takes) is auto-generated from type hints and docstrings. Without MCP, tool descriptions must be hard-coded. With MCP, they are dynamically discovered.'},
@@ -550,7 +550,7 @@ var QUIZZES=[null,
    ans:2,exp:'✅ Routing: developer-fixed handler list → classify → route to one. Orchestrator-Worker: orchestrator LLM REASONS about task decomposition → decides which workers to call (potentially dynamically, not from a fixed list) → synthesizer combines results with reasoning about how they connect. More autonomous than routing. More expensive. The handler list can change based on what the orchestrator discovers during execution.'},
   {q:'An Aggregator differs from a Synthesizer in that:',
    opts:['Aggregators are faster because they use smaller models','Aggregators require human review; Synthesizers are fully automated','An Aggregator simply combines outputs (concatenation, list merge — like a YouTube compilation); a Synthesizer REASONS about how pieces connect and produces a coherent, integrated output — like this lecture connecting 5 patterns into a framework','Aggregators work for structured data; Synthesizers work for text'],
-   ans:2,exp:'✅ Prof. analogy: YouTube "Best Goals 2024" compilation (aggregation) vs. this lecture (synthesis). The compilation just gathers clips — no reasoning about how goals connect. This lecture connects: thermostat→AI agent→3 levels→5 patterns→Lego metaphor into a coherent framework. Aggregator: cheap, mechanical combination. Synthesizer: expensive, requires LLM reasoning about relationships, contradictions, and integration.'},
+   ans:2,exp:'✅ the instructor analogy: YouTube "Best Goals 2024" compilation (aggregation) vs. this lecture (synthesis). The compilation just gathers clips — no reasoning about how goals connect. This lecture connects: thermostat→AI agent→3 levels→5 patterns→Lego metaphor into a coherent framework. Aggregator: cheap, mechanical combination. Synthesizer: expensive, requires LLM reasoning about relationships, contradictions, and integration.'},
   {q:'For the Evaluator-Optimizer pattern, which feedback is ACTIONABLE?',
    opts:['Score: 6/10. Could be better.','This code needs improvement in several areas.','The solution fails test_case_3 where input is empty string. Variable name \'x\' is unclear — rename to \'transaction_amount\'. The nested loop on line 45 has O(n²) complexity — consider using a hashmap to reduce to O(n).','Output quality: below threshold. Regenerate.'],
    ans:2,exp:'✅ Actionable = specific, concrete, implementable. The good feedback specifies EXACTLY: which test fails, which variable to rename and to what, which line has the problem, what the specific fix is. Vague feedback ("could be better," "needs improvement") leaves the generator guessing. Design rule: evaluator prompt quality equals generator prompt quality. Specific rubrics → specific feedback → meaningful improvement.'},
@@ -575,9 +575,9 @@ var QUIZZES=[null,
   {q:'The "Lego blocks" metaphor for workflow patterns means:',
    opts:['Each pattern must be implemented in a specific framework to work correctly','Patterns are rigid and cannot be modified once implemented','All 5 patterns are composable building blocks — a routing pattern can dispatch to a specialist that internally uses chaining; a parallelization branch can contain an evaluator-optimizer loop; patterns nest freely','Patterns must all be used together — you cannot use routing without parallelization'],
    ans:2,exp:'✅ Lego blocks: snap together freely in any combination. Examples: router → fraud specialist (which internally chains: retrieve → analyze → draft). Orchestrator → workers in parallel (each worker may have an eval-optimizer inside). Chaining with gates at every step. None of the 5 patterns are mutually exclusive. The developer composes them to match the complexity of the problem. This is why starting simple works: add Lego blocks as needed.'},
-  {q:'Prof. returned from a 20-day medical emergency to find that Claude Managed Agents had been released. What does this illustrate about the agentic AI field in 2026?',
+  {q:'The instructor returned from a 20-day break to find that Claude Managed Agents had been released. What does this illustrate about the agentic AI field in 2026?',
    opts:['Individual health takes precedence over professional development','Academic courses should be paused during medical emergencies','The field moves so fast that significant new capabilities, frameworks, and APIs appear weekly — patterns that seem permanent today may be superseded next month; the "start simple" principle partly hedges against building on abstractions that might disappear','Medical systems are increasingly using agentic AI to monitor patient health'],
-   ans:2,exp:'✅ Prof. used this as a concrete illustration of the pace: 20 days away and a major new agent management API appeared. This means: (1) current patterns exist partly due to today\'s model limitations — stronger models may make some patterns unnecessary. (2) The application layer evolves faster than the model layer. (3) Understanding fundamentals (the 5 patterns, 3 levels) matters more than mastering any specific framework. Build on principles, not framework versions.'},
+   ans:2,exp:'✅ The lecture used this as a concrete illustration of the pace: 20 days away and a major new agent management API appeared. This means: (1) current patterns exist partly due to today\'s model limitations — stronger models may make some patterns unnecessary. (2) The application layer evolves faster than the model layer. (3) Understanding fundamentals (the 5 patterns, 3 levels) matters more than mastering any specific framework. Build on principles, not framework versions.'},
   {q:'Which statement about training in agentic applications is correct?',
    opts:['Agentic applications fine-tune the LLM based on user feedback at runtime','RL training happens during agentic loops — the reward is task completion success','Agentic applications are 100% at the application layer on pre-trained, FROZEN models — no weight updates, no gradient computation, no RL training at inference time. Everything is prompt engineering, tool integration, and workflow orchestration.','Each agent call produces training data immediately used to update the model via online learning'],
    ans:2,exp:'✅ "No training happens in agentic applications." The model weights are frozen after pre-training + post-training (SFT + RLHF). Agentic capability = application layer engineering: what context goes in, what tools are available, how outputs are parsed and chained. Fine-tuning is a separate offline process. During inference (agentic operation), zero parameter updates occur. This also means: the same Claude Sonnet 4 that answered a question last week answers the same way this week — weight stability.'},

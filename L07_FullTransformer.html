@@ -133,7 +133,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 <section class="sec" id="s1">
   <div class="slabel">01 · Full Architecture Pipeline</div>
   <h2 class="stitle">Be Able to Draw This <span style="color:var(--a1)">at 3 AM</span></h2>
-  <p class="sdesc">Prof.'s learning objective for Lecture 7: "Be able to draw the full transformer architecture from memory — even if someone wakes you from deep sleep at 3 AM." Here is every step.</p>
+  <p class="sdesc">The learning objective for Lecture 7: "Be able to draw the full transformer architecture from memory — even if someone wakes you from deep sleep at 3 AM." Here is every step.</p>
 
   <div class="tbox">
     <div class="tbox-title">The 14-Step GPT Pipeline</div>
@@ -207,7 +207,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
   <div class="tbox">
     <div class="tbox-title">Layer Normalization: The Intern Accident Story</div>
     <p><strong>Why normalize?</strong> Activation functions like ReLU and GeLU are not upper-bounded. In a deep stack of transformer blocks, activations can grow exponentially (exploding) or shrink to near-zero. Both destroy training. Layer normalization forces each activation vector to have mean 0 and variance 1 before being passed forward.</p>
-    <p><strong>The rumored origin (shared by Prof.):</strong> Layer normalization may have been discovered accidentally by an intern on Vaswani's team. The intern set the normalization <strong>axis=-1</strong> (across the embedding/feature dimension) instead of axis=0 (across the batch). When the supervisor returned from a coffee break, the model was training beautifully. The theoretical justification came <em>after</em> the empirical discovery. This is a common pattern in deep learning.</p>
+    <p><strong>The rumored origin (shared by the instructor):</strong> Layer normalization may have been discovered accidentally by an intern on Vaswani's team. The intern set the normalization <strong>axis=-1</strong> (across the embedding/feature dimension) instead of axis=0 (across the batch). When the supervisor returned from a coffee break, the model was training beautifully. The theoretical justification came <em>after</em> the empirical discovery. This is a common pattern in deep learning.</p>
     <table class="compare-table">
       <thead><tr><th>Aspect</th><th>Layer Normalization (LN)</th><th>Batch Normalization (BN)</th></tr></thead>
       <tbody>
@@ -258,7 +258,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
       </tbody>
     </table>
     <p><strong>SwiGLU's extra weight matrix:</strong> The standard FFN with ReLU or GELU uses 2 weight matrices (expand to 4×D, then contract back). SwiGLU's gating mechanism requires <strong>3 weight matrices</strong> (W₁ for the Swish branch, W₂ for the linear branch, W₃ to contract). This is why SwiGLU FFNs are computationally more expensive but empirically better.</p>
-    <p><strong>Prof.'s practical advice:</strong> "For learning purposes, use ReLU or GELU. When a new activation comes along, only that component needs changing — the rest of the architecture stays the same."</p>
+    <p><strong>Practical advice:</strong> "For learning purposes, use ReLU or GELU. When a new activation comes along, only that component needs changing — the rest of the architecture stays the same."</p>
   </div>
 
   <div class="tbox">
@@ -371,7 +371,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 
   <div class="tbox">
     <div class="tbox-title">"Transformer Knowledge is NOT Sufficient" — HPC Skills Required</div>
-    <p>Prof. explicitly stated: knowing the transformer architecture is <strong>not sufficient</strong> to do pre-training. You need <strong>High Performance Computing (HPC)</strong> skills:</p>
+    <p> knowing the transformer architecture is <strong>not sufficient</strong> to do pre-training. You need <strong>High Performance Computing (HPC)</strong> skills:</p>
     <table class="compare-table">
       <thead><tr><th>Skill</th><th>Why Required</th></tr></thead>
       <tbody>
@@ -387,7 +387,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
   <div class="tbox">
     <div class="tbox-title">Post-Training: SFT and When Fine-Tuning is Actually Needed</div>
     <p><strong>Supervised Fine-Tuning (SFT)</strong> starts from the pre-trained base model and updates weights on curated task-specific (instruction, response) pairs. Types: full fine-tuning (all params), LoRA (low-rank decomposition, ~1-10% of params), QLoRA (LoRA + quantized base).</p>
-    <p><strong>Context engineering vs. fine-tuning:</strong> Prof. emphasized — frontier models are sufficient for 99.99% of tasks when the input context is well-engineered. Fine-tune ONLY for: niche domains not covered by frontier models, defense applications requiring data provenance, sovereign AI (data sovereignty), or specialized robotics (VLA models). For everything else: context engineering.</p>
+    <p><strong>Context engineering vs. fine-tuning:</strong> Note: — frontier models are sufficient for 99.99% of tasks when the input context is well-engineered. Fine-tune ONLY for: niche domains not covered by frontier models, defense applications requiring data provenance, sovereign AI (data sovereignty), or specialized robotics (VLA models). For everything else: context engineering.</p>
   </div>
 </section>
 
@@ -447,7 +447,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
   </div>
 </div>
 
-<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 7 (Saturday) · May 23<br>Prof. Deepak Subramani · IISc Bengaluru · 6 Quizzes · 36 Questions</footer>
+<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 7 (Saturday) · May 23<br>IISc Bengaluru · 6 Quizzes · 36 Questions</footer>
 
 <script>
 window.addEventListener('scroll',function(){document.getElementById('pbar').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%'});
@@ -469,9 +469,9 @@ var QUIZZES=[null,
   {q:'In GPT-2, the positional encoding and token embedding have identical dimensions (768) because:',
    opts:['Both are defined in the same lookup table','They are added element-wise: input_i = TokenEmbed(xᵢ) + PosEncode(i) — addition requires identical tensor dimensions','The positional encoding is concatenated with token embedding, and each contributes half (384+384=768)','The vocabulary size and maximum sequence length happen to be equal'],
    ans:1,exp:'✅ The operation is element-wise addition: input to transformer = TokenEmbedding(xᵢ) + PositionalEncoding(i). For addition, both tensors must have the same shape: both D_model = 768. If they were different dimensions, addition would be undefined. This is a hard constraint that determines why PE must match D_model exactly.'},
-  {q:'Prof. set the learning objective for Lecture 7 as: "Be able to draw the full transformer architecture from memory..." Under what condition?',
+  {q:'The learning objective for Lecture 7 as: "Be able to draw the full transformer architecture from memory..." Under what condition?',
    opts:['After reviewing your notes for at least 30 minutes','Even if someone wakes you from deep sleep at 3 AM','Only after completing the GPT-2 assignment','After 5 practice repetitions with a timer'],
-   ans:1,exp:'✅ Prof. Subramani\'s exact framing: "Be able to draw the full transformer architecture from memory — even if someone wakes you from deep sleep at 3 AM." This sets the depth of mastery expected. Not "understand the concepts" but deep enough procedural memory that you can reproduce the full 14-step pipeline without looking anything up.'}
+   ans:1,exp:'✅ the instructor\'s exact framing: "Be able to draw the full transformer architecture from memory — even if someone wakes you from deep sleep at 3 AM." This sets the depth of mastery expected. Not "understand the concepts" but deep enough procedural memory that you can reproduce the full 14-step pipeline without looking anything up.'}
 ]},
 /* ===== QUIZ 2 ===== */
 {title:'Skip Connections · Layer Normalization · Pre/Post Norm',qs:[
@@ -483,7 +483,7 @@ var QUIZZES=[null,
    ans:1,exp:'✅ LayerNorm: for each token independently, compute mean and variance across its D_model=768 features, then normalize. This is axis=-1. Result: each token\'s feature vector has mean=0, variance=1. No dependency on batch size or other tokens. Contrast with BatchNorm (axis=0): statistics across all batch samples — fails for batch size=1 and variable-length sequences.'},
   {q:'The "intern accident" story about layer normalization illustrates:',
    opts:['That layer normalization was invented by an intern who was fired for the mistake','That the deep learning field often discovers effective techniques empirically — the intern accidentally set axis=-1 instead of axis=0, and the model trained better; the theoretical explanation came later','That interns should not be trusted with critical hyperparameters like normalization axis','That layer norm was proven mathematically to be optimal before implementation'],
-   ans:1,exp:'✅ Prof. shared that LayerNorm may have been discovered when an intern on Vaswani\'s team accidentally set the normalization axis=-1 (features, per token) instead of axis=0 (batch). When the supervisor returned from coffee, the model was training successfully. The theoretical explanation (why normalizing per token\'s features is better for sequences) came AFTER the empirical discovery. Deep learning is highly empirical.'},
+   ans:1,exp:'✅ It was shared that LayerNorm may have been discovered when an intern on Vaswani\'s team accidentally set the normalization axis=-1 (features, per token) instead of axis=0 (batch). When the supervisor returned from coffee, the model was training successfully. The theoretical explanation (why normalizing per token\'s features is better for sequences) came AFTER the empirical discovery. Deep learning is highly empirical.'},
   {q:'Pre-norm and post-norm refer to the placement of Layer Normalization in a transformer block. Modern practice uses:',
    opts:['Post-norm — apply LayerNorm AFTER attention and FFN; this was also the original Vaswani 2017 paper approach','Pre-norm — apply LayerNorm BEFORE each sub-block (attention and FFN); leads to more stable training in deep networks','Alternating — pre-norm for even-numbered blocks, post-norm for odd-numbered blocks','No normalization in any specific position — inserted randomly'],
    ans:0,exp:'✅ Original Vaswani paper (2017): post-norm — LayerNorm applied AFTER attention and FFN with the skip connection. Modern practice: pre-norm — LayerNorm BEFORE each sub-block. Pre-norm provides more stable gradient flow in very deep networks. Both are valid architectural choices, not training procedures. GPT-2 and most modern LLMs use pre-norm.'},
@@ -519,7 +519,7 @@ var QUIZZES=[null,
 {title:'Temperature · Top-K · Top-P · Decoding Strategies',qs:[
   {q:'The concept of temperature for probability calibration was applied to LLM decoding from which much older field?',
    opts:['Quantum computing — temperature controls qubit decoherence rates','Platt scaling in signal processing / radar calibration (dating to WWII era, ~50-60 years ago), where it was used to calibrate posterior probability distributions','Meteorological forecasting — temperature-probability relationship in weather models','Auction theory — Boltzmann temperature in game-theoretic equilibria'],
-   ans:1,exp:'✅ Prof. explicitly noted: temperature for probability calibration comes from Platt scaling, a technique with roots in signal processing and radar calibration work dating approximately 50-60 years ago — partly from WWII radar systems that needed to distinguish real targets from noise in probability outputs. The physics term "temperature" comes from thermodynamics (Boltzmann distribution). Applied to logits: divide by T before softmax.'},
+   ans:1,exp:'✅ Note: temperature for probability calibration comes from Platt scaling, a technique with roots in signal processing and radar calibration work dating approximately 50-60 years ago — partly from WWII radar systems that needed to distinguish real targets from noise in probability outputs. The physics term "temperature" comes from thermodynamics (Boltzmann distribution). Applied to logits: divide by T before softmax.'},
   {q:'Temperature T is applied to logits at which step in the decoding pipeline?',
    opts:['After softmax — to stretch the probability distribution','Before the LM Head — to modify the hidden state','To the RAW LOGITS before softmax — P(i) = exp(logit_i / T) / Σⱼ exp(logit_j / T)','Only during training, not inference'],
    ans:2,exp:'✅ Temperature: divide raw logits by T BEFORE softmax. P(i) = softmax(logits/T). If T<1: logits/T are larger → differences amplified → sharper distribution. If T>1: logits/T are smaller → differences compressed → flatter. This is an INFERENCE hyperparameter — can be changed without retraining. Applying it after softmax would give a mathematically different and incorrect result.'},
@@ -543,8 +543,8 @@ var QUIZZES=[null,
    ans:1,exp:'✅ Self-supervised: the label for position t ("what is the correct next token?") is simply token t+1 — already present in the text. No human needs to annotate anything. Any raw text corpus automatically generates billions of (input sequence, target next token) training pairs. This is why pre-training scales to trillions of tokens without human labeling cost.'},
   {q:'The "data mix" in pre-training (e.g., 60% Common Crawl, some % Wikipedia, books, code) is described as:',
    opts:['A technical detail — all frontier labs use the same proportions based on published research','The primary competitive moat of frontier labs — after 2020, no lab reveals their mix; it\'s how they differentiate from each other despite using similar data sources','An automated decision made by the pre-training framework','A regulatory requirement for AI transparency'],
-   ans:1,exp:'✅ Prof. explicitly: "After 2020, no frontier lab reveals their data mix. Not even DeepSeek or Qwen." All major labs (OpenAI, Anthropic, Google, Meta) likely use overlapping data sources (Common Crawl, Wikipedia, books, code). The differentiation is in the MIX: what proportions, what filtering, what sequence order, what curriculum. Deciding the data mix is reportedly the most debated discussion in pre-training teams — they spend months on it.'},
-  {q:'Prof. stated: "Knowing transformer architecture is NOT sufficient for pre-training." What additional skills are required?',
+   ans:1,exp:'✅ "After 2020, no frontier lab reveals their data mix. Not even DeepSeek or Qwen." All major labs (OpenAI, Anthropic, Google, Meta) likely use overlapping data sources (Common Crawl, Wikipedia, books, code). The differentiation is in the MIX: what proportions, what filtering, what sequence order, what curriculum. Deciding the data mix is reportedly the most debated discussion in pre-training teams — they spend months on it.'},
+  {q:'the instructor stated: "Knowing transformer architecture is NOT sufficient for pre-training." What additional skills are required?',
    opts:['Advanced mathematics — Lie algebra and differential geometry for optimization landscapes','High Performance Computing (HPC): CUDA programming, InfiniBand networking, SLURM cluster management, distributed training across 100s of GPUs','Cloud computing certifications (AWS, GCP) and DevOps skills','Frontend skills for visualizing model activations during training'],
    ans:1,exp:'✅ Pre-training needs HPC skills: CUDA (custom GPU kernels, flash attention, memory management), InfiniBand/Mellanox (multi-GPU high-bandwidth interconnect), SLURM (job scheduling on multi-thousand GPU clusters), and distributed training (model/data/pipeline parallelism — GPT-3 at 175B doesn\'t fit in one GPU). Frontier labs pay enormous packages for HPC engineers who can run these runs, not just for people who understand attention.'},
   {q:'Curriculum learning in pre-training refers to:',
@@ -553,15 +553,15 @@ var QUIZZES=[null,
   {q:'LoRA (Low-Rank Adaptation) fine-tuning updates which parameters?',
    opts:['Only the embedding and LM head matrices — skipping all attention and FFN layers','All model parameters simultaneously, just at a lower learning rate','Small rank-decomposed matrices ADDED to attention layers — approximately 1-10% of total parameter count, keeping base model weights frozen','Only the LayerNorm scaling (γ, β) parameters in each block'],
    ans:2,exp:'✅ LoRA: instead of updating all 117M+ base model weights, add small matrices A (d×r) and B (r×d) where r<<d (rank r is small, e.g., 4, 8, 16). Only A and B are trained; the original weight W stays frozen. The effective update is: W_effective = W + A×B. Approximate ratio: updating ~1-10% of params. Enables fine-tuning on consumer GPUs (16GB VRAM) instead of requiring multi-GPU clusters.'},
-  {q:'According to Prof., when should you actually fine-tune a model rather than use context engineering?',
+  {q:'According to the lecture, when should you actually fine-tune a model rather than use context engineering?',
    opts:['Whenever you need more than 3 documents in the context — fine-tuning is always better for knowledge-intensive tasks','For any domain-specific application — general models are never specialized enough','For niche domains with no public training data, defense/sovereign AI requiring data provenance, or specialized robotics/VLA models — context engineering handles 99.99% of other tasks','Whenever the model makes any error — fine-tuning fixes all failures'],
-   ans:2,exp:'✅ Prof. explicitly: "Frontier models are enough to develop the application layer through context engineering for 99.99% of tasks." Fine-tune ONLY when: (1) Niche domain not covered by any frontier model. (2) Defense/sovereign AI requiring verifiable data provenance. (3) VLA (Vision-Language-Action) models for robotics where you need physical world interaction. For customer support, coding assistants, summarization, data extraction — context engineering (system prompt + examples + retrieved docs) is sufficient.'}
+   ans:2,exp:'✅ "Frontier models are enough to develop the application layer through context engineering for 99.99% of tasks." Fine-tune ONLY when: (1) Niche domain not covered by any frontier model. (2) Defense/sovereign AI requiring verifiable data provenance. (3) VLA (Vision-Language-Action) models for robotics where you need physical world interaction. For customer support, coding assistants, summarization, data extraction — context engineering (system prompt + examples + retrieved docs) is sufficient.'}
 ]},
 /* ===== QUIZ 6 ===== */
 {title:'Inference Scaling · RLHF · RLVR · Context Engineering',qs:[
   {q:'Chain-of-Thought (CoT) inference-time scaling is described as "wasteful" for simple factual queries because:',
    opts:['CoT cannot be used for factual questions — it was designed exclusively for math','The model generates extra hidden "thinking tokens" before the answer — on simple queries these tokens cost compute and money (charged per token) while providing zero accuracy improvement','CoT requires a separate reasoning model unavailable for factual tasks','CoT decreases accuracy on factual tasks by introducing hallucinations in the scratchpad'],
-   ans:1,exp:'✅ CoT generates reasoning tokens (scratchpad) before the final answer. For "What is the capital of France?" the model already knows "Paris" without needing to think. Generating 200 scratchpad tokens is pure overhead — paid per token at API pricing. Prof.\'s insight: "Intelligent users who know when CoT is wasteful spend less. Lazy users who leave thinking ON for every query pay more." Turn off CoT for simple lookups, factual Q&A, short generation.'},
+   ans:1,exp:'✅ CoT generates reasoning tokens (scratchpad) before the final answer. For "What is the capital of France?" the model already knows "Paris" without needing to think. Generating 200 scratchpad tokens is pure overhead — paid per token at API pricing. the instructor\'s insight: "Intelligent users who know when CoT is wasteful spend less. Lazy users who leave thinking ON for every query pay more." Turn off CoT for simple lookups, factual Q&A, short generation.'},
   {q:'Best-of-N sampling\'s quality gain scales approximately as log(N). What does this mean practically?',
    opts:['Quality doubles every time N doubles — highly efficient scaling','Each additional quality increment requires EXPONENTIALLY more samples — the gain from N=1→10 is much larger than from N=100→1000','Quality saturates instantly at N=2 — having more than 2 candidates provides no benefit','Quality is proportional to N — 10× more samples means 10× better quality'],
    ans:1,exp:'✅ Logarithmic scaling: large gains early, diminishing gains later. Going from 1 candidate to 10 might improve quality by 20%. Going from 100 to 1000 might improve by only 5% more. Compute cost is linear (10× more samples = 10× more compute). The quality/compute curve bends unfavorably. For practical applications: Best-of-N is most cost-effective at small N (5-20); large N becomes expensive with minimal returns.'},
@@ -576,7 +576,7 @@ var QUIZZES=[null,
    ans:1,exp:'✅ RLVR uses ground truth that is computable with certainty: does the generated code pass all test cases? Is the math answer numerically equal to the known solution? This deterministic verifier: (1) Is never wrong (unlike a learned reward model that can be fooled). (2) Costs nothing to run (just execute code or check equality). (3) Scales infinitely. (4) Provides zero false positives. DeepSeek R1 trained primarily with RLVR on math and code tasks.'},
   {q:'The evolution "Prompt Engineering → Context Engineering → Harness Engineering" reflects:',
    opts:['Three different programming languages for LLM deployment','Increasing maturity in how practitioners build LLM applications — early focus on word choice (prompt), shifting to information architecture (context), then to system design (harness/agent frameworks)','Three stages of fine-tuning — SFT, then RLHF, then RLVR','The three layers of the MCP protocol stack'],
-   ans:1,exp:'✅ Prompt engineering (era ~2022): careful word choice and formatting to elicit good responses from fragile early models. Context engineering (era ~2023-2024): what INFORMATION is in the context matters more than phrasing — retrieved documents, structured data, agent memory, tool outputs. Harness engineering (era ~2024-present): designing the agent loop, tool orchestration, multi-agent coordination — the system around the LLM. "Prompt engineering as a field does not exist anymore." (Prof.)'}
+   ans:1,exp:'✅ Prompt engineering (era ~2022): careful word choice and formatting to elicit good responses from fragile early models. Context engineering (era ~2023-2024): what INFORMATION is in the context matters more than phrasing — retrieved documents, structured data, agent memory, tool outputs. Harness engineering (era ~2024-present): designing the agent loop, tool orchestration, multi-agent coordination — the system around the LLM. "Prompt engineering as a field does not exist anymore." '}
 ]}
 ];
 var qState={};for(var qi=1;qi<=6;qi++)qState[qi]={answered:0,correct:0,done:[]};

@@ -143,7 +143,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
   <div class="tbox">
     <div class="tbox-title">Definition & the "Train Station" Example</div>
     <p>A <strong>language model</strong> is any model that can predict the probability of the next token in a sequence of text that has been converted to embeddings. If it can predict and generate from a language vocabulary, it is a language model. Period.</p>
-    <p>Prof. Subramani showed a GPT block diagram with the input "the train left the" flowing through transformer blocks. At the output, a bar chart appears over the entire vocabulary — and the bar for <strong>"station"</strong> is tallest. That's it. GPT is doing one thing: picking the most probable next word.</p>
+    <p>The lecture demonstrated a GPT block diagram with the input "the train left the" flowing through transformer blocks. At the output, a bar chart appears over the entire vocabulary — and the bar for <strong>"station"</strong> is tallest. That's it. GPT is doing one thing: picking the most probable next word.</p>
     <p><strong>Autoregressive generation:</strong> Step 1: "the train left the" → predict "station." Step 2: "the train left the station" → predict "on." Step 3: continue until a stop token. Each step is a fresh prediction over the full vocabulary.</p>
   </div>
 
@@ -173,7 +173,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
   </div>
   <div class="correction">
     <div class="correction-label">Correct</div>
-    The <strong>input layer is a pass-through layer</strong> — it simply takes the data and forwards it. There are no weights associated with the input layer. When Prof. was asked this in class, he stated it clearly: no weights, no update, pass-through only.
+    The <strong>input layer is a pass-through layer</strong> — it simply takes the data and forwards it. There are no weights associated with the input layer. When As stated clearly in the course: no weights, no update, pass-through only.
   </div>
 </section>
 
@@ -202,7 +202,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 
   <div class="tbox">
     <div class="tbox-title">The Eating/Apple/Green Example</div>
-    <p>Consider: <strong>"She is eating a green apple."</strong> Prof. Subramani used this to show that attention scores are not uniform — different token pairs have different strengths of relationship.</p>
+    <p>Consider: <strong>"She is eating a green apple."</strong> This shows that attention scores are not uniform — different token pairs have different strengths of relationship.</p>
     <div class="example-row">
       <div class="ex-card">
         <div class="ex-label">eating ↔ apple</div>
@@ -224,7 +224,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
     <div class="tbox-title">What Self-Attention Does (Mechanically)</div>
     <p><strong>Input:</strong> T tokens, each with a fixed D-dimensional embedding from the vocabulary lookup table. These embeddings are context-agnostic — "bank" always gets vector v_bank regardless of surrounding words.</p>
     <p><strong>Output:</strong> T new vectors, same D-dimensional shape, but now each token's representation is a weighted blend of all other tokens — shaped by the semantic relationships in the specific sentence being processed.</p>
-    <p><strong>Key insight from Prof.:</strong> Even after learning, the embedding matrix itself stays fixed (context-agnostic). Self-attention does not change the embeddings — it produces new, derived representations for each forward pass. The same "bank" embedding enters; a different context-specific vector exits, depending on what surrounds it.</p>
+    <p><strong>Key insight from </strong> Even after learning, the embedding matrix itself stays fixed (context-agnostic). Self-attention does not change the embeddings — it produces new, derived representations for each forward pass. The same "bank" embedding enters; a different context-specific vector exits, depending on what surrounds it.</p>
   </div>
 </section>
 
@@ -242,7 +242,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 <section class="sec" id="s3">
   <div class="slabel">03 · Level-Zero Self-Attention</div>
   <h2 class="stitle">The Simplified Walkthrough: <span style="color:var(--a3)">"The Train Left the Station on Time"</span></h2>
-  <p class="sdesc">Prof. built up to the full QKV formula by first showing a simplified version with no learnable parameters. Understanding why it falls short is essential to understanding why QKV exists.</p>
+  <p class="sdesc">The lecture builds up to the full QKV formula by first showing a simplified version with no learnable parameters. Understanding why it falls short is essential to understanding why QKV exists.</p>
 
   <div class="tbox">
     <div class="tbox-title">7-Token Walkthrough, Step by Step</div>
@@ -330,7 +330,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
   <div class="tbox">
     <div class="tbox-title">The √d Scaling Heuristic</div>
     <p>After computing Q·Kᵀ, you divide by <strong>√d_k</strong> before applying softmax. Why? With large d_k, dot products between random vectors grow proportionally to √d. Without scaling, the dot products can become very large → softmax receives extreme inputs → output approaches a one-hot distribution → near-zero gradients → training stalls.</p>
-    <p>In the original paper, d_k = 64, so the scaling factor is <strong>√64 = 8</strong>. Prof. explicitly noted: <em>"This is a heuristic — another value would also work."</em> It was empirically chosen to keep dot-product variance at approximately 1 regardless of embedding dimension. Modern models use different values and sometimes alternative normalization schemes.</p>
+    <p>In the original paper, d_k = 64, so the scaling factor is <strong>√64 = 8</strong>. Note: <em>"This is a heuristic — another value would also work."</em> It was empirically chosen to keep dot-product variance at approximately 1 regardless of embedding dimension. Modern models use different values and sometimes alternative normalization schemes.</p>
   </div>
 </section>
 
@@ -386,7 +386,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
   </div>
 
   <div class="misconception">
-    <div class="misconception-label">Exam Alert — Prof.'s Warning</div>
+    <div class="misconception-label">Exam Alert</div>
     This attention is "casual" because it is informal or lightweight. In previous exam years students wrote "casual attention" in their answers.
   </div>
   <div class="correction">
@@ -413,7 +413,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 
   <div class="tbox">
     <div class="tbox-title">Fluffy: The Three-Headed Dog Analogy</div>
-    <p>Prof. Subramani referenced <strong>Fluffy</strong> — the giant three-headed dog guarding the trap door in Harry Potter. Each head looks in a completely different direction simultaneously. Multi-head attention works the same way: instead of one head attending to everything at once, you split the embedding into h heads that attend <strong>independently in parallel</strong>, each looking at a different "direction" in the representational space.</p>
+    <p>The lecture referenced <strong>Fluffy</strong> — the giant three-headed dog guarding the trap door in Harry Potter. Each head looks in a completely different direction simultaneously. Multi-head attention works the same way: instead of one head attending to everything at once, you split the embedding into h heads that attend <strong>independently in parallel</strong>, each looking at a different "direction" in the representational space.</p>
     <p>In GPT-2: D_model = 768, h = 12 heads. Each head gets 768 ÷ 12 = <strong>64 dimensions</strong>:</p>
     <table class="compare-table">
       <thead><tr><th>Head</th><th>Dimensions</th><th>What it might learn (hypothesis)</th></tr></thead>
@@ -425,7 +425,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
         <tr><td>Head 12</td><td>dims 705–768</td><td>Long-range dependencies</td></tr>
       </tbody>
     </table>
-    <p><strong>Prof.'s caveat:</strong> "Deep learning is highly empirical. 'If it works, it works.' We <em>hypothesize</em> that heads specialize — but we cannot formally prove it. We discover these properties by probing the model after training." Each head has its own W_Q, W_K, W_V matrices (size 64×64). After all heads run independently, their outputs (each 64-dim) are concatenated back to 768-dim, then passed through an output projection dense layer.</p>
+    <p><strong>Caveat:</strong> "Deep learning is highly empirical. 'If it works, it works.' We <em>hypothesize</em> that heads specialize — but we cannot formally prove it. We discover these properties by probing the model after training." Each head has its own W_Q, W_K, W_V matrices (size 64×64). After all heads run independently, their outputs (each 64-dim) are concatenated back to 768-dim, then passed through an output projection dense layer.</p>
   </div>
 
   <div class="tbox">
@@ -460,7 +460,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
   </div>
 </div>
 
-<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 6 (Thursday) · May 21<br>Prof. Deepak Subramani · IISc Bengaluru · 6 Quizzes · 36 Questions</footer>
+<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 6 (Thursday) · May 21<br>IISc Bengaluru · 6 Quizzes · 36 Questions</footer>
 
 <script>
 window.addEventListener('scroll',function(){document.getElementById('pbar').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%'});
@@ -470,7 +470,7 @@ var QUIZZES=[null,
   {q:'A language model is precisely defined as:',
    opts:['Any neural network that processes text input and produces text output','Any model that can predict the probability of the next token in a sequence of text converted to embeddings','A lookup table that stores all possible sentence completions','A transformer model with at least one billion parameters'],
    ans:1,exp:'✅ Definition: a language model = any model that takes a sequence of token embeddings and predicts the next token\'s probability distribution over the vocabulary. If it can predict and generate from a language vocabulary, it is a language model. The key word is "predict probability" — not just generate, not just compress. This captures statistical structure of language.'},
-  {q:'Prof. showed GPT predicting the next word after "the train left the." Which word had the highest probability bar in the output distribution?',
+  {q:'The lecture demonstrated GPT predicting the next word after "the train left the." Which word had the highest probability bar in the output distribution?',
    opts:['"platform" — most common train-related word','\"station\" — the most contextually appropriate continuation','\"tracks\" — the most physically accurate answer','\"rail\" — the technical term preferred'],
    ans:1,exp:'✅ The lecture block diagram showed GPT\'s output distribution with "station" having the tallest bar. This illustrates autoregressive generation: input "the train left the" → output probability distribution over vocabulary → highest bar at "station" → append "station" → input "the train left the station" → predict next → repeat.'},
   {q:'The connection between next-token prediction and classification is that:',
@@ -484,11 +484,11 @@ var QUIZZES=[null,
    ans:1,exp:'✅ Emergent abilities are non-obvious capabilities that appear when model scale crosses certain thresholds — examples include multi-step arithmetic, analogy completion, code generation with no code-specific training, and chain-of-thought reasoning. These were not designed in. Researchers discover them by testing scaled models on benchmarks they were never trained on. They are post-facto observations, not engineered features.'},
   {q:'The input layer of a neural network (the layer that receives raw input data):',
    opts:['Updates its weights during backpropagation like all other layers','Has the largest weight matrix in the network since it handles the full input dimension','Has NO weights — it is a pass-through layer that takes data and forwards it','Uses a special activation function (linear) instead of ReLU or GeLU'],
-   ans:0,exp:'✅ The input layer is a pass-through: it takes the input and forwards it to the first hidden layer. There are no weights associated with it. Prof. was asked this directly at the start of Lecture 6 and stated clearly: no weights, no update, pass-through only. The first learnable transformation happens at the first hidden (dense) layer.'}
+   ans:0,exp:'✅ The input layer is a pass-through: it takes the input and forwards it to the first hidden layer. There are no weights associated with it. When asked directly at the start of Lecture 6 and stated clearly: no weights, no update, pass-through only. The first learnable transformation happens at the first hidden (dense) layer.'}
 ]},
 /* ===== QUIZ 2 ===== */
 {title:'Self-Attention Intuition · Context & Meaning',qs:[
-  {q:'In the sentence "She is eating a green apple," which token pair has LOW attention according to Prof. Subramani\'s example?',
+  {q:'In the sentence "She is eating a green apple," which token pair has LOW attention according to the instructor\'s example?',
    opts:['"eating" ↔ "apple" — weak semantic link because apples are not food','\"eating\" ↔ \"green\" — indirect relationship; the connection is mediated through "apple"','"green" ↔ "apple" — colors and objects never attend strongly','\"she\" ↔ \"eating\" — subject-verb pairs always have low attention'],
    ans:1,exp:'✅ "eating" ↔ "apple" is HIGH (strong semantic link — eating selects its object). "green" ↔ "apple" is HIGH (direct modifier relationship — green describes apple). "eating" ↔ "green" is LOW — there is no strong direct relationship between the action of eating and the color green; the connection is indirect, through the shared object "apple." This is the key insight: attention scores reflect direct semantic relationships.'},
   {q:'The word "station" has multiple meanings: train station, pizza station, police station, space station. What does this illustrate about token embeddings from a vocabulary lookup table?',
@@ -544,7 +544,7 @@ var QUIZZES=[null,
    ans:2,exp:'✅ Q has shape T×d = 10×64. Kᵀ has shape d×T = 64×10. Matrix product Q·Kᵀ is (10×64)·(64×10) = 10×10. Each entry (i,j) of this T×T matrix is the raw attention score between query i and key j — representing "how much token i wants to attend to token j." After scaling by √d and applying softmax row-wise, each row sums to 1.'},
   {q:'The scaling factor √d_k in the attention formula is:',
    opts:['A mathematically optimal normalizer proven to maximize information transmission','A learned parameter that is updated during backpropagation alongside W_Q, W_K, W_V','A heuristic to prevent dot products from becoming so large that softmax gradients vanish — original paper used d_k=64 so √d_k=8; another value would also work','The square root of the vocabulary size, used to normalize across word frequencies'],
-   ans:2,exp:'✅ With large d_k, Q·K dot products grow proportionally to √d_k. Large dot products → softmax outputs near-one-hot distributions (one token gets ~100% weight, others ~0%) → near-zero gradients → training stalls. Dividing by √d_k keeps variance approximately 1 regardless of dimension. The value d_k=64 was chosen empirically for the original 2017 model. Prof. explicitly stated this is a heuristic — "another value would also work."'},
+   ans:2,exp:'✅ With large d_k, Q·K dot products grow proportionally to √d_k. Large dot products → softmax outputs near-one-hot distributions (one token gets ~100% weight, others ~0%) → near-zero gradients → training stalls. Dividing by √d_k keeps variance approximately 1 regardless of dimension. The value d_k=64 was chosen empirically for the original 2017 model. The lecture explicitly stated this is a heuristic — "another value would also work."'},
   {q:'After applying softmax(Q·Kᵀ/√d) and multiplying by V, what is the shape of the final attention output?',
    opts:['T×T (same as the score matrix)','1×d (a single summary vector for the sequence)','T×d (same as the input — one context vector per token, same embedding dimension)','T×vocab_size (logits for next-token prediction)'],
    ans:2,exp:'✅ softmax(Q·Kᵀ/√d) is T×T. V is T×d. Matrix product (T×T)·(T×d) = T×d. The output has the same shape as the input: T tokens each with d-dimensional representations. Attention is shape-preserving — it transforms what each token knows about itself (from fixed embedding to context-aware representation), but does not change the count of tokens or embedding dimension.'}
@@ -565,14 +565,14 @@ var QUIZZES=[null,
    ans:2,exp:'✅ Lower-triangular matrix: entry (i,j) is non-zero only if j ≤ i. Row 1 (first token): only column 1 is non-zero. Row 2: columns 1 and 2. Row n (last token): all n columns — the last token attends to the entire sequence. This is why the last token\'s hidden state is the richest: it incorporates context from all positions through many layers of attention.'},
   {q:'The correct term for masked self-attention in GPT-style models is "CAUSAL attention." Students sometimes write "casual attention." What is wrong with "casual"?',
    opts:['"Casual attention" is an acceptable alternative spelling used in some research papers','They are completely different words — CAUSAL (from causality: enforcing the causal arrow of time) vs. casual (meaning informal or relaxed); only CAUSAL is technically correct','The difference is only cosmetic — professors award full marks for "casual attention"','Casual attention refers to the original unmasked version; both terms are used'],
-   ans:1,exp:'✅ "CAUSAL" derives from causality: the mechanism enforces that each token can only be influenced by events that causally preceded it (earlier positions). "Casual" means informal, relaxed, or off-hand — a completely different word with no connection to the technical concept. Prof. explicitly warned about this error because students in previous exam years wrote "casual attention" and lost marks. The correct term is always CAUSAL.'},
+   ans:1,exp:'✅ "CAUSAL" derives from causality: the mechanism enforces that each token can only be influenced by events that causally preceded it (earlier positions). "Casual" means informal, relaxed, or off-hand — a completely different word with no connection to the technical concept. The lecture explicitly warned about this error because students in previous exam years wrote "casual attention" and lost marks. The correct term is always CAUSAL.'},
   {q:'A BERT-style encoder block differs from a GPT-style decoder block primarily in that:',
    opts:['Encoders use RNN layers; decoders use attention layers','Encoders apply causal masking; decoders use full bidirectional attention','Encoders have NO causal mask — each token attends to all tokens (bidirectional), enabling richer representations for understanding tasks; decoders have causal masking (unidirectional), enabling autoregressive generation','Encoders cannot process sequences; they only work on individual tokens'],
    ans:2,exp:'✅ BERT (encoder): no mask → every token attends to every other token in both directions → full bidirectional context → powerful for understanding and classification tasks. GPT (decoder): causal mask → each token attends only to past tokens → enables autoregressive generation left-to-right. The trade-off: bidirectional attention gives better understanding per token; causal attention enables generation. These are the two fundamental transformer variants.'}
 ]},
 /* ===== QUIZ 6 ===== */
 {title:'Multi-Head Attention · Positional Encoding · GPT Pipeline',qs:[
-  {q:'Prof. used the analogy of Fluffy (the three-headed dog from Harry Potter) to describe multi-head attention. What does the analogy capture?',
+  {q:'The Harry Potter Fluffy analogy (the three-headed dog from Harry Potter) to describe multi-head attention. What does the analogy capture?',
    opts:['Multi-head attention is dangerous and should be approached carefully','Each attention head, like each of Fluffy\'s heads, looks in a completely different direction simultaneously — attending to different types of relationships in parallel','Fluffy represents the three weight matrices W_Q, W_K, W_V — each head has exactly three','Multi-head attention requires exactly three heads, just as Fluffy has three heads'],
    ans:1,exp:'✅ Fluffy\'s three heads look in completely different directions simultaneously. Multi-head attention works analogously: instead of one attention head processing the full embedding, h heads each process 1/h of the embedding independently and in parallel — potentially specializing in different linguistic relationships (syntax, semantics, coreference). The outputs are concatenated, combining all the different "directions" they were looking in.'},
   {q:'In GPT-2 (D_model=768, 12 attention heads), each head operates on embeddings of dimension:',
@@ -580,7 +580,7 @@ var QUIZZES=[null,
    ans:2,exp:'✅ Multi-head attention splits the embedding dimension across heads. 768 ÷ 12 = 64 dimensions per head. Head 1: dims 1–64. Head 2: dims 65–128. Head 12: dims 705–768. Each head has its own W_Q (64×64), W_K (64×64), W_V (64×64) matrices and runs full QKV attention independently in its 64-dimensional subspace. After all heads compute their outputs (each 64-dim), they are concatenated back to 768-dim.'},
   {q:'One claimed benefit of multi-head attention is that different heads "specialize" in different linguistic properties. How certain is this claim?',
    opts:['It is a mathematically proven theorem — heads must specialize due to the orthogonality of their subspaces','It is a reasonable empirical hypothesis supported by probing experiments — but cannot be formally proven; deep learning is highly empirical','It is false — all heads converge to computing the same attention pattern during training','It applies only to encoder models like BERT, not decoder models like GPT'],
-   ans:1,exp:'✅ Prof. explicitly qualified this: "Deep learning is highly empirical: if it works, it works. We hypothesize that heads specialize — one may track subject-verb agreement, another co-reference — but we cannot formally prove it." Probing experiments suggest specialization, but it is post-hoc observation, not a design guarantee. The benefit we CAN state definitively: heads compute in parallel (GPU-efficient) and cover different embedding subspaces.'},
+   ans:1,exp:'✅ The lecture explicitly qualified this: "Deep learning is highly empirical: if it works, it works. We hypothesize that heads specialize — one may track subject-verb agreement, another co-reference — but we cannot formally prove it." Probing experiments suggest specialization, but it is post-hoc observation, not a design guarantee. The benefit we CAN state definitively: heads compute in parallel (GPU-efficient) and cover different embedding subspaces.'},
   {q:'Why does the transformer architecture require positional encoding?',
    opts:['Positional encoding replaces the embedding matrix for sequences longer than 512 tokens','Self-attention is permutation-invariant — without positional information, "the cat chased the dog" and "the dog chased the cat" produce identical attention scores; positional encoding adds sequence order information','Positional encoding is needed only for encoder models; GPT-style decoders don\'t use it','Positional encoding prevents gradient vanishing in deep stacks of transformer blocks'],
    ans:1,exp:'✅ Self-attention computes score(i,j) based on token content (embeddings), not token positions. Swapping "cat" and "dog" changes their positions but not their embeddings, so all pairwise dot products remain identical — the model cannot distinguish the two sentences. Positional encoding adds a position-dependent signal to each token\'s embedding before the first transformer block, giving the model the ability to track order.'},

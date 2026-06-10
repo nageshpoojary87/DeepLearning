@@ -165,7 +165,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
         <tr><td>2018–present</td><td>Thumbs up / thumbs down (now 3 levels)</td><td>Much cleaner signal — "did you like it?" is a simpler, more reliable judgment</td></tr>
       </tbody>
     </table>
-    <p><strong>Prof.'s point:</strong> Humans are <em>much</em> better at making relative comparisons (A is better than B) than at absolute rating (this deserves 7/10). The RLHF preference collection is designed around this human cognitive strength. Even Netflix's engineers figured this out — ML researchers just applied the same insight to LLM fine-tuning.</p>
+    <p><strong>Key point:</strong> Humans are <em>much</em> better at making relative comparisons (A is better than B) than at absolute rating (this deserves 7/10). The RLHF preference collection is designed around this human cognitive strength. Even Netflix's engineers figured this out — ML researchers just applied the same insight to LLM fine-tuning.</p>
   </div>
 
   <div class="kfact"><strong>RLHF pipeline (6 steps):</strong> (1) Small SFT dataset. (2) Generate multiple outputs per prompt via stochastic sampling. (3) Humans compare outputs and pick better. (4) Train reward model on preference pairs. (5) Reward model replaces human annotator at scale. (6) PPO or GRPO updates LLM weights to maximize reward model scores.</div>
@@ -246,7 +246,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 
   <div class="tbox">
     <div class="tbox-title">The Passbook Analogy for Context Engineering</div>
-    <p>Prof. Subramani's analogy: <em>"If you ask your personal assistant to update your passbook, that's a vague instruction. They also need: which bank, which branch location, your account number, your customer ID, the current balance — that's the context."</em></p>
+    <p>An analogy: <em>"If you ask your personal assistant to update your passbook, that's a vague instruction. They also need: which bank, which branch location, your account number, your customer ID, the current balance — that's the context."</em></p>
     <p>Instructions alone are insufficient. The model needs BOTH: the right instruction (how to do the task) AND the right context (the information needed to do it correctly). Context engineering is the discipline of providing both optimally.</p>
     <p><strong>Two main patterns for sourcing context:</strong></p>
     <table class="compare-table">
@@ -276,7 +276,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 
   <div class="tbox">
     <div class="tbox-title">The Hot Dog Problem: Why Sparse Retrieval Isn't Enough</div>
-    <p>Prof.'s exact example: <em>"If I search for 'brown coloured dog,' I don't want 'hot dog' to get retrieved. Hot dog is a completely different concept. But term-based retrieval would return it because 'dog' appears in both."</em></p>
+    <p>Example: <em>"If I search for 'brown coloured dog,' I don't want 'hot dog' to get retrieved. Hot dog is a completely different concept. But term-based retrieval would return it because 'dog' appears in both."</em></p>
     <p><strong>Sparse retrieval (BM25/TF-IDF):</strong> Matches on exact terms. "dog" in "brown coloured dog" matches "dog" in "hot dog." This is a fundamental polysemy failure — same word, completely different meaning.</p>
     <p><strong>Dense retrieval (embeddings):</strong> Embed "brown coloured dog" → vector in animal/pet semantic region. Embed "hot dog" → vector in food/cuisine region. Cosine similarity correctly separates them. Semantic meaning is preserved in the vector representation.</p>
     <p>This is why IR moved from pure BM25 to hybrid retrieval: BM25 for precision on exact terms (product codes, proper names, numbers), dense for semantic flexibility (paraphrases, synonyms, cross-lingual).</p>
@@ -314,7 +314,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 
   <div class="tbox">
     <div class="tbox-title">JEE Mains Analogy for Reciprocal Rank Fusion (RRF)</div>
-    <p>Prof. used JEE Mains percentile scoring to explain RRF. In JEE Mains across multiple exam sessions, different sessions have different difficulty. You cannot directly compare raw scores (80/100 in Session 1 vs 75/100 in Session 2). Instead, <strong>percentile ranks</strong> are used: your position relative to everyone in your session. This normalizes across sessions.</p>
+    <p>JEE Mains percentile scoring to explain RRF. In JEE Mains across multiple exam sessions, different sessions have different difficulty. You cannot directly compare raw scores (80/100 in Session 1 vs 75/100 in Session 2). Instead, <strong>percentile ranks</strong> are used: your position relative to everyone in your session. This normalizes across sessions.</p>
     <p>RRF works similarly: BM25 gives a ranked list based on term frequency. Vector DB gives a different ranked list based on semantic similarity. You cannot directly compare their raw scores (BM25 uses IDF-weighted counts; vector DB uses cosine similarity fractions). RRF formula: for each document, sum <strong>1/(rank_in_list + k)</strong> across all lists. This normalized rank-based fusion merges the two lists fairly — a document that ranks #3 in BM25 and #7 in dense gets a better combined score than one that ranks #1 in only one list.</p>
     <div class="formula-box">RRF score = Σ 1 / (rank_in_list + k) &nbsp;&nbsp; (k = 60 by default)</div>
     <p>Empirically, RRF improves context recall by <strong>10–30%</strong> over either method alone. It is now the production standard for RAG.</p>
@@ -420,12 +420,12 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
         <tr><td>2023+</td><td>Agentic RAG: agent decides what to retrieve, when to retrieve, and how many hops</td></tr>
       </tbody>
     </table>
-    <p><strong>Prof.'s observation:</strong> "Information retrieval has been around for at least 100 years. The first retrieval system was described in 1920. The core idea hasn't changed: rank documents based on how relevant they are to a given query." Modern RAG is IR applied at LLM inference time — with better embeddings, but the same fundamental problem.</p>
+    <p><strong>Key observation:</strong> "Information retrieval has been around for at least 100 years. The first retrieval system was described in 1920. The core idea hasn't changed: rank documents based on how relevant they are to a given query." Modern RAG is IR applied at LLM inference time — with better embeddings, but the same fundamental problem.</p>
   </div>
 
   <div class="tbox">
     <div class="tbox-title">When Naive RAG Was Overkill: The Leave Application Case</div>
-    <p>Prof. shared a case where a student implemented naive RAG for an employee leave application system. The queries were things like "how to apply for casual leave" and the documents were HR policy PDFs. <strong>This was overkill.</strong></p>
+    <p>A case was shared where a student implemented naive RAG for an employee leave application system. The queries were things like "how to apply for casual leave" and the documents were HR policy PDFs. <strong>This was overkill.</strong></p>
     <p>All queries and documents shared the same HR vocabulary ("leave," "application," "approval," "policy," "days"). There was no semantic gap — users and documents used the same words. A well-implemented Elasticsearch BM25 search would have achieved the same results at 10% of the complexity. The lesson: <em>choose the right tool for the job</em>. Semantic RAG shines when there is a vocabulary mismatch between queries and documents. Don't apply it blindly.</p>
     <p><strong>Federated learning note:</strong> If asked whether federated learning changes the ML concepts here — no. Federated learning is a systems/engineering concern (where data is stored, how operations are distributed). The core ML, loss functions, and algorithms are identical. It is implementation detail, not deep learning theory.</p>
   </div>
@@ -443,7 +443,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
   </div>
 </div>
 
-<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 8 (Thursday) · May 28<br>Prof. Deepak Subramani · IISc Bengaluru · 6 Quizzes · 36 Questions</footer>
+<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 8 (Thursday) · May 28<br>IISc Bengaluru · 6 Quizzes · 36 Questions</footer>
 
 <script>
 window.addEventListener('scroll',function(){document.getElementById('pbar').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%'});
@@ -494,7 +494,7 @@ var QUIZZES=[null,
 {title:'RAG Architecture · Sparse vs Dense · Hot Dog Problem',qs:[
   {q:'The "passbook analogy" for context engineering illustrates:',
    opts:['That bank passbooks can be used as training data for financial LLMs','The two-stage architecture of RAG: retriever (passbook lookup) and generator (bank teller)','That the model needs BOTH good instructions AND the relevant context — "update the passbook" requires knowing which bank, account number, location, and balance','That personal assistants should use RAG to answer questions about bank accounts'],
-   ans:2,exp:'✅ Prof.: "If you ask your personal assistant to update your passbook, that\'s a vague instruction. They also need: which bank, location, account number, customer details — that\'s the context." The passbook example shows that instructions alone are insufficient. Context engineering = designing both the instruction component AND the information component of the input to the LLM.'},
+   ans:2,exp:'✅ "If you ask your personal assistant to update your passbook, that\'s a vague instruction. They also need: which bank, location, account number, customer details — that\'s the context." The passbook example shows that instructions alone are insufficient. Context engineering = designing both the instruction component AND the information component of the input to the LLM.'},
   {q:'Why is putting the entire enterprise knowledge base directly into the LLM context window impossible?',
    opts:['Context windows have a maximum size of exactly 4096 tokens','Enterprise databases are always stored in proprietary formats incompatible with LLM tokenizers','A large knowledge base might have trillions of tokens, and attention complexity is O(n²) — trillions² attention operations is computationally impossible','LLMs cannot process text longer than the pre-training sequence length'],
    ans:2,exp:'✅ Attention complexity O(n²): for n=30 trillion tokens, you need 30T² ≈ 900 septillion (9×10²³) attention scores — orders of magnitude beyond any feasible computation. Even the most advanced LLMs (128K context) can process ~100K tokens. RAG solves this by retrieving only the relevant subset (typically 5-20 chunks = thousands of tokens) rather than the full database.'},
@@ -509,7 +509,7 @@ var QUIZZES=[null,
    ans:2,exp:'✅ A good embedding model places semantically similar text near each other in the vector space: "car" and "automobile" → close vectors. "happy" and "joyful" → close vectors. Cross-lingual: "dog" (English) and "perro" (Spanish) → close vectors. BM25 works on exact term overlap — "car" does not match "automobile." Dense retrieval bridges the vocabulary gap between how users phrase queries and how documents are written.'},
   {q:'The two main patterns for context engineering (providing context to an LLM) are:',
    opts:['Pre-training (bake knowledge into weights) and SFT (update weights with new knowledge)','System prompt and user prompt — the two components of every LLM API call','RAG (retrieve relevant chunks from external memory) and Agents (use tools to dynamically perceive, plan, and gather context)','In-context learning (few-shot examples) and fine-tuning (weight updates)'],
-   ans:2,exp:'✅ Prof. identified two dominant patterns: (1) RAG — retrieve from a pre-indexed external memory; good for static knowledge bases. (2) Agents — the LLM uses tools (web search, code execution, API calls) to dynamically gather the context it needs; good for real-time or multi-step tasks. Both operate WITHOUT modifying model weights — they are inference-time context provision strategies.'}
+   ans:2,exp:'✅ the instructor identified two dominant patterns: (1) RAG — retrieve from a pre-indexed external memory; good for static knowledge bases. (2) Agents — the LLM uses tools (web search, code execution, API calls) to dynamically gather the context it needs; good for real-time or multi-step tasks. Both operate WITHOUT modifying model weights — they are inference-time context provision strategies.'}
 ]},
 /* ===== QUIZ 4 ===== */
 {title:'Hybrid RAG · RRF · HyDE · Multi-hop · Production Stack',qs:[
@@ -524,7 +524,7 @@ var QUIZZES=[null,
    ans:2,exp:'✅ Naive RAG: one retrieval step → generate immediately. For simple questions this works. For complex questions ("What regulations govern the contractor who built building X where accident Y happened?"), you need: retrieve building owner → follow reference to contractor → retrieve contractor regulations → synthesize. Naive RAG stops at step 1. Agentic RAG follows the chain — just like navigating a multi-department government process.'},
   {q:'The recommended production-standard RAG stack from the lecture is:',
    opts:['FAISS + OpenAI Embeddings','Chroma + HuggingFace + BM25','Weaviate + Cohere Rerank (or Pinecone + Cohere)','Milvus + Annoy + TF-IDF'],
-   ans:2,exp:'✅ Prof.: "Weaviate + Cohere Rerank = production standard." Weaviate natively supports hybrid search (BM25 + HNSW vector search + RRF fusion built-in). Cohere Rerank provides state-of-the-art cross-encoder reranking. Pinecone + Cohere is also production-grade. Chroma = for learning/tutorials. FAISS = for offline billion-scale indices, not an end-to-end RAG product.'},
+   ans:2,exp:'✅ "Weaviate + Cohere Rerank = production standard." Weaviate natively supports hybrid search (BM25 + HNSW vector search + RRF fusion built-in). Cohere Rerank provides state-of-the-art cross-encoder reranking. Pinecone + Cohere is also production-grade. Chroma = for learning/tutorials. FAISS = for offline billion-scale indices, not an end-to-end RAG product.'},
   {q:'Query rewriting in RAG improves retrieval quality because:',
    opts:['Shorter queries match more documents by reducing specificity','It adds metadata tags to queries for better filter matching in vector databases','Vague or context-dependent queries like "What did the second paper say?" are rewritten to explicit, self-contained queries like "What does [Paper Title] say about X?" — dramatically improving vocabulary match with indexed documents','It removes stop words that would otherwise confuse BM25 scoring'],
    ans:2,exp:'✅ User queries in multi-turn conversations often reference prior context: "What was the limitation mentioned?" The word "limitation" exists in the document, but the pronoun-heavy phrasing doesn\'t clearly identify WHICH paper. Query rewriting: LLM + conversation history → "What limitation does [Paper X] on transformer attention describe?" This explicit, self-contained query matches the document content much more reliably in both BM25 and dense search.'},
@@ -560,7 +560,7 @@ var QUIZZES=[null,
    ans:2,exp:'✅ TF-IDF problem: a 10K-word document mentioning "attention" 50 times scores higher than a 200-word abstract mentioning it 10 times. Not necessarily more relevant. BM25 fix: (1) document-length normalization — score adjusted by document length vs average length. (2) TF saturation — each additional mention of a term contributes less (logarithmic saturation). Result: more balanced, reliable scoring. BM25 has been the backbone of enterprise search for 25+ years.'},
   {q:'Information retrieval as a scientific field dates back to approximately:',
    opts:['The 1970s with the development of UNIX and early database systems','The 1950s with the emergence of electronic computers','1920 — the first retrieval system was described then; the core idea (rank documents by relevance to query) has not fundamentally changed in 100 years','The year 2000 with the launch of Google Search and PageRank'],
-   ans:2,exp:'✅ Prof.: "Information retrieval has been around for at least 100 years. The first retrieval system was described in 1920." TF-IDF was formalized in the 1970s. BM25 iterated 1980-1997. Modern neural/dense retrieval arrived post-2017 with transformers. RAG (Lewis et al.) was formalized in 2020. The fundamental problem — rank documents by query relevance — has not changed. Modern RAG inherits a century of IR science.'},
+   ans:2,exp:'✅ "Information retrieval has been around for at least 100 years. The first retrieval system was described in 1920." TF-IDF was formalized in the 1970s. BM25 iterated 1980-1997. Modern neural/dense retrieval arrived post-2017 with transformers. RAG (Lewis et al.) was formalized in 2020. The fundamental problem — rank documents by query relevance — has not changed. Modern RAG inherits a century of IR science.'},
   {q:'Why could some early naive RAG applications (like employee leave policy chatbots) have been replaced by simple Elasticsearch?',
    opts:['Elasticsearch is always more accurate than vector search','RAG is unnecessary for all HR applications by definition','When query and document vocabulary overlap well (users search with the same words that appear in the documents), exact term matching (BM25) achieves the same results without the complexity of embedding models, vector databases, and chunking strategies','Elasticsearch is cheaper to host than vector databases'],
    ans:2,exp:'✅ Employee queries: "how to apply for casual leave," "leave approval process." HR policy documents: "casual leave application procedure," "leave approval by manager." These share vocabulary — no semantic gap. BM25 exact term matching retrieves the correct sections perfectly. Semantic/dense retrieval adds: embedding models, GPU inference, vector databases, chunking decisions, cosine similarity — all for no accuracy benefit when vocabulary matches. Choose the right tool.'},
@@ -572,7 +572,7 @@ var QUIZZES=[null,
    ans:2,exp:'✅ Cost argument: frontier model pre-training ≈ $500M+, weeks of compute. Full fine-tuning on a large knowledge base costs comparable to training a new model. Enterprise knowledge changes daily. You cannot afford to retrain on every update. RAG updates: modify the vector database (ingest new documents, delete outdated ones) — zero model retraining. The knowledge is stored externally and retrieved at inference time, not baked into weights.'},
   {q:'Context engineering, as described in the lecture, is best understood as:',
    opts:['The practice of writing system prompts with careful word choice to maximize model compliance','A technique to compress long documents before inserting them into the context window','The discipline of providing the RIGHT information AND the RIGHT instructions to the LLM at inference time — with RAG and Agents as the two primary patterns for sourcing that information; sufficient for 99.99% of use cases without any fine-tuning','A method for caching LLM responses to reduce repeated API calls and costs'],
-   ans:2,exp:'✅ Prof.: "Frontier models are enough to develop the application layer through context engineering for 99.99% of tasks." Context engineering = design both what instructions go into the system prompt AND what information is provided at inference time (via RAG retrieval or agent tool calls). The model checkpoint stays fixed; you only engineer the context. Fine-tuning is reserved for the rare 0.01% of cases where context engineering is genuinely insufficient.'}
+   ans:2,exp:'✅ "Frontier models are enough to develop the application layer through context engineering for 99.99% of tasks." Context engineering = design both what instructions go into the system prompt AND what information is provided at inference time (via RAG retrieval or agent tool calls). The model checkpoint stays fixed; you only engineer the context. Fine-tuning is reserved for the rare 0.01% of cases where context engineering is genuinely insufficient.'}
 ]}
 ];
 var qState={};for(var qi=1;qi<=6;qi++)qState[qi]={answered:0,correct:0,done:[]};

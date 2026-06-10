@@ -154,7 +154,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
     <div class="tbox-title">The USB-C Analogy</div>
     <p>Before USB-C: laptops had proprietary charging connectors. MacBook charger ≠ Dell charger ≠ Lenovo charger. You needed 3 different cables in your bag. USB-C became the universal interface — any charger, any laptop, one cable.</p>
     <p><strong>Before MCP:</strong> Each agent contained custom code for each tool it needed. Claude + Weather API = custom integration. Claude + Database = different custom integration. GPT-4 + Weather API = yet another integration.</p>
-    <p><strong>With MCP:</strong> Any MCP-compliant agent can connect to any MCP-compliant tool server. Zero custom wiring. Prof.: <em>"USB-C became the de facto standard. Similarly, MCP is becoming the USB-C port of AI — one universal interface for agent-tool communication."</em></p>
+    <p><strong>With MCP:</strong> Any MCP-compliant agent can connect to any MCP-compliant tool server. Zero custom wiring. <em>"USB-C became the de facto standard. Similarly, MCP is becoming the USB-C port of AI — one universal interface for agent-tool communication."</em></p>
   </div>
 
   <div class="tbox">
@@ -265,7 +265,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
       </tbody>
     </table>
     <p><strong>The unified vision:</strong> <em>"Build with any ADK (SDK), equip with MCP, talk to each other using A2A."</em> Each layer has its job: your SDK defines how your agent thinks, MCP defines how it uses tools, A2A defines how it communicates with other agents from different ecosystems.</p>
-    <p><strong>Why A2A is slow to adopt:</strong> Prof.: "If you consider an agent as a tool sitting on a server, then MCP is enough. Maybe that's why A2A isn't picking up as well." If Agent B can be wrapped as an MCP tool that Agent A calls via MCP, you don't need a separate agent-to-agent protocol for most use cases.</p>
+    <p><strong>Why A2A is slow to adopt:</strong> "If you consider an agent as a tool sitting on a server, then MCP is enough. Maybe that's why A2A isn't picking up as well." If Agent B can be wrapped as an MCP tool that Agent A calls via MCP, you don't need a separate agent-to-agent protocol for most use cases.</p>
   </div>
 </section>
 
@@ -287,7 +287,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 
   <div class="tbox">
     <div class="tbox-title">The 3 Required Components of Every Agent</div>
-    <p>Prof.: <em>"No matter what framework you use — LangGraph, AutoGPT, Claude Agents SDK — every agent has exactly these three things."</em></p>
+    <p><em>"No matter what framework you use — LangGraph, AutoGPT, Claude Agents SDK — every agent has exactly these three things."</em></p>
     <ol class="step-list">
       <li><strong>Tool Definitions:</strong> What the LLM sees — JSON schema describing each tool's name, description, and input parameters. This is what makes the LLM "aware" of available tools. Without this, the LLM cannot call tools.</li>
       <li><strong>Tool Implementations:</strong> What actually runs — the real Python/JS functions containing business logic. Calls real APIs, reads real databases, writes real files. Hidden from the LLM.</li>
@@ -327,7 +327,7 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
         <tr><td>3. Prompt Engineering</td><td>System prompt: "Always call get_menu first and use the drink name exactly as shown"</td><td>No code changes; LLM resolves the ambiguity itself</td><td>Depends on model capability</td></tr>
       </tbody>
     </table>
-    <p>Prof.: <em>"Approach 3 offloads the ambiguity resolution to the LLM itself. The model sees 'Iced Latte' in the menu and uses that exact name when calling check_inventory."</em> This is the modern approach: before adding code complexity, consider whether the capable LLM can handle the ambiguity through its instructions.</p>
+    <p><em>"Approach 3 offloads the ambiguity resolution to the LLM itself. The model sees 'Iced Latte' in the menu and uses that exact name when calling check_inventory."</em> This is the modern approach: before adding code complexity, consider whether the capable LLM can handle the ambiguity through its instructions.</p>
   </div>
 </section>
 
@@ -419,7 +419,7 @@ mcp = FastMCP(<span class="st">"barista-server"</span>)
         <tr><td>2025+</td><td>Harness Engineering</td><td>Design the scaffold around the LLM: tool routing, state management, error handling, observation loops, multi-agent coordination</td><td style="color:var(--a1)">Current frontier</td></tr>
       </tbody>
     </table>
-    <p>Prof.: <em>"Prompt engineering as a field does not exist anymore. It is ONLY context engineering and harness engineering."</em></p>
+    <p><em>"Prompt engineering as a field does not exist anymore. It is ONLY context engineering and harness engineering."</em></p>
   </div>
 
   <div class="tbox">
@@ -433,12 +433,12 @@ mcp = FastMCP(<span class="st">"barista-server"</span>)
         <tr><td>Fan-Out</td><td>Inventory Agent + Nutrition Agent start simultaneously → both write partial results to state → Merge node → Billing Agent. Parallel execution at agent level.</td></tr>
       </tbody>
     </table>
-    <p>Prof. on LangGraph: <em>"Many developers don't like LangGraph — they believe the SDK alone gives more control. I also believe that. But LangGraph makes orchestration explicit and visual — useful for teams."</em> Valid engineering trade-off between flexibility (raw SDK) and explicitness (LangGraph).</p>
+    <p>On LangGraph: <em>"Many developers don't like LangGraph — they believe the SDK alone gives more control. I also believe that. But LangGraph makes orchestration explicit and visual — useful for teams."</em> Valid engineering trade-off between flexibility (raw SDK) and explicitness (LangGraph).</p>
   </div>
 
   <div class="tbox">
     <div class="tbox-title">SDD Anti-Pattern: Vibe Coding Then Retroactive Spec</div>
-    <p>Prof. reviewed a student's GitHub commit history and identified this pattern:</p>
+    <p>The lecture reviewed a student's GitHub commit history and identified this pattern:</p>
     <table class="compare-table">
       <thead><tr><th>Student action</th><th>Quality</th><th>Why it's wrong</th></tr></thead>
       <tbody>
@@ -447,10 +447,10 @@ mcp = FastMCP(<span class="st">"barista-server"</span>)
         <tr><td>Spec → Plan → Implement → Verify</td><td style="color:var(--a1)">CORRECT</td><td>True SDD: spec forces structured thinking before any implementation</td></tr>
       </tbody>
     </table>
-    <p>Prof.: <em>"Try to avoid the pattern of vibing and then updating spec just to satisfy the course requirement. It doesn't help you."</em> The value of SDD is forcing you to think through requirements BEFORE building, not documenting what was already built.</p>
+    <p><em>"Try to avoid the pattern of vibing and then updating spec just to satisfy the course requirement. It doesn't help you."</em> The value of SDD is forcing you to think through requirements BEFORE building, not documenting what was already built.</p>
   </div>
 
-  <div class="highlight">"Build with any ADK, equip with MCP, talk to each other using A2A." — Prof. Subramani. Each layer is independent: your framework choice (ADK) is decoupled from your tool interface (MCP) which is decoupled from your inter-agent communication (A2A).</div>
+  <div class="highlight">"Build with any ADK, equip with MCP, talk to each other using A2A." — the instructor. Each layer is independent: your framework choice (ADK) is decoupled from your tool interface (MCP) which is decoupled from your inter-agent communication (A2A).</div>
 </section>
 
 <div class="quizsec" id="quiz6">
@@ -462,7 +462,7 @@ mcp = FastMCP(<span class="st">"barista-server"</span>)
   </div>
 </div>
 
-<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 10 (Thursday) · June 4<br>Prof. Deepak Subramani · IISc Bengaluru · 6 Quizzes · 36 Questions</footer>
+<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 10 (Thursday) · June 4<br>IISc Bengaluru · 6 Quizzes · 36 Questions</footer>
 
 <script>
 window.addEventListener('scroll',function(){document.getElementById('pbar').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%'});
@@ -474,7 +474,7 @@ var QUIZZES=[null,
    ans:2,exp:'✅ Without MCP: N agents × M tools = N×M custom integrations. 10 × 100 = 1,000. Each pair requires custom code: schema writing, routing, serialization. When any tool updates its API, every agent that uses it must update its integration. With MCP: N + M = 110. Each agent implements MCP client once; each tool implements MCP server once.'},
   {q:'The USB-C analogy for MCP means:',
    opts:['MCP uses USB-C hardware connectors for physical AI chip connection','MCP transfers data at USB-C SuperSpeed rates','Just as USB-C is a universal hardware interface (any charger works with any laptop), MCP is a universal software interface — any MCP-compliant agent can connect to any MCP-compliant tool, zero custom wiring','MCP was developed by the USB Implementers Forum alongside USB-C'],
-   ans:2,exp:'✅ USB-C solved connector fragmentation: one interface for all devices. MCP solves integration fragmentation: one interface for all agent-tool connections. Before USB-C: 5 different charger cables. Before MCP: 5 agents × 100 tools = 500 custom integrations. After both: one standard, universal connectivity. Prof.: "MCP is becoming the USB-C port of AI."'},
+   ans:2,exp:'✅ USB-C solved connector fragmentation: one interface for all devices. MCP solves integration fragmentation: one interface for all agent-tool connections. Before USB-C: 5 different charger cables. Before MCP: 5 agents × 100 tools = 500 custom integrations. After both: one standard, universal connectivity. "MCP is becoming the USB-C port of AI."'},
   {q:'The THREE primitives exposed by an MCP server are:',
    opts:['Input, Processing, Output','Models, Data, Compute','Tools (executable functions), Resources (readable data), Prompts (reusable prompt templates from tool provider)','Agents, Tasks, Memory'],
    ans:2,exp:'✅ MCP three primitives: (1) Tools — callable functions (search, compute, place_order). The LLM generates a tool call; the harness executes. (2) Resources — read-only data access (files, database rows, API responses). (3) Prompts — reusable prompt templates the tool developer knows work well with their tools. The tool developer\'s expertise is surfaced to all clients.'},
@@ -520,7 +520,7 @@ var QUIZZES=[null,
   {q:'The A2A Canonical Data Model (Layer 1) is "protocol-agnostic" and "expressed as protocol buffers." This means:',
    opts:['A2A uses Google Protocol Buffers exclusively — incompatible with JSON systems','Layer 1 defines the core data structures (task, message, agent card, artifact) independently of how they are transmitted — the same data model works whether you use JSON-RPC, gRPC, or HTTP REST in Layer 3','Layer 1 requires Protocol Buffer compilation tools before A2A can be used','A2A Layer 1 replaces JSON entirely with binary protocol buffer encoding'],
    ans:1,exp:'✅ The layered architecture is the key design: Layer 1 (data model) is independent of Layer 3 (transport). You define: what is a task? what is an agent card? what is an artifact? These definitions are the same regardless of whether you transmit them via JSON-RPC over HTTP or gRPC binary protocol. This enables interoperability: systems using different transports can still understand each other\'s data structures.'},
-  {q:'Prof. Subramani explains that A2A adoption is slow because "maybe agents can be defined as MCP tools." What does this mean?',
+  {q:'the instructor explains that A2A adoption is slow because "maybe agents can be defined as MCP tools." What does this mean?',
    opts:['A2A requires more hardware resources than MCP, making adoption slow','A2A documentation is harder to understand than MCP documentation','If Agent B exposes its capabilities as an MCP tool server, then Agent A can communicate with Agent B via MCP (tool call) — making a separate agent-to-agent protocol unnecessary for many use cases','A2A and MCP are incompatible, so adopting one prevents using the other'],
    ans:2,exp:'✅ The observation: an "agent" is ultimately something that receives a message and returns a result. If you wrap Agent B as an MCP server where "send_message_to_agent_B" is a tool, then Agent A can "communicate" with Agent B via a standard MCP tool call. No separate A2A protocol needed. This blurs the agent/tool distinction and may explain why A2A hasn\'t achieved the same adoption as MCP.'},
   {q:'The three A2A Abstract Operations layers (Layer 2) include send_message. What other operations are defined?',
@@ -534,7 +534,7 @@ var QUIZZES=[null,
 {title:'Agent Loop · 3 Stop Reasons · 3 Components · Drink Name Bug',qs:[
   {q:'Every AI agent, regardless of framework, requires exactly THREE components. Which set is correct?',
    opts:['System prompt, temperature setting, and max_tokens limit','Training data, validation data, and test data','Tool definitions (what the LLM sees — schemas), tool implementations (what actually runs — business logic), and the agent loop (while loop orchestrating LLM calls and tool execution)','Input layer, hidden layers, and output layer'],
-   ans:2,exp:'✅ Prof.: "No matter what framework you use — LangGraph, AutoGPT, Claude Agents SDK — every agent has exactly these three things." (1) Tool definitions: JSON schemas the LLM reads to understand what tools exist and how to call them. (2) Tool implementations: the real Python/JS functions with business logic. The LLM never sees this code. (3) The agent loop: the while loop that calls the LLM and executes tools until end_turn.'},
+   ans:2,exp:'✅ "No matter what framework you use — LangGraph, AutoGPT, Claude Agents SDK — every agent has exactly these three things." (1) Tool definitions: JSON schemas the LLM reads to understand what tools exist and how to call them. (2) Tool implementations: the real Python/JS functions with business logic. The LLM never sees this code. (3) The agent loop: the while loop that calls the LLM and executes tools until end_turn.'},
   {q:'When the LLM returns stop_reason = "end_turn", the correct harness action is:',
    opts:['Call the LLM one more time to verify the response is complete','Execute any pending tool calls that haven\'t been run yet','RETURN the final response — the LLM has decided it has a complete answer and no more tool calls are needed; exit the while loop','Log the response for training data and then return it'],
    ans:2,exp:'✅ Three stop reasons and their actions: end_turn → return response (done). tool_use → execute tool(s), append result(s), call LLM again (continue). max_tokens → handle gracefully (summarize context or return partial). end_turn is the success terminal state — the LLM has gathered all necessary information and has generated its final answer. The loop exits.'},
@@ -558,7 +558,7 @@ var QUIZZES=[null,
    ans:2,exp:'✅ Three things: (1) Registration — the function appears in list_tools() so any MCP client discovers it. (2) Schema generation — Python type hints (str, int, Optional[str], List[str]) automatically become the JSON schema that tells the LLM what parameters to pass. No manual JSON Schema writing. (3) Description generation — the function\'s docstring becomes the tool description the LLM reads to decide when to call it.'},
   {q:'When migrating from manual tool dispatch (dispatch_tool() with if/elif chains) to FastMCP, what is the ONE thing that does NOT change?',
    opts:['The tool description strings — these must still be written manually with FastMCP','The if/elif routing logic — FastMCP requires the same routing code','The BUSINESS LOGIC inside the tool functions — only the transport and schema layers change; the actual Python functions that query databases, call APIs, or read files are untouched','The serialization code — json.dumps() is still required when returning results'],
-   ans:2,exp:'✅ Prof.: "MCP only changes the transport and schema generation layer, not what tools you actually call — business logic stays identical." The Python function check_inventory(drink: str) that checks whether a drink is in stock stays exactly the same code whether called via manual dispatch or via @mcp.tool. This is a key adoption advantage: zero refactoring of business logic required.'},
+   ans:2,exp:'✅ "MCP only changes the transport and schema generation layer, not what tools you actually call — business logic stays identical." The Python function check_inventory(drink: str) that checks whether a drink is in stock stays exactly the same code whether called via manual dispatch or via @mcp.tool. This is a key adoption advantage: zero refactoring of business logic required.'},
   {q:'Dynamic Tool Broadcasting in production means:',
    opts:['Broadcasting tool update notifications to all connected clients when new tools are deployed','Using the MCP broadcasting protocol to send tool results to multiple agents simultaneously','Dynamically EXPOSING only RELEVANT tools to the LLM per request — rather than always exposing all 20+ tools, expose only the 3-5 relevant ones for the current task — saving tokens and improving decision quality','Automatically distributing tool calls across multiple tool servers for load balancing'],
    ans:2,exp:'✅ Tool descriptions consume context tokens. If you always expose all 20 tools to the LLM, 17 irrelevant descriptions eat tokens and add noise. Dynamic tool broadcasting: for a customer query about drinks, expose menu + inventory + allergy tools (3 tools). For a staff management query, expose staff + scheduling + reporting tools (different 3 tools). The LLM makes better decisions with fewer, more relevant tools — and costs fewer tokens.'},
@@ -580,15 +580,15 @@ var QUIZZES=[null,
   {q:'The Fan-Out production pattern in LangGraph means:',
    opts:['Broadcasting agent responses to multiple users simultaneously','Scaling the agent horizontally across multiple servers','SENDING THE SAME ORDER INPUT to multiple INDEPENDENT agents simultaneously — Inventory Agent + Nutrition Agent start together → both write results to shared state → Merge node → Billing Agent proceeds with complete information; reduces total latency','Distributing the LLM computation across multiple GPUs'],
    ans:2,exp:'✅ Fan-Out = parallelization at the agent level. Example: customer places order → simultaneously: Inventory Agent checks stock (writes {in_stock: true} to state), Nutrition Agent computes calories (writes {calories: 180} to state). Since these are independent, they run in parallel. A merge/condition node waits for both, then billing agent proceeds. Without fan-out: sequential total_time = inventory_time + nutrition_time. With fan-out: max(inventory_time, nutrition_time).'},
-  {q:'Prof. Subramani states "Prompt engineering as a field does not exist anymore" in 2026. What has replaced it?',
+  {q:'the instructor states "Prompt engineering as a field does not exist anymore" in 2026. What has replaced it?',
    opts:['Model fine-tuning engineering — the real skill is in curating training data','Retrieval engineering — all problems solved by better search and RAG','CONTEXT ENGINEERING (managing what information the LLM has access to) and HARNESS ENGINEERING (designing the scaffold: routing, state management, error handling, observation loops) — the frontier shifted from crafting word sequences to building robust execution infrastructure','Neural architecture search — designing better model architectures'],
-   ans:2,exp:'✅ Evolution: Prompt Engineering (2022-23) — craft specific word sequences to coax weak models. Context Engineering (2024) — manage retrieved context, conversation history, structured instructions — what information the LLM has. Harness Engineering (2025+) — build the infrastructure: tool routing, multi-agent coordination, state management, error recovery, observation loops. Prof.: "It is ONLY context engineering and harness engineering."'},
+   ans:2,exp:'✅ Evolution: Prompt Engineering (2022-23) — craft specific word sequences to coax weak models. Context Engineering (2024) — manage retrieved context, conversation history, structured instructions — what information the LLM has. Harness Engineering (2025+) — build the infrastructure: tool routing, multi-agent coordination, state management, error recovery, observation loops. "It is ONLY context engineering and harness engineering."'},
   {q:'The SDD (Specification-Driven Development) anti-pattern identified from student GitHub is:',
    opts:['Writing specs in Markdown instead of formal UML notation','Using automated tests instead of manual code review','VIBE CODING first (writing code without a spec), then retroactively updating the spec to match what was built — this treats spec as documentation of what was built, not as a driver for what should be built','Writing specs that are too detailed, leaving no room for creative implementation'],
-   ans:2,exp:'✅ True SDD flow: SPEC → PLAN → IMPLEMENT → VERIFY. Anti-pattern: implement → "add to spec" after the fact. Prof. found students writing entries like "add it to spec" after their code was already working. This defeats SDD entirely — the spec\'s value is forcing structured thinking BEFORE building. Retroactive spec-writing is just documentation, not specification-driven development. Prof.: "It doesn\'t help you."'},
-  {q:'Prof. says "many developers don\'t like LangGraph — they believe the SDK alone gives more control." What is the trade-off he is acknowledging?',
+   ans:2,exp:'✅ True SDD flow: SPEC → PLAN → IMPLEMENT → VERIFY. Anti-pattern: implement → "add to spec" after the fact. Students were found to writing entries like "add it to spec" after their code was already working. This defeats SDD entirely — the spec\'s value is forcing structured thinking BEFORE building. Retroactive spec-writing is just documentation, not specification-driven development. "It doesn\'t help you."'},
+  {q:'the instructor says "many developers don\'t like LangGraph — they believe the SDK alone gives more control." What is the trade-off he is acknowledging?',
    opts:['LangGraph is slower than raw SDK due to graph traversal overhead','LangGraph only works with specific LLM providers','Raw SDK (e.g., Anthropic Python SDK) gives FULL PYTHON FLEXIBILITY for complex agent logic; LangGraph imposes a graph structure (nodes + edges + shared state) which constrains flexibility but makes orchestration EXPLICIT AND VISUALIZABLE for teams — both are valid choices','LangGraph requires more boilerplate code than raw SDK implementations'],
-   ans:2,exp:'✅ Trade-off: LangGraph makes orchestration explicit (you can visualize the workflow as a directed graph, debug node by node) but imposes structure (everything must fit nodes + conditional edges + shared state). Some complex agent logic is awkward to express as a graph. Raw SDK: full Python power, no imposed structure, but orchestration is implicit (you manage everything yourself). Prof.: "I also believe [SDK gives more control]. But LangGraph makes orchestration explicit and visual."'},
+   ans:2,exp:'✅ Trade-off: LangGraph makes orchestration explicit (you can visualize the workflow as a directed graph, debug node by node) but imposes structure (everything must fit nodes + conditional edges + shared state). Some complex agent logic is awkward to express as a graph. Raw SDK: full Python power, no imposed structure, but orchestration is implicit (you manage everything yourself). "I also believe [SDK gives more control]. But LangGraph makes orchestration explicit and visual."'},
   {q:'Agentic RAG is described as "state of the art" because it combines:',
    opts:['Vector search with relational database queries for hybrid data retrieval','Retrieval with fine-tuning for permanently updated model knowledge','RAG\'s context injection with Agent\'s dynamic decision-making — the agent DECIDES what to retrieve, WHEN to retrieve it, and can do MULTI-HOP retrieval (retrieve A → read A → determine need for B → retrieve B → synthesize) rather than one fixed retrieval step','Prompt caching with retrieval for faster average response times'],
    ans:2,exp:'✅ Standard RAG: query → retrieve top-K chunks → inject → generate. Fixed, single-hop, passive. Agentic RAG: the agent uses retrieval as a tool it calls strategically. It can: (1) retrieve initial context, (2) analyse gaps ("the document mentions regulation X but doesn\'t contain it"), (3) retrieve regulation X specifically, (4) cross-reference with original context. This multi-hop reasoning was impossible with fixed single-step RAG.'}
