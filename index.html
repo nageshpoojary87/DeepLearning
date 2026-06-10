@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +9,7 @@
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji','Segoe UI Symbol',sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden}
 
-/* â”€â”€ HERO â”€â”€ */
+/* -- HERO -- */
 #hero{min-height:56vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem;position:relative;overflow:hidden}
 #hero::before{content:'';position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(124,106,247,.13) 0%,transparent 68%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
 #hero::after{content:'';position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(107,212,144,.08) 0%,transparent 68%);bottom:0;right:20%;pointer-events:none}
@@ -24,13 +24,13 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,'App
 .hstat.s3{border-color:rgba(247,201,72,.35);color:var(--a4);background:rgba(247,201,72,.06)}
 .hstat.s4{border-color:rgba(78,205,196,.35);color:var(--a5);background:rgba(78,205,196,.06)}
 
-/* â”€â”€ GRID â”€â”€ */
+/* -- GRID -- */
 .grid-wrap{max-width:1060px;margin:0 auto;padding:3rem 2rem 5rem}
 .grid-label{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:1.4rem;padding-bottom:.7rem;border-bottom:1px solid var(--border)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.1rem}
 @media(max-width:500px){.grid{grid-template-columns:1fr}}
 
-/* â”€â”€ LECTURE CARD â”€â”€ */
+/* -- LECTURE CARD -- */
 .lcard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:.85rem;transition:all .25s;position:relative;overflow:hidden}
 .lcard::before{content:'';position:absolute;inset:0;border-radius:14px;opacity:0;transition:opacity .25s}
 .lcard:hover{transform:translateY(-4px);border-color:var(--accent, var(--a3))}
@@ -58,7 +58,7 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,'App
 .larrow{font-family:'Space Mono',monospace;font-size:.7rem;color:var(--accent,var(--a3));display:flex;align-items:center;gap:.35rem;margin-top:.1rem;opacity:.7;transition:opacity .2s}
 .lcard:hover .larrow{opacity:1}
 
-/* â”€â”€ FOOTER â”€â”€ */
+/* -- FOOTER -- */
 footer{text-align:center;padding:2.5rem 2rem;border-top:1px solid var(--border);font-family:'Space Mono',monospace;font-size:.65rem;color:var(--muted);line-height:2.2}
 </style>
 </head>
@@ -67,7 +67,7 @@ footer{text-align:center;padding:2.5rem 2rem;border-top:1px solid var(--border);
 <section id="hero">
   <div class="htag">DA 225o · IISc Bengaluru · Summer 2026</div>
   <h1 class="htitle">Deep<br><em>Learning</em></h1>
-  <p class="hsub"> · Interactive lecture quizzes with tutorials, worked examples, and instant feedback.</p>
+  <p class="hsub">Interactive lecture quizzes with tutorials, worked examples, and instant feedback.</p>
   <div class="hstats">
     <span class="hstat s2">10 Lectures</span>
     <span class="hstat s1">342 Questions</span>
@@ -151,7 +151,7 @@ footer{text-align:center;padding:2.5rem 2rem;border-top:1px solid var(--border);
         <span class="qcount">36 Qs</span>
       </div>
       <div class="lcard-title">Training Neural Networks &amp; Gradient Descent</div>
-      <div class="lcard-desc">MNIST parameter counting, cross-entropy loss, batches/epochs, Nandi Hills SGD analogy, learning â‰  optimization, test set sanctity, and hyperparameter tuning.</div>
+      <div class="lcard-desc">MNIST parameter counting, cross-entropy loss, batches/epochs, Nandi Hills SGD analogy, learning ≠ optimization, test set sanctity, and hyperparameter tuning.</div>
       <div class="lpills">
         <span class="lpill">SGD</span>
         <span class="lpill">Cross-entropy</span>
@@ -199,7 +199,7 @@ footer{text-align:center;padding:2.5rem 2rem;border-top:1px solid var(--border);
         <span class="qcount">36 Qs</span>
       </div>
       <div class="lcard-title">RLHF &amp; Retrieval-Augmented Generation</div>
-      <div class="lcard-desc">SFT cost (â‚¹1 crore/100K pairs), RL framework mapping, passbook analogy, hot dog problem, BM25, HNSW &amp; ANN algorithms, HyDE, RRF, two-stage reranking.</div>
+      <div class="lcard-desc">SFT cost (₹1 crore/100K pairs), RL framework mapping, passbook analogy, hot dog problem, BM25, HNSW &amp; ANN algorithms, HyDE, RRF, two-stage reranking.</div>
       <div class="lpills">
         <span class="lpill">RLHF</span>
         <span class="lpill">RAG</span>
@@ -232,7 +232,7 @@ footer{text-align:center;padding:2.5rem 2rem;border-top:1px solid var(--border);
         <span class="qcount">36 Qs</span>
       </div>
       <div class="lcard-title">MCP, A2A &amp; Agentic Implementation</div>
-      <div class="lcard-desc">NÃ—M problem, USB-C analogy, 3 MCP primitives, 12-step invocation flow, A2A 3 layers, agent loop, drink name bug, @mcp.tool decorator, LangGraph, harness engineering.</div>
+      <div class="lcard-desc">N×M problem, USB-C analogy, 3 MCP primitives, 12-step invocation flow, A2A 3 layers, agent loop, drink name bug, @mcp.tool decorator, LangGraph, harness engineering.</div>
       <div class="lpills">
         <span class="lpill">MCP</span>
         <span class="lpill">A2A</span>

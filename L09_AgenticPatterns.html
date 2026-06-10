@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="description" content="Interactive quiz on agentic patterns: spectrum of agency, 5 workflow patterns (chaining, routing, parallelization, orchestrator-worker, evaluator-optimizer), CoT priming, Level 3 agents."><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DA 225o — Lecture 9: Agentic Patterns</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
 <style>
@@ -99,11 +99,14 @@ hr.div{border:none;border-top:1px solid var(--border);margin:0 2rem}
 .rretry{font-family:'Space Mono',monospace;font-size:.66rem;padding:.48rem 1.1rem;background:rgba(240,107,107,.09);border:1px solid var(--a1);color:var(--a1);border-radius:8px;cursor:pointer;transition:all .18s}
 .rretry:hover{background:var(--a1);color:var(--bg)}
 footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);font-family:'Space Mono',monospace;font-size:.66rem;color:var(--muted);line-height:2}
+
+footer .fnav{margin-top:.7rem;font-size:.68rem}footer .fnav a{color:var(--a3);text-decoration:none}footer .fnav a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
 <div id="pbar"></div>
 <nav>
+  <a class="ni" href="index.html">&#8592; Home</a>
   <a class="ni" href="#s1">Spectrum of Agency</a>
   <a class="ni qlink" href="#quiz1">📝 Q1</a>
   <a class="ni" href="#s2">Augmented LLM</a>
@@ -454,7 +457,7 @@ LLM continues: "The answer is 6"</div>
   </div>
 </div>
 
-<footer>DA 225o · Deep Learning · Summer 2026 · Lecture 9 (Saturday) · May 31<br>IISc Bengaluru · 6 Quizzes · 36 Questions</footer>
+<footer>DA 225o &middot; Deep Learning &middot; Summer 2026 &middot; IISc Bengaluru<br><div class="fnav"><a href="L08_RLHF_RAG.html">&#8592; Lecture 08</a> &nbsp;&middot;&nbsp; <a href="index.html">&#8962; All Lectures</a> &nbsp;&middot;&nbsp; <a href="L10_MCP_A2A.html">Lecture 10 &#8594;</a></div></footer>
 
 <script>
 window.addEventListener('scroll',function(){document.getElementById('pbar').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%'});
