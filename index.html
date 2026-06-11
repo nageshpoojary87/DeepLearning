@@ -5,7 +5,7 @@
 <title>Deep Learning — DA 225o · IISc</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0b12;--bg2:#13131d;--card:#17171f;--border:#26263a;--a1:#6bd490;--a2:#f06b6b;--a3:#7c6af7;--a4:#f7c948;--a5:#4ecdc4;--text:#e6e4f0;--muted:#7a7a90}
+:root{--bg:#0b0b12;--bg2:#13131d;--card:#17171f;--border:#2e2e42;--a1:#6bd490;--a2:#f06b6b;--a3:#7c6af7;--a4:#f7c948;--a5:#4ecdc4;--text:#e6e4f0;--muted:#9090a8}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji','Segoe UI Symbol',sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden}
 
@@ -13,12 +13,12 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,'App
 #hero{min-height:56vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem;position:relative;overflow:hidden}
 #hero::before{content:'';position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(124,106,247,.13) 0%,transparent 68%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
 #hero::after{content:'';position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(107,212,144,.08) 0%,transparent 68%);bottom:0;right:20%;pointer-events:none}
-.htag{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a3);border:1px solid var(--a3);padding:.28rem .85rem;border-radius:100px;margin-bottom:1.4rem;display:inline-block}
+.htag{font-family:'Space Mono',monospace;font-size:.73rem;letter-spacing:.16em;text-transform:uppercase;color:var(--a3);border:1px solid var(--a3);padding:.28rem .85rem;border-radius:100px;margin-bottom:1.4rem;display:inline-block}
 .htitle{font-family:'Syne',sans-serif;font-size:clamp(2.6rem,7vw,5.2rem);font-weight:800;line-height:1.0;letter-spacing:-.04em;margin-bottom:.9rem}
 .htitle span{color:var(--a3)}.htitle em{font-style:normal;color:var(--a1)}
 .hsub{font-size:.95rem;color:var(--muted);max-width:520px;margin:0 auto 1.8rem;line-height:1.7}
 .hstats{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center}
-.hstat{font-family:'Space Mono',monospace;font-size:.64rem;letter-spacing:.06em;padding:.32rem .9rem;border-radius:100px;border:1px solid var(--border);color:var(--muted)}
+.hstat{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.06em;padding:.32rem .9rem;border-radius:100px;border:1px solid var(--border);color:var(--muted)}
 .hstat.s1{border-color:rgba(107,212,144,.35);color:var(--a1);background:rgba(107,212,144,.06)}
 .hstat.s2{border-color:rgba(124,106,247,.35);color:var(--a3);background:rgba(124,106,247,.06)}
 .hstat.s3{border-color:rgba(247,201,72,.35);color:var(--a4);background:rgba(247,201,72,.06)}
@@ -28,7 +28,7 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,'App
 .grid-wrap{max-width:1060px;margin:0 auto;padding:3rem 2rem 5rem}
 .grid-label{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:1.4rem;padding-bottom:.7rem;border-bottom:1px solid var(--border)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.1rem}
-@media(max-width:500px){.grid{grid-template-columns:1fr}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
 
 /* -- LECTURE CARD -- */
 .lcard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:.85rem;transition:all .25s;position:relative;overflow:hidden}
@@ -42,24 +42,40 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,'App
 .lcard[data-accent="red"]{--accent:var(--a2)}.lcard[data-accent="red"]::before{background:radial-gradient(circle at top left,rgba(240,107,107,.06) 0%,transparent 55%)}
 
 .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem}
-.lbadge{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .65rem;border-radius:6px;white-space:nowrap;flex-shrink:0;border:1px solid;margin-top:2px}
+.lbadge{font-family:'Space Mono',monospace;font-size:.69rem;letter-spacing:.08em;text-transform:uppercase;padding:.25rem .65rem;border-radius:6px;white-space:nowrap;flex-shrink:0;border:1px solid;margin-top:2px}
 .lbadge.bg{border-color:rgba(107,212,144,.35);color:var(--a1);background:rgba(107,212,144,.1)}
 .lbadge.by{border-color:rgba(247,201,72,.35);color:var(--a4);background:rgba(247,201,72,.1)}
 .lbadge.bp{border-color:rgba(124,106,247,.35);color:var(--a3);background:rgba(124,106,247,.1)}
 .lbadge.bt{border-color:rgba(78,205,196,.35);color:var(--a5);background:rgba(78,205,196,.1)}
 .lbadge.br{border-color:rgba(240,107,107,.35);color:var(--a2);background:rgba(240,107,107,.1)}
 
-.qcount{font-family:'Space Mono',monospace;font-size:.58rem;color:var(--muted);border:1px solid var(--border);padding:.22rem .6rem;border-radius:6px;white-space:nowrap}
+.qcount{font-family:'Space Mono',monospace;font-size:.67rem;color:var(--muted);border:1px solid var(--border);padding:.22rem .6rem;border-radius:6px;white-space:nowrap}
 
 .lcard-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.98rem;line-height:1.3;color:var(--text)}
 .lcard-desc{font-size:.83rem;color:var(--muted);line-height:1.55;flex:1}
 .lpills{display:flex;flex-wrap:wrap;gap:.35rem}
-.lpill{font-family:'Space Mono',monospace;font-size:.58rem;padding:.18rem .55rem;border-radius:5px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--muted)}
+.lpill{font-family:'Space Mono',monospace;font-size:.67rem;padding:.2rem .58rem;border-radius:5px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--muted)}
 .larrow{font-family:'Space Mono',monospace;font-size:.7rem;color:var(--accent,var(--a3));display:flex;align-items:center;gap:.35rem;margin-top:.1rem;opacity:.7;transition:opacity .2s}
 .lcard:hover .larrow{opacity:1}
 
 /* -- FOOTER -- */
 footer{text-align:center;padding:2.5rem 2rem;border-top:1px solid var(--border);font-family:'Space Mono',monospace;font-size:.65rem;color:var(--muted);line-height:2.2}
+@media(max-width:640px){
+  #hero{padding:3rem 1.2rem;min-height:44vh}
+  .hstats{gap:.45rem}
+  .hstat{font-size:.68rem;padding:.28rem .72rem}
+  .htitle{letter-spacing:-.02em}
+  .grid-wrap{padding:2rem 1rem 3.5rem}
+  .grid-label{font-size:.62rem}
+  .lcard{padding:1.25rem}
+  .lcard-title{font-size:.95rem}
+  .lcard-desc{font-size:.84rem}
+}
+@media(max-width:400px){
+  .hstat{font-size:.64rem;padding:.25rem .6rem}
+  .lbadge{font-size:.64rem}
+  .lpill{font-size:.62rem}
+}
 </style>
 </head>
 <body>
