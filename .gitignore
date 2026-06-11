@@ -1,0 +1,6 @@
+# Only HTML files belong in this repo
+*.md
+*.pdf
+*.zip
+*.txt
+tutoral_DL/
