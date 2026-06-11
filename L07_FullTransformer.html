@@ -5,9 +5,9 @@
 <title>DA 225o — Lecture 7: Full Transformer, Training &amp; Inference</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0b12;--bg2:#13131d;--card:#17171f;--border:#2e2e42;--a1:#4ecdc4;--a2:#f06b6b;--a3:#7c6af7;--a4:#f7c948;--a5:#6bd490;--text:#e6e4f0;--muted:#9090a8}
+:root{--bg:#0d0d18;--bg2:#141422;--card:#1c1c2a;--border:#2e2e42;--a1:#4ecdc4;--a2:#f06b6b;--a3:#7c6af7;--a4:#f7c948;--a5:#6bd490;--text:#f0eeff;--muted:#b0b0cc}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji','Segoe UI Symbol',sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji','Segoe UI Symbol',sans-serif;font-size:16px;line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 #pbar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--a1),var(--a3));z-index:300;width:0;transition:width .1s}
 nav{position:sticky;top:0;z-index:200;background:rgba(11,11,18,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:.55rem 1.2rem;display:flex;gap:.15rem;overflow-x:auto;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
@@ -40,14 +40,14 @@ hr.div{border:none;border-top:1px solid var(--border);margin:0 2rem}
 .ct{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:.38rem}.cb{color:var(--muted);font-size:.84rem;line-height:1.55}
 .tbox{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.6rem;margin-bottom:1.2rem}
 .tbox-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
-.tbox p{color:var(--muted);font-size:.88rem;line-height:1.7;margin-bottom:.8rem}
+.tbox p{color:var(--muted);font-size:.94rem;line-height:1.78;margin-bottom:.85rem}
 .tbox p:last-child{margin-bottom:0}
 .tbox p strong{color:var(--text)}
 .step-list{counter-reset:step-counter;list-style:none;padding:0;margin:.7rem 0}
 .step-list li{counter-increment:step-counter;display:flex;gap:.8rem;align-items:flex-start;margin-bottom:.6rem;font-size:.87rem;color:var(--muted)}
 .step-list li::before{content:counter(step-counter);font-family:'Syne',sans-serif;font-weight:800;font-size:.82rem;color:var(--a1);background:rgba(78,205,196,.12);border:1px solid rgba(78,205,196,.25);width:25px;height:25px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
 .step-list li strong{color:var(--text)}
-.compare-table{width:100%;border-collapse:collapse;font-size:.84rem;margin:.8rem 0}
+.compare-table{width:100%;border-collapse:collapse;font-size:.85rem;margin:.8rem 0;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .compare-table th{background:rgba(78,205,196,.1);color:var(--a1);font-family:'Syne',sans-serif;padding:.6rem .9rem;text-align:left;border-bottom:1px solid var(--border)}
 .compare-table td{padding:.55rem .9rem;border-bottom:1px solid rgba(38,38,58,.5);color:var(--muted);vertical-align:top}
 .compare-table tr:hover td{background:rgba(78,205,196,.04);color:var(--text)}
@@ -81,7 +81,7 @@ hr.div{border:none;border-top:1px solid var(--border);margin:0 2rem}
 .qopt.qshow{border-color:var(--a5);background:rgba(107,212,144,.05);opacity:.72}.qopt.qlocked{cursor:default}
 .qkey{font-family:'Space Mono',monospace;font-size:.64rem;width:19px;height:19px;border-radius:4px;background:rgba(255,255,255,.13);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--text);font-weight:700;margin-top:2px}
 .qopt.qok .qkey{background:var(--a5);color:var(--bg)}.qopt.qbad .qkey{background:var(--a2);color:var(--bg)}.qopt.qshow .qkey{background:var(--a5);color:var(--bg)}
-.qopttext{font-size:.88rem;line-height:1.45;color:var(--text)}
+.qopttext{font-size:.94rem;line-height:1.52;color:var(--text)}
 .qfb{margin-top:.75rem;padding:.65rem .88rem;border-radius:8px;font-size:.81rem;line-height:1.55;display:none}
 .qfb.qfbshow{display:block}
 .qfbok{background:rgba(107,212,144,.08);border:1px solid rgba(107,212,144,.25);color:var(--a5)}
@@ -97,7 +97,8 @@ footer{text-align:center;padding:2.8rem 2rem;border-top:1px solid var(--border);
 
 footer .fnav{margin-top:.7rem;font-size:.68rem}footer .fnav a{color:var(--a3);text-decoration:none}footer .fnav a:hover{text-decoration:underline}
 @media(max-width:640px){#hero{padding:2.5rem 1.2rem;min-height:36vh}.sec{padding:2.2rem 1.2rem}.qinner{padding:0 1.2rem}.quizsec{padding:2rem 0}nav{padding:.35rem .6rem}.ni{font-size:.7rem;padding:.32rem .55rem}.qopt{padding:.72rem .8rem;min-height:44px}.qkey{width:22px;height:22px;font-size:.62rem}.tbox{padding:1.2rem}.qcard{padding:1.1rem}.stitle{font-size:clamp(1.2rem,4vw,1.7rem)}}
-@media(max-width:400px){.ni{font-size:.65rem;padding:.28rem .45rem}.qq{font-size:.88rem}.qopttext{font-size:.84rem}}
+@media(max-width:480px){.example-row{flex-direction:column}.ex-card{min-width:0!important;width:100%}.formula-box{overflow-x:auto;word-break:break-word;text-align:left}}
+@media(max-width:400px){.ni{font-size:.65rem;padding:.28rem .45rem}.qq{font-size:.93rem}.qopttext{font-size:.9rem}.htitle{font-size:1.75rem}}
 </style>
 </head>
 <body>
